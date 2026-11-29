@@ -212,22 +212,25 @@ const PLAN = [
   ['2026-12-02','Лицевой череп: верхняя и нижняя челюсть, нёбная, зубы','n7'],
   ['2026-12-03','Суставы: классификация, строение синовиального сустава','n8'],
   ['2026-12-04','Суставы верхней конечности: плечевой, локтевой, лучезапястный','n8'],
+  ['2026-12-04','★ Связки: позвоночник, плечо, локоть (раздел 8а)','nlig'],
   ['2026-12-05','Суставы нижней конечности: тазобедренный, коленный, голеностопный','n8'],
+  ['2026-12-05','★ Связки: тазобедренный, колено, голеностоп + 4 рисунка без подписей','nlig'],
   ['2026-12-05','Самотест: череп и суставы','quiz'],
-  ['2026-12-05','Клинические кейсы: грудная клетка и верхняя конечность (15)','cases'],
   ['2026-12-06','Мышцы груди и диафрагма','n9'],
   ['2026-12-06','Мышцы живота, задняя брюшная стенка, паховый канал','n9b']]},
  {w:'Неделя 3 · 7 декабря — 13 декабря', days:[
   ['2026-12-07','Мышцы спины: поверхностные, промежуточные, глубокие','n9c'],
+  ['2026-12-07','Клинические кейсы: грудная клетка и верхняя конечность (15)','cases'],
   ['2026-12-08','Мышцы верхней конечности: пояс, плечо, предплечье, кисть','n10'],
   ['2026-12-09','Мышцы нижней конечности: ягодичная, бедро, голень, стопа','n11'],
+  ['2026-12-09','Клинические кейсы: связки (11 вопросов)','cases'],
   ['2026-12-10','Мышцы головы и шеи, мимические (часть 1)','n12'],
   ['2026-12-11','Мышцы головы и шеи (часть 2)','n12'],
   ['2026-12-11','Клинические кейсы: мышцы (13) + все ошибки заново','cases'],
   ['2026-12-12','Пробный экзамен SAQ № 1 на время','quiz'],
   ['2026-12-12','Слабые темы по итогам пробника','quiz'],
   ['2026-12-13','Пробный экзамен SAQ № 2 + все мышцы «Пошагово»','quiz'],
-  ['2026-12-13','Клинические кейсы: все 50 по анатомии на время (40 мин)','cases'],
+  ['2026-12-13','Клинические кейсы: все 61 по анатомии на время (45 мин)','cases'],
   ['2026-12-13','Вечер: только Anki и список ошибок, сон до 23:30','cards']]},
  {w:'Неделя 4 · 14 декабря', days:[
   ['2026-12-14','ЭКЗАМЕН: анатомия','quiz']]}
@@ -240,7 +243,7 @@ const NOTES = [
 <li><b>Порядок слов:</b> что → какое → чего: <i>collum anatomicum humeri</i> — анатомическая шейка плечевой кости.</li>
 <li><b>Рельеф:</b> возвышения — <i>caput, condylus, tuberculum, tuberositas, processus, crista, spina</i>; углубления — <i>fossa / fovea, incisura / foramen, sulcus, canalis</i>.</li>
 <li><b>Типы костей:</b> длинные (бедро), короткие (запястье), плоские (теменная), смешанные (позвонок), воздухоносные (верхняя челюсть), сесамовидные (надколенник).</li></ul>`],
-['n2','2. Позвоночный столб',`<ul>
+['n2','2. Позвоночный столб',`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><a class="btn" href="files/anat-blank.pdf" target="_blank" style="text-decoration:none;padding:10px 14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700">📄 Все 49 рисунков без подписей (PDF для планшета)</a><a class="btn" href="files/anat-answers.pdf" target="_blank" style="text-decoration:none;padding:10px 14px;border-radius:12px;border:1px solid var(--accent);color:var(--accent);font-weight:700">Ответы (PDF)</a></div><ul>
 <li><b>32–33 позвонка:</b> 7 cervical, 12 thoracic, 5 lumbar, 5 sacral (os sacrum), 3–4 coccygeal + диски, фасеточные суставы, связки.</li>
 <li><b>Изгибы:</b> лордоз шейный и поясничный, кифоз грудной и крестцовый. Kyphosis — пожилые, остеопороз; lordosis — беременность, спондилолистез; scoliosis — полиомиелит, короткая нога.</li>
 <li><b>Типичный позвонок:</b> <i>corpus, arcus (pediculus + lamina), foramen vertebrale, processus spinosus, transversus, articularis superior / inferior</i>, <i>foramen intervertebrale</i>.</li>
@@ -307,6 +310,54 @@ const NOTES = [
 <li><b>Колено:</b> мениски, ACL/PCL, коллатеральные связки, сумки supra-/infra-/prepatellar.</li>
 <li><b>Типы по форме:</b> hinge, pivot, ball-and-socket, condyloid, saddle, plane.</li>
 <li><b>Локоть:</b> плечелоктевой (блок), плечелучевой, проксимальный лучелоктевой (пронация / супинация).</li></ul>`],
+['nlig','★ 8а. Связки суставов (будут в финале)',`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><a class="btn" href="files/anat-blank.pdf" target="_blank" style="text-decoration:none;padding:10px 14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700">📄 Все 49 рисунков без подписей (PDF для планшета)</a><a class="btn" href="files/anat-answers.pdf" target="_blank" style="text-decoration:none;padding:10px 14px;border-radius:12px;border:1px solid var(--accent);color:var(--accent);font-weight:700">Ответы (PDF)</a></div><p><b>Связки будут в финале.</b> Здесь все связки из лекции «Joints» (рисунки Netter) и из конспекта по позвоночнику. Для каждой связки: где проходит, что держит, какая клиника. Под каждым рисунком сначала назовите номера сами, потом откройте ответы.</p>
+<h3>Позвоночник</h3>
+<table><tr><th>Связка</th><th>Где</th><th>Функция / клиника</th></tr>
+<tr><td>Anterior longitudinal ligament</td><td>по передней поверхности тел позвонков</td><td>не даёт <b>гиперэкстензию</b></td></tr>
+<tr><td>Posterior longitudinal ligament</td><td>по задней поверхности тел, внутри канала</td><td>не даёт <b>гиперфлексию</b>; крепкий посередине → грыжа диска выходит posterolateral; растягивается при вывихе шейных позвонков</td></tr>
+<tr><td>Ligamenta flava (жёлтые)</td><td>между дугами (laminae)</td><td>эластичные; их прокалывает игла при lumbar puncture</td></tr>
+<tr><td>Interspinous / supraspinous</td><td>между / по верхушкам остистых отростков</td><td>в шее supraspinous → <b>ligamentum nuchae</b> (место прикрепления trapezius, rhomboids, splenius)</td></tr>
+<tr><td>Transverse ligament of atlas</td><td>держит dens у передней дуги C1</td><td>разрыв (травма, ревматоидный артрит) → atlantoaxial subluxation → quadriplegia / остановка дыхания</td></tr>
+<tr><td>Alar ligaments</td><td>от dens к краям foramen magnum</td><td>ограничивают избыточный поворот в атланто-осевом суставе</td></tr></table>
+<h3>Плечо (рисунок 1)</h3>
+<img src="img/lig/B_shoulder.jpg" alt="Связки плеча" style="width:100%;border-radius:12px;background:#fff">
+<details class="keys"><summary>Показать ответы</summary><ol>
+<li><i>Acromioclavicular joint capsule</i> (incorporating acromioclavicular ligament)</li><li><i>Coraco-acromial ligament</i></li><li><i>Supraspinatus tendon</i> (cut)</li><li><i>Subscapularis tendon</i> (cut)</li><li><i>Biceps brachii tendon (long head)</i></li><li><i>Capsular ligaments</i> (glenohumeral)</li><li><i>Superior transverse scapular ligament</i> and suprascapular notch</li><li><i>Coracoclavicular ligament</i> — trapezoid + conoid</li></ol></details>
+<ul><li>Плечевой сустав — шаровидный (ball-and-socket), самый подвижный и <b>самый часто вывихиваемый</b> сустав тела: мелкая glenoid cavity. Держат его 4 сухожилия rotator cuff (SITS: supraspinatus, infraspinatus, teres minor, subscapularis).</li>
+<li>Вывих обычно <b>передний (subcoracoid)</b> → риск для <b>axillary</b> и <b>musculocutaneous</b> nerves.</li>
+<li>Acromioclavicular joint — плоский (plane) синовиальный сустав, скольжение при подъёме руки. Coracoclavicular ligament (trapezoid + conoid) держит ключицу на лопатке.</li>
+<li>Над superior transverse scapular ligament проходит suprascapular artery, под ним — suprascapular nerve.</li></ul>
+<h3>Локоть и предплечье</h3>
+<ul><li><b>Ulnar (medial) collateral</b> и <b>radial (lateral) collateral</b> ligaments — боковая стабильность локтя.</li>
+<li><b>Annular ligament</b> — кольцо вокруг головки лучевой кости (вращение при пронации и супинации). От radial collateral и annular ligament начинается supinator.</li>
+<li><b>Interosseous membrane</b> — syndesmosis между лучевой и локтевой костями.</li>
+<li><b>Flexor retinaculum (transverse carpal ligament)</b> — крыша carpal tunnel → сдавление median nerve.</li></ul>
+<h3>Тазобедренный сустав (рисунок 2)</h3>
+<img src="img/lig/B_hip.jpg" alt="Связки тазобедренного сустава" style="width:100%;border-radius:12px;background:#fff">
+<details class="keys"><summary>Показать ответы</summary><ol>
+<li><i>Iliofemoral ligament</i> (Y ligament of Bigelow) — спереди</li><li><i>Pubofemoral ligament</i> — спереди-снизу</li><li><i>Iliofemoral ligament</i> — вид сзади</li><li><i>Ischiofemoral ligament</i> — сзади</li></ol></details>
+<ul><li><b>Iliofemoral (Y of Bigelow)</b> — самая прочная связка тела, не даёт гиперэкстензию бедра.</li>
+<li>Внутри сустава: <b>ligament of the head of femur</b> (ligamentum teres) — в нём artery of the head of femur; <b>acetabular labrum</b> углубляет вертлужную впадину.</li></ul>
+<h3>Колено (рисунок 3)</h3>
+<img src="img/lig/B_knee.jpg" alt="Связки колена" style="width:100%;border-radius:12px;background:#fff">
+<details class="keys"><summary>Показать ответы</summary><ol>
+<li><i>Anterior cruciate ligament</i></li><li><i>Popliteus tendon</i></li><li><i>Fibular collateral ligament</i></li><li><i>Lateral meniscus</i></li><li><i>Transverse ligament of knee</i></li><li><i>Tibial collateral ligament</i></li><li><i>Lateral meniscus</i> (вид сзади: у правого колена латеральная сторона справа)</li><li><i>Anterior cruciate ligament</i></li><li><i>Posterior cruciate ligament</i></li><li><i>Posterior cruciate ligament</i></li></ol></details>
+<table><tr><th>Связка</th><th>Прикрепление</th><th>Что держит / тест</th></tr>
+<tr><td>ACL</td><td>от anterior intercondylar area tibia → к lateral femoral condyle (медиальная поверхность)</td><td>не даёт тибии уходить <b>вперёд</b>; тест — <b>anterior drawer</b>, Lachman</td></tr>
+<tr><td>PCL</td><td>от <b>medial femoral condyle</b> (anterolateral surface) → к <b>posterior intercondylar area</b> tibia</td><td>не даёт тибии уходить <b>назад</b> при согнутом колене; тест — <b>posterior drawer</b></td></tr>
+<tr><td>Tibial (medial) collateral</td><td>medial epicondyle femur → tibia; сращена с medial meniscus</td><td>против вальгусной силы (удар снаружи)</td></tr>
+<tr><td>Fibular (lateral) collateral</td><td>lateral epicondyle femur → head of fibula; не сращена с мениском</td><td>против варусной силы</td></tr>
+<tr><td>Patellar ligament</td><td>patella → tibial tuberosity</td><td>продолжение сухожилия quadriceps</td></tr></table>
+<p>Ещё в колене: medial и lateral menisci (фиброхрящ), transverse ligament of knee соединяет мениски спереди, сумки — suprapatellar, infrapatellar, prepatellar.</p>
+<h3>Голеностоп (рисунок 4)</h3>
+<img src="img/lig/B_ankle.jpg" alt="Связки голеностопа" style="width:100%;border-radius:12px;background:#fff">
+<details class="keys"><summary>Показать ответы</summary><ol>
+<li><i>Anterior and posterior tibiofibular ligaments</i></li><li><i>Superior fibular (peroneal) retinaculum</i></li><li><i>Inferior fibular (peroneal) retinaculum</i></li><li><i>Fibularis (peroneus) brevis tendon</i></li><li><i>Bifurcate ligament</i> (calcaneonavicular + calcaneocuboid)</li><li><i>Lateral (collateral) ligament of ankle</i>: posterior talofibular, calcaneofibular, anterior talofibular</li></ol></details>
+<ul><li>Самое частое растяжение — <b>инверсия</b> (подворот стопы внутрь) → первой рвётся <b>anterior talofibular ligament (ATFL)</b>, затем calcaneofibular.</li>
+<li>С медиальной стороны — прочная <b>deltoid (medial) ligament</b>; рвётся реже, при эверсии.</li></ul>
+<h3>Как отвечать на клинический вопрос про связку</h3>
+<ol><li>Найдите сустав и направление силы (вперёд / назад, внутрь / наружу, гиперэкстензия / гиперфлексия).</li><li>Вспомните, какая связка держит именно это направление.</li><li>На МРТ ориентируйтесь по головке малоберцовой кости — она снаружи (lateral).</li></ol>
+`],
 ['n9','★ 9. Мышцы груди и диафрагма (лекция 18.11)',`<p>По слайдам «Thoracic, Abdominal and Spinal muscles» (Netter).</p>
 <div class="tbl"><table><tr><th>Мышца</th><th>Origin → insertion</th><th>Action</th><th>Нерв / клиника</th></tr>
 <tr><td>Mm. intercostales externi</td><td>нижний край ребра → верхний край ребра ниже</td><td>поднимают рёбра — вдох</td><td>nn. intercostales; гипертрофия при ХОБЛ, эмфиземе</td></tr>
