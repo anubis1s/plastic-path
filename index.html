@@ -337,6 +337,11 @@ button,a,[role=button]{touch-action:manipulation}
 @keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media(max-width:400px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.pills{justify-content:center}.ci{grid-template-columns:1fr}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.sc2 .kids{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sc2 .kid{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:12px;background:var(--g2);background:color-mix(in srgb,var(--c) 12%,transparent);font-weight:700;font-size:14px;transition:transform .2s var(--spring),background .2s}
+.sc2 .kid span{display:flex;align-items:center;gap:8px}.sc2 .kid small{font-weight:600;color:var(--mute);font-size:12px;padding-left:24px}
+.sc2 .kid:active{transform:scale(.97)}
+.side button.kidb{padding:7px 12px 7px 30px;font-size:13.5px;font-weight:600;opacity:.92}.side button.kidb .sd{width:7px;height:7px}
 </style>
 </head>
 <body>
@@ -1143,8 +1148,8 @@ function renderEdit(){$('edb').textContent=editing?'Готово':'Измени�
     <div class="row2"><select data-f="cat" data-id="${esc(h.id)}" aria-label="Категория">${opts(catO,h.cat)}</select><select data-f="t" data-id="${esc(h.id)}" aria-label="Время">${opts(timeO,h.t||'d')}</select><select data-f="icon" data-id="${esc(h.id)}" aria-label="Иконка">${opts(ICN,h.icon)}</select></div><div class="row2 dchips">${[1,2,3,4,5,6,0].map(w=>`<button type="button" class="${!h.days||!h.days.length||h.days.includes(w)?'on':''}" data-dw="${w}" data-id="${esc(h.id)}">${['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][w]}</button>`).join('')}</div></div>`
     :`<div class="ed" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><span class="tile" style="--c:${CATS[h.cat]||CATS['Другое']};width:38px;height:38px">${ic(h.icon)}</span><span><b>${esc(h.name)}</b><br><span class="muted">${esc(h.cat)} · ${timeO[h.t||'d']}${h.days&&h.days.length&&h.days.length<7?' · '+h.days.map(w=>['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][w]).join(', '):''}${h.auto?' · отмечается сама':''}</span><span class="hm">${Array.from({length:28},(_,i)=>{const d=addD(today,i-27),on=(S.log[d]||[]).includes(h.id);return`<i class="${on?'on':''}"></i>`}).join('')}</span></span></div>`).join('')||'<p class="muted">Пока пусто.</p>'}
 /* ---------- shared database bridge for study pages ---------- */
-const SUBS={musc:{name:'Мышцы конечностей',sub:'85 мышц: учить, SAQ, карточки, тест, нервы',src:'m/index.html',key:'allm-known',c:'var(--anat)',icon:'dumbbell',ex:'2026-12-14'},
- anat:{name:'Анатомия',sub:'Конспект, вопросы, случаи, карточки',src:'s/anat.html',key:'anat-final-v2',c:'var(--anat)',icon:'heart',ex:'2026-12-14'},
+const SUBS={anat:{name:'Анатомия',sub:'Конспект, вопросы, случаи, карточки',src:'s/anat.html',key:'anat-final-v2',c:'var(--anat)',icon:'heart',ex:'2026-12-14'},
+ musc:{name:'Мышцы конечностей',sub:'85 мышц: учить, SAQ, карточки, тест, нервы',src:'m/index.html',key:'allm-known',c:'var(--anat)',icon:'dumbbell',ex:'2026-12-14'},
  clinnb:{name:'Клинические кейсы',sub:'77 вопросов: позвоночник, верхняя конечность, мышцы, связки, генетика, биостатистика',src:'s/clin.html',key:'cases',c:'var(--anat)',icon:'heart',ex:'2026-12-14'},
  ai:{name:'AI и биостатистика',sub:'AI in Medicine + Biostat',src:'s/ai.html',key:'ai-final-v2',c:'var(--ai)',icon:'star',ex:'2026-12-16'},
  ainb:{name:'Тетрадь по биостатистике',sub:'Можно на экзамене: все формулы, 2×2, Kaplan–Meier, метрики, решённые примеры',src:'s/ainb.html',key:'ainb',c:'var(--ai)',icon:'cards',ex:'2026-12-16'},
@@ -1154,6 +1159,7 @@ const SUBS={musc:{name:'Мышцы конечностей',sub:'85 мышц: у�
  physnb:{name:'Тетрадь по биофизике',sub:'Можно на экзамене: формулы Ch. 1–13 с единицами, ЭКГ, решённые примеры',src:'s/physnb.html',key:'physnb',c:'var(--phys)',icon:'cards',ex:'2026-12-21'},
  chem:{name:'Химия',sub:'Medical Chemistry',src:'s/chem.html',key:'chem-final-v2',c:'var(--chem)',icon:'drop',ex:'2026-12-22'},
  bio:{name:'Биология',sub:'Medical Biology & Genetics',src:'s/bio.html',key:'bio-final-v2',c:'var(--bio)',icon:'walk',ex:'2026-12-23'}};
+const SUBP={musc:'anat',clinnb:'anat',ainb:'ai',latnb:'latin',physnb:'phys'};const kidsOf=k=>Object.keys(SUBS).filter(x=>SUBP[x]===k);
 const EXTRA=[['Экзаменатор голосом (мышцы)','https://claude.ai/artifact/5vmaMNbNmC1EHHKzu8Z9Te'],['Клиника: нижняя конечность','https://claude.ai/artifact/1fwQmfDXYNwfKhaCoFH4Xb'],['Final prep — все материалы и темы','https://claude.ai/artifact/A8sxZs7Mr2hk8qawv5oULJ'],['Мышцы для срисовки','https://claude.ai/artifact/9Z5KcPnzCU23suppr5LTax']];
 const APPS={};let appCol=null;const appW={};
 Object.values(SUBS).forEach(s=>{try{const v=JSON.parse(localStorage.getItem('pp-app-'+s.key)||'null');if(v)APPS[s.key]=v}catch(e){}});
@@ -1173,11 +1179,11 @@ function subProg(k){const s=SUBS[k],a=APPS[s.key];if(k==='clinnb'){const r=(type
   if(!a)return{t:'ещё не открывали',p:0};const d=Object.keys(a.days||{}).length,q=Object.keys(a.quiz||{}).length,c=Object.keys(a.cards||{}).length;
   return{t:`дней: ${d} · вопросов: ${q} · карточек: ${c}`,p:Math.min(1,(d+q/4+c/8)/40)}}
 function renderStudy(){
-  $('sgrid').innerHTML=Object.keys(SUBS).map((k,i)=>{const s=SUBS[k],pr=subProg(k),dl=diff(today,s.ex);
-    return`<button class="sc2${i===0?' wide':''}" style="--c:${s.c};animation:rise .5s var(--ease) ${i*.04}s both" data-sub="${k}"><span class="tile">${ic(s.icon)}</span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="when">${dl>=0?'экзамен через '+dW(dl):'экзамен прошёл'}</span><b>${esc(s.name)}</b><span class="muted">${esc(s.sub)}</span><span class="mini"><i style="width:${Math.round(pr.p*100)}%"></i></span><span class="muted">${esc(pr.t)}</span></span></button>`}).join('');
+  $('sgrid').innerHTML=Object.keys(SUBS).filter(k=>!SUBP[k]).map((k,i)=>{const s=SUBS[k],pr=subProg(k),dl=diff(today,s.ex),kids=kidsOf(k);
+    return`<button class="sc2${i===0?' wide':''}" style="--c:${s.c};animation:rise .5s var(--ease) ${i*.04}s both" data-sub="${k}"><span class="tile">${ic(s.icon)}</span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="when">${dl>=0?'экзамен через '+dW(dl):'экзамен прошёл'}</span><b>${esc(s.name)}</b><span class="muted">${esc(s.sub)}</span><span class="mini"><i style="width:${Math.round(pr.p*100)}%"></i></span><span class="muted">${esc(pr.t)}</span>${kids.length?`<span class="kids">${kids.map(c=>{const q=subProg(c);return`<span class="kid" data-sub="${c}" role="button"><span>${ic(SUBS[c].icon,'width:16px;height:16px')}${esc(SUBS[c].name.replace(/^Тетрадь по .*/,'Тетрадь для экзамена'))}</span><small>${esc(q.t)}</small></span>`}).join('')}</span>`:''}</span></button>`}).join('');
   $('extra').innerHTML=EXTRA.map(([n,u])=>`<div class="sbar" style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(n)}</span><a class="btn sm" href="${u}" target="_blank" rel="noopener">${ic('ext','width:16px;height:16px')}Открыть</a></div>`).join('')}
 function renderStudyQuiet(){if(cur==='study')renderStudy();renderSide()}
-function renderSide(){$('sidesub').innerHTML=Object.keys(SUBS).map(k=>`<button data-sub="${k}" style="--c:${SUBS[k].c}" class="${vSub===k?'on':''}"><span class="sd"></span>${esc(SUBS[k].name)}</button>`).join('');
+function renderSide(){$('sidesub').innerHTML=Object.keys(SUBS).filter(k=>!SUBP[k]).map(k=>`<button data-sub="${k}" style="--c:${SUBS[k].c}" class="${vSub===k?'on':''}"><span class="sd"></span>${esc(SUBS[k].name)}</button>`+kidsOf(k).map(c=>`<button data-sub="${c}" style="--c:${SUBS[c].c}" class="kidb ${vSub===c?'on':''}"><span class="sd"></span>${esc(SUBS[c].name)}</button>`).join('')).join('');
   $('sidefoot').textContent='Сердца '+S.hp+'/3 · '+xpAll()+' XP'}
 let vSub=null;
 async function openSubject(k,hash){const s=SUBS[k];if(!s)return;vSub=k;renderSide();const v=$('viewer');
