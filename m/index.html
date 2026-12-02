@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мышцы конечностей — Oral quiz</title>
+<title>Все мышцы — Oral quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,8 +91,8 @@ th{color:var(--muted);font-size:.78rem;text-transform:uppercase}
 </head>
 <body>
 <div class="wrap">
-  <h1>Мышцы конечностей — Oral quiz</h1>
-  <p class="sub">Верхняя (43) + нижняя (42) • O = origin, I = insertion, A = action, N = nerve</p>
+  <h1>Все мышцы — Oral quiz</h1>
+  <p class="sub">Верхняя (50) + нижняя (42) + туловище, шея, голова (28) • O = origin, I = insertion, A = action, N = nerve</p>
   <div class="bar">
     <div class="seg" id="seg"></div>
     <div class="tabs" id="tabs">
@@ -112,6 +112,9 @@ th{color:var(--muted);font-size:.78rem;text-transform:uppercase}
 <script src="motion.js"></script>
 <script>
 const UGROUPS = {
+   thor:{en:"Anterior thorax",ru:"Грудь (пояс)"},
+   parm:{en:"Posterior arm",ru:"Плечо задн."},
+
   back:{en:"Posterior thorax",ru:"Спина"},
   scap:{en:"Scapular",ru:"Лопаточная"},
   arm:{en:"Anterior arm",ru:"Плечо"},
@@ -120,6 +123,13 @@ const UGROUPS = {
   hand:{en:"Hand",ru:"Кисть"}
 };
 const UM = [
+ {g:"thor",img:"u_pmaj",n:"m. pectoralis major",ru:"большая грудная",o:"Medial half of clavicle; sternum + costal cartilages 1–6",i:"Lateral lip of intertubercular groove (crest of greater tubercle)",a:"Flexes, adducts + medially rotates arm",nv:"Medial + lateral pectoral nerves (C5–T1)"},
+ {g:"thor",img:"u_pmin",n:"m. pectoralis minor",ru:"малая грудная",o:"Ribs 3–5 (anterior surface, costal cartilages)",i:"Coracoid process of scapula",a:"Depresses + protracts scapula; elevates ribs (forced inspiration)",nv:"Medial + lateral pectoral nerves"},
+ {g:"thor",img:"u_subcl",n:"m. subclavius",ru:"подключичная",o:"Rib 1 (costal cartilage, sternal end)",i:"Inferior surface of middle third of clavicle",a:"Depresses + stabilizes clavicle (sternoclavicular joint)",nv:"Subclavian nerve (C5–C6)"},
+ {g:"thor",img:"u_serr",n:"m. serratus anterior",ru:"передняя зубчатая",o:"Ribs 1–8/9 (outer surfaces), intercostal fascia",i:"Medial border of scapula (anterior surface)",a:"Protracts scapula; rotates it upward (helps abduct arm >90°)",nv:"Long thoracic nerve (C5–C7)",note:"Повреждение long thoracic nerve → winged scapula."},
+ {g:"scap",img:"u_delt",n:"m. deltoideus",ru:"дельтовидная",o:"Lateral 1/3 of clavicle, acromion, spine of scapula (SACS)",i:"Deltoid tuberosity of humerus",a:"Abducts arm (15–90°); flexes + extends arm",nv:"Axillary nerve (C5–C6)",note:"Mnemonic: «Deltoid helps you carry SACS»."},
+ {g:"parm",img:"u_triceps",n:"m. triceps brachii",ru:"трёхглавая мышца плеча",o:"Long head — infraglenoid tubercle; lateral + medial heads — posterior humerus",i:"Olecranon of ulna",a:"Extends forearm; long head — extends + adducts arm",nv:"Radial nerve (C6–C8)"},
+ {g:"parm",n:"m. anconeus",ru:"локтевая",o:"Lateral epicondyle of humerus",i:"Lateral surface of olecranon",a:"Assists forearm extension; stabilizes elbow",nv:"Radial nerve (C7–C8)"},
  {g:"back",img:"u_trapezius",n:"m. trapezius",ru:"трапециевидная",o:"Occipital bone, spinous processes C7–T12",i:"Clavicle, acromion, spine of scapula",a:"Elevates, retracts, rotates scapula upward",nv:"Accessory nerve (CN XI)"},
  {g:"back",img:"u_latissimus",n:"m. latissimus dorsi",ru:"широчайшая мышца спины",o:"T7–T12, lumbar vertebrae, iliac crest, ribs 9–12",i:"Intertubercular groove of humerus",a:"Extends, adducts, medially rotates arm",nv:"Thoracodorsal nerve",note:"Двигает плечо, а не лопатку."},
  {g:"back",img:"u_levator",n:"m. levator scapulae",ru:"поднимающая лопатку",o:"Transverse processes C1–C4",i:"Medial border of scapula (superior part)",a:"Elevates scapula",nv:"Dorsal scapular nerve (+ C3–C4)"},
@@ -164,8 +174,8 @@ const UM = [
  {g:"hand",img:"u_palmar_int",n:"mm. interossei palmares",ru:"ладонные межкостные (3)",o:"Palmar surfaces of metacarpals 2, 4, 5",i:"Extensor expansions / proximal phalanges of digits 2, 4, 5",a:"Adduct fingers (PAD)",nv:"Ulnar nerve",note:"O/I — по стандартному курсу (в таблице преподавателя и на слайдах их нет)."},
  {g:"hand",img:"u_dorsal_int",n:"mm. interossei dorsales",ru:"тыльные межкостные (4)",o:"Adjacent sides of metacarpals 1–5 (two heads each)",i:"Extensor expansions / proximal phalanges of digits 2–4",a:"Abduct fingers (DAB)",nv:"Ulnar nerve",note:"O/I — по стандартному курсу (в таблице преподавателя и на слайдах их нет)."}
 ];
-const UGIMG={scap:"u_scap_overview",back:"u_back_overview",arm:"u_arm_overview",aff:"u_aff_overview",pff:"u_pff_overview",hand:"u_hand_overview"};
-const UOWN=new Set(["u_trapezius","u_latissimus","u_levator","u_rhomb_minor","u_rhomb_major","u_supraspinatus","u_infraspinatus","u_teres_minor","u_subscapularis","u_teres_major","u_biceps","u_brachialis","u_coracobrachialis","u_pt","u_pq","u_fcr","u_fcu","u_fds","u_fdp","u_pl","u_fpl","u_br","u_sup","u_ed","u_ecu","u_ecrl","u_ecrb","u_epl","u_apl","u_lumbricals","u_palmar_int","u_dorsal_int"]);
+const UGIMG={thor:"u_pmaj",parm:"u_triceps",scap:"u_scap_overview",back:"u_back_overview",arm:"u_arm_overview",aff:"u_aff_overview",pff:"u_pff_overview",hand:"u_hand_overview"};
+const UOWN=new Set(["u_pmaj","u_pmin","u_subcl","u_serr","u_delt","u_triceps","u_trapezius","u_latissimus","u_levator","u_rhomb_minor","u_rhomb_major","u_supraspinatus","u_infraspinatus","u_teres_minor","u_subscapularis","u_teres_major","u_biceps","u_brachialis","u_coracobrachialis","u_pt","u_pq","u_fcr","u_fcu","u_fds","u_fdp","u_pl","u_fpl","u_br","u_sup","u_ed","u_ecu","u_ecrl","u_ecrb","u_epl","u_apl","u_lumbricals","u_palmar_int","u_dorsal_int"]);
 const UTIPS={
  nv:{scap:"Supra/infra → suprascapular; teres minor → axillary; teres major → lower subscapular; subscapularis → upper + lower subscapular.",back:"Trapezius → CN XI; latissimus → thoracodorsal; levator + rhomboids → dorsal scapular.",arm:"Вся передняя группа плеча → musculocutaneous.",aff:"Передняя группа предплечья → median, кроме FCU → ulnar.",pff:"Задняя группа → radial; группа большого пальца (APL, EPB, EPL) → posterior interosseous.",hand:"Кисть → ulnar, кроме LOAF → median."},
  o:{scap:"Мышца называется по ямке, где начинается: supra-/infraspinous, subscapular fossa.",aff:"Вся передняя группа начинается от medial epicondyle.",pff:"Задняя группа — от lateral epicondyle (или supracondylar ridge); группа большого пальца — от задней поверхности radius/ulna.",back:"Ромбовидные: minor выше (C7–T1), major ниже (T2–T5).",arm:"Бицепс: long head — supraglenoid tubercle, short head — coracoid."},
@@ -181,6 +191,7 @@ const UGTIP={
  hand:"<b>Всего 20 мышц кисти</b> в 3 группах:<br>• <b>Thenar</b> (большой палец, 4): abductor pollicis brevis, flexor pollicis brevis, opponens pollicis + adductor pollicis.<br>• <b>Hypothenar</b> (мизинец, 4): palmaris brevis, abductor digiti minimi, flexor digiti minimi brevis, opponens digiti minimi.<br>• <b>Central</b> (12): 4 lumbricals, 3 palmar + 4 dorsal interossei (+ adductor pollicis).<br><b>Нервы:</b> всё ulnar, кроме <b>LOAF</b> → median (Lumbricals 1–2, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis).<br><b>PAD</b> — Palmar ADduct, <b>DAB</b> — Dorsal ABduct (ось — 3-й палец).<br><b>Lumbricals</b>: сгибают MCP + разгибают IP («поза официанта»).<br>Клиника: «обезьянья кисть» — median (нет противопоставления); «когтистая кисть» — ulnar; carpal tunnel — сдавление median."
 };
 const UNERVES=[
+  ["Pectoralis major + minor","Medial + lateral pectoral"],["Subclavius","Subclavian"],["Serratus anterior","Long thoracic"],["Deltoid","Axillary"],["Triceps + anconeus","Radial"],
  ["Trapezius","Accessory (CN XI)"],["Latissimus dorsi","Thoracodorsal"],["Levator scapulae + rhomboids","Dorsal scapular"],
  ["Supra- + infraspinatus","Suprascapular"],["Teres minor","Axillary"],["Teres major","Lower subscapular"],["Subscapularis","Upper + lower subscapular"],
  ["Передняя группа плеча (3)","Musculocutaneous"],["Передняя группа предплечья","Median (FDP 2–3, FPL, pronator quadratus — anterior interosseous) — кроме FCU и FDP 4–5 → Ulnar"],
@@ -292,17 +303,64 @@ const LGTIP={
  foot:`Тыл стопы — только EHB и EDB (deep fibular). Подошва: abductor hallucis, FDB, abductor digiti minimi.`
 };
 
-const GROUPS={};Object.entries(UGROUPS).forEach(([k,v])=>GROUPS[k]=Object.assign({r:"ul"},v));Object.entries(LGROUPS).forEach(([k,v])=>GROUPS[k]=Object.assign({r:"le"},v));
+
+const TGROUPS = {
+   tthor:{en:"Thoracic wall",ru:"Грудная клетка"},
+   tabd:{en:"Abdominal wall",ru:"Живот"},
+   tbext:{en:"Back — intermediate",ru:"Спина (промежут.)"},
+   tbint:{en:"Back — deep (intrinsic)",ru:"Спина глубокие"},
+   tneck:{en:"Neck",ru:"Шея"},
+   thead:{en:"Head and tongue",ru:"Голова и язык"}
+};
+const TM = [
+ {g:"tthor",img:"t_ext_ic",n:"m. intercostales externi",ru:"наружные межрёберные",o:"Lower border of rib above",i:"Upper border of rib below",a:"Elevate ribs — inspiration",nv:"Intercostal nerves (T1–T11)",note:"Волокна «руки в карманы» — вниз и вперёд."},
+ {g:"tthor",img:"t_iic",n:"m. intercostales interni",ru:"внутренние межрёберные",o:"Inner surface of lower border of rib above + costal cartilage",i:"Upper border of rib below",a:"Depress ribs — forced expiration (upper anterior parts elevate)",nv:"Intercostal nerves"},
+ {g:"tthor",img:"t_inn",n:"mm. intercostales intimi + m. transversus thoracis",ru:"самые внутренние межрёберные + поперечная груди",o:"Innermost — lower border of rib; transversus thoracis — posterior sternum + xiphoid",i:"Innermost — upper border of rib below; transversus — costal cartilages 2–6",a:"Elevate ribs (innermost); depress ribs (transversus thoracis)",nv:"Intercostal nerves"},
+ {g:"tthor",img:"t_dia",n:"diaphragma",ru:"диафрагма",o:"Xiphoid (sternal part), lower 6 costal cartilages (costal part), L1–L3 (lumbar part)",i:"Central tendon",a:"Main muscle of inspiration — pulls central tendon down, enlarges thoracic cavity",nv:"Phrenic nerve (C3–C5)",note:"«C3, 4, 5 keeps the diaphragm alive»."},
+ {g:"tabd",img:"t_eo",n:"m. obliquus externus abdominis",ru:"наружная косая мышца живота",o:"External surfaces of lower 8 ribs",i:"Iliac crest (anterior half), ASIS, linea alba (aponeurosis)",a:"Compresses abdomen; flexes trunk (both), rotates trunk to opposite side (one)",nv:"Thoracoabdominal nerves (T7–T11), subcostal (T12)",note:"Нижний край апоневроза = паховая связка."},
+ {g:"tabd",img:"t_io",n:"m. obliquus internus abdominis",ru:"внутренняя косая мышца живота",o:"Inguinal ligament (lateral half), iliac crest, thoracolumbar fascia",i:"Cartilages of last 3–4 ribs, linea alba, pubic crest",a:"Compresses abdomen; flexes + rotates trunk to same side",nv:"Thoracoabdominal (T7–T11), subcostal, iliohypogastric, ilioinguinal"},
+ {g:"tabd",n:"m. transversus abdominis",ru:"поперечная мышца живота",o:"Costal cartilages 7–12, thoracolumbar fascia, iliac crest, inguinal ligament",i:"Linea alba, pubic crest",a:"Compresses abdomen; supports viscera",nv:"Thoracoabdominal (T7–T11), subcostal, iliohypogastric, ilioinguinal",note:"Самый глубокий из трёх плоских мышц."},
+ {g:"tabd",img:"t_ra",n:"m. rectus abdominis",ru:"прямая мышца живота",o:"Pubic crest, pubic symphysis",i:"Costal cartilages 5–7, xiphoid process",a:"Flexes trunk; tenses abdominal wall + depresses ribs",nv:"Thoracoabdominal nerves (T7–T11)",note:"Сухожильные перемычки — «кубики»."},
+ {g:"tabd",img:"t_crem",n:"m. cremaster",ru:"мышца, поднимающая яичко",o:"Middle of inguinal ligament (from internal oblique)",i:"Pubic tubercle + crest",a:"Draws testis upward",nv:"Genital branch of genitofemoral nerve (L1–L2)",note:"Продолжение internal oblique; идёт с семенным канатиком."},
+ {g:"tabd",img:"t_ql",n:"m. quadratus lumborum",ru:"квадратная мышца поясницы",o:"Iliac crest, iliolumbar ligament, transverse processes L3–L5",i:"Rib 12, transverse processes L1–L3",a:"Lateral flexion of trunk; fixes rib 12 in inspiration",nv:"Anterior rami T12–L4",note:"Задняя стенка живота (+ psoas major, iliacus)."},
+ {g:"tbext",img:"t_sp",n:"mm. serrati posteriores superior + inferior",ru:"задние верхняя и нижняя зубчатые",o:"Superior — nuchal lig., C7–T3; inferior — T11–L2 spinous processes",i:"Superior — ribs 2–5; inferior — ribs 9–12",a:"Superior elevates ribs; inferior depresses ribs",nv:"Superior — intercostal nn. 2–5; inferior — anterior rami T9–T12"},
+ {g:"tbint",img:"t_spl",n:"mm. splenius capitis + cervicis",ru:"ременные мышцы головы и шеи",o:"Nuchal ligament, spinous processes C7–T6",i:"Capitis — mastoid process + superior nuchal line; cervicis — transverse processes C1–C3",a:"Extend head + neck; one side — bends + rotates to same side",nv:"Posterior rami of cervical nerves"},
+ {g:"tbint",img:"t_es",n:"m. erector spinae",ru:"мышца, выпрямляющая позвоночник",o:"Iliac crest, sacrum, lumbar spinous processes",i:"Ribs, transverse processes, mastoid process (I–L–S columns)",a:"Extends vertebral column + head; one side — lateral flexion",nv:"Posterior rami of spinal nerves",note:"3 колонны снаружи внутрь: Iliocostalis, Longissimus, Spinalis — «I Love Spine». Opisthotonus — спазм при столбняке."},
+ {g:"tbint",img:"t_semi",n:"m. semispinalis capitis",ru:"полуостистая мышца головы",o:"Transverse processes T1–T7 + C7",i:"Occipital bone between nuchal lines",a:"Extends head; turns face to opposite side",nv:"Posterior rami of cervical nerves"},
+ {g:"tbint",img:"t_deep",n:"mm. transversospinales (multifidus, rotatores)",ru:"поперечно-остистые (многораздельные, вращатели)",o:"Transverse processes of vertebrae (sacrum → C)",i:"Spinous processes of vertebrae above",a:"Stabilize vertebrae; extension + rotation of spine",nv:"Posterior rami of spinal nerves",note:"Самый глубокий слой: semispinalis, multifidus, rotatores (+ levatores costarum)."},
+ {g:"tneck",img:"t_plat",n:"platysma",ru:"подкожная мышца шеи",o:"Fascia over pectoralis major + deltoid",i:"Mandible, skin of lower face",a:"Depresses lower lip + corner of mouth; tenses neck skin",nv:"Facial nerve (CN VII), cervical branch"},
+ {g:"tneck",img:"t_scm",n:"m. sternocleidomastoideus",ru:"грудино-ключично-сосцевидная",o:"Manubrium of sternum, medial third of clavicle",i:"Mastoid process, superior nuchal line",a:"One side — tilts head + turns face to opposite side; both — flex neck",nv:"Accessory nerve (CN XI)"},
+ {g:"tneck",img:"t_dig",n:"m. digastricus",ru:"двубрюшная",o:"Posterior belly — mastoid notch; anterior belly — digastric fossa of mandible",i:"Hyoid bone (intermediate tendon)",a:"Elevates hyoid; depresses mandible (opens mouth)",nv:"Posterior — facial (CN VII); anterior — mylohyoid n. (CN V3)"},
+ {g:"tneck",img:"t_sth",n:"m. stylohyoideus",ru:"шилоподъязычная",o:"Styloid process",i:"Body of hyoid",a:"Elevates + retracts hyoid",nv:"Facial nerve (CN VII)"},
+ {g:"tneck",img:"t_omo",n:"m. omohyoideus",ru:"лопаточно-подъязычная",o:"Superior border of scapula (near suprascapular notch)",i:"Inferior border of hyoid",a:"Depresses + steadies hyoid",nv:"Ansa cervicalis (C1–C3)"},
+ {g:"tneck",img:"t_scal",n:"mm. scaleni",ru:"лестничные мышцы",o:"Transverse processes C2–C7",i:"Anterior + middle — rib 1; posterior — rib 2",a:"Elevate ribs 1–2; flex neck laterally",nv:"Anterior rami of cervical nerves (C3–C8)",note:"Между передней и средней — плечевое сплетение и подключичная артерия."},
+ {g:"tneck",img:"t_thy",n:"m. thyrohyoideus",ru:"щитоподъязычная",o:"Oblique line of thyroid cartilage",i:"Body + greater horn of hyoid",a:"Depresses hyoid; elevates larynx",nv:"C1 via hypoglossal nerve"},
+ {g:"tneck",img:"t_stt",n:"m. sternothyroideus",ru:"грудино-щитовидная",o:"Posterior surface of manubrium",i:"Oblique line of thyroid cartilage",a:"Depresses larynx after swallowing",nv:"Ansa cervicalis (C1–C3)"},
+ {g:"thead",img:"t_mass",n:"m. masseter",ru:"жевательная",o:"Zygomatic arch",i:"Lateral surface of ramus + coronoid process of mandible",a:"Elevates mandible — closes jaw",nv:"Masseteric nerve (CN V3)"},
+ {g:"thead",img:"t_bucc",n:"m. buccinator",ru:"щёчная",o:"Alveolar processes of maxilla + mandible, pterygomandibular raphe",i:"Angle of mouth",a:"Presses cheek to teeth (chewing); blowing",nv:"Facial nerve (CN VII)"},
+ {g:"thead",img:"t_genio",n:"m. genioglossus",ru:"подбородочно-язычная",o:"Mental spine of mandible",i:"Dorsum of tongue, body of hyoid",a:"Protrudes + depresses tongue",nv:"Hypoglossal nerve (CN XII)"},
+ {g:"thead",img:"t_hyo",n:"m. hyoglossus",ru:"подъязычно-язычная",o:"Body + greater horn of hyoid",i:"Side of tongue",a:"Depresses + retracts tongue",nv:"Hypoglossal nerve (CN XII)"},
+ {g:"thead",img:"t_stylo",n:"m. styloglossus",ru:"шилоязычная",o:"Styloid process, stylohyoid ligament",i:"Side of tongue",a:"Retracts + elevates tongue (swallowing)",nv:"Hypoglossal nerve (CN XII)"}
+];
+const TGIMG={tthor:"t_eic",tabd:"t_abd",tbext:"t_bext",tbint:"t_deep",tneck:"t_neck",thead:"t_head"};
+TM.forEach(m=>{m.own=!!m.img; if(!m.img) m.img=TGIMG[m.g];});
+const TNERVES=[["Межрёберные мышцы","Intercostal nerves"],["Diaphragm","Phrenic (C3–C5)"],["Мышцы живота (3 плоские + rectus)","Thoracoabdominal T7–T11, subcostal T12 (+ iliohypogastric, ilioinguinal)"],["Cremaster","Genital branch of genitofemoral"],["Глубокие мышцы спины","Posterior rami of spinal nerves"],["Platysma, stylohyoid, posterior digastric, buccinator","Facial (CN VII)"],["Sternocleidomastoid (+ trapezius)","Accessory (CN XI)"],["Omohyoid, sternothyroid","Ansa cervicalis"],["Masseter, anterior digastric","Trigeminal V3"],["Мышцы языка (genio-, hyo-, styloglossus)","Hypoglossal (CN XII)"]];
+const TSAQ={t_face:{title:"Facial muscles",ans:[["Auricularis superior"],["Auricularis anterior"],["Epicranial aponeurosis","galea aponeurotica"],["Corrugator supercilii"],["Procerus"],["Nasalis"],["Zygomaticus minor and major","zygomaticus"],["Mentalis"],["Depressor labii inferioris"],["Depressor anguli oris"],["Risorius"]]},
+ t_palate:{title:"Palate and pharynx (oral view)",ans:[["Uvular muscle","musculus uvulae","uvula"],["Palatopharyngeus"],["Palatoglossus"],["Superior pharyngeal constrictor","superior constrictor"],["Pterygomandibular raphe"],["Buccinator"]]},
+ t_back:{title:"Back muscles (superficial + intermediate)",ans:[["Splenius capitis"],["Splenius cervicis"],["Rhomboid minor"],["Serratus posterior superior"],["Rhomboid major"],["Serratus posterior inferior"],["Erector spinae"],["Thoracolumbar fascia"],["Latissimus dorsi"],["Trapezius"]]},
+ t_deep:{title:"Deep back muscles (transversospinales)",ans:[["Rotatores cervicis"],["Rotatores thoracis"],["Levatores costarum"],["Multifidus lumborum"],["Multifidus thoracis"],["Semispinalis thoracis"],["Semispinalis capitis"]]}};
+const TSAQ_ORDER=["t_back","t_deep","t_face","t_palate"];
+const GROUPS={};Object.entries(UGROUPS).forEach(([k,v])=>GROUPS[k]=Object.assign({r:"ul"},v));Object.entries(LGROUPS).forEach(([k,v])=>GROUPS[k]=Object.assign({r:"le"},v));Object.entries(TGROUPS).forEach(([k,v])=>GROUPS[k]=Object.assign({r:"tr"},v));
 UM.forEach(m=>{m.own=!!m.img&&UOWN.has(m.img); if(!m.img) m.img=UGIMG[m.g];});
-const M=[...UM,...LM]; M.forEach((m,i)=>{m.id=i;m.r=GROUPS[m.g].r;});
-const GIMG=Object.assign({},UGIMG,LGIMG);
+const M=[...UM,...LM,...TM]; M.forEach((m,i)=>{m.id=i;m.r=GROUPS[m.g].r;});
+const GIMG=Object.assign({},UGIMG,LGIMG,TGIMG);
 const TIPS={};["nv","o","i","a"].forEach(f=>TIPS[f]=Object.assign({},UTIPS[f],LTIPS[f]));
 const GTIP=Object.assign({},UGTIP,LGTIP);
-const SAQ=Object.assign({},USAQ,LSAQ);
-const SAQ_R={ul:["u_back","u_scap","u_arm","u_aff","u_pff","u_hand"],le:LSAQ_ORDER};
-const GSAQ=Object.assign({back:["u_back"],scap:["u_scap"],arm:["u_arm"],aff:["u_aff"],pff:["u_pff"],hand:["u_hand"]},LGSAQ);
+const SAQ=Object.assign({},USAQ,LSAQ,TSAQ);
+const SAQ_R={ul:["u_back","u_scap","u_arm","u_aff","u_pff","u_hand"],le:LSAQ_ORDER,tr:TSAQ_ORDER};
+const GSAQ=Object.assign({tthor:["t_back"],tabd:["t_back"],tbext:["t_back"],tbint:["t_deep","t_back"],tneck:["t_face"],thead:["t_face","t_palate"],thor:["u_back"],parm:["u_arm"],back:["u_back"],scap:["u_scap"],arm:["u_arm"],aff:["u_aff"],pff:["u_pff"],hand:["u_hand"]},LGSAQ);
 const IDQ=M.filter(m=>m.own&&!["gmax","gas","sol","fhl","al","u_biceps","u_lumbricals"].includes(m.img));
-const REG={ul:"Верхняя",le:"Нижняя",all:"Обе"};
+const REG={ul:"Верхняя",le:"Нижняя",tr:"Туловище, шея, голова",all:"Все"};
 
 const pic=(m,cls="")=>`<img class="pic ${cls}" src="img/${m.img}.jpg" alt="${m.n}" loading="lazy">`+(m.own?"":`<div class="cap">Найди мышцу на рисунке</div>`);
 const tipFor=(f,m)=>(TIPS[f]&&TIPS[f][m.g])||"";
@@ -323,7 +381,7 @@ function rows(m){
          (m.note?`<div class="note">💡 ${esc(m.note)}</div>`:"")+(typeof MV!=="undefined"?MV.html(m):"");
 }
 function chips(){
-  $("#seg").innerHTML=["ul","le","all"].map(r=>`<button class="${region===r?"on":""}" data-r="${r}">${REG[r]} (${r==="all"?M.length:M.filter(m=>m.r===r).length})</button>`).join("");
+  $("#seg").innerHTML=["ul","le","tr","all"].map(r=>`<button class="${region===r?"on":""}" data-r="${r}">${REG[r]} (${r==="all"?M.length:M.filter(m=>m.r===r).length})</button>`).join("");
   document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{region=b.dataset.r;group="all";saqKey=null;render();});
   const show = view!=="nerves";
   $("#chips").style.display = show?"flex":"none";
@@ -430,7 +488,7 @@ function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1
 function judge(input,alts){const x=norm(input);if(!x)return 0;for(const a of alts){const y=norm(a);if(x===y)return 2;}for(const a of alts){const y=norm(a);if(y.length>=7&&lev(x,y)<=2)return 1;}return 0;}
 let saqKey=null, saqRes={};
 function saq(){
-  const order = group==="all" ? (region==="all"?[...SAQ_R.ul,...SAQ_R.le]:SAQ_R[region]) : GSAQ[group];
+  const order = group==="all" ? (region==="all"?[...SAQ_R.ul,...SAQ_R.le,...SAQ_R.tr]:SAQ_R[region]) : GSAQ[group];
   const key = saqKey&&order.includes(saqKey)?saqKey:order[0];
   saqKey=key; const S=SAQ[key]; const R=saqRes[key]||(saqRes[key]={});
   const done=Object.keys(R).length, right=Object.values(R).filter(r=>r.v>0).length;
@@ -509,8 +567,9 @@ function steps(){
 function ntab(t,rows){return `<div class="card"><h3 style="margin-top:0">${t}</h3><table><tr><th>Группа / мышца</th><th>Нерв</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</table></div>`}
 function nerves(){
   let h="";
-  if(region!=="le") h+=ntab("Верхняя конечность",UNERVES);
-  if(region!=="ul") h+=ntab("Нижняя конечность",LNERVES)+`<div class="tip">Голень: <b>каждый отдел — свой нерв</b> (передний — deep fibular, латеральный — superficial fibular, задний — tibial).</div>`;
+  if(region==="all"||region==="ul") h+=ntab("Верхняя конечность",UNERVES);
+  if(region==="all"||region==="tr") h+=ntab("Туловище, шея, голова",TNERVES);
+  if(region==="all"||region==="le") h+=ntab("Нижняя конечность",LNERVES)+`<div class="tip">Голень: <b>каждый отдел — свой нерв</b> (передний — deep fibular, латеральный — superficial fibular, задний — tibial).</div>`;
   $("#view").innerHTML=h+`<div class="tip">Выучи эти таблицы первыми: они закрывают нерв почти у всех мышц.</div>`;
 }
 /* WHAT TO LEARN */
@@ -522,7 +581,7 @@ function what(){
   let lastR=null;
   gs.forEach(g=>{
     const G=GROUPS[g];
-    if(G.r!==lastR){lastR=G.r;h+=`<h2 style="margin:22px 0 0">${G.r==="ul"?"Верхняя конечность — "+M.filter(m=>m.r==="ul").length+" мышц":"Нижняя конечность — "+M.filter(m=>m.r==="le").length+" мышц"}</h2>`;}
+    if(G.r!==lastR){lastR=G.r;h+=`<h2 style="margin:22px 0 0">${({ul:"Верхняя конечность",le:"Нижняя конечность",tr:"Туловище, шея, голова"})[G.r]+" — "+M.filter(m=>m.r===G.r).length+" мышц"}</h2>`;}
     const gm=M.filter(m=>m.g===g);
     h+=`<div class="card"><h3 style="margin:0 0 6px">${G.en} / ${G.ru} · ${gm.length}</h3>${GTIP[g]?`<div class="tip" style="margin-top:4px">${GTIP[g]}</div>`:""}<table class="wl"><thead><tr><th></th><th>Мышца</th><th>O</th><th>I</th><th>A</th><th>N</th></tr></thead><tbody>${gm.map(m=>`<tr class="${known.has(m.id)?"k":""}"><td><input type="checkbox" data-k="${m.id}" ${known.has(m.id)?"checked":""} aria-label="выучил"></td><td><b>${esc(m.n)}</b><br><span style="color:var(--muted)">${esc(m.ru)}</span></td><td data-l="O">${esc(m.o||"—")}</td><td data-l="I">${esc(m.i||"—")}</td><td data-l="A">${esc(m.a)}</td><td data-l="N"><b>${esc(m.nv)}</b></td></tr>`).join("")}</tbody></table></div>`;
   });
