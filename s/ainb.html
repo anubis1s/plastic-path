@@ -24,7 +24,7 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 .hide{display:none}mark{background:#ffe58a;color:#111;border-radius:3px}
 @media print{.top{position:static}.bar,.nav{display:none}body{background:#fff;color:#000}h2{color:#000;break-after:avoid}table,pre{break-inside:avoid}}
 </style></head><body>
-<div class="top"><h1>Биостатистика и AI — тетрадь для финала</h1><div class="nav"><a href="#s0">Как пользоваться</a><a href="#s1">ОПИС</a><a href="#s2">ТЕСТЫ</a><a href="#s3">2×2</a><a href="#s4">РЕГР</a><a href="#s5">KM</a><a href="#s6">ВАЛИД</a><a href="#s7">AI</a><a href="#s8">БИО</a></div>
+<div class="top"><h1>Биостатистика и AI — тетрадь для финала</h1><div class="nav"><a href="#s0">Как пользоваться</a><a href="#s1">ОПИС</a><a href="#s2">ТЕСТЫ</a><a href="#s3">2×2</a><a href="#s4">РЕГР</a><a href="#s5">KM</a><a href="#s6">ВАЛИД</a><a href="#s7">AI</a><a href="#s8">БИО</a><a href="#s9">ЗАДАЧИ</a></div>
 <div class="bar"><input id="q" placeholder="Поиск: формула, термин…" autocomplete="off"><button id="pr">Печать</button></div></div>
 <main><h2 id="s0">Как пользоваться</h2>
 <p>Тетрадь разрешена на экзамене. Подпишите края страниц: <strong>ОПИС</strong>, <strong>ТЕСТЫ</strong>, <strong>2×2</strong>, <strong>РЕГР</strong>, <strong>KM</strong>, <strong>ВАЛИД</strong>, <strong>AI</strong>, <strong>БИО</strong>. Каждая формула — с одним решённым примером: на экзамене подставляете свои числа в тот же порядок действий.</p>
@@ -343,7 +343,45 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 <li>Структура белка: первичная → вторичная (α-helix, β-sheet) → третичная → четвертичная. Ramachandran — углы φ, ψ. Методы: X-ray, NMR, Cryo-EM; AlphaFold.</li>
 <li>Геномика: структурная, функциональная, эпигеномика, сравнительная (ортологи — между видами, паралоги — внутри). Секвенирование: Sanger (обрыв цепи), Maxam–Gilbert, пиросеквенирование, NGS (300–500 bp).</li>
 </ul>
-<p>Источник: конспект AI и биостатистики в Plastic Path (Lec 1–10). Примеры RR/OR, NNT, валидации и Gini составлены для тренировки.</p></main>
+<p>Источник: конспект AI и биостатистики в Plastic Path (Lec 1–10). Примеры RR/OR, NNT, валидации и Gini составлены для тренировки.</p><h2 id="s9">ЗАДАЧИ — кейсы с решениями (Case#1, Cases#2)</h2>
+<p>Схема ответа на любой USMLE-кейс: <strong>1) дизайн → 2) вопрос исследования → 3) таблица 2×2 + расчёт → 4) вывод → 5) какой фактор причинный и почему.</strong></p>
+<p><strong>Case 1 — вес при рождении и метаболический синдром</strong></p>
+<pre><code>1) Design: cross-sectional (exposure — birth weight — is recalled,
+   outcome — metabolic syndrome — is measured at the same time). Recall bias!
+2) Question: Is high birth weight associated with metabolic syndrome in adulthood?
+3) 2x2 table (750 who remembered; 250 with MetS):
+                      MetS +   MetS −   Total
+   High birth weight    39       52       91      (91 = 750 − 659; 39 = 250 − 211)
+   Normal birth weight 211      448      659      (211 + 448)
+   Total               250      500      750
+   Prevalence high   = 39/91   = 0.43
+   Prevalence normal = 211/659 = 0.32
+   PR (RR) = 0.43 / 0.32 = 1.34
+   OR = (39 × 448) / (52 × 211) = 17 472 / 10 972 = 1.59
+4) Inference: OR &gt; 1 → high birth weight is associated with ~1.6 times higher
+   odds of metabolic syndrome. Cross-sectional → association, not proof of cause.
+5) Causal factor: birth weight — it comes first in time (at birth),
+   metabolic syndrome develops later.</code></pre>
+<p><strong>Case 2 — ожирение и физическая активность</strong></p>
+<pre><code>1) Design: cross-sectional (one annual exam, exposure and outcome at the same time).
+2) Question: Is inadequate physical activity associated with obesity?
+3) Analysed: 252 came − 10 no data = 242.
+   Obese 72: active 13 → inactive 72 − 13 = 59
+   Normal weight 242 − 72 = 170: active 125 → inactive 170 − 125 = 45
+                        Obese   Normal   Total
+   Inadequate activity    59      45      104
+   Adequate activity      13     125      138
+   Total                  72     170      242
+   Prevalence inactive = 59/104 = 0.57
+   Prevalence active   = 13/138 = 0.094
+   PR = 0.57 / 0.094 = 6.0
+   OR = (59 × 125) / (45 × 13) = 7 375 / 585 = 12.6
+4) Inference: obesity is ~6 times more prevalent (OR 12.6) among people
+   with inadequate physical activity → strong association.
+5) Causal factor: physical activity (exposure). But cross-sectional design
+   cannot show what came first — obesity may also reduce activity (reverse causation).</code></pre>
+<p>Формулы: Prevalence = a/(a+b) и c/(c+d); PR (RR) = [a/(a+b)] / [c/(c+d)]; OR = (a×d)/(b×c). Экспозиция — строки, исход — столбцы.</p>
+</main>
 <script>
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();
