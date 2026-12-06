@@ -733,6 +733,12 @@ try{const L=JSON.parse(localStorage.getItem('pp-state')||'null');if(L&&L.habits)
 buildPlan();
 let today=iso(new Date()),sel=today,editing=false,planDay=new Date().getDay(),pSel=PDAYS[today]?today:(PDATES.find(d=>d>=today)||PDATES[PDATES.length-1]),pane='prep';
 const start=()=>S.start||today;
+const EXDAYS=['2026-12-14','2026-12-16','2026-12-18','2026-12-21','2026-12-22','2026-12-23'],HOLI=['2026-12-08'],SESS=['2026-12-12','2026-12-23'];
+function dayKind(d){if(EXDAYS.includes(d))return'exam';if(HOLI.includes(d))return'off';if(d>=SESS[0]&&d<=SESS[1])return'sess';const w=new Date(d+'T12:00').getDay();return w===0||w===6?'off':'class'}
+const HV={off:{h1:{name:'Подъём до 9:30 (выходной)'},h3:{name:'Первый час после завтрака — учёба, без телефона',icon:'sun'},h4:{name:'Учёба 4 часа (выходной)',goal:240}},
+ sess:{h3:{name:'Учёба по плану с 9:30 до 13:00, как пары',icon:'timer'},h4:{name:'Учёба 5 часов (сессия)',goal:300}},
+ exam:{h1:{name:'Подъём за 2 часа до экзамена'},h2:{name:'Лёгкая разминка 10 минут'},h3:{name:'Экзамен: прийти за 20 минут, ID, ручки, вода',icon:'star'},h4:{name:'Вечер: 2 часа к следующему экзамену',goal:120}}};
+const hv=(h,d)=>{const o=(HV[dayKind(d)]||{})[h.id];return o?Object.assign({},h,o):h};
 const act=d=>{const w=new Date(d+'T12:00').getDay();return S.habits.filter(h=>!h.days||!h.days.length||h.days.includes(w))};
 const done=d=>{const A=act(d);return(S.log[d]||[]).filter(id=>A.some(h=>h.id===id))};
 const ratio=d=>{const A=act(d);return A.length?done(d).length/A.length:0};
@@ -875,14 +881,14 @@ function renderHero(){
   $('ctab').style.width=(p.n?p.k/p.n*100:r*100)+'%';
   renderReward();renderChest();renderPen();renderAdapt();renderPet();renderWeek();renderFeed();renderSeason();
 }
-function qRow(h){const on=(S.log[sel]||[]).includes(h.id),sk=streak(d=>(S.log[d]||[]).includes(h.id));
+function qRow(h0){const h=hv(h0,sel),on=(S.log[sel]||[]).includes(h.id),sk=streak(d=>(S.log[d]||[]).includes(h.id));
   let meta='';if(h.goal)meta=`<span>${ic('timer')}${fmin(sel)}/${h.goal} мин</span>`;if(h.auto==='prep'){const p=prepDay(sel);meta=`<span>${ic('cards')}${p.k}/${p.n} шагов</span>`}
   return `<button class="q${on?' on':''}" data-h="${esc(h.id)}" aria-pressed="${on}"><span class="tile" style="--c:${CATS[h.cat]||CATS['Другое']}">${ic(h.icon)}</span>
   <span class="t"><span class="n">${esc(h.name)}</span><span class="m"><span>${ic('flame')}${sk}</span>${meta}<span>${esc(h.cat)}</span></span></span><span class="box">${ic('check')}</span></button>`}
 function renderQuests(){
   const AS=act(sel),off=S.habits.filter(h=>!AS.includes(h));const g=Object.keys(TIMES).map(t=>{const hs=AS.filter(h=>(h.t||'d')===t);if(!hs.length)return'';
     return `<div class="grp"><h3>${ic(TIMES[t][1])}${TIMES[t][0]}</h3>${hs.map(qRow).join('')}</div>`}).join('');
-  $('quests').innerHTML=(g?g+(off.length?`<p class="muted" style="margin:6px 14px 10px;font-size:13px">Сегодня по графику отдыхают: ${off.map(h=>esc(h.name)).join(', ')}</p>`:''):'')||'<p class="muted" style="padding:12px">Привычек пока нет. Добавьте их во вкладке «Путь».</p>';
+  $('quests').innerHTML=(g?g+(off.length?`<p class="muted" style="margin:6px 14px 10px;font-size:13px">Сегодня по графику отдыхают: ${off.map(h=>esc(hv(h,sel).name)).join(', ')}</p>`:''):'')||'<p class="muted" style="padding:12px">Привычек пока нет. Добавьте их во вкладке «Путь».</p>';
   const m=S.mood[sel]||{};const row=(k,l)=>`<label>${l}</label><div class="sc" role="group" aria-label="${l}">${[1,2,3,4,5].map(v=>`<button data-k="${k}" data-v="${v}" class="${m[k]===v?'on':''}" aria-pressed="${m[k]===v}">${v}</button>`).join('')}</div>`;
   $('checkin').innerHTML=row('m','Настроение')+row('e','Энергия')+'<span></span><span class="muted" style="font-size:12px">1 — плохо, 5 — отлично</span><label>Заметка дня</label><textarea id="dnote" rows="2" maxlength="400" placeholder="Что помогло или помешало сегодня?">'+esc((S.notes||{})[sel]||'')+'</textarea>';
 }
@@ -952,9 +958,11 @@ function renderExams(){const nx=EXAMS.find(e=>diff(today,e[1])>=0);
 function renderDayPlan(){
   const lbl=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],order=[1,2,3,4,5,6,0],wd=new Date().getDay();
   $('days').innerHTML=order.map(i=>`<button class="chip${i===planDay?' on':''}" data-d="${i}">${lbl[i]}${i===wd?' · сегодня':''}</button>`).join('');
-  const wk=planDay>=1&&planDay<=5,sc=S.sched[planDay]||[],pdate=addD(today,(planDay-wd+7)%7),ov=(S.daySched||{})[pdate]||{};
-  const items=wk?[['08:15','08:30','Подъём, стакан воды','sun','Режим'],['08:30','09:20','Душ и завтрак','drop','Здоровье'],['09:30','10:50','Пара 1','book','Учёба',0],['11:00','12:20','Пара 2','book','Учёба',1],['12:20','13:30','Обед и отдых','heart','Здоровье'],['13:30','14:50','Пара 3','book','Учёба',2],['15:00','15:30','Перерыв, прогулка','walk','Здоровье'],['15:30','17:30','Подготовка: блок 1, 4 помидора','timer','Учёба'],['17:30','18:00','Ужин','heart','Здоровье'],['18:00','19:30','Подготовка: блок 2 и Anki','cards','Учёба'],['19:30','19:50','Зарядка','dumbbell','Спорт'],['20:00','22:30','Свободное время, игры как награда','game','Другое'],['22:30','23:30','Без экрана: душ, план на завтра','moon','Режим'],['23:30','','Отбой','moon','Режим']]
-   :[['09:00','09:45','Подъём и завтрак','sun','Режим'],['10:00','13:00','Подготовка 3 часа, 6 помидоров','timer','Учёба'],['13:00','14:00','Обед','heart','Здоровье'],['15:00','17:00',planDay===6?'Зал':'Баскетбол или прогулка','dumbbell','Спорт'],['17:00','22:00','Свободное время, друзья, игры','game','Другое'],['22:00','23:00',planDay===0?'Обзор недели и план на следующую':'Отдых без экрана','star','Режим'],['23:30','','Отбой','moon','Режим']];
+  const pdate=addD(today,(planDay-wd+7)%7),kd=dayKind(pdate),wk=kd==='class',sc=S.sched[planDay]||[],ov=(S.daySched||{})[pdate]||{};
+  const OFF=[['09:00','09:45','Подъём, вода, душ и завтрак','sun','Режим'],['10:00','13:00','Подготовка: блок 1, 6 помидоров','timer','Учёба'],['13:00','14:00','Обед и отдых','heart','Здоровье'],['14:00','15:30','Подготовка: блок 2 и Anki','cards','Учёба'],['15:30','17:00',planDay===6?'Зал или прогулка':'Баскетбол или прогулка','dumbbell','Спорт'],['17:00','18:00','Ужин','heart','Здоровье'],['18:00','19:00','Лёгкий повтор: карточки, ошибки','cards','Учёба'],['19:00','22:30','Свободное время, друзья, игры','game','Другое'],['22:30','23:30',planDay===0?'Обзор недели и план на завтра':'Без экрана: душ, план на завтра','star','Режим'],['23:30','','Отбой','moon','Режим']];
+  const SESSD=[['08:15','08:45','Подъём, вода, душ','sun','Режим'],['08:45','09:20','Завтрак','drop','Здоровье'],['09:30','13:00','Подготовка по плану (вместо пар), 7 помидоров','timer','Учёба'],['13:00','14:00','Обед и отдых','heart','Здоровье'],['14:00','16:30','Подготовка: блок 2','timer','Учёба'],['16:30','17:30','Прогулка или спорт','walk','Спорт'],['17:30','18:00','Ужин','heart','Здоровье'],['18:00','19:30','Пробник / слабые места + Anki','cards','Учёба'],['19:30','22:30','Свободное время','game','Другое'],['22:30','23:30','Без экрана: собрать вещи и план','moon','Режим'],['23:30','','Отбой','moon','Режим']];
+  const EXAMD=[['07:00','07:30','Подъём, вода, душ','sun','Режим'],['07:30','08:00','Завтрак — обязательно','drop','Здоровье'],['08:00','08:40','Последний повтор: только список ошибок','cards','Учёба'],['08:40','09:10','Дорога, ID, ручки, вода (и тетрадь, если разрешена)','walk','Режим'],['','','ЭКЗАМЕН — время смотрите в «Экзамены»','star','Учёба'],['','','После: обед и 1–2 часа отдыха, без разборов ответов','heart','Здоровье'],['17:00','19:00','Подготовка к следующему экзамену','timer','Учёба'],['19:00','22:30','Свободное время','game','Другое'],['22:30','23:00','Без экрана','moon','Режим'],['23:00','','Отбой пораньше','moon','Режим']];
+  const items=wk?[['08:15','08:30','Подъём, стакан воды','sun','Режим'],['08:30','09:20','Душ и завтрак','drop','Здоровье'],['09:30','10:50','Пара 1','book','Учёба',0],['11:00','12:20','Пара 2','book','Учёба',1],['12:20','13:30','Обед и отдых','heart','Здоровье'],['13:30','14:50','Пара 3','book','Учёба',2],['15:00','15:30','Перерыв, прогулка','walk','Здоровье'],['15:30','17:30','Подготовка: блок 1, 4 помидора','timer','Учёба'],['17:30','18:00','Ужин','heart','Здоровье'],['18:00','19:30','Подготовка: блок 2 и Anki','cards','Учёба'],['19:30','19:50','Зарядка','dumbbell','Спорт'],['20:00','22:30','Свободное время, игры как награда','game','Другое'],['22:30','23:30','Без экрана: душ, план на завтра','moon','Режим'],['23:30','','Отбой','moon','Режим']]:kd==='exam'?EXAMD:kd==='sess'?SESSD:OFF;
   const CTL=((S.dayTL||{})[pdate])||(FEED&&FEED.timeline&&FEED.timeline[pdate]);const items2=CTL?CTL.map(x=>[x[0],x[1]||'',x[2],x[3]||'book',x[4]||'Учёба']):items;
   const now=new Date(),nm=now.getHours()*60+now.getMinutes(),tm=s=>{const [a,b]=s.split(':');return +a*60+ +b};
   $('tl').innerHTML=(CTL?`<p class="muted" style="margin:0 6px 8px">Особый план на ${esc(fmt(pdate))}</p>`:'')+items2.map(([a,b,t,i,c,slot])=>{const isNow=planDay===wd&&nm>=tm(a)&&(b?nm<tm(b):nm<tm(a)+30);
@@ -975,7 +983,7 @@ function fcStep(it,ix){const s=PS[it.t.k];return`<section class="fc" style="--c:
   <h2>${esc(it.x[0])}</h2><p>${esc(it.t.title)}</p>
   <div class="ftm" data-ftw="${ix}"><button class="fplay" data-ft="${ix}" aria-label="Таймер">${ic('play')}</button><div style="flex:1"><b data-ftt="${ix}">${String(it.x[1]).padStart(2,'0')}:00</b><div class="fbar"><i data-ftb="${ix}"></i></div></div></div>
   <div class="acts"><button class="btn pri" data-fd="${ix}">${ic('check')}Сделано</button>${it.t.st.url?`<button class="btn" data-u="${esc(it.t.st.url)}">${ic('ext')}Материал</button>`:''}<button class="btn" data-fl="${ix}">${ic('redo')}Позже</button></div>${ix===0?'<div class="hint">листайте вверх</div>':''}</section>`}
-function fcHabit(it,ix){return`<section class="fc" style="--c:${CATS[it.h.cat]||CATS['Другое']}" data-ix="${ix}"><div class="glow"></div><span class="lab">${ic(it.h.icon)}Квест · ${esc(it.h.cat)}</span><h2>${esc(it.h.name)}</h2><p>+10 XP, шанс на крит ×2</p><div class="acts"><button class="btn pri" data-fd="${ix}">${ic('check')}Сделано</button><button class="btn" data-fl="${ix}">${ic('redo')}Позже</button></div>${ix===0?'<div class="hint">листайте вверх</div>':''}</section>`}
+function fcHabit(it0,ix){const it=Object.assign({},it0,{h:hv(it0.h,today)});return`<section class="fc" style="--c:${CATS[it.h.cat]||CATS['Другое']}" data-ix="${ix}"><div class="glow"></div><span class="lab">${ic(it.h.icon)}Квест · ${esc(it.h.cat)}</span><h2>${esc(it.h.name)}</h2><p>+10 XP, шанс на крит ×2</p><div class="acts"><button class="btn pri" data-fd="${ix}">${ic('check')}Сделано</button><button class="btn" data-fl="${ix}">${ic('redo')}Позже</button></div>${ix===0?'<div class="hint">листайте вверх</div>':''}</section>`}
 function fcRecall(it,ix){return`<section class="fc rc" style="--c:var(--${it.t.k})" data-ix="${ix}"><div class="glow"></div><span class="lab">${ic('cards')}Проверка памяти · ${esc(PS[it.t.k].name)}</span>
   <h2>Закройте материал. Вспомните 3 главные вещи</h2><p>${esc(it.t.title)}</p>
   <ol class="r3"><li><input data-rn="${ix}" placeholder="1."></li><li><input data-rn="${ix}" placeholder="2."></li><li><input data-rn="${ix}" placeholder="3."></li></ol>
@@ -1059,7 +1067,7 @@ function fDraw(){const L=fLeft(),tot=(F.mode==='w'?F.len:F.brk)*60;
   if(F.run&&L<=0)fDone()}
 function fDone(){F.run=false;clearInterval(fi);vib([200,100,200]);chime();
   if(F.mode==='w'){const f=S.focus[today]=S.focus[today]||{min:0,by:{}};f.min+=F.len;f.by[F.subj]=(f.by[F.subj]||0)+F.len;if(!S.start)S.start=today;
-    S.habits.forEach(h=>{if(h.goal&&f.min>=h.goal){const l=S.log[today]=S.log[today]||[];if(!l.includes(h.id)){l.push(h.id);toast('Цель по учёбе выполнена!')}}});
+    S.habits.map(h=>hv(h,today)).forEach(h=>{if(h.goal&&f.min>=h.goal){const l=S.log[today]=S.log[today]||[];if(!l.includes(h.id)){l.push(h.id);toast('Цель по учёбе выполнена!')}}});
     save();confetti();toast('Сессия завершена: +'+Math.floor(F.len/25)*15+' XP');F.mode='b';F.left=F.brk*60}
   else{toast('Перерыв окончен, к делу');F.mode='w';F.left=F.len*60}
   fsave();fDraw();renderFocusStats();renderHero();renderQuests()}
