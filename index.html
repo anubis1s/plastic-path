@@ -615,22 +615,24 @@ const TASKS=[
  ['2026-12-05','bio','Assessment: задачи по генетике (решётка Пеннета, родословные)','cases'],
  ['2026-12-05','latin','Корни и суффиксы: 20 терминов с тетрадью','notes'],
  ['2026-12-05','ai','Описательная статистика, нормальное распределение, тесты (z, t, χ², ANOVA)','notes'],
- ['2026-12-06','bio','Assessment: 6 шаблонов задач Ch. 8 + ключевые слова (разбор SAQ)','custom',{min:60,url:PS.bio.url+'#quiz',steps:[['Выпишите 15–20 вопросов по лекциям 8–9 (Ch. 7–8): мейоз, нерасхождение, Мендель, типы наследования.',10],['На каждый — ответ 2–3 предложения с ключевыми словами (crossing over, homologous chromosomes, nondisjunction, dominant/recessive, Punnett square…).',40],['Сверьте с конспектом, допишите пропущенные ключевые слова.',10]]}],
+ ['2026-12-06','bio','★ Assessment: вопросы профессора Ch. 8, часть 1 (24)','custom',{min:45,url:'bioq:',steps:[['Откройте «Био: вопросы к assessment» (Учёба → Биология), фильтр «Ch8 · ч.1».',1],['На каждый вопрос: ответ вслух или в тетради 1–2 предложениями с терминами, потом «Показать ответ».',38],['«Знаю» / «Не знаю». Незнакомые термины выпишите.',6]]}],
+ ['2026-12-06','chem','★ Домашка Transition elements (30 вопросов) — сдать 7 декабря','custom',{min:60,url:'chemhw:',steps:[['Откройте «Химия: домашка Transition elements» (Учёба → Химия). Вопросы 1–15 решите сами, потом сверьте.',25],['Вопросы 16–30 (названия комплексов, VBT) — так же.',25],['Перепишите аккуратно своими словами и сдайте до конца понедельника.',10]]}],
  ['2026-12-06','anat','★ Мышцы финала, часть 1: пояс, рука, нога — 17','custom',{min:60,url:'fxm:',steps:[['Откройте «Мышцы финала» (Учёба → Анатомия), режим «Учить»: плечевой пояс, плечо и предплечье, нижняя конечность — 17 мышц.',40],['Режим «Тест» по этим 17: назовите мышцу по картинке, затем origin, insertion, action. Отметьте «знаю».',20]]}],
  ['2026-12-07','anat','★ Мышцы финала, часть 2: туловище, шея, голова + 3 рисунка','custom',{min:60,url:'fxm:',steps:[['«Мышцы финала», режим «Учить»: туловище, шея, голова и язык — 20 мышц.',40],['3 рисунка «Подписать»: назовите все номера, потом «Показать».',10],['Режим «Тест» по всем 40, «Скрыть знаю» — добивайте оставшиеся.',10]]}],
  ['2026-12-07','anat','Клинические кейсы: верхняя конечность + связки','custom',{min:45,url:'clinnb:',steps:[['«Клинические кейсы» → раздел «Грудная клетка и верхняя конечность».',20],['Раздел «Связки».',15],['«Только ошибки» — прочитать объяснения вслух.',10]]}],
- ['2026-12-07','bio','Assessment: повтор 6 шаблонов + ключевые слова (20 мин)','notes'],
- ['2026-12-08','bio','Assessment: пробник — 15 вопросов коротким ответом за 30 минут','custom',{min:45,url:PS.bio.url+'#quiz',steps:[['15 вопросов коротким ответом за 30 минут, без конспекта.',30],['Проверка по конспекту: каких ключевых слов не хватило.',15]]}],
+ ['2026-12-07','bio','★ Assessment: вопросы профессора Ch. 8, часть 2 (30)','custom',{min:45,url:'bioq:',steps:[['«Био: вопросы к assessment», фильтр «Ch8 · ч.2» (30 вопросов).',1],['Ответ своими словами → «Показать ответ» → «Знаю / Не знаю».',38],['Повтор только «Не знаю» по Ch 8 ч.1 и ч.2 (включите «Скрыть знаю»).',6]]}],
+ ['2026-12-08','bio','★ Assessment: вопросы профессора Ch. 9, слайды 1–40 (44)','custom',{min:55,url:'bioq:',steps:[['«Био: вопросы к assessment», фильтр «Ch9 · 1–40» (44 вопроса: ДНК, эксперименты, репликация, теломеры).',1],['Ответ своими словами → «Показать ответ» → «Знаю / Не знаю».',45],['Если непонятно — откройте «Слайды Ch9» по ссылке вверху страницы.',9]]}],
+ ['2026-12-08','bio','Assessment: прогон всех 98 вопросов, «Скрыть знаю»','custom',{min:30,url:'bioq:',steps:[['«Био: вопросы к assessment»: фильтр «Все», включите «Скрыть знаю» и «Перемешать».',1],['Прогоните все оставшиеся вопросы до нуля.',29]]}],
  ['2026-12-08','anat','Мышцы финала: тест по картинкам (повтор 1)','custom',{min:30,url:'fxm:',steps:[['«Мышцы финала» → режим «Тест»: все 40 карточек по картинке.',25],['Ошибки — вслух ещё раз.',5]]}],
  ['2026-12-08','anat','Кости: повтор по рисункам 36–49 (лицевой череп)','custom',{min:40,url:'s/files/anat-blank.pdf',steps:[['Откройте PDF «кости без подписей», рисунки 36–49 (лицевой череп и связки).',2],['Подпишите все структуры по-латыни, не подглядывая.',30],['Сверьте с «Ответами» (та же нумерация), ошибки обведите красным.',8]]}],
- ['2026-12-08','anat','Клинические кейсы: мышцы + ошибки заново','custom',{min:40,url:'clinnb:',steps:[['Откройте «Клинические кейсы» (в «Учёбе»), выберите раздел: Анатомия · Мышцы, затем «Только ошибки» по всем разделам.',2],['Решайте по одному: сначала ответ сами, потом проверка и объяснение.',30],['Включите «Только ошибки» и прочитайте объяснения ещё раз вслух.',8]]}],
- ['2026-12-09','bio','ASSESSMENT по биологии на лабораторной (лекции 8–9, короткий ответ)','custom',{min:30,url:PS.bio.url+'#notes',steps:[['Утром: 15 минут — ключевые слова Ch. 7–8 по своим ответам.',15],['На assessment: отвечайте коротко, но с терминами.',15]]}],
+ ['2026-12-08','latin','★ Тетрадь: дописать образцы 14–21 и конвертер (до семинара)','notes'],
+ ['2026-12-09','bio','ASSESSMENT по биологии на лабораторной (лекции 8–9, короткий ответ)','custom',{min:30,url:'bioq:',steps:[['Утром 15 минут: «Скрыть знаю» — последние трудные вопросы.',15],['На assessment отвечайте коротко, но с терминами, как в ответах профессора.',15]]}],
  ['2026-12-09','anat','Клиника письменно: 3 заболевания как на мидтерме (что повреждено → симптомы → почему)','cases'],
  ['2026-12-09','anat','Все мышцы конечностей «Пошагово»','custom',{min:50,url:MUSC,steps:[['«Пошагово» — все мышцы.',35],['Нервы по памяти.',10],['Ошибки — вслух.',5]]}],
  ['2026-12-10','anat','Пробный экзамен SAQ № 1 на время','quiz'],
  ['2026-12-10','anat','Кости: все 49 рисунков быстрым прогоном','custom',{min:60,url:'s/files/anat-blank.pdf',steps:[['Все 49 рисунков подряд: называйте структуры вслух, по 1 минуте на рисунок.',50],['Рисунки с ошибками — отметить и повторить вечером.',10]]}],
  ['2026-12-10','anat','Мышцы финала: тест по картинкам (повтор 2)','custom',{min:30,url:'fxm:',steps:[['«Мышцы финала» → режим «Тест»: все 40 карточек по картинке.',25],['Ошибки — вслух ещё раз.',5]]}],
- ['2026-12-10','latin','Тетрадь: дописать образцы 14–21 и конвертер','notes'],
+ ['2026-12-10','anat','Клинические кейсы: мышцы + ошибки заново','custom',{min:40,url:'clinnb:',steps:[['Откройте «Клинические кейсы» (в «Учёбе»), выберите раздел: Анатомия · Мышцы, затем «Только ошибки» по всем разделам.',2],['Решайте по одному: сначала ответ сами, потом проверка и объяснение.',30],['Включите «Только ошибки» и прочитайте объяснения ещё раз вслух.',8]]}],
  ['2026-12-11','anat','Мышцы туловища, шеи, головы — голосовой тренажёр','notes'],
  ['2026-12-11','anat','Связки и суставы — повтор по рисункам','notes'],
  ['2026-12-11','anat','Клиника письменно: ещё 3 заболевания + 2 MCQ, проверка по ключу','cases'],
@@ -661,18 +663,18 @@ const TASKS=[
  ['2026-12-18','phys','★ Вечер: тетрадь по биофизике, часть 1 (единицы, механика, жидкости, кровоток)','custom',NB('phys',60,[['Откройте «Тетрадь по биофизике» (в «Учёбе»). Подпишите края: ЕДИН, МЕХ, ВРАЩ, ПРОЧ, ЖИДК, ПОТОК, МОЛ, ТЕРМО, ЗВУК, ЭЛЕКТ, ЭКГ.',5],['Перепишите ЕДИН, МЕХ, ВРАЩ, ПРОЧ — формулы с единицами + примеры.',30],['Перепишите ЖИДК и ПОТОК.',25]])],
  ['2026-12-19','phys','★ Тетрадь по биофизике, часть 2 (молекулы, термо, звук, электричество, ЭКГ)','custom',NB('phys',50,[['Перепишите МОЛ, ТЕРМО, ЗВУК.',25],['Перепишите ЭЛЕКТ и таблицу ЭКГ.',25]])],
  ['2026-12-19','phys','Все расчётные задачи с тетрадью','cases'],
- ['2026-12-19','chem','Электрохимия: гальванический элемент, E°cell','notes'],
+ ['2026-12-19','chem','Электрохимия + переходные элементы и комплексы (по домашке)','notes'],
  ['2026-12-19','bio','Weeks 3–4: клетка, мембрана, энергия — повтор','notes'],
  ['2026-12-19','bio','Weeks 5–6: клеточный цикл, митоз, рак — повтор','notes'],
- ['2026-12-20','phys','Пробный экзамен с тетрадью + карточки','quiz'],
+ ['2026-12-20','phys','★ Тетрадь по биофизике, часть 3 (формат, Ch. 14–19: оптика, микроскопия, рентген, радиация, МРТ, нано)','custom',NB('phys',60,[['«Тетрадь по биофизике»: подпишите края ФОРМАТ, ТЕХ, ОПТ, МИКРО, АТОМ, РАД, ЯМР, НАНО.',3],['Перепишите ОПТ и МИКРО: формулы линз, Снелл, NA, разрешение, типы микроскопов.',27],['Перепишите АТОМ, РАД, ЯМР, НАНО и ТЕХ: дозы, T1/T2, Лармор, A/V.',30]])],
+ ['2026-12-20','phys','Пробник по формату финала: 15 единиц + 15 «исправь ошибку» + 5 задач','custom',{min:75,url:'physnb:',steps:[['Часть 1: 15 величин — напишите единицы (раздел ЕДИН), 2 балла каждая.',15],['Часть 2: возьмите 15 формул из тетради, нарочно «испортите» и исправьте — как в экзамене.',30],['Часть 3: 5 задач из ОПТ, ПОТОК, ЗВУК, РАД, НАНО с тетрадью.',30]]}],
  ['2026-12-20','chem','Topic 3–5 + термохимия: тренды, VSEPR, стехиометрия, ОВР, q = mcΔT','notes'],
- ['2026-12-20','chem','Лабы + расчётные задачи: слабые места','notes'],
- ['2026-12-20','bio','Ch. 7–8 — повтор (после assessment)','notes'],
- ['2026-12-20','bio','Пробный экзамен (все темы) на время','quiz'],
  ['2026-12-21','phys','ЭКЗАМЕН: биофизика','custom',EXD()],
- ['2026-12-21','chem','Вечер: пробник — 25 MCQ + 5 SAQ за 60 минут + карточки','quiz'],
+ ['2026-12-21','chem','Вечер: пробник — 25 MCQ + 5 SAQ за 60 минут + лабы','quiz'],
+ ['2026-12-21','bio','Вечер: Ch. 7–8 — повтор (мейоз, Мендель, сцепление)','notes'],
  ['2026-12-22','chem','ЭКЗАМЕН: химия','custom',EXD()],
- ['2026-12-22','bio','Вечер: генетические кейсы (10) + лабы + карточки','custom',{min:20,url:'clinnb:',steps:[['Откройте «Клинические кейсы» (в «Учёбе»), выберите раздел: Биология · Генетические кейсы.',2],['Решайте по одному: сначала ответ сами, потом проверка и объяснение.',10],['Включите «Только ошибки» и прочитайте объяснения ещё раз вслух.',8]]}],
+ ['2026-12-22','bio','Вечер: все 98 вопросов Ch. 8–9, «Скрыть знаю»','custom',{min:30,url:'bioq:',steps:[['«Био: вопросы к assessment»: фильтр «Все», включите «Скрыть знаю» и «Перемешать».',1],['Прогоните все оставшиеся вопросы до нуля.',29]]}],
+ ['2026-12-22','bio','Вечер: генетические кейсы (10) + лабы','custom',{min:20,url:'clinnb:',steps:[['Откройте «Клинические кейсы» (в «Учёбе»), выберите раздел: Биология · Генетические кейсы.',2],['Решайте по одному: сначала ответ сами, потом проверка и объяснение.',10],['Включите «Только ошибки» и прочитайте объяснения ещё раз вслух.',8]]}],
  ['2026-12-23','bio','ЭКЗАМЕН: биология','custom',EXD()]];
 
 (()=>{const d=new Date('2026-11-22T12:00:00'),end=new Date('2026-12-22T12:00:00');
@@ -1111,6 +1113,8 @@ function renderEdit(){$('edb').textContent=editing?'Готово':'Измени�
 const SUBS={anat:{name:'Анатомия',sub:'Конспект, вопросы, случаи, карточки',src:'s/anat.html',key:'anat-final-v2',c:'var(--anat)',icon:'heart',ex:'2026-12-14'},
  musc:{name:'Все мышцы',sub:'120 мышц: конечности, туловище, шея, голова — учить, SAQ, карточки, тест, нервы',src:'m/index.html',key:'allm-known',c:'var(--anat)',icon:'dumbbell',ex:'2026-12-14'},
  voice:{name:'Голосовой тренажёр мышц',sub:'V — назвать мышцу голосом, Enter — показать O/I/A, R — случайная',src:'s/voice.html',key:'voice',c:'var(--anat)',icon:'dumbbell',ex:'2026-12-14'},
+ chemhw:{name:'Химия: домашка Transition elements',sub:'30 вопросов с ответами, сдать 7 декабря',src:'s/chemhw.html',key:'chemhw',c:'var(--chem)',icon:'drop',ex:'2026-12-07'},
+ bioq:{name:'Био: вопросы к assessment (Ch 8–9)',sub:'98 вопросов с ответами из study guides профессора, режим «знаю / не знаю»',src:'s/bioq.html',key:'bioq',c:'var(--bio)',icon:'walk',ex:'2026-12-09'},
  fxm:{name:'Мышцы финала (файл профессора)',sub:'37 мышц + 3 рисунка на подпись: картинка, origin, insertion, action, режим теста',src:'s/fx.html',key:'fx',c:'var(--anat)',icon:'dumbbell',ex:'2026-12-14'},
  clinnb:{name:'Клинические кейсы',sub:'77 вопросов: позвоночник, верхняя конечность, мышцы, связки, генетика, биостатистика',src:'s/clin.html',key:'cases',c:'var(--anat)',icon:'heart',ex:'2026-12-14'},
  ai:{name:'AI и биостатистика',sub:'AI in Medicine + Biostat',src:'s/ai.html',key:'ai-final-v2',c:'var(--ai)',icon:'star',ex:'2026-12-16'},
@@ -1121,7 +1125,7 @@ const SUBS={anat:{name:'Анатомия',sub:'Конспект, вопросы,
  physnb:{name:'Тетрадь по биофизике',sub:'Можно на экзамене: формулы Ch. 1–13 с единицами, ЭКГ, решённые примеры',src:'s/physnb.html',key:'physnb',c:'var(--phys)',icon:'cards',ex:'2026-12-21'},
  chem:{name:'Химия',sub:'Medical Chemistry',src:'s/chem.html',key:'chem-final-v2',c:'var(--chem)',icon:'drop',ex:'2026-12-22'},
  bio:{name:'Биология',sub:'Medical Biology & Genetics',src:'s/bio.html',key:'bio-final-v2',c:'var(--bio)',icon:'walk',ex:'2026-12-23'}};
-const SUBP={voice:'anat',fxm:'anat',musc:'anat',clinnb:'anat',ainb:'ai',latnb:'latin',physnb:'phys'};const kidsOf=k=>Object.keys(SUBS).filter(x=>SUBP[x]===k);
+const SUBP={chemhw:'chem',bioq:'bio',voice:'anat',fxm:'anat',musc:'anat',clinnb:'anat',ainb:'ai',latnb:'latin',physnb:'phys'};const kidsOf=k=>Object.keys(SUBS).filter(x=>SUBP[x]===k);
 const EXTRA=[['Экзаменатор голосом (мышцы)','https://claude.ai/artifact/5vmaMNbNmC1EHHKzu8Z9Te'],['Клиника: нижняя конечность','https://claude.ai/artifact/1fwQmfDXYNwfKhaCoFH4Xb'],['Final prep — все материалы и темы','https://claude.ai/artifact/A8sxZs7Mr2hk8qawv5oULJ'],['Мышцы для срисовки','https://claude.ai/artifact/9Z5KcPnzCU23suppr5LTax']];
 const APPS={};let appCol=null;const appW={};
 Object.values(SUBS).forEach(s=>{try{const v=JSON.parse(localStorage.getItem('pp-app-'+s.key)||'null');if(v)APPS[s.key]=v}catch(e){}});
@@ -1137,7 +1141,7 @@ async function loadApps(db,uid){appCol=db.collection('data/users/'+uid);
     const l=APPS[s.key];if(r&&(!l||(r._u||0)>(l._u||0))){APPS[s.key]=clone(r);try{localStorage.setItem('pp-app-'+s.key,JSON.stringify(r))}catch(e){}}
     else if(l&&(!r||(l._u||0)>(r._u||0)))appPush(s.key)}catch(e){}}));
   bridgeResolve();renderStudyQuiet()}
-function subProg(k){const s=SUBS[k],a=APPS[s.key];if(k==='voice')return{t:'голосом',p:0};if(k==='fxm'){const n=a&&a.k?Object.keys(a.k).length:0;return{t:'выучено '+n+' из 40',p:n/40}}if(k==='clinnb'){const r=(typeof APPS!=='undefined'&&APPS.cases&&APPS.cases.r)||{},n=Object.keys(r).length;return{t:'решено '+n+' из 77',p:n/77}}const NBP={latnb:['★ Тетрадь по латыни, часть 1','★ Тетрадь по латыни, часть 2','★ Тетрадь по латыни, часть 3'],ainb:['★ Тетрадь по биостатистике, часть 1','★ Тетрадь по биостатистике, часть 2'],physnb:['★ Тетрадь по биофизике, часть 1','★ Тетрадь по биофизике, часть 2']};if(NBP[k]){const w=S.prep||{},L=NBP[k],n=L.filter(t=>Object.keys(w).some(x=>x.includes(t)&&w[x])).length;return{t:'переписано частей: '+n+' из '+L.length,p:n/L.length}}if(k==='musc'){const n=a&&a.v?a.v.length:0;return{t:n+' из 85 мышц выучено',p:n/85}}
+function subProg(k){const s=SUBS[k],a=APPS[s.key];if(k==='voice')return{t:'голосом',p:0};if(k==='bioq'){const n=a&&a.k?Object.keys(a.k).length:0;return{t:'знаю '+n+' из 98',p:n/98}}if(k==='fxm'){const n=a&&a.k?Object.keys(a.k).length:0;return{t:'выучено '+n+' из 40',p:n/40}}if(k==='clinnb'){const r=(typeof APPS!=='undefined'&&APPS.cases&&APPS.cases.r)||{},n=Object.keys(r).length;return{t:'решено '+n+' из 77',p:n/77}}const NBP={latnb:['★ Тетрадь по латыни, часть 1','★ Тетрадь по латыни, часть 2','★ Тетрадь по латыни, часть 3'],ainb:['★ Тетрадь по биостатистике, часть 1','★ Тетрадь по биостатистике, часть 2'],physnb:['★ Тетрадь по биофизике, часть 1','★ Тетрадь по биофизике, часть 2','★ Тетрадь по биофизике, часть 3']};if(NBP[k]){const w=S.prep||{},L=NBP[k],n=L.filter(t=>Object.keys(w).some(x=>x.includes(t)&&w[x])).length;return{t:'переписано частей: '+n+' из '+L.length,p:n/L.length}}if(k==='musc'){const n=a&&a.v?a.v.length:0;return{t:n+' из 85 мышц выучено',p:n/85}}
   if(!a)return{t:'ещё не открывали',p:0};const d=Object.keys(a.days||{}).length,q=Object.keys(a.quiz||{}).length,c=Object.keys(a.cards||{}).length;
   return{t:`дней: ${d} · вопросов: ${q} · карточек: ${c}`,p:Math.min(1,(d+q/4+c/8)/40)}}
 function renderStudy(){
@@ -1155,7 +1159,7 @@ async function openSubject(k,hash){const s=SUBS[k];if(!s)return;vSub=k;renderSid
   await bridgeReady;const f=$('vframe');f.onload=()=>{$('vload').style.opacity=0;try{const t=document.documentElement.dataset.theme;if(t)f.contentDocument.documentElement.dataset.theme=t}catch(e){}};f.src=s.src+(hash?'#'+hash:'');
   if(!S.subOpen)S.subOpen={};S.subOpen[k]=today}
 function closeViewer(silent){if($('viewer').hidden)return;$('viewer').hidden=true;$('vframe').src='about:blank';vSub=null;document.body.style.overflow='';renderSide();if(!silent)renderStudyQuiet()}
-function openUrl(u){if(u==='fxm:'){openSubject('fxm');return}const nbm=/^(\w+nb):$/.exec(u);if(nbm){openSubject(nbm[1]==='latinnb'?'latnb':nbm[1]);return}if(u.startsWith(MUSC)){openSubject('musc');return}for(const k of PORDER)if(u.startsWith(PS[k].url)){const hs=u.split('#')[1]||'';openSubject(k,hs);return}window.open(u,'_blank')}
+function openUrl(u){if(u==='fxm:'){openSubject('fxm');return}if(u==='bioq:'){openSubject('bioq');return}if(u==='chemhw:'){openSubject('chemhw');return}const nbm=/^(\w+nb):$/.exec(u);if(nbm){openSubject(nbm[1]==='latinnb'?'latnb':nbm[1]);return}if(u.startsWith(MUSC)){openSubject('musc');return}for(const k of PORDER)if(u.startsWith(PS[k].url)){const hs=u.split('#')[1]||'';openSubject(k,hs);return}window.open(u,'_blank')}
 $('vback').onclick=()=>closeViewer();
 $('sgrid').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)openSubject(b.dataset.sub)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden)closeViewer()});
@@ -1430,7 +1434,7 @@ if(GH_MODE&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.co
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});up();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});setInterval(up,15*60e3)}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;try{if(typeof flush==='function')flush()}catch(e){}setTimeout(()=>location.reload(),300)})}
-window.__pp={get S(){return S},get PDAYS(){return PDAYS},mergeState,clone,feedApply};
+window.__pp={get S(){return S},get PDAYS(){return PDAYS},mergeState,clone,feedApply,openSubject,openUrl};
 }
 </script>
 </body>
