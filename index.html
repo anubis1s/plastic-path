@@ -754,7 +754,7 @@ function mergeState(A,B){const N=clone((A.updated||0)>=(B.updated||0)?A:B),O=N==
   N.prep=U(N.prep,O.prep);N.notes=U(N.notes,O.notes);N.badges=U(N.badges,O.badges);N.chest=U(N.chest,O.chest);N.reviews=U(N.reviews,O.reviews);
   N.focus=Object.assign({},O.focus||{});for(const d in ((N===A?A:B).focus||{})){const a=(N===A?A:B).focus[d],b=N.focus[d];N.focus[d]=!b||(a.min||0)>=(b.min||0)?a:b}
   if(O.goals&&N.goals){const ids=new Set(N.goals.map(g=>g.id));O.goals.forEach(g=>{if(!ids.has(g.id))N.goals.push(g)})}
-  if(!N.start||(O.start&&O.start<N.start))N.start=O.start||N.start;if(!N.pet&&O.pet)N.pet=O.pet;if(!N.theme&&O.theme)N.theme=O.theme;N.recall=U(N.recall,O.recall);if(O.rev){N.rev=N.rev||[];const ri=new Set(N.rev.map(r=>r.id));O.rev.forEach(r=>{if(!ri.has(r.id))N.rev.push(r)})}N.updated=Math.max(A.updated||0,B.updated||0);return N}
+  if((N.restartAt||O.restartAt)){const W=(N.restartAt||'')>=(O.restartAt||'')?N:O;N.start=W.start;N.restartAt=W.restartAt;N.restartId=W.restartId;N.extra=W.extra;N.hp=W.hp;N.lastProc=W.lastProc;N.penXp=W.penXp}else if(!N.start||(O.start&&O.start<N.start))N.start=O.start||N.start;if(!N.pet&&O.pet)N.pet=O.pet;if(!N.theme&&O.theme)N.theme=O.theme;N.recall=U(N.recall,O.recall);if(O.rev){N.rev=N.rev||[];const ri=new Set(N.rev.map(r=>r.id));O.rev.forEach(r=>{if(!ri.has(r.id))N.rev.push(r)})}N.updated=Math.max(A.updated||0,B.updated||0);return N}
 /* ---------- GitHub mode (standalone app on github.io) ---------- */
 const GH_MODE=/github\.io$/.test(location.hostname)||/[?&]gh\b/.test(location.search);
 const GH_API='https://api.github.com/repos/anubis1s/plastic-path-data/contents/';
@@ -1160,7 +1160,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').hidden)closeVie
 function renderFeed(){if(GH_MODE&&!ghTok()){$('feedc').innerHTML=`<div class="card feed"><span class="tile">${ic('bolt')}</span><span style="flex:1"><b>Включите синхронизацию</b><p>Один раз вставьте ключ GitHub, чтобы прогресс сохранялся в облаке и Ари мог добавлять задачи.</p></span><button class="btn pri sm" id="ghgo">Настроить</button></div>`;return}const notes=((FEED&&FEED.notes)||[]).filter(n=>!(S.seen||{})[n.id]);const n=notes[notes.length-1];
   $('feedc').innerHTML=n?`<div class="card feed"><span class="tile">${ic('chat')}</span><span style="flex:1"><b>Сообщение от Ари${n.date?' · '+esc(fmt(n.date)):''}</b><p>${esc(n.text)}</p></span><button class="btn sm" data-seen="${esc(n.id)}">Понял</button></div>`:''}
 $('feedc').addEventListener('click',e=>{const b=e.target.closest('[data-seen]');if(!b)return;S.seen=S.seen||{};S.seen[b.dataset.seen]=1;save();renderFeed()});
-function feedApply(d){FEED=d;try{localStorage.setItem('pp-feed',JSON.stringify(d))}catch(e){}buildPlan();renderFeed();renderSeason();if(cur==='plan')setPane(pane);renderHero()}
+function applyRestart(){const r=FEED&&FEED.restart;if(!r||!r.id||S.restartId===r.id)return false;S.restartId=r.id;S.restartAt=r.at||new Date().toISOString();S.start=r.date||today;S.extra=0;S.lastProc=null;S.hp=3;S.penXp={};S.updated=Date.now();try{save()}catch(e){}return true}
+function feedApply(d){FEED=d;if(applyRestart()){try{modal('trophy','Путь начат заново','День 1 — '+fmt(S.start)+'. Пропуски обнулены, питомец остался с вами.')}catch(e){}}try{localStorage.setItem('pp-feed',JSON.stringify(d))}catch(e){}buildPlan();renderFeed();renderSeason();if(cur==='plan')setPane(pane);renderHero()}
 function watchFeed(db){try{let t=setTimeout(()=>{},10000);db.doc('content/feed').onSnapshot(sn=>{clearTimeout(t);const d=sn.exists?clone(sn.data()):null;if(JSON.stringify(d)!==JSON.stringify(FEED))feedApply(d)},()=>{})}catch(e){}}
 /* ---------- seasons (after 66 days) ---------- */
 function renderSeason(){const days=S.start?diff(S.start,today)+1:0,len=66+S.extra,n=S.season||1,next=(FEED&&FEED.season&&FEED.season.n===n+1)?FEED.season:null;
@@ -1426,7 +1427,7 @@ if(GH_MODE&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.co
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{const up=()=>reg.update().catch(()=>{});up();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});setInterval(up,15*60e3)}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;try{if(typeof flush==='function')flush()}catch(e){}setTimeout(()=>location.reload(),300)})}
-window.__pp={get S(){return S},get PDAYS(){return PDAYS},mergeState,clone};
+window.__pp={get S(){return S},get PDAYS(){return PDAYS},mergeState,clone,feedApply};
 }
 </script>
 </body>
