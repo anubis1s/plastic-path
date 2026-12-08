@@ -29,9 +29,12 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const sv=()=>{try{localStorage.setItem('pp-biocase2',i);localStorage.setItem('pp-biocase-g',g)}catch(_){}};
 const STOP=new Set('the and that this with from into only they them their then than when what which each have has will would can cannot does not are was were for its it is be by of to in on at as or an a one two per via also more less most very after before because so if all any other same both new old also than'.split(' '));
 const words=s=>(s.toLowerCase().match(/[a-z0-9α-ω²³⁺′'-]+/g)||[]).map(w=>w.replace(/['′]/g,''));
+const SYN=[['unwind','open','separat','split','unzip'],['inhibit','block','stop','prevent','suppress','halt'],['activat','turn','switch','stimulat','induc'],['join','seal','connect','link','ligat'],['remov','replac','delet'],['make','synthes','produc','build','form','creat'],['break','split','cleav','degrad'],['continu','nonstop'],['fragment','piece','segment'],['strand','chain'],['detect','sens','recogn'],['repair','fix'],['protein','enzym'],['less','fewer','lower','smaller'],['more','higher','greater','larger'],['gradient','difference'],['pump','transport','mov'],['cell','cells'],['halv','half'],['random','independ','either']];
+const stem=w=>w.length>5?w.slice(0,5):w;
+const syn=w=>{const s=stem(w);for(const g of SYN)if(g.some(x=>s.startsWith(x.slice(0,5))||x.startsWith(s)))return g;return null};
 const keys=a=>[...new Set(words(a).filter(w=>w.length>=3&&!STOP.has(w)))];
 function check(ans,typed){const t=new Set(words(typed));const tt=typed.toLowerCase();const k=keys(ans);let hit=0;
-const has=w=>t.has(w)||tt.includes(w)||[...t].some(x=>x.length>=5&&(x.startsWith(w.slice(0,5))));
+const has=w=>{if(t.has(w)||tt.includes(w)||[...t].some(x=>x.length>=4&&stem(x)===stem(w)))return true;const g=syn(w);return !!g&&[...t].some(x=>g.some(y=>stem(x).startsWith(y.slice(0,Math.min(5,y.length)))))};
 k.forEach(w=>{if(has(w))hit++});
 const pct=k.length?Math.round(hit/k.length*100):0;
 const marked=esc(ans).replace(/[A-Za-z0-9²³⁺′'-]{3,}/g,m=>{const w=m.toLowerCase().replace(/['′]/g,'');if(STOP.has(w))return m;return has(w)?`<span style="color:#1a8a3a;font-weight:700">${m}</span>`:`<span style="color:#c0392b;text-decoration:underline">${m}</span>`});
@@ -39,8 +42,8 @@ return {pct,marked}}
 function box(id,ans){return `<textarea id="t${id}" rows="3" placeholder="Напишите ответ…" style="width:100%;box-sizing:border-box;margin-top:8px;border-radius:12px;border:1px solid #ccc;padding:10px;font-size:16px;font-family:inherit"></textarea><button data-id="${id}" class="chk">Проверить</button><div class="a" id="a${id}"></div>`}
 function bindChk(list){document.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;const ans=list[id];const typed=document.getElementById('t'+id).value;const el=document.getElementById('a'+id);
 if(!typed.trim()){el.innerHTML=esc(ans);el.classList.add('show');return}
-const r=check(ans,typed);const col=r.pct>=60?'#1a8a3a':r.pct>=35?'#c98a00':'#c0392b';
-el.innerHTML=`<div style="font-weight:800;color:${col};margin-bottom:6px">${r.pct>=60?'✅':r.pct>=35?'🟡':'❌'} Совпало ключевых слов: ${r.pct}%</div>${r.marked}<div style="font-size:13px;opacity:.7;margin-top:6px">Зелёное — у вас есть, красное — пропустили. Это подсказка, не оценка преподавателя.</div>`;el.classList.add('show')})}
+const r=check(ans,typed);const col=r.pct>=50?'#1a8a3a':r.pct>=35?'#c98a00':'#c0392b';
+el.innerHTML=`<div style="font-weight:800;color:${col};margin-bottom:6px">${r.pct>=50?'✅':r.pct>=35?'🟡':'❌'} Совпало ключевых слов: ${r.pct}%</div>${r.marked}<div style="font-size:13px;opacity:.7;margin-top:6px">Зелёное — у вас есть, красное — пропустили. Это подсказка, не оценка преподавателя.</div>`;el.classList.add('show')})}
 let stat={ok:0,all:0};try{stat=JSON.parse(localStorage.getItem('pp-biocase-stat'))||stat}catch(e){}
 function rnd(){const pool=[];G[0].concat(G[1]).forEach((c,ci)=>c.q.forEach((x,qi)=>{if(!/^(ТЕМА|Какой фермент)/.test(x.q))pool.push([c,x])}));
 const [c,x]=pool[Math.floor(Math.random()*pool.length)];
@@ -51,15 +54,18 @@ document.getElementById('good').onclick=()=>{stat.ok++;stat.all++;sv2();nx()};
 document.getElementById('bad').onclick=()=>{stat.all++;sv2();nx()};
 document.getElementById('nx').onclick=nx;
 document.getElementById('rs').onclick=e=>{e.preventDefault();stat={ok:0,all:0};sv2();rnd()}}
+function caseRnd(c,ci){const qs=c.q.map((x,j)=>[x,j]).filter(([x])=>!/^(ТЕМА|Какой фермент)/.test(x.q));const [x,j]=qs[Math.floor(Math.random()*qs.length)];
+document.getElementById('rq').innerHTML=`<div style="font-weight:800;margin-bottom:6px">🎲 Проверь себя: кейс ${ci+1}, вопрос ${j+1}</div><b>${esc(x.q)}</b><div style="font-size:13px;opacity:.7;margin-top:4px">Не подглядывайте в ответы выше 🙂</div>${box(0,x.a)}<button class="b p" id="rn" style="margin-top:8px;width:100%">🎲 Другой вопрос</button>`;
+bindChk([x.a]);document.getElementById('rn').onclick=()=>caseRnd(c,ci)}
 function draw(){const tabs=`<div style="display:flex;gap:6px;margin-bottom:8px;width:100%;flex-wrap:wrap"><span class="chip ${g===0?'on':''}" data-g="0">⭐ Вариант 7 дек (12)</span><span class="chip ${g===1?'on':''}" data-g="1">Старые (13)</span><span class="chip ${g===2?'on':''}" data-g="2">🎲 Случайный вопрос</span></div>`;
 if(g===2){document.getElementById('nav').innerHTML=tabs;bindTabs();rnd();return}
 C=G[g];if(i>=C.length)i=0;
 document.getElementById('nav').innerHTML=tabs+C.map((c,k)=>`<span class="chip ${k===i?'on':''}" data-k="${k}">${k+1}</span>`).join('');
 bindTabs();
 document.querySelectorAll('#nav .chip[data-k]').forEach(e=>e.onclick=()=>{i=+e.dataset.k;sv();draw();scrollTo(0,0)});
-const c=C[i];document.getElementById('main').innerHTML=`<div class="tag">${g===0?'Вариант':'Старый кейс'} ${i+1} из ${C.length} · ${esc(c.t.replace(/^Вариант \d+ · /,'').replace(/^Case \d+ · /,''))}</div><div class="sc">${esc(c.s)}</div>`+c.q.map((x,j)=>`<div class="sq"><b>${/^(ТЕМА|Какой фермент)/.test(x.q)?'📚 ':(j+1)+'. '}${esc(x.q)}</b>${/^(ТЕМА|Какой фермент)/.test(x.q)?`<div class="a" id="a${j}">${esc(x.a)}</div><button class="shw" data-j="${j}">Показать</button>`:box(j,x.a)}</div>`).join('')+`<div class="btns"><button class="b" id="pv">←</button><button class="b p" id="nx">Следующий →</button></div>`;
-bindChk(c.q.map(x=>x.a));
-document.querySelectorAll('.shw').forEach(b=>b.onclick=()=>{document.getElementById('a'+b.dataset.j).classList.add('show');b.remove()});
+const c=C[i];document.getElementById('main').innerHTML=`<div class="tag">${g===0?'Вариант':'Старый кейс'} ${i+1} из ${C.length} · ${esc(c.t.replace(/^Вариант \d+ · /,'').replace(/^Case \d+ · /,''))}</div><div class="sc">${esc(c.s)}</div>`+c.q.map((x,j)=>`<div class="sq"><b>${/^(ТЕМА|Какой фермент)/.test(x.q)?'📚 ':(j+1)+'. '}${esc(x.q)}</b><div class="a" id="s${j}">${esc(x.a)}</div><button class="shw" data-j="${j}">Показать ответ</button></div>`).join('')+`<div class="sq" style="border:2px solid var(--acc,#2f6db5)" id="rq"></div>`+`<div class="btns"><button class="b" id="pv">←</button><button class="b p" id="nx">Следующий →</button></div>`;
+caseRnd(c,i);
+document.querySelectorAll('.shw').forEach(b=>b.onclick=()=>{document.getElementById('s'+b.dataset.j).classList.add('show');b.remove()});
 document.getElementById('nx').onclick=()=>{i=(i+1)%C.length;sv();draw();scrollTo(0,0)};
 document.getElementById('pv').onclick=()=>{i=(i-1+C.length)%C.length;sv();draw();scrollTo(0,0)}}
 function bindTabs(){document.querySelectorAll('#nav .chip[data-g]').forEach(e=>e.onclick=()=>{g=+e.dataset.g;i=0;sv();draw();scrollTo(0,0)})}
