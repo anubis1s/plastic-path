@@ -67,9 +67,26 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1;letter-spacing:-.02em;margin:0;f
 .tabbar button.on{color:var(--acc)}
 .tabbar button.on svg{transform:translateY(-2px) scale(1.12)}
 .tabbar button:active{transform:scale(.9)}
-@media(min-width:900px){body{padding-bottom:40px}.tabbar{position:static;background:none;backdrop-filter:none;border:0;display:flex;gap:6px;justify-content:center;padding:14px 0 0}.tabbar button{grid-auto-flow:column;gap:8px;font-size:15px;padding:10px 16px;background:#ffffff10;color:#d9ccf3}.tabbar button svg{width:20px;height:20px}.tabbar button.on{background:#fff;color:var(--n2)}.tabbar button.on svg{transform:none}}
+@media(min-width:900px){body{padding-bottom:40px}.tind{display:none}.tabbar{position:static;background:none;backdrop-filter:none;border:0;display:flex;gap:6px;justify-content:center;padding:14px 0 0}.tabbar button{grid-auto-flow:column;gap:8px;font-size:15px;padding:10px 16px;background:#ffffff10;color:#d9ccf3}.tabbar button svg{width:20px;height:20px}.tabbar button.on{background:#fff;color:var(--n2)}.tabbar button.on svg{transform:none}}
 main{padding-block:20px 30px}
-#view.in{animation:enter .45s var(--glide)}
+#view.in{animation:enter .42s var(--glide)}
+@keyframes enterX{from{opacity:0;transform:translateX(var(--dx,0))}to{opacity:1;transform:none}}
+#view.in.dir{animation:enterX .42s var(--glide)}
+#view.in .card,#view.in .meal,#view.in .rec,#view.in .msg{animation:rise .5s var(--glide) both}
+#view.in .stack>*:nth-child(2),#view.in .cols>*:nth-child(2){animation-delay:.05s}
+#view.in .stack>*:nth-child(3){animation-delay:.1s}#view.in .stack>*:nth-child(4){animation-delay:.14s}#view.in .stack>*:nth-child(5){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.spark{will-change:transform,opacity}#flame,.fl{will-change:transform}
+html{scroll-behavior:smooth}
+.tind{position:absolute;top:4px;left:max(10px,env(safe-area-inset-left,0px));height:4px;width:calc((100% - 2*max(10px,env(safe-area-inset-left,0px)))/5);transition:transform .5s var(--ease);pointer-events:none;display:flex;justify-content:center}
+.tind::before{content:"";width:28px;height:4px;border-radius:4px;background:var(--acc);transition:background .4s}
+.seg{position:relative}
+.sind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:12px;background:var(--card);box-shadow:0 2px 8px -2px #3b276333;transition:transform .45s var(--ease);pointer-events:none}
+.seg button{position:relative;z-index:1}
+.seg button.on{background:none;box-shadow:none}
+.meal h4,.sbody b{transition:color .3s}
+.it{transition:transform .25s var(--ease)}
+.week i.pulse{animation:pop .5s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 h2{font-size:clamp(24px,3.4vw,30px);letter-spacing:-.02em;margin:0 0 4px;line-height:1.1;font-weight:900}
 .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
@@ -119,8 +136,8 @@ h2{font-size:clamp(24px,3.4vw,30px);letter-spacing:-.02em;margin:0 0 4px;line-he
 .week i.a{background:color-mix(in srgb,var(--acc) 26%,var(--card))}
 .week i.b{background:linear-gradient(180deg,var(--gold),var(--ember));color:#fff}
 .week i.t{outline:2px solid var(--acc);outline-offset:2px}
-.seg{display:flex;background:var(--soft);border-radius:16px;padding:4px;gap:4px;margin-bottom:16px;overflow-x:auto}
-.seg button{flex:1;border:0;background:none;font-weight:800;font-size:15px;color:var(--mute);padding:10px 12px;border-radius:12px;cursor:pointer;white-space:nowrap;min-height:44px;transition:background .25s,color .25s,box-shadow .25s}
+.seg{display:flex;background:var(--soft);border-radius:16px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{flex:1 1 0;border:0;background:none;font-weight:800;font-size:15px;color:var(--mute);padding:10px 12px;border-radius:12px;cursor:pointer;white-space:nowrap;min-height:44px;transition:background .25s,color .25s,box-shadow .25s}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -2px #3b276333}
 .macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .macros div{background:var(--soft);border-radius:16px;padding:10px 6px;text-align:center}
@@ -164,7 +181,7 @@ h2{font-size:clamp(24px,3.4vw,30px);letter-spacing:-.02em;margin:0 0 4px;line-he
 .sess h4{margin:0;font-size:15px;color:var(--mute);font-weight:800}
 .shop{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
 .shop:last-child{border-bottom:0}
-.shop span{flex:1}
+.shop>span:not(.box){flex:1}
 .shop em{font-style:normal;font-weight:800;white-space:nowrap}
 .shop.on span,.shop.on em{opacity:.45;text-decoration:line-through}
 .ex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;border-radius:14px;cursor:pointer;transition:background .2s}
@@ -204,6 +221,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.stage{grid-template-columns:80px minmax(0,1fr) 80px}.ring{width:64px;height:64px}.macros b{font-size:17px}.fnum b{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:900px){.tind{display:none}}
 </style>
 </head>
 <body>
@@ -352,16 +370,22 @@ function renderHead(){
  const n=cStreak(),st=stageOf(n),lvl=STAGES.indexOf(st),sc=[.42,.6,.74,.86,.96,1.04][lvl];
  $('flame').style.transform=`scale(${sc})`;$('glowE').style.opacity=.35+lvl*.13;
  if(lvl!==lastLvl){lastLvl=lvl;let sp='';for(let i=0;i<lvl*3+2;i++){const x=150+((i*53)%100),y=150-((i*37)%60);sp+=`<circle class="spark" cx="${x}" cy="${y}" r="${1.5+(i%3)*.7}" fill="#ffc14d" style="animation-delay:${(i*.43)%3.2}s"/>`}$('sparks').innerHTML=sp}
- const cn=$('cN');if(n!==lastN){cn.textContent=n;if(lastN>=0){cn.classList.add('bump');setTimeout(()=>cn.classList.remove('bump'),420)}lastN=n}
+ const cn=$('cN');if(n!==lastN){countTo(cn,n);if(lastN>=0){cn.classList.add('bump');setTimeout(()=>cn.classList.remove('bump'),420)}lastN=n}
  $('cL').textContent=st[1]+' · '+plural(n,'день','дня','дней')+' вместе';
  const both=['anis','her'].filter(p=>done(p,TODAY())).length;
  $('note').textContent=both===2?'Сегодня оба закрыли день. Огонь горит 🔥':both===1?'Один уже закрыл день. Ждём второго, чтобы огонь не погас.':st[2];
  for(const pid of ['anis','her']){const p=P(pid),s=score(pid,TODAY()),c=2*Math.PI*31,el=$('w-'+pid);
   el.classList.toggle('me',me===pid);const fg=el.querySelector('.fg');fg.setAttribute('stroke-dasharray',`${c*s/7} ${c}`);fg.style.stroke=s>=5?'var(--gold)':COL[pid];
   el.querySelector('text').textContent=s+'/7';el.querySelector('b').textContent=p.name;el.querySelector('small').textContent=p.goal==='gain'?'набор':p.goal==='lose'?'снижение':'форма';}
- $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
+ const tb=$('tabs');if(!tb.dataset.built){tb.dataset.built=1;tb.innerHTML='<span class="tind"></span>'+TABS.map(([k,l])=>`<button data-tab="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('')}
+ tb.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));tb.querySelector('.tind').style.transform=`translateX(${TABS.findIndex(x=>x[0]===tab)*100}%)`;
 }
 // ===== views =====
+const segPrev={};
+function segH(g,items){const n=items.length,i=Math.max(0,items.findIndex(x=>x[2])),pv=segPrev[g]??i;segPrev[g]=i;
+ return `<div class="seg" data-g="${g}" data-i="${i}"><span class="sind" style="width:calc((100% - 8px - ${(n-1)*4}px)/${n});transform:translateX(calc(${pv}*(100% + 4px)))"></span>${items.map(([a,l,on])=>`<button ${a} class="${on?'on':''}">${l}</button>`).join('')}</div>`}
+function slideSegs(){document.querySelectorAll('.seg[data-g]').forEach(s=>{const el=s.querySelector('.sind');void el.offsetWidth;el.style.transform=`translateX(calc(${s.dataset.i}*(100% + 4px)))`})}
+function countTo(el,to){const from=+el.textContent||0;if(from===to){el.textContent=to;return}const t0=performance.now(),d=450;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 const CK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 function timeline(pid,d){
  const p=P(pid),day=buildDay(pid,d),eaten=dayOf(pid,d).meals||{},we=[0,6].includes(dow(d))||!p.uni;
@@ -382,7 +406,7 @@ function vToday(){
  <div class="card"><h3>${esc(P(o).name)} сегодня</h3><div class="bar" style="--acc:${COL[o]}"><i style="width:${score(o,d)/7*100}%"></i></div><p class="sub" style="margin:0">${score(o,d)} из 7${done(o,d)?', день закрыт':''}. ${done(o,d)&&!done(me,d)?'Твоя очередь!':''}</p></div></div></div>`;
 }
 function vFood(){
- const seg=`<div class="seg">${[['menu','Меню дня'],['cook','Готовка'],['shop','Покупки']].map(([k,l])=>`<button data-seg="${k}" class="${foodSeg===k?'on':''}">${l}</button>`).join('')}</div>`;
+ const seg=segH('food',[['menu','Меню дня'],['cook','Готовка'],['shop','Покупки']].map(([k,l])=>[`data-seg="${k}"`,l,foodSeg===k]));
  return seg+(foodSeg==='menu'?vMenu():foodSeg==='cook'?vCook():vShop());
 }
 function vMenu(){
@@ -424,8 +448,8 @@ function vShop(){
 function vTrain(){
  const p=P(me),plan=p.goal==='gain'||p.sex==='m'?WORK.gain:WORK[phase],d=plan.days[Math.min(workDay,plan.days.length-1)],moved=checksOf(me,TODAY()).move,sel=trainSel[me+workDay]||{},n=d[2].length,k=Object.values(sel).filter(Boolean).length;
  return `<h2>${plan.title}</h2><p class="sub">2 тренировки в неделю, между ними хотя бы день отдыха. В другие дни: шаги ${p.goal==='lose'?'7–8 тысяч':'6+ тысяч'} или растяжка 10 минут.</p>
- ${p.sex==='f'&&p.goal!=='gain'?`<div class="seg">${['home','gym'].map(x=>`<button data-phase="${x}" class="${phase===x?'on':''}">${WORK[x].title}</button>`).join('')}</div>`:''}
- <div class="seg">${plan.days.map((x,i)=>`<button data-wd="${i}" class="${workDay===i?'on':''}">${esc(x[0])}</button>`).join('')}</div>
+ ${p.sex==='f'&&p.goal!=='gain'?segH('phase',['home','gym'].map(x=>[`data-phase="${x}"`,WORK[x].title,phase===x])):''}
+ ${segH('wd',plan.days.map((x,i)=>[`data-wd="${i}"`,esc(x[0]),workDay===i]))}
  <div class="cols"><div class="card"><h3>${esc(d[0])}</h3><p class="sub">${esc(d[1])}</p>${n?`<div class="bar"><i style="width:${k/n*100}%"></i></div>`:''}
  ${n?d[2].map(([nm,s],i)=>`<div class="ex ${sel[i]?'on':''}" data-ex="${i}"><span class="box">${CK}</span><div>${esc(nm)}</div><span class="sets">${esc(s)}</span></div>`).join(''):'<p>Перед игрой разминка 10 минут, после неё растяжка. Отметь, когда сыграл.</p>'}
  ${n?`<div class="rests"><button class="btn ghost" data-rest="60">Отдых 60 с</button><button class="btn ghost" data-rest="90">Отдых 90 с</button><button class="btn ghost" data-rest="120">2 мин</button></div>`:''}
@@ -441,7 +465,7 @@ function vProg(){
   if(p.goal==='gain')hint=x<.1?(adj=150,`За неделю ${f} кг: масса стоит. Добавим 150 ккал.`):x>.7?(adj=-150,`${f} кг за неделю: быстрее нормы, часть уйдёт в жир. Уберём 150 ккал.`):`${f} кг за неделю: отличный темп.`;
   else if(p.goal==='lose')hint=x>-.2?(adj=-150,`За неделю ${f} кг: вес стоит. Уберём 150 ккал или добавим 2 тысячи шагов.`):x<-1?(adj=150,`${f} кг за неделю: слишком быстро. Добавим 150 ккал, чтобы сохранить мышцы и силы.`):`${f} кг за неделю: хороший темп.`}
  const opt=(id,cur,arr)=>`<select id="pf-${id}" ${dis}>${arr.map(([v,l])=>`<option value="${v}" ${String(cur)===v?'selected':''}>${l}</option>`).join('')}</select>`;
- return `<div class="seg" style="max-width:420px">${['anis','her'].map(x=>`<button data-pp="${x}" class="${pid===x?'on':''}">${esc(P(x).name)}</button>`).join('')}</div>
+ return `<div style="max-width:420px">${segH('pp',['anis','her'].map(x=>[`data-pp="${x}"`,esc(P(x).name),pid===x]))}</div>
  <div class="cols"><div class="stack"><div class="card"><h3>Вес · ${esc(p.name)}</h3><div class="fig" id="wfig"></div>
  ${pid===me?`<form class="row" id="wform" style="margin-top:10px;flex-wrap:nowrap"><input id="wkg" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="кг" required><input id="wdate" type="date" value="${d}"><button class="btn">+</button></form>`:''}
  <div class="hint">${hint}${adj&&pid===me?`<button class="btn" data-adj="${adj}" style="margin-top:8px;display:block">Применить ${adj>0?'+':''}${adj} ккал</button>`:''}</div></div>
@@ -478,11 +502,13 @@ function vFeed(){
 }
 function chooser(){return `<div class="card chooser"><h2>Кто ты?</h2><p class="sub">Запомнится на этом устройстве. Сменить можно, нажав на кольцо вверху.</p><div class="row">${['anis','her'].map(p=>`<button class="btn" style="background:${COL[p]}" data-me="${p}">Я ${esc(P(p).name)}</button>`).join('')}</div></div>`}
 // ===== render =====
+let lastTabI=0;
 function render(anim=true){
  document.documentElement.style.setProperty('--acc',me?COL[me]:COL.anis);
  renderHead();const v=$('view');
  v.innerHTML=!me?chooser():{today:vToday,food:vFood,train:vTrain,prog:vProg,feed:vFeed}[tab]();
- if(anim){v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}
+ if(anim){const ti=TABS.findIndex(x=>x[0]===tab),dir=ti!==lastTabI;v.style.setProperty('--dx',(ti>lastTabI?28:-28)+'px');lastTabI=ti;v.classList.remove('in','dir');void v.offsetWidth;v.classList.add('in');if(dir)v.classList.add('dir')}
+ requestAnimationFrame(slideSegs);
  if(tab==='prog')drawW();
  if(tab==='feed'){const c=$('chat');if(c)c.lastElementChild?.scrollIntoView({block:'nearest'})}
 }
@@ -495,7 +521,7 @@ function syncToday(pop){
  document.querySelectorAll('[data-chk]').forEach(el=>{const on=!!ch[el.dataset.chk];el.classList.toggle('on',on);el.setAttribute('aria-checked',on);if(pop===el.dataset.chk){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}});
  document.querySelectorAll('.cup').forEach((el,i)=>el.classList.toggle('f',i<wn));
  document.querySelectorAll('.slot.ms').forEach(el=>el.classList.toggle('done',!!meals[el.dataset.meal]));
- if($('sc')){$('sc').textContent=s;$('scl').textContent='из 7 · '+(s>=5?'день закрыт 🔥':'ещё '+(5-s)+' до огня');$('scb').style.width=s/7*100+'%'}
+ if($('sc')){countTo($('sc'),s);$('scl').textContent='из 7 · '+(s>=5?'день закрыт 🔥':'ещё '+(5-s)+' до огня');$('scb').style.width=s/7*100+'%'}
  if($('wl'))$('wl').textContent=wn;
  renderHead();
 }
@@ -507,7 +533,7 @@ document.addEventListener('click',e=>{
  else if(ds.tab){if(tab!==ds.tab){tab=ds.tab;render();window.scrollTo({top:0,behavior:'smooth'})}}
  else if(ds.chk){const k=ds.chk;updDay(c=>{c.checks[k]=!c.checks[k];if(k==='plan')c.autoPlan=false});vib(12);syncToday(k)}
  else if(ds.cup!=null){const cups=Math.round(calc(P(me)).water*4),i=+ds.cup;updDay(c=>{const cur=c.water||0;c.water=i+1===cur?i:i+1;if(c.water>=cups)c.checks.water=true});vib(8);syncToday((dayOf(me,TODAY()).water||0)>=cups?'water':null)}
- else if(ds.meal!=null){toggleMeal(ds.meal);if(tab==='today')syncToday();else render(false)}
+ else if(ds.meal!=null){toggleMeal(ds.meal);if(tab==='today')syncToday();else{const on=!!(dayOf(me,TODAY()).meals||{})[ds.meal],card=t.closest('.meal');if(card){card.classList.toggle('done',on);t.textContent=on?'Съел ✓':'Съел';t.animate([{transform:'scale(.85)'},{transform:'scale(1.08)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.22,1.2,.36,1)'})}renderHead()}}
  else if(ds.seg){foodSeg=ds.seg;render()}
  else if(ds.rec){openRec[ds.rec]=!openRec[ds.rec];t.parentElement.classList.toggle('open',openRec[ds.rec])}
  else if(ds.shop){const key='tf.shop.'+me+'.'+weekIdx(TODAY()),g=ls.get(key,{});g[ds.shop]=!g[ds.shop];ls.set(key,g);t.classList.toggle('on',g[ds.shop]);vib(8)}
