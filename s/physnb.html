@@ -23,16 +23,31 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace}
 ul,ol{padding-left:22px}li{margin:3px 0}
 .hide{display:none}mark{background:#ffe58a;color:#111;border-radius:3px}
 @media print{.top{position:static}.bar,.nav{display:none}body{background:#fff;color:#000}h2{color:#000;break-after:avoid}table,pre{break-inside:avoid}}
-.en{color:#2f6db5;font-style:normal;font-size:.92em}</style></head><body>
+
+:root{--pr:#c62828;--pb:#1e56c8}
+:root[data-theme=dark]{--pr:#ff7b72;--pb:#7aa9ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pr:#ff7b72;--pb:#7aa9ff}}
+main h2,main h3{color:var(--pr)}
+main strong,main b{color:var(--pr)}
+.en{color:var(--pb)!important;font-style:normal;font-size:.92em}
+.units td:nth-child(3){color:var(--pb);font-weight:700}
+.units th[colspan]{color:var(--pr)}
+td:first-child{font-weight:600}
+.pens{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:13px;font-weight:700}
+.pens span{padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+@media print{main h2,main h3,main strong,main b{color:#c62828!important}.en,.units td:nth-child(3){color:#1e56c8!important}}
+</style></head><body>
 <div class="top"><h1>Биофизика — тетрадь для финала</h1><div class="nav"><a href="#s0">Как пользоваться</a><a href="#s1">ЕДИН</a><a href="#s2">МЕХ</a><a href="#s3">ВРАЩ</a><a href="#s4">ПРОЧ</a><a href="#s5">ЖИДК</a><a href="#s6">ПОТОК</a><a href="#s7">МОЛ</a><a href="#s8">ТЕРМО</a><a href="#s9">ЗВУК</a><a href="#s10">ЭЛЕКТ</a><a href="#s11">ЭКГ</a><a href="#s13">ТЕХ</a><a href="#s14">ОПТ</a><a href="#s15">МИКРО</a><a href="#s16">АТОМ</a><a href="#s17">РАД</a><a href="#s18">ЯМР</a><a href="#s19">НАНО</a><a href="#s20">КВИЗЫ</a></div>
 <div class="bar"><input id="q" placeholder="Поиск: формула, термин…" autocomplete="off"><button id="pr">Печать</button></div></div>
 <main><h2 id="s0">Как пользоваться (это не переписывать)</h2>
+<p class="pens"><span style="color:var(--pr)">Красная ручка — заголовки и главные формулы</span><span style="color:var(--pb)">Синяя — английские термины и единицы</span><span>Чёрная — всё остальное</span></p>
+
 <p><b>Экзамен 90 мин</b> (гайдлайн): Ch. 1–19 Davidovits + Ch. 8–9 Nelson. <b>Часть 1</b> — 15 × 2 = 30: назвать единицы величины → раздел <b>ЕДИН</b>. <b>Часть 2</b> — 15 из 20 × 3 = 45: исправить неверное утверждение (формула и её смысл) → формулы в главах. <b>Часть 3</b> — 5 из 10 × 5 = 25: задачи и анализ данных → примеры и раздел КВИЗЫ.</p>
 <p>Тетрадь <b>только рукописная, своим почерком, с ID</b>; распечатки — нарушение (печатный конспект только с красной отметкой профессора). Студенческий на стол, калькулятор без текстового/графического дисплея, без черновиков.</p>
 <p>Подпишите края: <b>ЕДИН</b>, МЕХ, ВРАЩ, ПРОЧ, ЖИДК, ПОТОК, МОЛ, ТЕРМО, ЗВУК, ЭЛЕКТ, ТЕХ, ОПТ, МИКРО, АТОМ, РАД, ЯМР, НАНО. Алгоритм задачи: «дано» в СИ → формула → подставить → проверить единицы.</p>
 
 <h2 id="s1">ЕДИН — единицы и константы <span style="font-weight:500;font-size:.8em">(Часть 1 экзамена = 30 баллов)</span></h2>
-<table><thead><tr><th>Величина</th><th>Символ</th><th>Единица SI</th></tr></thead><tbody>
+<table class="units"><thead><tr><th>Величина</th><th>Символ</th><th>Единица SI</th></tr></thead><tbody>
 <tr><th colspan="3" style="text-align:left">Механика</th></tr>
 <tr><td>Скорость <i class="en">(velocity)</i></td><td>v</td><td>m/s</td></tr>
 <tr><td>Ускорение <i class="en">(acceleration)</i></td><td>a</td><td>m/s²</td></tr>
