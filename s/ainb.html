@@ -24,7 +24,7 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 .hide{display:none}mark{background:#ffe58a;color:#111;border-radius:3px}
 @media print{.top{position:static}.bar,.nav{display:none}body{background:#fff;color:#000}h2{color:#000;break-after:avoid}table,pre{break-inside:avoid}}
 </style></head><body>
-<div class="top"><h1>Биостатистика и AI — тетрадь для финала</h1><div class="nav"><a href="#s0">Как пользоваться</a><a href="#s1">ОПИС</a><a href="#s2">ТЕСТЫ</a><a href="#s3">2×2</a><a href="#s4">РЕГР</a><a href="#s5">KM</a><a href="#s6">ВАЛИД</a><a href="#s7">AI</a><a href="#s8">БИО</a><a href="#s9">ЗАДАЧИ</a></div>
+<div class="top"><h1>Биостатистика и AI — тетрадь для финала</h1><div class="nav"><a href="#s0">Как пользоваться</a><a href="#s1">ОПИС</a><a href="#s2">ТЕСТЫ</a><a href="#s3">2×2</a><a href="#s4">РЕГР</a><a href="#s5">KM</a><a href="#s6">ВАЛИД</a><a href="#s7">AI</a><a href="#s8">БИО</a><a href="#s9">ЗАДАЧИ</a><a href="#s10">КВИЗЫ</a></div>
 <div class="bar"><input id="q" placeholder="Поиск: формула, термин…" autocomplete="off"><button id="pr">Печать</button></div></div>
 <main><h2 id="s0">Как пользоваться</h2>
 <p>Тетрадь разрешена на экзамене. Подпишите края страниц: <strong>ОПИС</strong>, <strong>ТЕСТЫ</strong>, <strong>2×2</strong>, <strong>РЕГР</strong>, <strong>KM</strong>, <strong>ВАЛИД</strong>, <strong>AI</strong>, <strong>БИО</strong>. Каждая формула — с одним решённым примером: на экзамене подставляете свои числа в тот же порядок действий.</p>
@@ -381,6 +381,80 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 5) Causal factor: physical activity (exposure). But cross-sectional design
    cannot show what came first — obesity may also reduce activity (reverse causation).</code></pre>
 <p>Формулы: Prevalence = a/(a+b) и c/(c+d); PR (RR) = [a/(a+b)] / [c/(c+d)]; OR = (a×d)/(b×c). Экспозиция — строки, исход — столбцы.</p>
+<h2 id="s10">КВИЗЫ — решения для форм (10 дек)</h2>
+<p>Уже сдано: AIM 1, 2-1, 2-2, 3, 5 и 10. Осталось 6 форм. «Файл» = решить на бумаге, сфотографировать, прикрепить. 7-8 и 8 — только PDF (формы нет), 9-2 — ссылки нет.</p>
+
+<h3>AIM_26_4 Survival analysis (m3U3Yit7dg) — обе задачи файлом</h3>
+<ol>
+<li>Kaplan–Meier, S(t) = S(prev) × (n − d)/n. Цензурированные (3 и 8 нед.) не события, но уходят из «at risk».
+<table><tr><th>t</th><th>n at risk</th><th>d</th><th>S(t)</th></tr>
+<tr><td>0</td><td>6</td><td>0</td><td>1</td></tr><tr><td>2</td><td>6</td><td>1</td><td>5/6 = 0.833</td></tr>
+<tr><td>5</td><td>4</td><td>1</td><td>0.833 × 3/4 = 0.625</td></tr><tr><td>7</td><td>3</td><td>1</td><td>0.625 × 2/3 = <b>0.417</b></td></tr>
+<tr><td>10</td><td>1</td><td>1</td><td>0</td></tr></table><b>S(7) ≈ 0.417 (41.7%)</b>.</li>
+<li>События 3, 8, 10, 15 мес.; цензура 5 и 12. S(3) = 5/6 = 0.833; S(8) = 0.833 × 3/4 = 0.625; S(10) = 0.625 × 2/3 = 0.417; S(15): at risk 1, event 1 → 0.417 × 0/1 = <b>0</b>.</li>
+</ol>
+
+<h3>AIM_25_6 Intro AI &amp; Bioinformatics (DzLPY7dj6d)</h3>
+<ol>
+<li>Environmental science.</li>
+<li>To provide curated and analyzed data derived from primary databases.</li>
+<li>Supervised learning.</li>
+<li>Entrez.</li>
+<li>AI/NLP tools query Entrez automatically (E-utilities API), retrieve linked records (GenBank sequences, Gene, PubMed abstracts), extract key facts with text mining, align and compare sequences, and use machine learning to cluster/classify genes and find patterns across databases.</li>
+<li>Secondary database (PDB — первичная база структур).</li>
+<li>Option 4 (каждая последовательность: строка «&gt;имя», под ней последовательность).</li>
+<li>By solution NMR (в файле: EXPDTA SOLUTION NMR).</li>
+</ol>
+
+<h3>AIM_26_9-1 AI in Genomics (dwmir8chyQ)</h3>
+<ol>
+<li>Файл. k = 2, начальные центры 0 и 15. Шаг 1: {0,1,1,1,3,5,5,7} → 2.875; {8,9,10,11,15} → 10.6. Шаг 2: граница 6.7 → 7 уходит во 2-ю группу: <b>C1 = {0,1,1,1,3,5,5}, центр 2.29; C2 = {7,8,9,10,11,15}, центр 10</b>. Шаг 3 — без изменений, стоп.</li>
+<li>Файл. Евклидово расстояние, объединяем ближайшие: g3+g5 (0.71) → g2+g4 (0.87) → +g10 → +g9 → g8 к (g3,g5) → g1+g6 (2.29) → +g7 → дальше кластеры сливаются. Итог 3 группы: <b>A = {g3, g5, g8}</b> (низко–высоко–низко), <b>B = {g2, g4, g9, g10}</b> (высоко–низко–высоко), <b>C = {g1, g6, g7}</b> (высоко все 3 часа). Нарисовать дендрограмму.</li>
+<li>Each of the 23 pairs of chromosomes (22 autosomes + XY) is made of ONE double-stranded DNA molecule wound around histones.</li>
+<li>…for terminating <b>DNA</b> polymerization (DNA polymerase, not protein); ddNTPs lack 3′-OH.</li>
+<li>Читаем снизу вверх (короткие фрагменты внизу): <b>5′-ACCTATGCAGTTGA-3′</b> (синтезированная цепь); матрица 3′-TGGATACGTCAACT-5′. Сверьте по рисунку: полоса ниже = раньше в последовательности.</li>
+<li>Methyl group.</li>
+<li>RNA polymerase.</li>
+</ol>
+
+<h3>AIM_26_11 AI in New Drug Discovery (8YpRCBisGq)</h3>
+<ol>
+<li>Evaluating and optimizing small molecule hits from high-throughput screening.</li>
+<li>Phase I Clinical Trials.</li>
+<li>Designing new molecules using deep learning and GANs.</li>
+<li>In Vivo Testing.</li>
+<li>To search through large chemical libraries for potential lead compounds.</li>
+<li>The process of modifying lead compounds to enhance their pharmacological properties.</li>
+<li>It monitors the safety and effectiveness of drugs in a larger patient population.</li>
+<li>Файл (до 3 файлов, работа с AI). План: 1) структура Spike — PDB 6VSB/6M0J или AlphaFold по последовательности; мишень — RBD, связывающийся с ACE2. 2) Виртуальный скрининг/докинг (AutoDock Vina) и 5 кандидатов с формулами — сгенерируйте сами с AI и вставьте скриншоты. 3) Next steps: MD-симуляции, ADMET, in vitro (связывание, нейтрализация), in vivo, клинические фазы I–III. 4) Факторы: мутации вариантов (Omicron), токсичность, растворимость, путь введения, взаимодействия, стоимость.</li>
+</ol>
+
+<h3>AIM_26_12-1 AI in CDM (cXV4hj6uWU)</h3>
+<ol>
+<li>Data entry.</li>
+<li>A = machine learning, B = deep learning.</li>
+<li>Predicting patient outcomes.</li>
+<li>Overabundance of data (большие, «грязные» данные).</li>
+<li>To predict categorical outcomes.</li>
+<li>To group similar data points.</li>
+<li>Ability to model complex relationships.</li>
+<li>To maximize the margin between classes.</li>
+<li>To reduce dimensionality.</li>
+<li>Strong negative correlation: when x increases, y tends to decrease.</li>
+<li>Analyze historical data to find patterns that can calculate future events.</li>
+<li>Файл (практическое задание с AI): выберите «pain» или «heart attack», соберите сигналы (например ЭКГ из открытой базы PhysioNet), попросите AI очистить данные (шум, пропуски, выбросы), загрузите таблицу и опишите результат.</li>
+</ol>
+
+<h3>AIM_26_12-2 AI in Medical Records (keG1fLXmg1)</h3>
+<ol>
+<li>Increased administrative workload.</li>
+<li>Personal Health Record (PHR).</li>
+<li>EHR.</li>
+<li>Electronic Health Record (EHR). (Строго говоря, «цифровая версия бумажной карты» — это EMR, но EMR в вариантах нет.)</li>
+<li>Speech-to-text clinical notes; automatic coding (ICD); clinical decision support/alerts; risk prediction (readmission, sepsis); extracting data from free text (NLP); duplicate record detection; summarizing patient history.</li>
+<li>Advantage: saves physician time and gives faster, more complete records and decision support. Biggest risk: privacy/data security and errors (hallucinations, bias) that a doctor may not notice.</li>
+<li>Файл (работа в паре: запись диалога врач–пациент, промпты AI, оценка). Нужен партнёр — сделать самим.</li>
+</ol>
 </main>
 <script>
 const q=document.getElementById('q');
