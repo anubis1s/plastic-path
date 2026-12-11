@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Биостатистика и AI — тетрадь для финала</title><link rel="stylesheet" href="../theme.css">
+<title>AI &amp; Biostatistics — final notebook</title><link rel="stylesheet" href="../theme.css">
 <style>
 :root{--bg:#f2f0ea;--card:#fff;--ink:#14231b;--mute:#5d6b63;--line:#e3e0d6;--g:#1f7a52;--g2:#e4f1ea}
 :root[data-theme=dark]{--bg:#0c1712;--card:#14221b;--ink:#e8efe9;--mute:#9aaba1;--line:#25362d;--g:#4cc38a;--g2:#173126}
@@ -24,437 +24,179 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 .hide{display:none}mark{background:#ffe58a;color:#111;border-radius:3px}
 @media print{.top{position:static}.bar,.nav{display:none}body{background:#fff;color:#000}h2{color:#000;break-after:avoid}table,pre{break-inside:avoid}}
 </style></head><body>
-<div class="top"><h1>Биостатистика и AI — тетрадь для финала</h1><div class="nav"><a href="#s0">Как пользоваться</a><a href="#s1">ОПИС</a><a href="#s2">ТЕСТЫ</a><a href="#s3">2×2</a><a href="#s4">РЕГР</a><a href="#s5">KM</a><a href="#s6">ВАЛИД</a><a href="#s7">AI</a><a href="#s8">БИО</a><a href="#s9">ЗАДАЧИ</a><a href="#s10">КВИЗЫ</a></div>
-<div class="bar"><input id="q" placeholder="Поиск: формула, термин…" autocomplete="off"><button id="pr">Печать</button></div></div>
-<main><h2 id="s0">Как пользоваться</h2>
-<p>Тетрадь разрешена на экзамене. Подпишите края страниц: <strong>ОПИС</strong>, <strong>ТЕСТЫ</strong>, <strong>2×2</strong>, <strong>РЕГР</strong>, <strong>KM</strong>, <strong>ВАЛИД</strong>, <strong>AI</strong>, <strong>БИО</strong>. Каждая формула — с одним решённым примером: на экзамене подставляете свои числа в тот же порядок действий.</p>
-<h2 id="s1">ОПИС — описательная статистика</h2>
-<table>
-<thead>
-<tr>
-<th>Что</th>
-<th>Формула / правило</th>
-<th>Когда</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mean</td>
-<td>x̄ = Σx / n</td>
-<td>симметричные данные</td>
-</tr>
-<tr>
-<td>Median</td>
-<td>середина упорядоченного ряда</td>
-<td>выбросы, асимметрия</td>
-</tr>
-<tr>
-<td>Mode</td>
-<td>самое частое значение</td>
-<td>категории</td>
-</tr>
-<tr>
-<td>Range</td>
-<td>max − min</td>
-<td>грубый разброс</td>
-</tr>
-<tr>
-<td>IQR</td>
-<td>Q3 − Q1</td>
-<td>разброс без выбросов</td>
-</tr>
-<tr>
-<td>Variance</td>
-<td>s² = Σ(x − x̄)² / (n − 1)</td>
-<td>разброс</td>
-</tr>
-<tr>
-<td>SD</td>
-<td>s = √s²</td>
-<td>разброс в единицах данных</td>
-</tr>
-<tr>
-<td>Covariance</td>
-<td>cov = Σ(x − x̄)(y − ȳ) / (n − 1)</td>
-<td>&gt; 0 — растут вместе</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Пример (лекция):</strong> 10, 12, 15, 15, 18, 18, 18, 22, 27, 30 → mean 18,5; median 18; mode 18; range 20; IQR = 22 − 15 = 7.</p>
-<p><strong>Пример s²:</strong> САД 120, 130, 110, 140, 115 → x̄ = 123; Σ(x − x̄)² = 580; s² = 580/4 = 145; SD ≈ 12,0 mmHg.</p>
-<p><strong>Переменные:</strong> количественные — continuous / discrete; категориальные — nominal (без порядка) / ordinal (с порядком). Parameter (μ, σ) — популяция; statistic (x̄, s) — выборка.</p>
-<p><strong>Графики:</strong> pie — доли; bar — категории; histogram — распределение чисел; boxplot — медиана, квартили, выбросы.</p>
-<h2 id="s2">ТЕСТЫ — нормальное распределение и гипотезы</h2>
-<ul>
-<li>Normal: mean = median = mode; правило <strong>68–95–99,7%</strong> (±1, ±2, ±3 SD).</li>
-<li>z = (x − μ) / σ. Positive skew: mean &gt; median; negative: mean &lt; median.</li>
-<li>H₀ — нет эффекта; α = 0,05; <strong>p &lt; α → отвергаем H₀</strong>.</li>
-<li>Type I (α) — отвергли верную H₀; Type II (β) — не отвергли ложную.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Тест</th>
-<th>Когда</th>
-<th>Формула</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>z-test</td>
-<td>n большое, σ известна</td>
-<td>z = (x̄ − μ) / (σ/√n)</td>
-</tr>
-<tr>
-<td>t-test</td>
-<td>n &lt; 30, σ неизвестна</td>
-<td>t = (x̄ − μ) / (s/√n), df = n − 1</td>
-</tr>
-<tr>
-<td>χ²</td>
-<td>категориальные, независимость</td>
-<td>χ² = Σ(O − E)² / E</td>
-</tr>
-<tr>
-<td>ANOVA (F)</td>
-<td>3+ средних</td>
-<td>F = между группами / внутри групп</td>
-</tr>
-</tbody>
-</table>
-<p><strong>χ² — как считать E:</strong> E = (сумма строки × сумма столбца) / общий итог.</p>
-<h2 id="s3">2×2 — дизайны исследований, RR, OR</h2>
-<table>
-<thead>
-<tr>
-<th>Дизайн</th>
-<th>Как</th>
-<th>Мера</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cross-sectional</td>
-<td>экспозиция и исход одновременно</td>
-<td>prevalence</td>
-</tr>
-<tr>
-<td>Case-control</td>
-<td>от болезни назад к экспозиции</td>
-<td><strong>OR</strong></td>
-</tr>
-<tr>
-<td>Cohort</td>
-<td>от экспозиции вперёд к болезни</td>
-<td>incidence, <strong>RR</strong></td>
-</tr>
-<tr>
-<td>RCT</td>
-<td>случайное распределение</td>
-<td>RR, разница исходов</td>
-</tr>
-</tbody>
-</table>
-<pre><code>                Болезнь +   Болезнь −
-Экспозиция +       a           b
-Экспозиция −       c           d
-</code></pre>
-<ul>
-<li><strong>RR</strong> = [a/(a+b)] / [c/(c+d)] — когорта, RCT.</li>
-<li><strong>OR</strong> = (a·d) / (b·c) — case-control.</li>
-<li>= 1 — связи нет; &gt; 1 — фактор риска; &lt; 1 — защитный.</li>
-</ul>
-<p><strong>Пример:</strong> a = 30, b = 70, c = 10, d = 90 → RR = 0,30 / 0,10 = 3,0; OR = (30·90)/(70·10) = 3,86.</p>
-<p><strong>Клиническая польза:</strong> ARR = риск_контроль − риск_лечение; RR = риск_лечение / риск_контроль; RRR = 1 − RR; <strong>NNT = 1 / ARR</strong>.
-Пример: контроль 20%, лечение 15% → ARR = 0,05; NNT = 20.</p>
-<p>Bias: case-control — recall bias; cross-sectional не показывает, что было раньше. Texas sharpshooter — видим только сходства.</p>
-<h2 id="s4">РЕГР — корреляция и регрессия (Lec 2)</h2>
-<ul>
-<li>Простая линейная: <strong>y = β₀ + β₁x</strong>; β₁ = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²; β₀ = ȳ − β₁x̄.</li>
-<li>Pearson R от −1 до +1: знак — направление, модуль — сила.</li>
-<li><strong>R² = 1 − RSS/TSS</strong> — доля объяснённой дисперсии (R² = 0,17 → 17%).</li>
-<li>Linear — непрерывный исход; <strong>logistic</strong> — бинарный: log(p/(1−p)) = β₀ + β₁x; <strong>OR = e^β₁</strong>.</li>
-</ul>
-<p><strong>Пример cov:</strong> ИМТ 22, 28, 26, 30, 24 и холестерин 180, 200, 195, 210, 190 → cov = 140/4 = 35 (положительная связь).</p>
-<h2 id="s5">KM — выживаемость (Lec 3)</h2>
-<ul>
-<li>S(t) = P(T &gt; t). Censoring — событие не наблюдали (выбыл, конец исследования).</li>
-<li><strong>Kaplan–Meier:</strong> S(t) = S(пред) × (1 − d/n). Цензура уменьшает n, но не S.</li>
-<li>Hazard h = d/n в момент события. H(t) = Σh; S(t) ≈ e^(−H).</li>
-<li>Log-rank: H₀ — кривые одинаковы; χ², df = 1.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Месяц</th>
-<th>n под риском</th>
-<th>d</th>
-<th>1 − d/n</th>
-<th>S(t)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>3</td>
-<td>5</td>
-<td>1</td>
-<td>4/5</td>
-<td>0,80</td>
-</tr>
-<tr>
-<td>5</td>
-<td>цензура</td>
-<td>—</td>
-<td>—</td>
-<td>0,80</td>
-</tr>
-<tr>
-<td>8</td>
-<td>3</td>
-<td>1</td>
-<td>2/3</td>
-<td>0,53</td>
-</tr>
-<tr>
-<td>12</td>
-<td>2</td>
-<td>1</td>
-<td>1/2</td>
-<td>0,27</td>
-</tr>
-</tbody>
-</table>
-<p>Hazard: 20% (3 мес), 33% (8 мес), 50% (12 мес).</p>
-<h2 id="s6">ВАЛИД — валидация моделей (Lec 4)</h2>
-<pre><code>                Болен (факт)   Здоров (факт)
-Тест +              TP              FP
-Тест −              FN              TN
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>Метрика</th>
-<th>Формула</th>
-<th>Смысл</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Accuracy</td>
-<td>(TP + TN) / все</td>
-<td>доля верных</td>
-</tr>
-<tr>
-<td>Sensitivity (recall, TPR)</td>
-<td>TP / (TP + FN)</td>
-<td>находит больных</td>
-</tr>
-<tr>
-<td>Specificity (TNR)</td>
-<td>TN / (TN + FP)</td>
-<td>не трогает здоровых</td>
-</tr>
-<tr>
-<td>Precision (PPV)</td>
-<td>TP / (TP + FP)</td>
-<td>верность «+»</td>
-</tr>
-<tr>
-<td>NPV</td>
-<td>TN / (TN + FN)</td>
-<td>верность «−»</td>
-</tr>
-<tr>
-<td>F1</td>
-<td>2·P·R / (P + R)</td>
-<td>&gt; 0,9 отлично; &lt; 0,5 плохо</td>
-</tr>
-<tr>
-<td>Youden J</td>
-<td>Sens + Spec − 1</td>
-<td>лучший порог — max J</td>
-</tr>
-<tr>
-<td>FPR</td>
-<td>FP / (FP + TN) = 1 − Spec</td>
-<td>ось X на ROC</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Пример:</strong> TP 40, FP 10, FN 20, TN 130 → Sens = 40/60 = 0,67; Spec = 130/140 = 0,93; PPV = 40/50 = 0,80; Acc = 170/200 = 0,85; F1 = 2·0,80·0,67/(1,47) = 0,73; J = 0,60.</p>
-<p>ROC: Sens против 1 − Spec; <strong>AUC 0,5 — случайно, 1,0 — идеально</strong> (лекция: 0,76).</p>
-<h2 id="s7">AI — AI в медицине и классификация</h2>
-<ul>
-<li>Уровни: ANI (одна задача), AGI (как человек), ASI. Ограничения: галлюцинации, bias, приватность, ответственность.</li>
-<li>Промпты: zero-/one-/few-shot, chain-of-thought, tree-of-thought, ReAct, role, RAG, iterative, re-reading.</li>
-<li><strong>RAG:</strong> retrieval → augmentation → generation.</li>
-<li><strong>3C:</strong> Concise, Clear, Context. <strong>RTCC:</strong> Role, Task, Context, Constraints. <strong>PROMPT:</strong> Provide context, Refuse unsafe, Omit unverified, Mandate references, Prioritize guidelines, Transparent limitations. SOAP: Subjective, Objective, Assessment, Plan.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Метод</th>
-<th>Суть</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Decision tree</td>
-<td>разбиения от корня к листьям; pruning против overfitting</td>
-</tr>
-<tr>
-<td>Gini</td>
-<td>1 − Σp² (0 — чисто; 0,5 — максимум для 2 классов) → берём наименьший</td>
-</tr>
-<tr>
-<td>Entropy</td>
-<td>−Σp log₂p; IG = S(parent) − Σ(nᵢ/N)·S(child) → берём наибольший IG</td>
-</tr>
-<tr>
-<td>SVM</td>
-<td>гиперплоскость с максимальным margin; support vectors</td>
-</tr>
-<tr>
-<td>KNN</td>
-<td>класс по большинству k соседей</td>
-</tr>
-<tr>
-<td>K-means</td>
-<td>unsupervised, k кластеров</td>
-</tr>
-<tr>
-<td>CNN</td>
-<td>изображения: рентген, КТ, дерматоскопия</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Пример Gini:</strong> узел 6 больных + 4 здоровых → 1 − (0,6² + 0,4²) = 1 − 0,52 = 0,48.
-<strong>Пример IG (лекция):</strong> «energy» IG = 0,99 − 0,62 = 0,37.</p>
-<h2 id="s8">БИО — биоинформатика (Lec 5–9)</h2>
-<ul>
-<li>Базы: первичные — GenBank, EMBL, DDBJ (нуклеотиды), UniProt (белки), PDB (структуры); форматы GenBank, FASTA (строка «&gt;»), PDB.</li>
-<li>Identity — одинаковые остатки; similarity — похожие; homology — общее происхождение (да/нет).</li>
-<li>I% = 2Li / (La + Lb) × 100; S% = 2Ls / (La + Lb) × 100.</li>
-<li><strong>Needleman–Wunsch</strong> — глобальное; <strong>Smith–Waterman</strong> — локальное (минус → 0).</li>
-<li>PAM (PAM1 = 1% замен; больше номер — дальше родство); BLOSUM62 — стандарт (меньше номер — дальше).</li>
-<li>BLAST: seed (W-mers) → расширение → E-value (меньше — лучше). BLASTP, BLASTN, BLASTX, TBLASTN.</li>
-<li>MSA: sum of pairs; Clustal Omega, MUSCLE, MAFFT, T-Coffee. PSSM — log-odds по позициям. HMM: match, insert, delete. UPGMA — объединять ближайших, среднее расстояние.</li>
-<li>Мотив — короткий консервативный участок; домен — независимо сворачивающаяся единица (Pfam, PROSITE).</li>
-<li>Структура белка: первичная → вторичная (α-helix, β-sheet) → третичная → четвертичная. Ramachandran — углы φ, ψ. Методы: X-ray, NMR, Cryo-EM; AlphaFold.</li>
-<li>Геномика: структурная, функциональная, эпигеномика, сравнительная (ортологи — между видами, паралоги — внутри). Секвенирование: Sanger (обрыв цепи), Maxam–Gilbert, пиросеквенирование, NGS (300–500 bp).</li>
-</ul>
-<p>Источник: конспект AI и биостатистики в Plastic Path (Lec 1–10). Примеры RR/OR, NNT, валидации и Gini составлены для тренировки.</p><h2 id="s9">ЗАДАЧИ — кейсы с решениями (Case#1, Cases#2)</h2>
-<p>Схема ответа на любой USMLE-кейс: <strong>1) дизайн → 2) вопрос исследования → 3) таблица 2×2 + расчёт → 4) вывод → 5) какой фактор причинный и почему.</strong></p>
-<p><strong>Case 1 — вес при рождении и метаболический синдром</strong></p>
-<pre><code>1) Design: cross-sectional (exposure — birth weight — is recalled,
-   outcome — metabolic syndrome — is measured at the same time). Recall bias!
-2) Question: Is high birth weight associated with metabolic syndrome in adulthood?
-3) 2x2 table (750 who remembered; 250 with MetS):
+<div class="top"><h1>AI &amp; Biostatistics — final notebook</h1><div class="nav"><a href="#s0">HOW TO USE</a><a href="#s1">FORMULAS</a><a href="#s2">STAT</a><a href="#s3">BIOINFO</a><a href="#s4">AI-MED</a><a href="#s5">RISKS</a><a href="#s6">CASES</a><a href="#s7">QUIZ</a></div>
+<div class="bar"><input id="q" placeholder="Search: formula, term…" autocomplete="off"><button id="pr">Print</button></div></div>
+<main><h2 id="s0">HOW TO USE</h2>
+<p>Allowed in the exam: <strong>only your own handwritten notebook</strong>, ID 260533 on the cover. No printouts. Copy by hand, in English (the exam is in English). Label page edges: <strong>FORMULAS · STAT · BIOINFO · AI-MED · RISKS · CASES · QUIZ</strong>. Quiz questions = mock questions of the final.</p>
+<table><thead><tr><th>Section</th><th>Notebook pages</th><th>Copy time</th></tr></thead><tbody>
+<tr><td>1. FORMULAS</td><td>2</td><td>25 min</td></tr>
+<tr><td>2. STAT (Lec 1–4)</td><td>4</td><td>50 min</td></tr>
+<tr><td>3. BIOINFO (Lec 5–9)</td><td>4</td><td>45 min</td></tr>
+<tr><td>4. AI-MED (Lec 10–13)</td><td>3</td><td>35 min</td></tr>
+<tr><td>5. RISKS (Lec 14–15)</td><td>1</td><td>10 min</td></tr>
+<tr><td>6. CASES</td><td>1</td><td>15 min</td></tr>
+<tr><td>7. QUIZ answers</td><td>5</td><td>60 min</td></tr>
+<tr><td><b>Total</b></td><td><b>≈ 20</b></td><td><b>≈ 4 h</b></td></tr></tbody></table>
+
+<h2 id="s1">1. FORMULAS — one look before every structured question</h2>
+<table><thead><tr><th>Topic</th><th>Formula</th><th>Worked example</th></tr></thead><tbody>
+<tr><td>Mean / SD</td><td>x̄ = Σx/n; s² = Σ(x − x̄)²/(n − 1); s = √s²</td><td>12,15,18,22,27 → x̄ = 18.8</td></tr>
+<tr><td>Median / IQR</td><td>middle value; IQR = Q3 − Q1; outlier &lt; Q1 − 1.5·IQR or &gt; Q3 + 1.5·IQR</td><td>2…29 (10 values): Q1 5, Q3 19 → IQR 14</td></tr>
+<tr><td>z-score</td><td>z = (x − μ)/σ</td><td>(160 − 130)/15 = 2.0</td></tr>
+<tr><td>z-test</td><td>z = (x̄ − μ₀)/(σ/√n); |z| &gt; 1.96 → significant (α 0.05, two-sided)</td><td>(141.25 − 140)/(4/8) = 2.5 → significant</td></tr>
+<tr><td>t-test</td><td>t = (x̄ − μ)/(s/√n), df = n − 1</td><td>σ unknown, n &lt; 30</td></tr>
+<tr><td>χ²</td><td>χ² = Σ(O − E)²/E; E = row total × column total / N</td><td>categorical data</td></tr>
+<tr><td>RR / OR</td><td>RR = [a/(a+b)]/[c/(c+d)]; OR = ad/bc</td><td>a30 b70 c10 d90 → RR 3.0, OR 3.86</td></tr>
+<tr><td>ARR / NNT</td><td>ARR = risk control − risk treated; NNT = 1/ARR</td><td>20% vs 15% → NNT 20</td></tr>
+<tr><td>Covariance / r</td><td>cov = Σ(x − x̄)(y − ȳ)/(n − 1); r = cov/(s_x·s_y)</td><td>r from −1 to +1</td></tr>
+<tr><td>Regression</td><td>y = a + bx; b = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²; a = ȳ − b·x̄; R² = r²</td><td>R² 0.17 = 17% explained</td></tr>
+<tr><td>Logistic</td><td>z = β₀ + β₁x₁ + …; p = 1/(1 + e^(−z)); OR = e^β</td><td>stroke probability (quiz 10)</td></tr>
+<tr><td>Kaplan–Meier</td><td>S(t) = S(prev) × (n − d)/n; censored leave "at risk", not events</td><td>0.833 × 3/4 × 2/3 = 0.417</td></tr>
+<tr><td>Confusion matrix</td><td>Acc = (TP+TN)/all; Sens = TP/(TP+FN); Spec = TN/(TN+FP); PPV = TP/(TP+FP); NPV = TN/(TN+FN)</td><td>TP25 FP5 TN60 FN10 → Acc 0.85</td></tr>
+<tr><td>F1 / Youden</td><td>F1 = 2PR/(P+R); J = Sens + Spec − 1</td><td>P 0.714, R 0.833 → F1 0.769</td></tr>
+<tr><td>AUC</td><td>share of (positive, negative) pairs where positive has the higher score</td><td>12/16 = 0.75</td></tr>
+<tr><td>Gini / Entropy</td><td>Gini = 1 − Σp²; H = −Σp·log₂p; IG = H(parent) − Σ(nᵢ/N)·H(child)</td><td>6+/4− → Gini 0.48</td></tr>
+<tr><td>KNN</td><td>d = √((x₁−x₂)² + (y₁−y₂)²); class = majority of k nearest</td><td>k = 3</td></tr>
+<tr><td>k-means</td><td>assign to nearest center → new center = mean → repeat until no change</td><td>C1 2.29, C2 10</td></tr>
+<tr><td>Identity</td><td>I% = 2·Li/(La + Lb) × 100</td><td></td></tr>
+<tr><td>Smith–Waterman</td><td>H = max{0, diag + s(a,b), up − gap, left − gap}; answer = max cell, trace back</td><td>QGSA/EAKA = 8</td></tr>
+<tr><td>Distance / UPGMA</td><td>D = 1 − score/100; join smallest D; new D = average</td><td>((a,b),(c,d))</td></tr>
+<tr><td>HMM</td><td>emission = count/non-gap in column; transition = share of sequences going that way</td><td>M1: G 3/5, A 2/5</td></tr>
+<tr><td>Chou–Fasman</td><td>P = (n_aa in β / n_aa) / (n_β / N)</td><td>(3600/6000)/0.25 = 2.4</td></tr>
+<tr><td>Convolution</td><td>Σ(window × kernel); output size = n − k + 1 (stride 1, no padding)</td><td>79/16 = 4.94</td></tr>
+<tr><td>Pooling 2×2</td><td>size ÷ 2</td><td>572 → 568 → 564 → 282 → 278 → 274 (5×5 conv)</td></tr>
+<tr><td>Softmax</td><td>pᵢ = e^yᵢ / Σe^yⱼ</td><td>{2,−4,8,1,12,8,11}: 12 → 0.712</td></tr>
+</tbody></table>
+
+<h2 id="s2">2. STAT — AI in Biostatistics (Lec 1–4)</h2>
+<p><strong>Data.</strong> Quantitative: continuous / discrete. Categorical: nominal (no order) / ordinal (order). Parameter (μ, σ) = population; statistic (x̄, s) = sample.</p>
+<p><strong>Charts.</strong> Pie = parts of a whole · Bar = categories/frequencies across groups · Histogram = distribution of numbers · Line = change over time (vital signs) · Scatter = correlation of two variables · Boxplot = median, quartiles, outliers.</p>
+<p><strong>Normal distribution.</strong> mean = median = mode; 68–95–99.7% within ±1, ±2, ±3 SD. Positive skew: mean &gt; median.</p>
+<p><strong>Hypothesis testing.</strong> H₀ = no effect/difference; Hₐ = there is a difference. α = 0.05; p &lt; α → reject H₀. Type I (α) = reject a true H₀ (false positive). Type II (β) = keep a false H₀ (false negative). Power = 1 − β.</p>
+<table><thead><tr><th>Test</th><th>When</th></tr></thead><tbody>
+<tr><td>z-test</td><td>σ known or n large</td></tr><tr><td>t-test</td><td>σ unknown, n &lt; 30; paired t for before/after</td></tr>
+<tr><td>χ²</td><td>categorical, independence</td></tr><tr><td>ANOVA (F)</td><td>3+ group means</td></tr></tbody></table>
+<p><strong>Study designs.</strong></p>
+<table><thead><tr><th>Design</th><th>Direction</th><th>Measure</th></tr></thead><tbody>
+<tr><td>Cross-sectional</td><td>exposure + outcome at one time</td><td>prevalence, PR, OR</td></tr>
+<tr><td>Case-control</td><td>from disease back to exposure</td><td>OR (recall bias)</td></tr>
+<tr><td>Cohort</td><td>from exposure forward to disease</td><td>incidence, RR</td></tr>
+<tr><td>RCT</td><td>random allocation</td><td>RR, ARR, NNT</td></tr></tbody></table>
+<pre><code>             Disease +   Disease −
+Exposure +       a           b
+Exposure −       c           d
+RR = [a/(a+b)] / [c/(c+d)]    OR = ad / bc
+=1 no association · >1 risk factor · <1 protective
+RRR = 1 − RR · ARR = risk_control − risk_treated · NNT = 1/ARR</code></pre>
+<p><strong>Correlation &amp; regression (Lec 2).</strong> Pearson r: sign = direction, |r| = strength. R² = share of variance explained. Linear regression → continuous outcome; logistic → binary outcome (OR = e^β).</p>
+<p><strong>Survival (Lec 3).</strong> S(t) = P(T &gt; t). Censoring = event not observed (lost to follow-up, study ended). Hazard h = d/n. Log-rank test compares curves (H₀: curves equal). Cox model → hazard ratio.</p>
+<pre><code>Kaplan–Meier (quiz 4): events 2,5,7,10 wk; censored 3,8; n = 6
+t    at risk  died   S(t)
+2      6       1     5/6 = 0.833
+5      4       1     0.833 × 3/4 = 0.625
+7      3       1     0.625 × 2/3 = 0.417
+10     1       1     0</code></pre>
+<p><strong>Validation (Lec 4).</strong></p>
+<pre><code>              Truly ill   Truly healthy
+Test +           TP            FP
+Test −           FN            TN</code></pre>
+<p>Sensitivity = finds the ill (screening, rule OUT). Specificity = clears the healthy (confirmation, rule IN). ROC = Sensitivity vs 1 − Specificity for all thresholds. AUC 0.5 = random, 1.0 = perfect. Best threshold = max Youden J. Diagnostic models → sens/spec now; predictive models → future events, calibration + discrimination. Overfitting → use train/test split, k-fold cross-validation, external validation.</p>
+
+<h2 id="s3">3. BIOINFO — AI in Bioinformatics (Lec 5–9)</h2>
+<p><strong>Databases.</strong> Primary = raw experimental data: GenBank, EMBL, DDBJ (nucleotide), PDB (structures). Secondary = curated, derived: UniProt/Swiss-Prot, Pfam, PROSITE. Entrez (NCBI) = search across linked databases. Formats: FASTA (line "&gt;name", then sequence), GenBank, PDB (EXPDTA line = method).</p>
+<p><strong>Similarity.</strong> Identity = same residues; similarity = similar residues; homology = common ancestor (yes/no, not %).</p>
+<table><thead><tr><th></th><th>Global</th><th>Local</th></tr></thead><tbody>
+<tr><td>Aligns</td><td>whole length</td><td>most similar regions</td></tr>
+<tr><td>Algorithm</td><td>Needleman–Wunsch</td><td>Smith–Waterman (negative → 0)</td></tr>
+<tr><td>Use</td><td>similar length, related</td><td>domains, motifs, different length</td></tr></tbody></table>
+<p>Both = dynamic programming. Gap penalty = score deducted for a gap. Scoring matrices: PAM (higher number = more distant), BLOSUM (lower number = more distant; BLOSUM62 standard).</p>
+<p><strong>BLAST.</strong> seed words → extend → score. E-value: lower = more significant (higher E-value is NOT significant). Higher bit score, lower p, higher identity = better. BLASTN (DNA), BLASTP (protein), BLASTX, TBLASTN.</p>
+<p><strong>MSA.</strong> Assumes sequences are homologous. Shows conserved regions. Progressive alignment (ClustalW, Clustal Omega, MUSCLE, MAFFT): pairwise distances → guide tree (order of alignment) → align. Profile HMM: match, insert, delete states. Motif = short conserved pattern; domain = independently folding unit.</p>
+<p><strong>Structure (Lec 8).</strong> Primary → secondary (α-helix: H-bonds; β-sheet) → tertiary → quaternary. Chou–Fasman predicts helix, sheet, turn (not quaternary). AI/neural networks improve prediction; trained on X-ray/NMR data.</p>
+<table><thead><tr><th>Method</th><th>Key point</th></tr></thead><tbody>
+<tr><td>X-ray crystallography</td><td>diffraction of X-rays by a crystal; needs crystals</td></tr>
+<tr><td>NMR</td><td>in solution, small proteins, dynamics</td></tr>
+<tr><td>Cryo-EM</td><td>native state, no crystals, large complexes</td></tr>
+<tr><td>Homology modeling</td><td>from primary sequence + template (PDB) → alignment → model → validation (not crystallization)</td></tr>
+<tr><td>AlphaFold3</td><td>AI prediction; pLDDT = confidence</td></tr>
+<tr><td>Validation</td><td>Ramachandran plot (φ, ψ dihedral angles), PROCHECK</td></tr>
+<tr><td>Molecular dynamics</td><td>movements of atoms over time</td></tr>
+<tr><td>Hydropathy plot</td><td>positive = hydrophobic; peaks above threshold = transmembrane segments; ML improves</td></tr></tbody></table>
+<p><strong>Genomics (Lec 9).</strong> Structural, functional, comparative (orthologs between species, paralogs within), epigenomics (DNA methylation = methyl group). Each chromosome = one double-stranded DNA molecule on histones. Sanger: ddNTP (no 3′-OH) stops polymerization; read gel bottom → top. NGS = massively parallel, short reads. Pyrosequencing = real-time light detection. Transcription by RNA polymerase. Clustering of gene expression: k-means, hierarchical (dendrogram).</p>
+<p><strong>Proteomics (Lec 9-2).</strong> Edman degradation = N-terminal amino acids, small peptides only (~50). Mass spectrometry = m/z of peptides → database match; combined with Edman for big proteins. 2D gel = isoelectric focusing (pI) + SDS-PAGE (Mw). Cation-exchange resin binds positive proteins. 3D structure: X-ray, NMR, cryo-EM. PTMs: phosphorylation (activates/deactivates), glycosylation, ubiquitination (protein folding is NOT a PTM).</p>
+
+<h2 id="s4">4. AI-MED — AI in Medicine (Lec 10–13)</h2>
+<p><strong>ML types.</strong> Supervised = labeled data → classification, regression. Unsupervised = unlabeled → clustering (k-means), dimensionality reduction (PCA). Reinforcement = reward. Deep learning = many-layer neural networks (subset of ML).</p>
+<table><thead><tr><th>Algorithm</th><th>Idea</th></tr></thead><tbody>
+<tr><td>Decision tree</td><td>split by best Gini / highest IG; pruning prevents overfitting</td></tr>
+<tr><td>SVM</td><td>hyperplane with maximum margin; support vectors</td></tr>
+<tr><td>KNN</td><td>k = number of nearest neighbors; majority vote</td></tr>
+<tr><td>Logistic regression</td><td>probability of binary outcome</td></tr>
+<tr><td>Random forest</td><td>many trees on random samples, vote</td></tr>
+<tr><td>CNN</td><td>images (X-ray, CT, skin)</td></tr></tbody></table>
+<p><strong>Drug discovery (Lec 11).</strong> Target identification → virtual screening of chemical libraries → hits (HTS) → lead → lead optimization (improve pharmacological properties) → preclinical (in vitro, in vivo) → Phase I (safety, healthy volunteers) → II (efficacy) → III (large comparison) → IV (post-marketing safety). AI: docking, de novo design with deep learning/GANs, ADMET prediction.</p>
+<p><strong>Clinical data mining (Lec 12-1).</strong> Steps: data collection/entry → cleaning (noise, missing values, outliers) → analysis → prediction. Problem: overabundance of messy data. Classification = categorical outcome; clustering = group similar points; PCA = reduce dimensions; predictive analytics = historical data → future events.</p>
+<p><strong>Medical records (Lec 12-2).</strong> EMR = digital chart of one practice. EHR = shared across providers. PHR = managed by the patient. Problem of EHR: administrative workload. AI: speech-to-text notes, ICD coding, alerts, risk prediction, NLP extraction. Risks: privacy, errors, bias.</p>
+<table><thead><tr><th>Modality</th><th>Principle</th><th>Best for</th></tr></thead><tbody>
+<tr><td>X-ray</td><td>attenuation; dense tissue (bone, calcification) = white</td><td>bones, chest; radiation</td></tr>
+<tr><td>CT</td><td>tomographic X-ray slices → 3D</td><td>trauma, bleeding</td></tr>
+<tr><td>MRI</td><td>magnetic field + radio waves; T1 (fat bright, anatomy), T2 (water bright, edema)</td><td>soft tissue, brain; no radiation</td></tr>
+<tr><td>fMRI</td><td>blood flow (BOLD)</td><td>brain activity</td></tr>
+<tr><td>PET</td><td>positron + electron → two 511 keV photons at 180° → coincidence detection</td><td>tumors (FDG metabolism)</td></tr>
+<tr><td>SPECT</td><td>single gamma photons</td><td>blood flow, function</td></tr>
+<tr><td>Ultrasound</td><td>echo; A-, B-, M-mode (motion over time), Doppler (flow)</td><td>heart, pregnancy</td></tr>
+<tr><td>DSA</td><td>post-contrast minus mask → only vessels</td><td>angiography</td></tr></tbody></table>
+<p><strong>Image AI (Lec 13).</strong> Segmentation: thresholding (Otsu = max inter-class variance), edge-based (Marr–Hildreth), region-based, clustering (k-means). CNN: convolution (kernel), stride = step size, padding = extra border pixels, pooling = downsample, ReLU = 0 for negatives, batch norm = stable/faster training, softmax = probabilities, deconvolution = upsampling with learned weights. U-Net = segmentation. IQA key factor = resolution.</p>
+
+<h2 id="s5">5. RISKS — Challenges and security (Lec 14–15)</h2>
+<p><strong>Precision medicine</strong> = treatment tailored to the individual (genes, environment, lifestyle). Enabled by the Human Genome Project. Same gene defect → different phenotypes. Cancer DNA testing → targeted therapy. Not based only on average RCT results or national standards.</p>
+<p><strong>AI risks:</strong> privacy and data security (HIPAA/GDPR), bias in training data, hallucinations, lack of explainability (black box), accountability, overreliance, unequal access (genetic testing), adversarial attacks. <strong>Solutions:</strong> anonymization, encryption, diverse data, explainable AI, human oversight, regulation and validation.</p>
+
+<h2 id="s6">6. CASES — 2×2 template</h2>
+<p>Answer scheme: <strong>1) design → 2) research question → 3) 2×2 table + calculation → 4) inference → 5) causal factor and why.</strong></p>
+<pre><code>Case 1: birth weight → metabolic syndrome (cross-sectional, recall bias)
                       MetS +   MetS −   Total
-   High birth weight    39       52       91      (91 = 750 − 659; 39 = 250 − 211)
-   Normal birth weight 211      448      659      (211 + 448)
-   Total               250      500      750
-   Prevalence high   = 39/91   = 0.43
-   Prevalence normal = 211/659 = 0.32
-   PR (RR) = 0.43 / 0.32 = 1.34
-   OR = (39 × 448) / (52 × 211) = 17 472 / 10 972 = 1.59
-4) Inference: OR &gt; 1 → high birth weight is associated with ~1.6 times higher
-   odds of metabolic syndrome. Cross-sectional → association, not proof of cause.
-5) Causal factor: birth weight — it comes first in time (at birth),
-   metabolic syndrome develops later.</code></pre>
-<p><strong>Case 2 — ожирение и физическая активность</strong></p>
-<pre><code>1) Design: cross-sectional (one annual exam, exposure and outcome at the same time).
-2) Question: Is inadequate physical activity associated with obesity?
-3) Analysed: 252 came − 10 no data = 242.
-   Obese 72: active 13 → inactive 72 − 13 = 59
-   Normal weight 242 − 72 = 170: active 125 → inactive 170 − 125 = 45
+High birth weight       39       52       91
+Normal birth weight    211      448      659
+PR = (39/91)/(211/659) = 0.43/0.32 = 1.34
+OR = (39×448)/(52×211) = 1.59 → association, not proof of cause
+Causal factor: birth weight (comes first in time)
+
+Case 2: physical activity → obesity (cross-sectional)
                         Obese   Normal   Total
-   Inadequate activity    59      45      104
-   Adequate activity      13     125      138
-   Total                  72     170      242
-   Prevalence inactive = 59/104 = 0.57
-   Prevalence active   = 13/138 = 0.094
-   PR = 0.57 / 0.094 = 6.0
-   OR = (59 × 125) / (45 × 13) = 7 375 / 585 = 12.6
-4) Inference: obesity is ~6 times more prevalent (OR 12.6) among people
-   with inadequate physical activity → strong association.
-5) Causal factor: physical activity (exposure). But cross-sectional design
-   cannot show what came first — obesity may also reduce activity (reverse causation).</code></pre>
-<p>Формулы: Prevalence = a/(a+b) и c/(c+d); PR (RR) = [a/(a+b)] / [c/(c+d)]; OR = (a×d)/(b×c). Экспозиция — строки, исход — столбцы.</p>
-<h2 id="s10">КВИЗЫ — решения для форм (10 дек)</h2>
-<p>Уже сдано: AIM 1, 2-1, 2-2, 3, 5 и 10. Осталось 6 форм. «Файл» = решить на бумаге, сфотографировать, прикрепить. 7-8 и 8 — только PDF (формы нет), 9-2 — ссылки нет.</p>
+Inadequate activity       59      45      104
+Adequate activity         13     125      138
+PR = 0.57/0.094 = 6.0; OR = (59×125)/(45×13) = 12.6
+Reverse causation possible</code></pre>
 
-<h3>AIM_26_4 Survival analysis (m3U3Yit7dg) — обе задачи файлом</h3>
-<ol>
-<li>Kaplan–Meier, S(t) = S(prev) × (n − d)/n. Цензурированные (3 и 8 нед.) не события, но уходят из «at risk».
-<table><tr><th>t</th><th>n at risk</th><th>d</th><th>S(t)</th></tr>
-<tr><td>0</td><td>6</td><td>0</td><td>1</td></tr><tr><td>2</td><td>6</td><td>1</td><td>5/6 = 0.833</td></tr>
-<tr><td>5</td><td>4</td><td>1</td><td>0.833 × 3/4 = 0.625</td></tr><tr><td>7</td><td>3</td><td>1</td><td>0.625 × 2/3 = <b>0.417</b></td></tr>
-<tr><td>10</td><td>1</td><td>1</td><td>0</td></tr></table><b>S(7) ≈ 0.417 (41.7%)</b>.</li>
-<li>События 3, 8, 10, 15 мес.; цензура 5 и 12. S(3) = 5/6 = 0.833; S(8) = 0.833 × 3/4 = 0.625; S(10) = 0.625 × 2/3 = 0.417; S(15): at risk 1, event 1 → 0.417 × 0/1 = <b>0</b>.</li>
-</ol>
+<h2 id="s7">7. QUIZ — answers (mock questions of the final)</h2>
+<p><strong>2-2 Biostatistics.</strong> Mean 18.8 · Median 19 · Mode 8 · IQR 14 · Charts: fruit % across groups → histogram (key), vital signs over time → line, disease frequency across groups → bar/pie, correlation → scatter · Boxplot 130…175: median 147.5, Q1 140, Q3 160, IQR 20, fences 110/190 → no outliers · z = (160 − 130)/15 = 2.0 · Sodium: H₀ μ = 140, Hₐ μ ≠ 140; z-test (σ known, n = 64); z = 1.25/0.5 = 2.5 &gt; 1.96 → significant; difference 1.25 mmol/L is small, within normal range → statistically but not clinically important.</p>
+<p><strong>3 Linear regression.</strong> Var(x) = Σ(x − x̄)²/(n − 1); Cor = cov/(s_x·s_y); b = cov/Var(x), a = ȳ − b·x̄; R² = r².</p>
+<p><strong>4 Survival.</strong> S(7) = 0.417 (table in STAT). Second: events 3, 8, 10, 15; censored 5, 12 → S(3) 0.833, S(8) 0.625, S(10) 0.417, S(15) 0.</p>
+<p><strong>5 Validation.</strong> (1) TP25 FP5 TN60 FN10: Acc 0.85, PPV 0.833, Sens 0.714, Spec 0.923. (2) TP25 FN5 FP10 TN60: Acc 0.85, Precision 0.714, Recall 0.833, F1 0.769. (3) AUC = 12/16 = 0.75; threshold 0.05: TP3 FP2 FN1 TN2 → Sens 0.75, Spec 0.5, J = 0.25. (4–8) all True.</p>
+<p><strong>6 Intro bioinformatics.</strong> Environmental science (not a field of bioinformatics) · secondary DB = curated data from primary DBs · supervised learning · Entrez · secondary database · FASTA = option 4 · PDB file method = solution NMR.</p>
+<p><strong>7-8 Alignment.</strong> Global = entire length · local = Smith–Waterman · guide tree = order of alignment · local = highest-similarity regions · MSA = homologous regions, conservation · progressive = dynamic programming · gap penalty = score deducted · MSA assumes homology · higher E-value is NOT significant.</p>
+<pre><code>SW matrix (gap −3, BLOSUM40)     Distance D = 1 − score/100
+     Q  G  S  A  Q  F              a     b     c     d
+E    2  0  0  0  2  0           a  –   0.375 0.625 0.75
+A    0  3  1  5  2  0           b        –   0.625 0.75
+K    1  0  3  2  6  3           c              –   0.5
+A    0  2  1  8  5  3           tree ((a,b),(c,d)), last join 0.6875
+max 8 → QGSA / EAKA
 
-<h3>AIM_25_6 Intro AI &amp; Bioinformatics (DzLPY7dj6d)</h3>
-<ol>
-<li>Environmental science.</li>
-<li>To provide curated and analyzed data derived from primary databases.</li>
-<li>Supervised learning.</li>
-<li>Entrez.</li>
-<li>AI/NLP tools query Entrez automatically (E-utilities API), retrieve linked records (GenBank sequences, Gene, PubMed abstracts), extract key facts with text mining, align and compare sequences, and use machine learning to cluster/classify genes and find patterns across databases.</li>
-<li>Secondary database (PDB — первичная база структур).</li>
-<li>Option 4 (каждая последовательность: строка «&gt;имя», под ней последовательность).</li>
-<li>By solution NMR (в файле: EXPDTA SOLUTION NMR).</li>
-</ol>
-
-<h3>AIM_26_9-1 AI in Genomics (dwmir8chyQ)</h3>
-<ol>
-<li>Файл. k = 2, начальные центры 0 и 15. Шаг 1: {0,1,1,1,3,5,5,7} → 2.875; {8,9,10,11,15} → 10.6. Шаг 2: граница 6.7 → 7 уходит во 2-ю группу: <b>C1 = {0,1,1,1,3,5,5}, центр 2.29; C2 = {7,8,9,10,11,15}, центр 10</b>. Шаг 3 — без изменений, стоп.</li>
-<li>Файл. Евклидово расстояние, объединяем ближайшие: g3+g5 (0.71) → g2+g4 (0.87) → +g10 → +g9 → g8 к (g3,g5) → g1+g6 (2.29) → +g7 → дальше кластеры сливаются. Итог 3 группы: <b>A = {g3, g5, g8}</b> (низко–высоко–низко), <b>B = {g2, g4, g9, g10}</b> (высоко–низко–высоко), <b>C = {g1, g6, g7}</b> (высоко все 3 часа). Нарисовать дендрограмму.</li>
-<li>Each of the 23 pairs of chromosomes (22 autosomes + XY) is made of ONE double-stranded DNA molecule wound around histones.</li>
-<li>…for terminating <b>DNA</b> polymerization (DNA polymerase, not protein); ddNTPs lack 3′-OH.</li>
-<li>Читаем снизу вверх (короткие фрагменты внизу): <b>5′-ACCTATGCAGTTGA-3′</b> (синтезированная цепь); матрица 3′-TGGATACGTCAACT-5′. Сверьте по рисунку: полоса ниже = раньше в последовательности.</li>
-<li>Methyl group.</li>
-<li>RNA polymerase.</li>
-</ol>
-
-<h3>AIM_26_11 AI in New Drug Discovery (8YpRCBisGq)</h3>
-<ol>
-<li>Evaluating and optimizing small molecule hits from high-throughput screening.</li>
-<li>Phase I Clinical Trials.</li>
-<li>Designing new molecules using deep learning and GANs.</li>
-<li>In Vivo Testing.</li>
-<li>To search through large chemical libraries for potential lead compounds.</li>
-<li>The process of modifying lead compounds to enhance their pharmacological properties.</li>
-<li>It monitors the safety and effectiveness of drugs in a larger patient population.</li>
-<li>Файл (до 3 файлов, работа с AI). План: 1) структура Spike — PDB 6VSB/6M0J или AlphaFold по последовательности; мишень — RBD, связывающийся с ACE2. 2) Виртуальный скрининг/докинг (AutoDock Vina) и 5 кандидатов с формулами — сгенерируйте сами с AI и вставьте скриншоты. 3) Next steps: MD-симуляции, ADMET, in vitro (связывание, нейтрализация), in vivo, клинические фазы I–III. 4) Факторы: мутации вариантов (Omicron), токсичность, растворимость, путь введения, взаимодействия, стоимость.</li>
-</ol>
-
-<h3>AIM_26_12-1 AI in CDM (cXV4hj6uWU)</h3>
-<ol>
-<li>Data entry.</li>
-<li>A = machine learning, B = deep learning.</li>
-<li>Predicting patient outcomes.</li>
-<li>Overabundance of data (большие, «грязные» данные).</li>
-<li>To predict categorical outcomes.</li>
-<li>To group similar data points.</li>
-<li>Ability to model complex relationships.</li>
-<li>To maximize the margin between classes.</li>
-<li>To reduce dimensionality.</li>
-<li>Strong negative correlation: when x increases, y tends to decrease.</li>
-<li>Analyze historical data to find patterns that can calculate future events.</li>
-<li>Файл (практическое задание с AI): выберите «pain» или «heart attack», соберите сигналы (например ЭКГ из открытой базы PhysioNet), попросите AI очистить данные (шум, пропуски, выбросы), загрузите таблицу и опишите результат.</li>
-</ol>
-
-<h3>AIM_26_12-2 AI in Medical Records (keG1fLXmg1)</h3>
-<ol>
-<li>Increased administrative workload.</li>
-<li>Personal Health Record (PHR).</li>
-<li>EHR.</li>
-<li>Electronic Health Record (EHR). (Строго говоря, «цифровая версия бумажной карты» — это EMR, но EMR в вариантах нет.)</li>
-<li>Speech-to-text clinical notes; automatic coding (ICD); clinical decision support/alerts; risk prediction (readmission, sepsis); extracting data from free text (NLP); duplicate record detection; summarizing patient history.</li>
-<li>Advantage: saves physician time and gives faster, more complete records and decision support. Biggest risk: privacy/data security and errors (hallucinations, bias) that a doctor may not notice.</li>
-<li>Файл (работа в паре: запись диалога врач–пациент, промпты AI, оценка). Нужен партнёр — сделать самим.</li>
-</ol>
+HMM (GGC--A, GGC--A, G-C--G, AGC--G, ACCACG)
+M1 G3/5 A2/5 · M2 G3/4 C1/4 · M3 C1 · M4 A2/5 G3/5 · Insert A1/2 C1/2
+M1→D 1/5, D→M3 1, M3→I 1/5, I→I 1/2, I→M4 1/2</code></pre>
+<p><strong>8 Structural.</strong> Quaternary not predicted · P(Ile, β) = 2.4 · neural networks · X-ray + NMR data · drug–target interactions at atomic resolution · H-bonds · diffraction · cryo-EM native state · macromolecules · large biomolecules in solution: cryo-EM · positive hydropathy = hydrophobic · ML · count peaks above threshold · PDB · atom movements · dihedral angles · PROCHECK · primary sequence · crystallization not a step · AlphaFold3.</p>
+<p><strong>9-1 Genomics.</strong> k-means: C1 {0,1,1,1,3,5,5} 2.29; C2 {7,8,9,10,11,15} 10 · hierarchical: A {g3,g5,g8}, B {g2,g4,g9,g10}, C {g1,g6,g7} · one DNA molecule per chromosome · ddNTP terminates polymerization · 5′-ACCTATGCAGTTGA-3′ · methyl group · RNA polymerase.</p>
+<p><strong>9-2 Proteomics.</strong> Structure prediction · supervised · k-means · mass spectrometry · N-terminal · vi, vii (Edman, MS) · only small proteins · MS · cation-exchange · IEF + SDS-PAGE · MS identifies proteins by peptide m/z · mass spectroscopy · X-ray, NMR, cryo-EM · protein folding not a PTM · activate/deactivate · spot b (pI 5.41, 13.4 kDa).</p>
+<p><strong>10 Classification.</strong> SVM · Gini = likelihood of misclassification · random sampling not a step · k = number of neighbors · entropy = impurity; IG = drop of entropy after split, choose max IG · KNN: compute distances, take 3 nearest, majority · logistic: z → p = 1/(1 + e^(−z)).</p>
+<p><strong>11 Drug discovery.</strong> Lead optimization of HTS hits · Phase I · de novo design (DL, GANs) · in vivo testing · virtual screening of libraries · lead optimization = improve properties · Phase IV = safety in large population.</p>
+<p><strong>12-1 CDM.</strong> Data entry · A = ML, B = DL · predicting outcomes · overabundance of data · classification = categorical · clustering = group similar · NN = complex relationships · SVM = maximize margin · PCA = reduce dimensions · strong negative correlation · predictive analytics = patterns → future events.</p>
+<p><strong>12-2 Medical records.</strong> Administrative workload · PHR · EHR · EHR · AI: speech-to-text, ICD coding, alerts, risk prediction, NLP · advantage = time saved; risk = privacy, errors.</p>
+<p><strong>13-1 Imaging.</strong> Visualize structures + physiological phenomena · tomographic + MRI · MRI · high density + calcification white · Positron Emission Tomography · radiation exposure · SPECT = function, blood flow · tumors: PET (FDG), MRI soft tissue · M-mode · T1/T2 · PET annihilation · DSA subtraction · choice: question, tissue, dose, safety, cost · fMRI = brain activity via blood flow.</p>
+<p><strong>13-2 Image AI.</strong> Color-based not major · Otsu = inter-class variance · Marr–Hildreth = edge detection · CNN · ReLU · batch norm = stability/speed · softmax = probabilities · U-Net = segmentation · k-means = K classes · padding = extra pixels · resolution · deconvolution = increase dimensions · stride = step · conv [[4.94, 4.81], [3.69, 4.19]] · softmax 12 → 0.712, 11 → 0.262, 8 → 0.013 · A 568, B 564, C 282, D 278, E 274.</p>
+<p><strong>14 Precision medicine.</strong> Precision medicine · genetic variation · treatment by genetic profile · Human Genome Project · variety of phenotypes · not: RCT averages only, national standards · accessibility of genetic testing · better interventions by genes + lifestyle.</p>
 </main>
 <script>
 const q=document.getElementById('q');
