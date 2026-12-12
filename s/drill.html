@@ -54,17 +54,17 @@ const G=["Пояс и спина","Плечо и предплечье","Нога
 const LIGP=[29,47,48,49,50];
 const FT={2:"Зуб: строение",3:"Височная кость (латер./медиал.)",4:"Верхняя челюсть",5:"Нижняя челюсть",6:"Нёбо и зубы",7:"Нижняя челюсть, внутренняя поверхность",8:"Лопатка",9:"Череп снизу: кости",10:"Латеральная стенка носовой полости",11:"Локтевая и лучевая (проксимально)",12:"Плечевая кость и лопатка",13:"Лобная кость снизу",14:"Лобная кость изнутри",15:"Лобная кость снаружи",16:"Кости стопы",17:"Бедренная кость",18:"Тазовая кость",19:"Клиновидная кость: обзор",20:"Клиновидная: отверстия (лат.–англ.)",21:"Основание черепа: отверстия",22:"Клиновидная спереди",23:"Клиновидная сзади",24:"Затылочная кость снизу",25:"Височная кость снаружи",26:"Височная кость снизу",27:"Череп сбоку: кости",28:"Грудная клетка",29:"Связки таза",47:"Связки тазобедренного сустава",48:"Связки колена",49:"Связки плеча",50:"Синовиальный сустав"};
 const P=window.parent&&window.parent!==window&&window.parent.PP_BRIDGE;
-let K={m:{},p:{},d:{},f:{},w:{}};try{Object.assign(K,JSON.parse(localStorage.getItem('pp-drill')||'{}'))}catch(e){}
+let K={m:{},p:{},d:{},f:{},w:{},t:{}};try{Object.assign(K,JSON.parse(localStorage.getItem('pp-drill')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('pp-drill',JSON.stringify(K))}catch(e){}if(P){try{P.save('drill',{k:K})}catch(e){}}}
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let seqOn=false,tab='m',mode='l',si=0,grp=-1,Q=[],cur=null,round={ok:0,mid:0,bad:0},fig=null;
-const MODES={l:'1. Учить по порядку',m:'2. Зубрёжка O / I / A',p:'3. Картинка → название',d:'4. Описание → название'};
+let tst=null,seqOn=false,tab='m',mode='l',si=0,grp=-1,Q=[],cur=null,round={ok:0,mid:0,bad:0},fig=null;
+const MODES={l:'1. Учить по порядку',m:'2. Зубрёжка O / I / A',p:'3. Картинка → название',d:'4. Описание → название',t:'5. Тест блоками (печатать)'};
 const box=(id,md)=>K[md][id]||0;
 const learned=md=>M.filter(m=>box(m.id,md)>=3).length;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));fig=null;Q=[];cur=null;draw()});
-function draw(){if(tab==='m')return seqOn?seq():cur?card():home();return fig!=null?figure():figs()}
+function draw(){if(tab==='m')return tst?tcard():seqOn?seq():cur?card():home();return fig!=null?figure():figs()}
 /* ---------- muscles ---------- */
-function home(){if(mode==='l')return homeL();const n=learned(mode),pool=M.filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
+function home(){if(mode==='l')return homeL();if(mode==='t')return homeT();const n=learned(mode),pool=M.filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
  $('app').innerHTML=`<div class="card pad"><div class="muted">Правило ответа на экзамене</div><div class="rule"><span>Origin — 2</span><span>Insertion — 1+</span><span>Action — 2</span></div>
  <div class="muted">Одну функцию назвать нельзя — снимут баллы. Карточка считается выученной после 3 ответов «Всё по правилу».</div></div>
  <div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
@@ -83,7 +83,7 @@ function homeL(){const w=M.filter(m=>K.w[m.id]).length,first=M.findIndex(m=>!K.w
  <p style="margin:10px 0 4px"><b>Шаг 1: выучить по порядку.</b> Мышцы идут подряд, как в файле профессора. Ответ открыт сразу. Перепишите в планшет: <b>название → origin (2) → insertion (1) → action (2)</b>, проговорите вслух и нажмите «Переписал».</p>
  <div class="stat"><div><b>${w}/37</b><span>переписано</span></div></div><div class="prog"><i style="width:${w/37*100}%"></i></div>
  <div class="row" style="margin-top:10px"><button class="btn pri" id="go">${first<0?'Всё переписано — пройти заново':'Продолжить с № '+(first+1)+': '+esc(M[first].n)}</button></div>
- <p class="muted" style="margin:10px 2px 0">Когда группа переписана, переходите на «2. Зубрёжка» для этой группы.</p></div>
+ <p class="muted" style="margin:10px 2px 0">Учите по 8 мышц (№ 1–8, 9–16, 17–24, 25–32, 33–37), затем «5. Тест блоками» — пока не будет 100%.</p></div>
  <div class="card pad">${G.map((g,gi)=>`<b>${g}</b><ol start="${M.findIndex(m=>m.g===gi)+1}" class="muted" style="margin:4px 0 10px;padding-left:24px">${M.filter(m=>m.g===gi).map(m=>`<li data-j="${M.indexOf(m)}" style="cursor:pointer">${K.w[m.id]?'✓ ':''}${esc(m.n)}</li>`).join('')}</ol>`).join('')}</div>`;
  document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
  document.querySelectorAll('li[data-j]').forEach(l=>l.onclick=()=>{si=+l.dataset.j;seqOn=true;seq()});
@@ -102,6 +102,51 @@ function seq(){const m=M[si];
  $('pv').onclick=()=>{si=(si+36)%37;seq()};$('nx').onclick=()=>{si=(si+1)%37;seq()};
  $('ok').onclick=()=>{K.w[m.id]=1;save();if(si<36){si++;seq()}else{seqOn=false;homeL()}};
  $('hm').onclick=()=>{seqOn=false;homeL()};scrollTo(0,0)}
+
+const BL=[[0,8],[8,16],[16,24],[24,32],[32,37],[0,37]];
+const BN=i=>i===5?'Финал: все 37':`Блок ${i+1}: № ${BL[i][0]+1}–${BL[i][1]}`;
+const best=i=>{const h=K.t[i]||[];return h.length?Math.max(...h):null};
+const unlocked=i=>i===0||(i===5?[0,1,2,3,4].every(j=>best(j)===100):best(i-1)===100);
+const STOP=new Set('of the and to in at on from with by for its a an or into via part parts surface surfaces border aspect side region area upper lower'.split(' '));
+const norm=t=>t.toLowerCase().replace(/[–—]/g,'-').replace(/[^a-z0-9\- ]/g,' ').replace(/\s+/g,' ').trim();
+const toks=t=>norm(t).split(' ').filter(w=>w&&(w.length>2||/\d/.test(w))&&!STOP.has(w));
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const hit=(k,U)=>U.some(u=>u===k||(k.length>=5&&(u.startsWith(k.slice(0,5))||lev(u,k)<=(k.length>7?2:1))));
+const items=t=>t.split(/\n|;/).map(x=>x.replace(/^[•\-\s]+/,'').trim()).filter(Boolean);
+function match(exp,user){const U=toks(user);return items(exp).map(it=>{const K2=toks(it.replace(/\(.*?\)/g,''));const n=K2.filter(k=>hit(k,U)).length;return{it,ok:K2.length?n/K2.length>=0.6:false}})}
+const NEED={o:2,i:1,a:2};
+function homeT(){
+ $('app').innerHTML=`<div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
+ <p style="margin:10px 0 4px"><b>Тест блоками.</b> Печатаете по памяти origin, insertion и action. Засчитывается только по правилу: <b>2 origin · 1 insertion · 2 action</b>. Следующий блок открывается, только когда этот сдан на <b>100%</b>.</p>
+ <p class="muted" style="margin:0">Проверка ищет ключевые слова, опечатки прощает. Если ответ верный, а проверка не узнала, жмите «Засчитать» — честно.</p></div>
+ ${BL.map((b,i)=>{const h=K.t[i]||[],u=unlocked(i),bs=best(i);return`<div class="card pad" style="${u?'':'opacity:.55'}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${BN(i)}</b><div class="muted">${M.slice(b[0],b[1]).map(m=>m.n).slice(0,i===5?0:8).join(', ')||'все мышцы подряд'}</div></div><div class="big" style="color:${bs===100?'var(--g)':'inherit'}">${bs==null?'—':bs+'%'}</div></div>
+ ${h.length?`<div class="muted" style="margin-top:6px">Попытки: ${h.join(' → ')}</div>`:''}
+ <div class="row" style="margin-top:8px"><button class="btn ${u?'pri':''}" data-b="${i}" ${u?'':'disabled'}>${u?(bs===100?'Пересдать':'Начать тест'):'🔒 Сначала сдайте предыдущий на 100%'}</button></div></div>`}).join('')}`;
+ document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
+ document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b,[a,z]=BL[i];let ids=M.slice(a,z).map(m=>m.id);if(i===5)ids=ids.sort(()=>Math.random()-.5);tst={b:i,ids,k:0,ok:0,bad:[]};tcard()})}
+function tcard(){if(tst.k>=tst.ids.length)return tdone();const m=M.find(x=>x.id===tst.ids[tst.k]);
+ $('app').innerHTML=`<div class="card"><div class="pic"><img src="${m.img}" alt=""></div><div class="pad">
+ <div class="muted">${BN(tst.b)} · ${tst.k+1} из ${tst.ids.length} · верно ${tst.ok}</div><div class="nm">${esc(m.n)}</div>
+ ${['o','i','a'].map(f=>`<div style="margin-top:10px"><b>${({o:'Origin (2)',i:'Insertion (1+)',a:'Action (2)'})[f]}</b><textarea id="f_${f}" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="${f==='i'?'куда крепится':'через запятую или с новой строки'}"></textarea><div id="r_${f}"></div></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="ck">Проверить</button></div>
+ <div class="row hid" id="nxr" style="margin-top:8px"><button class="btn pri" id="nx">Дальше →</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="qt">Прервать тест</button></div></div></div>`;
+ const st={};
+ const paint=()=>{let all=true;for(const f of ['o','i','a']){const r=st[f],n=r.res.filter(x=>x.ok).length,need=Math.min(NEED[f],r.res.length),pass=r.man||n>=need;all=all&&pass;
+  $('r_'+f).innerHTML=`<div class="tip" style="background:${pass?'var(--g2)':'color-mix(in srgb,var(--r) 14%,transparent)'}">${pass?'✓':'✗'} <b>${n} из ${need} нужных</b>${r.man?' (засчитано вручную)':''}<br>${r.res.map(x=>`${x.ok?'✓':'○'} ${esc(x.it)}`).join('<br>')}${pass?'':`<br><button class="btn" style="min-height:34px;margin-top:6px" data-man="${f}">Засчитать — я написал верно</button>`}</div>`}
+  document.querySelectorAll('[data-man]').forEach(b=>b.onclick=()=>{st[b.dataset.man].man=true;paint()});st.all=all};
+ $('ck').onclick=()=>{for(const f of ['o','i','a'])st[f]={res:match(m[f],$('f_'+f).value),man:false};paint();$('ck').classList.add('hid');$('nxr').classList.remove('hid');document.querySelectorAll('textarea').forEach(t=>t.readOnly=true)};
+ $('nx').onclick=()=>{if(st.all)tst.ok++;else tst.bad.push(m.n);tst.k++;tcard()};
+ $('qt').onclick=()=>{tst=null;homeT()};scrollTo(0,0);setTimeout(()=>$('f_o').focus(),50)}
+function tdone(){const pct=Math.round(tst.ok/tst.ids.length*100),b=tst.b;(K.t[b]=K.t[b]||[]).push(pct);save();
+ const pass=pct===100;
+ $('app').innerHTML=`<div class="card pad"><div class="big">${pass?'Сдано на 100%':'Результат: '+pct+'%'}</div>
+ <div class="muted">${BN(b)} · верно ${tst.ok} из ${tst.ids.length}</div><div class="prog"><i style="width:${pct}%"></i></div>
+ <div class="muted">Попытки: ${K.t[b].join(' → ')}</div>
+ ${pass?`<p>${b<4?'Открыт следующий блок. Сначала выучите его через «1. Учить по порядку».':b===4?'Все блоки сданы — открыт финальный тест всех 37.':'Все 37 мышц сданы идеально. Переходим к связкам.'}</p>`:`<p>Ошибки: <b>${tst.bad.map(esc).join(', ')}</b>. Повторите их и пройдите блок ещё раз — нужен 100%.</p>`}
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="rt">${pass?(b<5?'Дальше':'К связкам'):'Пройти блок ещё раз'}</button><button class="btn" id="hm">К блокам</button></div></div>`;
+ $('rt').onclick=()=>{if(pass){tst=null;if(b===5){document.querySelector('#tabs button[data-t=l]').click();return}homeT();return}const[a,z]=BL[b];let ids=M.slice(a,z).map(m=>m.id);if(b===5)ids=ids.sort(()=>Math.random()-.5);tst={b,ids,k:0,ok:0,bad:[]};tcard()};
+ $('hm').onclick=()=>{tst=null;homeT()}}
 function start(){let pool=M.filter(m=>grp<0||m.g===grp);let un=pool.filter(m=>box(m.id,mode)<3).sort((a,b)=>box(a.id,mode)-box(b.id,mode));if(!un.length)un=pool.slice();
  Q=un.slice(0,8).map(m=>m.id);round={ok:0,mid:0,bad:0};next()}
 function next(){if(!Q.length){cur=null;summary();return}cur=M.find(m=>m.id===Q.shift());card()}
@@ -158,5 +203,5 @@ function figure(){const p=fig,d=F[p];
  const go=()=>{const i=ps.indexOf(p);fig=ps[(i+1)%ps.length];figure()};
  $('ys').onclick=()=>{K.f[p]=1;save();go()};$('no').onclick=()=>{delete K.f[p];save();go()};
  $('bk').onclick=()=>{fig=null;figs()};$('nx').onclick=go;scrollTo(0,0)}
-(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
+(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w','t'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
 </script></body></html>
