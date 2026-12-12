@@ -73,7 +73,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('#secs .tg');if(t
 let view='w';
 function drawW(){document.querySelector('.bar').classList.add('hide');document.getElementById('secs').innerHTML=['Все','Spine','Upper limb & thorax','Muscles'].map(g=>`<button class="tg ${g===wg?'on':''}" data-wg="${g}">${g==='Все'?'Все':g==='Spine'?'Позвоночник':g==='Muscles'?'Мышцы':'Верх. конечность и грудь'} (${g==='Все'?W.length:W.filter(w=>w.g===g).length})</button>`).join('');
  const n=Object.keys(WK).length;document.getElementById('sc').textContent=`знаю ${n} / ${W.length}`;document.getElementById('scb').style.width=n/W.length*100+'%';document.getElementById('pct').textContent='';
- document.getElementById('list').innerHTML=`<div class="qc" style="background:var(--g2)"><b>Как отвечать письменно (3 вопроса из 5):</b> название → <b>что это</b> → <b>где (кость/мышца)</b> → <b>причина</b> → <b>последствие</b>. Сначала скажите или напишите сами, потом откройте ответ.</div>`+
+ document.getElementById('list').innerHTML=`<div class="qc" style="background:var(--g2)"><b>Запомнить только 2 вещи:</b> <b>что задето</b> (кость или мышца) и <b>главный признак</b>. Остальное — после финала. Сначала скажите или напишите сами, потом откройте ответ.</div>`+
  W.map((w,i)=>wg!=='Все'&&w.g!==wg?'':`<div class="qc" data-w="${i}"><div class="meta">${i+1} · ${esc(w.g)}${WK[i]?' · ✓ знаю':''}</div><p class="v" style="font-size:17px">${esc(w.n)}</p>
  <button class="opt" data-sh="${i}"><b>?</b><span>Вспомнил — показать ответ</span></button>
  <div class="hide" id="wa${i}"><table><tr><td>Affected</td><td>${esc(w.k)}</td></tr><tr><td>Key sign</td><td>${esc(w.s)}</td></tr></table>
