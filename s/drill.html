@@ -54,17 +54,17 @@ const G=["Пояс и спина","Плечо и предплечье","Нога
 const LIGP=[29,47,48,49,50];
 const FT={2:"Зуб: строение",3:"Височная кость (латер./медиал.)",4:"Верхняя челюсть",5:"Нижняя челюсть",6:"Нёбо и зубы",7:"Нижняя челюсть, внутренняя поверхность",8:"Лопатка",9:"Череп снизу: кости",10:"Латеральная стенка носовой полости",11:"Локтевая и лучевая (проксимально)",12:"Плечевая кость и лопатка",13:"Лобная кость снизу",14:"Лобная кость изнутри",15:"Лобная кость снаружи",16:"Кости стопы",17:"Бедренная кость",18:"Тазовая кость",19:"Клиновидная кость: обзор",20:"Клиновидная: отверстия (лат.–англ.)",21:"Основание черепа: отверстия",22:"Клиновидная спереди",23:"Клиновидная сзади",24:"Затылочная кость снизу",25:"Височная кость снаружи",26:"Височная кость снизу",27:"Череп сбоку: кости",28:"Грудная клетка",29:"Связки таза",47:"Связки тазобедренного сустава",48:"Связки колена",49:"Связки плеча",50:"Синовиальный сустав"};
 const P=window.parent&&window.parent!==window&&window.parent.PP_BRIDGE;
-let K={m:{},p:{},d:{},f:{}};try{Object.assign(K,JSON.parse(localStorage.getItem('pp-drill')||'{}'))}catch(e){}
+let K={m:{},p:{},d:{},f:{},w:{}};try{Object.assign(K,JSON.parse(localStorage.getItem('pp-drill')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('pp-drill',JSON.stringify(K))}catch(e){}if(P){try{P.save('drill',{k:K})}catch(e){}}}
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tab='m',mode='m',grp=-1,Q=[],cur=null,round={ok:0,mid:0,bad:0},fig=null;
-const MODES={m:'Учить O / I / A',p:'Картинка → название',d:'Описание → название'};
+let seqOn=false,tab='m',mode='l',si=0,grp=-1,Q=[],cur=null,round={ok:0,mid:0,bad:0},fig=null;
+const MODES={l:'1. Учить по порядку',m:'2. Зубрёжка O / I / A',p:'3. Картинка → название',d:'4. Описание → название'};
 const box=(id,md)=>K[md][id]||0;
 const learned=md=>M.filter(m=>box(m.id,md)>=3).length;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));fig=null;Q=[];cur=null;draw()});
-function draw(){if(tab==='m')return cur?card():home();return fig!=null?figure():figs()}
+function draw(){if(tab==='m')return seqOn?seq():cur?card():home();return fig!=null?figure():figs()}
 /* ---------- muscles ---------- */
-function home(){const n=learned(mode),pool=M.filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
+function home(){if(mode==='l')return homeL();const n=learned(mode),pool=M.filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
  $('app').innerHTML=`<div class="card pad"><div class="muted">Правило ответа на экзамене</div><div class="rule"><span>Origin — 2</span><span>Insertion — 1+</span><span>Action — 2</span></div>
  <div class="muted">Одну функцию назвать нельзя — снимут баллы. Карточка считается выученной после 3 ответов «Всё по правилу».</div></div>
  <div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
@@ -73,10 +73,35 @@ function home(){const n=learned(mode),pool=M.filter(m=>grp<0||m.g===grp),left=po
  <div class="chips" id="gp"><button class="chip${grp<0?' on':''}" data-g="-1">Все</button>${G.map((g,i)=>{const t=M.filter(m=>m.g===i),d=t.filter(m=>box(m.id,mode)>=3).length;return`<button class="chip${grp===i?' on':''}" data-g="${i}">${g} ${d}/${t.length}</button>`}).join('')}</div>
  <div class="row" style="margin-top:10px"><button class="btn pri" id="go">${left?`Начать порцию (${Math.min(8,left)} мышц)`:'Всё выучено — повторить группу'}</button></div>
  <p class="muted" style="margin:10px 2px 0">Как учить: 1) «Учить O/I/A» по группам — вспоминайте вслух, потом открывайте. 2) «Картинка → название» — как подписи на экзамене. 3) «Описание → название» — проверка наоборот.</p></div>
- <div class="card pad"><b>Порядок на сегодня</b><ol class="muted" style="margin:6px 0 0;padding-left:20px"><li>Пояс и спина (7) → Плечо и предплечье (5)</li><li>Нога (5) → Туловище (7)</li><li>Шея (8) → Голова и язык (5)</li><li>Все 37 в режиме «Картинка → название»</li><li>Связки (5 рисунков) → Кости (27 рисунков)</li></ol></div>`;
+ <div class="card pad"><b>Порядок на сегодня</b><ol class="muted" style="margin:6px 0 0;padding-left:20px"><li>«1. Учить по порядку»: переписать в планшет группу</li><li>«2. Зубрёжка» той же группы, пока не станет ●●●</li><li>Пояс и спина (7) → Плечо и предплечье (5)</li><li>Нога (5) → Туловище (7)</li><li>Шея (8) → Голова и язык (5)</li><li>Все 37 в режиме «Картинка → название»</li><li>Связки (5 рисунков) → Кости (27 рисунков)</li></ol></div>`;
  document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
  document.querySelectorAll('#gp .chip').forEach(b=>b.onclick=()=>{grp=+b.dataset.g;home()});
  $('go').onclick=start}
+
+function homeL(){const w=M.filter(m=>K.w[m.id]).length,first=M.findIndex(m=>!K.w[m.id]);
+ $('app').innerHTML=`<div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
+ <p style="margin:10px 0 4px"><b>Шаг 1: выучить по порядку.</b> Мышцы идут подряд, как в файле профессора. Ответ открыт сразу. Перепишите в планшет: <b>название → origin (2) → insertion (1) → action (2)</b>, проговорите вслух и нажмите «Переписал».</p>
+ <div class="stat"><div><b>${w}/37</b><span>переписано</span></div></div><div class="prog"><i style="width:${w/37*100}%"></i></div>
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="go">${first<0?'Всё переписано — пройти заново':'Продолжить с № '+(first+1)+': '+esc(M[first].n)}</button></div>
+ <p class="muted" style="margin:10px 2px 0">Когда группа переписана, переходите на «2. Зубрёжка» для этой группы.</p></div>
+ <div class="card pad">${G.map((g,gi)=>`<b>${g}</b><ol start="${M.findIndex(m=>m.g===gi)+1}" class="muted" style="margin:4px 0 10px;padding-left:24px">${M.filter(m=>m.g===gi).map(m=>`<li data-j="${M.indexOf(m)}" style="cursor:pointer">${K.w[m.id]?'✓ ':''}${esc(m.n)}</li>`).join('')}</ol>`).join('')}</div>`;
+ document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
+ document.querySelectorAll('li[data-j]').forEach(l=>l.onclick=()=>{si=+l.dataset.j;seqOn=true;seq()});
+ $('go').onclick=()=>{si=first<0?0:first;seqOn=true;seq()}}
+function seq(){const m=M[si];
+ $('app').innerHTML=`<div class="card"><div class="pic"><img src="${m.img}" alt=""></div><div class="pad">
+ <div class="muted">№ ${si+1} из 37 · ${G[m.g]}${K.w[m.id]?' · ✓ переписано':''}</div>
+ <div class="nm">${esc(m.n)}</div><div class="ru">${esc(m.ru)}</div>
+ <div class="slot open"><button>Origin <em>2</em></button><div class="ans">${esc(m.o)}</div></div>
+ <div class="slot open"><button>Insertion <em>1+</em></button><div class="ans">${esc(m.i)}</div></div>
+ <div class="slot open"><button>Action <em>2</em></button><div class="ans">${esc(m.a)}</div></div>
+ ${m.t?`<div class="tip">${esc(m.t)}</div>`:''}
+ <details><summary>Полный текст из файла профессора</summary><pre>${esc(m.pr||'—')}</pre></details>
+ <div class="row" style="margin-top:12px"><button class="btn" id="pv">←</button><button class="btn pri" id="ok" style="flex:3">Переписал ✓ → дальше</button><button class="btn" id="nx">→</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn" id="hm">К списку</button></div></div></div>`;
+ $('pv').onclick=()=>{si=(si+36)%37;seq()};$('nx').onclick=()=>{si=(si+1)%37;seq()};
+ $('ok').onclick=()=>{K.w[m.id]=1;save();if(si<36){si++;seq()}else{seqOn=false;homeL()}};
+ $('hm').onclick=()=>{seqOn=false;homeL()};scrollTo(0,0)}
 function start(){let pool=M.filter(m=>grp<0||m.g===grp);let un=pool.filter(m=>box(m.id,mode)<3).sort((a,b)=>box(a.id,mode)-box(b.id,mode));if(!un.length)un=pool.slice();
  Q=un.slice(0,8).map(m=>m.id);round={ok:0,mid:0,bad:0};next()}
 function next(){if(!Q.length){cur=null;summary();return}cur=M.find(m=>m.id===Q.shift());card()}
@@ -133,5 +158,5 @@ function figure(){const p=fig,d=F[p];
  const go=()=>{const i=ps.indexOf(p);fig=ps[(i+1)%ps.length];figure()};
  $('ys').onclick=()=>{K.f[p]=1;save();go()};$('no').onclick=()=>{delete K.f[p];save();go()};
  $('bk').onclick=()=>{fig=null;figs()};$('nx').onclick=go;scrollTo(0,0)}
-(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
+(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
 </script></body></html>
