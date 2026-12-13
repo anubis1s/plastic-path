@@ -65,7 +65,7 @@ const learned=md=>M.filter(m=>box(m.id,md)>=3).length;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));fig=null;Q=[];cur=null;draw()});
 function draw(){if(tab==='m')return mcq?mcard():tst?tcard():seqOn?seq():cur?card():home();return fig!=null?figure():figs()}
 /* ---------- muscles ---------- */
-function home(){if(mode==='l')return homeL();if(mode==='c')return homeC();if(mode==='t')return homeT();const n=learned(mode),pool=M.filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
+function home(){if(mode==='l')return homeL();if(mode==='c')return homeC();if(mode==='t')return homeT();const n=learned(mode),pool=M.slice(0,lim()).filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
  $('app').innerHTML=`<div class="card pad"><div class="muted">Правило ответа на экзамене</div><div class="rule"><span>Origin — 2</span><span>Insertion — 1+</span><span>Action — 2</span></div>
  <div class="muted">Одну функцию назвать нельзя — снимут баллы. Карточка считается выученной после 3 ответов «Всё по правилу».</div></div>
  <div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
@@ -79,35 +79,38 @@ function home(){if(mode==='l')return homeL();if(mode==='c')return homeC();if(mod
  document.querySelectorAll('#gp .chip').forEach(b=>b.onclick=()=>{grp=+b.dataset.g;home()});
  $('go').onclick=start}
 
-function homeL(){const w=M.filter(m=>K.w[m.id]).length,first=M.findIndex(m=>!K.w[m.id]);
+function homeL(){const L=lim(),w=M.filter(m=>K.w[m.id]).length,f0=M.findIndex(m=>!K.w[m.id]),first=f0<0||f0>=L?Math.max(0,L-3):f0;
  $('app').innerHTML=`<div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
  <p style="margin:10px 0 4px"><b>Шаг 1: выучить по порядку.</b> Мышцы идут подряд, как в файле профессора. Ответ открыт сразу. Перепишите в планшет: <b>название → origin (2) → insertion (1) → action (2)</b>, проговорите вслух и нажмите «Переписал».</p>
  <div class="stat"><div><b>${w}/37</b><span>переписано</span></div></div><div class="prog"><i style="width:${w/37*100}%"></i></div>
- <div class="row" style="margin-top:10px"><button class="btn pri" id="go">${first<0?'Всё переписано — пройти заново':'Продолжить с № '+(first+1)+': '+esc(M[first].n)}</button></div>
- <p class="muted" style="margin:10px 2px 0">Учите по 8 мышц (№ 1–8, 9–16, 17–24, 25–32, 33–37), затем «5. Тест блоками» — пока не будет 100%.</p></div>
- <div class="card pad">${G.map((g,gi)=>`<b>${g}</b><ol start="${M.findIndex(m=>m.g===gi)+1}" class="muted" style="margin:4px 0 10px;padding-left:24px">${M.filter(m=>m.g===gi).map(m=>`<li data-j="${M.indexOf(m)}" style="cursor:pointer">${K.w[m.id]?'✓ ':''}${esc(m.n)}</li>`).join('')}</ol>`).join('')}</div>`;
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="go">${'Продолжить с № '+(first+1)+': '+esc(M[first].n)}</button></div>
+ <p class="muted" style="margin:10px 2px 0">Учите по <b>3 мышцы</b>, затем «5. Тест блоками» — пока не будет 100%. 🔒 Следующие мышцы закрыты (даже посмотреть нельзя), пока текущий блок не сдан. Сейчас открыто: № 1–${L}.</p></div>
+ <div class="card pad">${G.map((g,gi)=>`<b>${g}</b><ol start="${M.findIndex(m=>m.g===gi)+1}" class="muted" style="margin:4px 0 10px;padding-left:24px">${M.filter(m=>m.g===gi).map(m=>`<li data-j="${M.indexOf(m)}" style="cursor:pointer;${M.indexOf(m)>=L?'opacity:.4':''}">${M.indexOf(m)>=L?'🔒 ':K.w[m.id]?'✓ ':''}${M.indexOf(m)>=L?'закрыто':esc(m.n)}</li>`).join('')}</ol>`).join('')}</div>`;
  document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
- document.querySelectorAll('li[data-j]').forEach(l=>l.onclick=()=>{si=+l.dataset.j;seqOn=true;seq()});
- $('go').onclick=()=>{si=first<0?0:first;seqOn=true;seq()}}
-function seq(){const m=M[si];
+ document.querySelectorAll('li[data-j]').forEach(l=>l.onclick=()=>{if(+l.dataset.j>=L)return;si=+l.dataset.j;seqOn=true;seq()});
+ $('go').onclick=()=>{si=first;seqOn=true;seq()}}
+function seq(){const L=lim();if(si>=L)si=L-1;const m=M[si],bi=Math.floor(si/3),endB=si===Math.min(BL[bi][1],37)-1;
  $('app').innerHTML=`<div class="card"><div class="pic"><img src="${m.img}" alt=""></div><div class="pad">
- <div class="muted">№ ${si+1} из 37 · ${G[m.g]}${K.w[m.id]?' · ✓ переписано':''}</div>
+ <div class="muted">Блок ${bi+1} · № ${si+1} из 37 (открыто 1–${L}) · ${G[m.g]}${K.w[m.id]?' · ✓ переписано':''}</div>
  <div class="nm">${esc(m.n)}</div><div class="ru">${esc(m.ru)}</div>
  <div class="slot open"><button>Origin <em>2</em></button><div class="ans">${esc(m.o)}</div></div>
  <div class="slot open"><button>Insertion <em>1+</em></button><div class="ans">${esc(m.i)}</div></div>
  <div class="slot open"><button>Action <em>2</em></button><div class="ans">${esc(m.a)}</div></div>
  ${m.t?`<div class="tip">${esc(m.t)}</div>`:''}
  <details><summary>Полный текст из файла профессора</summary><pre>${esc(m.pr||'—')}</pre></details>
- <div class="row" style="margin-top:12px"><button class="btn" id="pv">←</button><button class="btn pri" id="ok" style="flex:3">Переписал ✓ → дальше</button><button class="btn" id="nx">→</button></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="pv">←</button><button class="btn pri" id="ok" style="flex:3">${si+1<L?'Переписал ✓ → дальше':'Переписал ✓ → тест блока'}</button><button class="btn" id="nx">→</button></div>
  <div class="row" style="margin-top:8px"><button class="btn" id="hm">К списку</button></div></div></div>`;
- $('pv').onclick=()=>{si=(si+36)%37;seq()};$('nx').onclick=()=>{si=(si+1)%37;seq()};
- $('ok').onclick=()=>{K.w[m.id]=1;save();if(si<36){si++;seq()}else{seqOn=false;homeL()}};
+ $('pv').onclick=()=>{si=(si-1+L)%L;seq()};$('nx').onclick=()=>{si=(si+1)%L;seq()};
+ $('ok').onclick=()=>{K.w[m.id]=1;save();if(si+1<L){si++;seq()}else{seqOn=false;mode='t';const ids=shufIds(M.slice(BL[bi][0],BL[bi][1]).map(x=>x.id));tst=mkT(bi,ids);tcard()}};
  $('hm').onclick=()=>{seqOn=false;homeL()};scrollTo(0,0)}
 
-const BL=[[0,8],[8,16],[16,24],[24,32],[32,37],[0,37]];
-const BN=i=>i===-1?'🔁 Мои ошибки':i===5?'Финал: все 37':`Блок ${i+1}: № ${BL[i][0]+1}–${BL[i][1]}`;
-const best=i=>{const h=K.t[i]||[];return h.length?Math.max(...h):null};
-const unlocked=i=>i===0||(i===5?[0,1,2,3,4].every(j=>best(j)===100):best(i-1)===100);
+const BL=(()=>{const r=[];for(let a=0;a<37;a+=3)r.push([a,Math.min(a+3,37)]);r.push([0,37]);return r})(),FIN=BL.length-1;
+if(!K.t3){K.t3={};if((K.t[0]||[]).includes(100)){K.t3[0]=[100];K.t3[1]=[100]}}
+const lim=()=>{for(let i=0;i<FIN;i++)if(best(i)!==100)return BL[i][1];return 37};
+const shufIds=ids=>ids.sort(()=>Math.random()-.5);
+const BN=i=>i===-1?'🔁 Мои ошибки':i===FIN?'Финал: все 37':`Блок ${i+1}: № ${BL[i][0]+1}–${BL[i][1]}`;
+const best=i=>{const h=K.t3[i]||[];return h.length?Math.max(...h):null};
+const unlocked=i=>i===0||(i===FIN?BL.slice(0,FIN).every((_,j)=>best(j)===100):best(i-1)===100);
 const STOP=new Set('of the and to in at on from with by for its a an or into via part parts surface surfaces border aspect side region area upper lower'.split(' '));
 const norm=t=>t.toLowerCase().replace(/[–—]/g,'-').replace(/[^a-z0-9\- ]/g,' ').replace(/\s+/g,' ').trim();
 const toks=t=>norm(t).split(' ').filter(w=>w&&(w.length>2||/\d/.test(w))&&!STOP.has(w));
@@ -126,11 +129,11 @@ function homeT(){const E=errIds();
  <div class="card pad" style="border:2px solid ${E.length?'var(--r)':'var(--g)'}"><div style="display:flex;justify-content:space-between;align-items:center"><div><b>🔁 Мои ошибки</b><div class="muted">${E.length?E.map(id=>M.find(m=>m.id===id).n).join(', '):'Ошибок нет'}</div></div><div class="big">${E.length}</div></div>
  <div class="muted" style="margin-top:4px">Мышца уходит из списка, когда ответите верно 2 раза подряд.</div>
  <div class="row" style="margin-top:8px"><button class="btn ${E.length?'pri':''}" id="er" ${E.length?'':'disabled'}>Зубрить ошибки</button></div></div>
- ${BL.map((b,i)=>{const h=K.t[i]||[],u=unlocked(i),bs=best(i);return`<div class="card pad" style="${u?'':'opacity:.55'}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${BN(i)}</b><div class="muted">${M.slice(b[0],b[1]).map(m=>m.n).slice(0,i===5?0:8).join(', ')||'все мышцы подряд'}</div></div><div class="big" style="color:${bs===100?'var(--g)':'inherit'}">${bs==null?'—':bs+'%'}</div></div>
+ ${BL.map((b,i)=>{const h=K.t3[i]||[],u=unlocked(i),bs=best(i);return`<div class="card pad" style="${u?'':'opacity:.55'}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${BN(i)}</b><div class="muted">${u?(M.slice(b[0],b[1]).map(m=>m.n).slice(0,i===FIN?0:8).join(', ')||'все мышцы подряд'):'🔒 скрыто'}</div></div><div class="big" style="color:${bs===100?'var(--g)':'inherit'}">${bs==null?'—':bs+'%'}</div></div>
  ${h.length?`<div class="muted" style="margin-top:6px">Попытки: ${h.join(' → ')}</div>`:''}
  <div class="row" style="margin-top:8px"><button class="btn ${u?'pri':''}" data-b="${i}" ${u?'':'disabled'}>${u?(bs===100?'Пересдать':'Начать тест'):'🔒 Сначала сдайте предыдущий на 100%'}</button></div></div>`}).join('')}`;
  document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
- document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b,[a,z]=BL[i];let ids=M.slice(a,z).map(m=>m.id);if(i===5)ids=ids.sort(()=>Math.random()-.5);tst=mkT(i,ids);tcard()});
+ document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b,[a,z]=BL[i];let ids=shufIds(M.slice(a,z).map(m=>m.id));tst=mkT(i,ids);tcard()});
  if($('er'))$('er').onclick=()=>{tst=mkT(-1,errIds().sort(()=>Math.random()-.5));tcard()}}
 function tcard(){if(tst.k>=tst.ids.length)return tdone();const m=M.find(x=>x.id===tst.ids[tst.k]),rep=tst.first[m.id]!==undefined;
  $('app').innerHTML=`<div class="card"><div class="pic"><img src="${m.img}" alt=""></div><div class="pad">
@@ -150,14 +153,14 @@ function tcard(){if(tst.k>=tst.ids.length)return tdone();const m=M.find(x=>x.id=
   else{K.e[id]=2;tst.ids.splice(Math.min(tst.ids.length,tst.k+3),0,id)}
   save();tst.k++;tcard()};
  $('qt').onclick=()=>{tst=null;homeT()};scrollTo(0,0);setTimeout(()=>$('f_o').focus(),50)}
-function tdone(){const b=tst.b;if(b===-1)return edone();const pct=Math.round(tst.ok/tst.n*100);(K.t[b]=K.t[b]||[]).push(pct);save();
+function tdone(){const b=tst.b;if(b===-1)return edone();const pct=Math.round(tst.ok/tst.n*100);(K.t3[b]=K.t3[b]||[]).push(pct);save();
  const pass=pct===100;
  $('app').innerHTML=`<div class="card pad"><div class="big">${pass?'Сдано на 100%':'Результат: '+pct+'%'}</div>
  <div class="muted">${BN(b)} · верно с первого раза ${tst.ok} из ${tst.n}${tst.bad.length?' · ошибки уже повторены до верного ответа':''}</div><div class="prog"><i style="width:${pct}%"></i></div>
- <div class="muted">Попытки: ${K.t[b].join(' → ')}</div>
- ${pass?`<p>${b<4?'Открыт следующий блок. Сначала выучите его через «1. Учить по порядку».':b===4?'Все блоки сданы — открыт финальный тест всех 37.':'Все 37 мышц сданы идеально. Переходим к связкам.'}</p>`:`<p>Ошибки: <b>${tst.bad.map(esc).join(', ')}</b>. Они в «🔁 Мои ошибки». Пройдите блок ещё раз — нужен 100% с первого раза.</p>`}
- <div class="row" style="margin-top:10px"><button class="btn pri" id="rt">${pass?(b<5?'Дальше':'К связкам'):'Пройти блок ещё раз'}</button><button class="btn" id="hm">К блокам</button></div></div>`;
- $('rt').onclick=()=>{if(pass){tst=null;if(b===5){document.querySelector('#tabs button[data-t=l]').click();return}homeT();return}const[a,z]=BL[b];let ids=M.slice(a,z).map(m=>m.id);if(b===5)ids=ids.sort(()=>Math.random()-.5);tst=mkT(b,ids);tcard()};
+ <div class="muted">Попытки: ${K.t3[b].join(' → ')}</div>
+ ${pass?`<p>${b<FIN-1?'Открыт следующий блок. Сначала выучите его через «1. Учить по порядку».':b===FIN-1?'Все блоки сданы — открыт финальный тест всех 37.':'Все 37 мышц сданы идеально. Переходим к связкам.'}</p>`:`<p>Ошибки: <b>${tst.bad.map(esc).join(', ')}</b>. Они в «🔁 Мои ошибки». Пройдите блок ещё раз — нужен 100% с первого раза.</p>`}
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="rt">${pass?(b<FIN?'Дальше':'К связкам'):'Пройти блок ещё раз'}</button><button class="btn" id="hm">К блокам</button></div></div>`;
+ $('rt').onclick=()=>{if(pass){tst=null;if(b===FIN){document.querySelector('#tabs button[data-t=l]').click();return}mode='l';si=BL[b+1][0];seqOn=true;seq();return}const[a,z]=BL[b];let ids=shufIds(M.slice(a,z).map(m=>m.id));tst=mkT(b,ids);tcard()};
  $('hm').onclick=()=>{tst=null;homeT()}}
 function edone(){const E=errIds();
  $('app').innerHTML=`<div class="card pad"><div class="big">${E.length?'Осталось ошибок: '+E.length:'Все ошибки исправлены ✓'}</div>
@@ -177,13 +180,13 @@ function mkQ(m,k){
 function homeC(){const E=M.filter(m=>K.c&&K.c[m.id]>0);
  $('app').innerHTML=`<div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
  <p class="muted" style="margin:8px 0 0">Как на экзамене с вариантами. На каждую мышцу: <b>2 вопроса про функции</b> (за них больше всего баллов), по одному про origin и insertion, и «какая это мышца» по функциям. Ошибся — вопрос вернётся через 2–3, пока не ответите верно.</p></div>
- <div class="card pad"><b>Выберите блок</b><div class="row" style="margin-top:8px;flex-wrap:wrap">${BL.map((b,i)=>`<button class="btn${i===5?' pri':''}" data-c="${i}">${i===5?'Все 37':'Мышцы '+(b[0]+1)+'–'+b[1]}</button>`).join('')}
- <button class="btn" data-c="f">Только функции · все 37</button></div></div>
+ <div class="card pad"><b>Выберите блок</b><div class="row" style="margin-top:8px;flex-wrap:wrap">${BL.map((b,i)=>`<button class="btn${i===FIN?' pri':''}" data-c="${i}" ${b[1]<=lim()||i===FIN&&lim()===37?'':'disabled'}>${i===FIN?'Все 37':'Мышцы '+(b[0]+1)+'–'+b[1]}</button>`).join('')}
+ <button class="btn" data-c="f">Только функции · открытые мышцы</button></div></div>
  <div class="card pad" style="border:2px solid ${E.length?'var(--r)':'var(--g)'}"><b>🔁 Ошибки в тесте</b><div class="muted">${E.length?E.map(m=>m.n).join(', '):'Ошибок нет'}</div>
  <div class="row" style="margin-top:8px"><button class="btn ${E.length?'pri':''}" id="ce" ${E.length?'':'disabled'}>Прогнать ошибки</button></div></div>`;
  document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;let ms,ks;
-  if(c==='f'){ms=M;ks=['a','n']}else{const [x,y]=BL[+c];ms=M.slice(x,y);ks=['a','o','i','a','n']}
+  if(c==='f'){ms=M.slice(0,lim());ks=['a','n']}else{const [x,y]=BL[+c];ms=M.slice(x,y);ks=['a','o','i','a','n']}
   startC(ms,ks)});
  if($('ce'))$('ce').onclick=()=>startC(E,['a','o','i','n'])}
 function startC(ms,ks){let q=[];for(const m of ms)for(const k of ks)q.push(mkQ(m,k));mcq={q:shuf(q),k:0,ok:0,n:q.length,first:{}};mcard()}
@@ -205,7 +208,7 @@ function mdone(){const pct=Math.round(mcq.ok/mcq.n*100);
  $('app').innerHTML=`<div class="card pad"><div class="big">${pct}% с первого раза</div><div class="muted">${mcq.ok} из ${mcq.n}. Все ошибки уже повторены до верного ответа.</div>
  <div class="row" style="margin-top:10px"><button class="btn pri" id="hm">К блокам</button></div></div>`;$('hm').onclick=()=>{mcq=null;homeC()}}
 
-function start(){let pool=M.filter(m=>grp<0||m.g===grp);let un=pool.filter(m=>box(m.id,mode)<3).sort((a,b)=>box(a.id,mode)-box(b.id,mode));if(!un.length)un=pool.slice();
+function start(){let pool=M.slice(0,lim()).filter(m=>grp<0||m.g===grp);let un=pool.filter(m=>box(m.id,mode)<3).sort((a,b)=>box(a.id,mode)-box(b.id,mode));if(!un.length)un=pool.slice();
  Q=un.slice(0,8).map(m=>m.id);round={ok:0,mid:0,bad:0};next()}
 function next(){if(!Q.length){cur=null;summary();return}cur=M.find(m=>m.id===Q.shift());card()}
 function card(){const m=cur,md=mode,b=box(m.id,md);
@@ -263,5 +266,5 @@ function figure(){const p=fig,d=F[p],la=LAT[p];
  const go=()=>{const i=ps.indexOf(p);fig=ps[(i+1)%ps.length];figure()};
  $('ys').onclick=()=>{K.f[p]=1;save();go()};$('no').onclick=()=>{delete K.f[p];save();go()};
  $('bk').onclick=()=>{fig=null;figs()};$('nx').onclick=go;scrollTo(0,0)}
-(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w','t','e','c'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
+(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w','t','e','c','t3'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
 </script></body></html>
