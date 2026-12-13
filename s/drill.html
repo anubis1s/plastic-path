@@ -84,14 +84,14 @@ function homeL(){const L=lim(),w=M.filter(m=>K.w[m.id]).length,f0=M.findIndex(m=
  <p style="margin:10px 0 4px"><b>Шаг 1: выучить по порядку.</b> Мышцы идут подряд, как в файле профессора. Ответ открыт сразу. Перепишите в планшет: <b>название → origin (2) → insertion (1) → action (2)</b>, проговорите вслух и нажмите «Переписал».</p>
  <div class="stat"><div><b>${w}/37</b><span>переписано</span></div></div><div class="prog"><i style="width:${w/37*100}%"></i></div>
  <div class="row" style="margin-top:10px"><button class="btn pri" id="go">${'Продолжить с № '+(first+1)+': '+esc(M[first].n)}</button></div>
- <p class="muted" style="margin:10px 2px 0">Учите <b>по областям</b> (3–5 мышц), затем «5. Тест блоками» — пока не будет 100%. 🔒 Следующие мышцы закрыты (даже посмотреть нельзя), пока текущий блок не сдан. Сейчас открыто: № 1–${L}.</p></div>
+ <p class="muted" style="margin:10px 2px 0">Учите <b>по областям</b> (3–5 мышц), затем «5. Тест блоками» — пока не будет 100%. Все мышцы открыты — идите в своём темпе.</p></div>
  <div class="card pad">${BNM.map((g,gi)=>`<b>${gi+1}. ${g}</b><ol start="${BL[gi][0]+1}" class="muted" style="margin:4px 0 10px;padding-left:24px">${M.slice(BL[gi][0],BL[gi][1]).map(m=>`<li data-j="${M.indexOf(m)}" style="cursor:pointer;${M.indexOf(m)>=L?'opacity:.4':''}">${M.indexOf(m)>=L?'🔒 ':K.w[m.id]?'✓ ':''}${M.indexOf(m)>=L?'закрыто':esc(m.n)}</li>`).join('')}</ol>`).join('')}</div>`;
  document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
  document.querySelectorAll('li[data-j]').forEach(l=>l.onclick=()=>{if(+l.dataset.j>=L)return;si=+l.dataset.j;seqOn=true;seq()});
  $('go').onclick=()=>{si=first;seqOn=true;seq()}}
 function seq(){const L=lim();if(si>=L)si=L-1;const m=M[si],bi=blk(si),endB=si===Math.min(BL[bi][1],37)-1;
  $('app').innerHTML=`<div class="card"><div class="pic"><img src="${m.img}" alt=""></div><div class="pad">
- <div class="muted">${BNM[bi]} · № ${si+1} из 37 (открыто 1–${L}) · ${G[m.g]}${K.w[m.id]?' · ✓ переписано':''}</div>
+ <div class="muted">${BNM[bi]} · № ${si+1} из 37 · ${G[m.g]}${K.w[m.id]?' · ✓ переписано':''}</div>
  <div class="nm">${esc(m.n)}</div><div class="ru">${esc(m.ru)}</div>
  <div class="slot open"><button>Origin <em>2</em></button><div class="ans">${esc(m.o)}</div></div>
  <div class="slot open"><button>Insertion <em>1+</em></button><div class="ans">${esc(m.i)}</div></div>
@@ -109,11 +109,11 @@ const BL=[[0,4],[4,8],[8,12],[12,15],[15,18],[18,21],[21,24],[24,28],[28,33],[33
 const BNM=['Пояс лопатки и спина','Лопатка и плечо (манжета, трицепс)','Лёгкие: лицо и шея','Живот и спина','Нога: передние мышцы','Грудь и бок','Язык','Глубокая спина и нога','Подъязычные мышцы','Предплечье, часть 1','Предплечье, часть 2'];
 const blk=i=>BL.findIndex((b,j)=>j<FIN&&i>=b[0]&&i<b[1]);
 K.t4=K.t4||{};if(!K.ord2){for(const k in K.t4)if(+k>=2)delete K.t4[k];K.ord2=1}
-const lim=()=>{for(let i=0;i<FIN;i++)if(best(i)!==100)return BL[i][1];return 37};
+const lim=()=>37;
 const shufIds=ids=>ids.sort(()=>Math.random()-.5);
 const BN=i=>i===-1?'🔁 Мои ошибки':i===FIN?'Финал: все 37':`${i+1}. ${BNM[i]} (№ ${BL[i][0]+1}–${BL[i][1]})`;
 const best=i=>{const h=K.t4[i]||[];return h.length?Math.max(...h):null};
-const unlocked=i=>i===0||(i===FIN?BL.slice(0,FIN).every((_,j)=>best(j)===100):best(i-1)===100);
+const unlocked=i=>true;
 const STOP=new Set('of the and to in at on from with by for its a an or into via part parts surface surfaces border aspect side region area upper lower'.split(' '));
 const norm=t=>t.toLowerCase().replace(/[–—]/g,'-').replace(/[^a-z0-9\- ]/g,' ').replace(/\s+/g,' ').trim();
 const toks=t=>norm(t).split(' ').filter(w=>w&&(w.length>2||/\d/.test(w))&&!STOP.has(w));
