@@ -59,13 +59,13 @@ let K={m:{},p:{},d:{},f:{},w:{},t:{},e:{}};try{Object.assign(K,JSON.parse(localS
 function save(){try{localStorage.setItem('pp-drill',JSON.stringify(K))}catch(e){}if(P){try{P.save('drill',{k:K})}catch(e){}}}
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let mcq=null,tst=null,seqOn=false,tab='m',mode='l',si=0,grp=-1,Q=[],cur=null,round={ok:0,mid:0,bad:0},fig=null;
-const MODES={l:'1. Учить по порядку',m:'2. Зубрёжка O / I / A',p:'3. Картинка → название',d:'4. Описание → название',t:'5. Тест блоками (печатать)',c:'6. Выбор ответа (тест)'};
+const MODES={l:'1. Учить по порядку',m:'2. Зубрёжка O / I / A',p:'3. Картинка → название',d:'4. Описание → название',t:'5. Тест блоками (печатать)',c:'6. Выбор ответа (тест)',f:'⭐ Функции: оставшиеся 25'};
 const box=(id,md)=>K[md][id]||0;
 const learned=md=>M.filter(m=>box(m.id,md)>=3).length;
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));fig=null;Q=[];cur=null;draw()});
 function draw(){if(tab==='m')return mcq?mcard():tst?tcard():seqOn?seq():cur?card():home();return fig!=null?figure():figs()}
 /* ---------- muscles ---------- */
-function home(){if(mode==='l')return homeL();if(mode==='c')return homeC();if(mode==='t')return homeT();const n=learned(mode),pool=M.slice(0,lim()).filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
+function home(){if(mode==='f')return homeF();if(mode==='l')return homeL();if(mode==='c')return homeC();if(mode==='t')return homeT();const n=learned(mode),pool=M.slice(0,lim()).filter(m=>grp<0||m.g===grp),left=pool.filter(m=>box(m.id,mode)<3).length;
  $('app').innerHTML=`<div class="card pad"><div class="muted">Правило ответа на экзамене</div><div class="rule"><span>Origin — 2</span><span>Insertion — 1+</span><span>Action — 2</span></div>
  <div class="muted">Одну функцию назвать нельзя — снимут баллы. Карточка считается выученной после 3 ответов «Всё по правилу».</div></div>
  <div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
@@ -211,6 +211,24 @@ function mdone(){const pct=Math.round(mcq.ok/mcq.n*100);
  $('app').innerHTML=`<div class="card pad"><div class="big">${pct}% с первого раза</div><div class="muted">${mcq.ok} из ${mcq.n}. Все ошибки уже повторены до верного ответа.</div>
  <div class="row" style="margin-top:10px"><button class="btn pri" id="hm">К блокам</button></div></div>`;$('hm').onclick=()=>{mcq=null;homeC()}}
 
+
+let fHide=false;
+function homeF(){const R=M.slice(12),kn=K.fk||{};
+ $('app').innerHTML=`<div class="card pad"><div class="chips" id="md">${Object.entries(MODES).map(([k,v])=>`<button class="chip${k===mode?' on':''}" data-m="${k}">${v}</button>`).join('')}</div>
+ <p style="margin:10px 0 4px"><b>Только функции.</b> Оставшиеся 25 мышц: картинка, название и 2 функции. Прочитайте, покажите движение на себе, скажите вслух. Потом нажмите «Скрыть функции» и проверьте себя: нажатие на карточку открывает ответ.</p>
+ <div class="stat"><div><b>${R.filter(m=>kn[m.id]).length}/25</b><span>знаю</span></div></div>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="fh">${fHide?'Показать функции':'Скрыть функции (проверить себя)'}</button><button class="btn" id="fr">Перемешать</button></div></div>
+ ${R.map((m,i)=>`<div class="card fcard" data-id="${m.id}" style="display:flex;gap:10px;align-items:flex-start;padding:10px">
+  <img src="${m.img}" alt="" style="width:96px;height:96px;object-fit:contain;flex:none;border-radius:8px;background:#fff">
+  <div style="flex:1;min-width:0"><div class="muted">${i+13}. ${G[m.g]}</div><div class="nm" style="font-size:1.05em">${esc(m.n)}</div>
+  <div class="fa" style="${fHide?'filter:blur(6px);':''}margin-top:4px">${esc(m.a).replace(/\n/g,'<br>')}</div>
+  <label class="muted" style="display:block;margin-top:6px"><input type="checkbox" data-k="${m.id}" ${kn[m.id]?'checked':''}> знаю</label></div></div>`).join('')}`;
+ document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
+ $('fh').onclick=()=>{fHide=!fHide;homeF()};
+ $('fr').onclick=()=>{const c=[...document.querySelectorAll('.fcard')];c.sort(()=>Math.random()-.5).forEach(x=>x.parentNode.appendChild(x))};
+ document.querySelectorAll('.fcard .fa').forEach(a=>a.onclick=()=>{a.style.filter=a.style.filter?'':'blur(6px)'});
+ document.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{K.fk=K.fk||{};if(c.checked)K.fk[c.dataset.k]=1;else delete K.fk[c.dataset.k];save()})}
+
 function start(){let pool=M.slice(0,lim()).filter(m=>grp<0||m.g===grp);let un=pool.filter(m=>box(m.id,mode)<3).sort((a,b)=>box(a.id,mode)-box(b.id,mode));if(!un.length)un=pool.slice();
  Q=un.slice(0,8).map(m=>m.id);round={ok:0,mid:0,bad:0};next()}
 function next(){if(!Q.length){cur=null;summary();return}cur=M.find(m=>m.id===Q.shift());card()}
@@ -269,5 +287,5 @@ function figure(){const p=fig,d=F[p],la=LAT[p];
  const go=()=>{const i=ps.indexOf(p);fig=ps[(i+1)%ps.length];figure()};
  $('ys').onclick=()=>{K.f[p]=1;save();go()};$('no').onclick=()=>{delete K.f[p];save();go()};
  $('bk').onclick=()=>{fig=null;figs()};$('nx').onclick=go;scrollTo(0,0)}
-(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w','t','e','c','t4'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
+(async()=>{if(P){try{const v=await P.get('drill');if(v&&v.k)for(const k of ['m','p','d','f','w','t','e','c','t4','fk'])K[k]=Object.assign({},v.k[k]||{},K[k]||{})}catch(e){}}draw()})();
 </script></body></html>
