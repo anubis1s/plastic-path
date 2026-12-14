@@ -33,20 +33,21 @@ main strong,main b,main td:first-child{color:var(--pb)}
 .pens span{padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 @media print{main h2,main h3,main pre,.fx td:nth-child(2){color:#c62828!important}main strong,main b,main td:first-child{color:#1e56c8!important}}
 </style></head><body>
-<div class="top"><h1>AI &amp; Biostatistics — final notebook</h1><div class="nav"><a href="#s0">HOW TO USE</a><a href="#s1">FORMULAS</a><a href="#s2">STAT</a><a href="#s3">BIOINFO</a><a href="#s4">AI-MED</a><a href="#s5">RISKS</a><a href="#s6">CASES</a><a href="#s7">QUIZ</a></div>
+<div class="top"><h1>AI &amp; Biostatistics — final notebook</h1><div class="nav"><a href="#s0">HOW TO USE</a><a href="#s1">FORMULAS</a><a href="#sh">HOW</a><a href="#s2">STAT</a><a href="#s3">BIOINFO</a><a href="#s4">AI-MED</a><a href="#s5">RISKS</a><a href="#s6">CASES</a><a href="#s7">QUIZ</a></div>
 <div class="bar"><input id="q" placeholder="Search: formula, term…" autocomplete="off"><button id="pr">Print</button></div></div>
 <main><h2 id="s0">HOW TO USE</h2>
 <p class="pens"><span style="color:var(--pr)">Red pen — headings and formulas</span><span style="color:var(--pb)">Blue pen — key terms, topic names, answers</span><span>Black — everything else</span></p>
 <p>Allowed in the exam: <strong>only your own handwritten notebook</strong>, ID 260533 on the cover. No printouts. Copy by hand, in English (the exam is in English). Label page edges: <strong>FORMULAS · STAT · BIOINFO · AI-MED · RISKS · CASES · QUIZ</strong>. Quiz questions = mock questions of the final.</p>
 <table><thead><tr><th>Section</th><th>Notebook pages</th><th>Copy time</th></tr></thead><tbody>
 <tr><td>1. FORMULAS</td><td>2</td><td>25 min</td></tr>
+<tr><td>1b. HOW TO SOLVE</td><td>2</td><td>30 min</td></tr>
 <tr><td>2. STAT (Lec 1–4)</td><td>4</td><td>50 min</td></tr>
 <tr><td>3. BIOINFO (Lec 5–9)</td><td>4</td><td>45 min</td></tr>
 <tr><td>4. AI-MED (Lec 10–13)</td><td>3</td><td>35 min</td></tr>
 <tr><td>5. RISKS (Lec 14–15)</td><td>1</td><td>10 min</td></tr>
 <tr><td>6. CASES</td><td>1</td><td>15 min</td></tr>
 <tr><td>7. QUIZ answers</td><td>5</td><td>60 min</td></tr>
-<tr><td><b>Total</b></td><td><b>≈ 20</b></td><td><b>≈ 4 h</b></td></tr></tbody></table>
+<tr><td><b>Total</b></td><td><b>≈ 22</b></td><td><b>≈ 4.5 h</b></td></tr></tbody></table>
 
 <h2 id="s1">1. FORMULAS — one look before every structured question</h2>
 <table class="fx"><thead><tr><th>Topic</th><th>Formula</th><th>Worked example</th></tr></thead><tbody>
@@ -80,6 +81,24 @@ main strong,main b,main td:first-child{color:var(--pb)}
 <tr><td>Softmax</td><td>pᵢ = e^yᵢ / Σe^yⱼ</td><td>{2,−4,8,1,12,8,11}: 12 → 0.712</td></tr>
 </tbody></table>
 
+<h2 id="sh">1b. HOW TO SOLVE — step by step</h2>
+<p>Every structured answer: <b>1)</b> write the formula, <b>2)</b> put in the numbers, <b>3)</b> result with 2–3 decimals, <b>4)</b> one sentence of meaning.</p>
+<table><thead><tr><th>Problem type</th><th>Steps</th></tr></thead><tbody>
+<tr><td>Mean, SD, median, IQR, outliers</td><td>1) Sort values. 2) Mean = sum / n. 3) Median = middle (even n → average of two middle). 4) Q1 = median of lower half, Q3 = of upper half, IQR = Q3 − Q1. 5) Fences: Q1 − 1.5·IQR and Q3 + 1.5·IQR; values outside = outliers.</td></tr>
+<tr><td>Hypothesis test (z / t)</td><td>1) H₀: μ = μ₀, Hₐ: μ ≠ μ₀. 2) σ known or n ≥ 30 → z; else t. 3) z = (x̄ − μ₀)/(σ/√n). 4) |z| &gt; 1.96 → reject H₀ (significant). 5) Comment: statistically vs clinically important.</td></tr>
+<tr><td>2×2 table: RR, OR, ARR, NNT</td><td>1) Draw table: rows exposed / not, columns disease yes / no → a b / c d. 2) Risk exposed = a/(a+b), risk unexposed = c/(c+d). 3) RR = ratio of risks; OR = ad/bc. 4) ARR = difference of risks, NNT = 1/ARR (round up). 5) RR or OR &gt; 1 → risk factor, &lt; 1 → protective, = 1 → no effect.</td></tr>
+<tr><td>Confusion matrix</td><td>1) Put TP, FP, FN, TN in a 2×2 (rows = test +/−, columns = disease +/−). 2) Sens = TP/(TP+FN), Spec = TN/(TN+FP), PPV = TP/(TP+FP), NPV = TN/(TN+FN), Acc = (TP+TN)/all. 3) Precision = PPV, Recall = Sens, F1 = 2PR/(P+R).</td></tr>
+<tr><td>AUC from scores</td><td>1) List all (positive, negative) pairs: n₊ × n₋. 2) Count pairs where the positive has the higher score (tie = 0.5). 3) AUC = count / all pairs. 0.5 = random, 1 = perfect.</td></tr>
+<tr><td>Linear regression</td><td>1) x̄, ȳ. 2) Table: (x − x̄), (y − ȳ), product, (x − x̄)². 3) b = Σproduct / Σ(x − x̄)². 4) a = ȳ − b·x̄. 5) Write y = a + bx, predict by putting x in. 6) r → R² = r² = % of variation explained.</td></tr>
+<tr><td>Kaplan–Meier</td><td>1) Sort times; mark events (death) and censored (+). 2) At each EVENT time: n = at risk, d = events. 3) S = S(previous) × (n − d)/n. 4) Censored: no drop in S, only remove from "at risk". 5) Answer S(t) at the asked time.</td></tr>
+<tr><td>Decision tree (Gini / entropy)</td><td>1) Parent: p of each class → Gini = 1 − Σp² (or H = −Σp·log₂p). 2) Same for each child. 3) Weighted child = Σ(nᵢ/N)·value. 4) Gain = parent − weighted child. 5) Choose split with the biggest gain (lowest Gini).</td></tr>
+<tr><td>KNN / k-means</td><td>KNN: 1) Distance to every point. 2) Take k nearest. 3) Majority class. k-means: 1) Assign each point to nearest center. 2) New center = mean of its points. 3) Repeat until no point changes.</td></tr>
+<tr><td>Smith–Waterman (local)</td><td>1) Grid: first row and column = 0. 2) Each cell = max of 0, diagonal + match/mismatch, up − gap, left − gap. 3) Find the highest cell. 4) Trace back until 0 → that is the local alignment.</td></tr>
+<tr><td>Distance tree (UPGMA)</td><td>1) D = 1 − score/100 for each pair. 2) Join the pair with the smallest D. 3) New distance to others = average. 4) Repeat → write tree like ((a,b),(c,d)).</td></tr>
+<tr><td>HMM profile</td><td>1) For each match column count letters (ignore gaps). 2) Emission = count / non-gap letters in the column. 3) Transition = share of sequences going M→M, M→I, M→D.</td></tr>
+<tr><td>Chou–Fasman</td><td>P = (amino acid in β / all of that amino acid) ÷ (all β residues / all residues). P &gt; 1 → likes this structure.</td></tr>
+<tr><td>CNN: convolution, pooling, softmax</td><td>Convolution: 1) Put kernel on top-left window. 2) Multiply cell by cell, add up (÷ kernel sum if asked to average). 3) Slide by stride. Output size = n − k + 1. Pooling 2×2: take max (or average), size ÷ 2. Softmax: eʸ for each, divide by the sum; biggest y = biggest p.</td></tr>
+</tbody></table>
 <h2 id="s2">2. STAT — AI in Biostatistics (Lec 1–4)</h2>
 <p><strong>Data.</strong> Quantitative: continuous / discrete. Categorical: nominal (no order) / ordinal (order). Parameter (μ, σ) = population; statistic (x̄, s) = sample.</p>
 <p><strong>Charts.</strong> Pie = parts of a whole · Bar = categories/frequencies across groups · Histogram = distribution of numbers · Line = change over time (vital signs) · Scatter = correlation of two variables · Boxplot = median, quartiles, outliers.</p>
