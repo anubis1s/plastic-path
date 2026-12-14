@@ -23,10 +23,20 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace}
 ul,ol{padding-left:22px}li{margin:3px 0}
 .hide{display:none}mark{background:#ffe58a;color:#111;border-radius:3px}
 @media print{.top{position:static}.bar,.nav{display:none}body{background:#fff;color:#000}h2{color:#000;break-after:avoid}table,pre{break-inside:avoid}}
+
+:root{--pr:#c62828;--pb:#1e56c8}
+:root[data-theme=dark]{--pr:#ff7b72;--pb:#7aa9ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pr:#ff7b72;--pb:#7aa9ff}}
+main h2,main h3,main pre,.fx td:nth-child(2){color:var(--pr)}
+main strong,main b,main td:first-child{color:var(--pb)}
+.pens{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px;font-size:13px;font-weight:700}
+.pens span{padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+@media print{main h2,main h3,main pre,.fx td:nth-child(2){color:#c62828!important}main strong,main b,main td:first-child{color:#1e56c8!important}}
 </style></head><body>
 <div class="top"><h1>AI &amp; Biostatistics — final notebook</h1><div class="nav"><a href="#s0">HOW TO USE</a><a href="#s1">FORMULAS</a><a href="#s2">STAT</a><a href="#s3">BIOINFO</a><a href="#s4">AI-MED</a><a href="#s5">RISKS</a><a href="#s6">CASES</a><a href="#s7">QUIZ</a></div>
 <div class="bar"><input id="q" placeholder="Search: formula, term…" autocomplete="off"><button id="pr">Print</button></div></div>
 <main><h2 id="s0">HOW TO USE</h2>
+<p class="pens"><span style="color:var(--pr)">Red pen — headings and formulas</span><span style="color:var(--pb)">Blue pen — key terms, topic names, answers</span><span>Black — everything else</span></p>
 <p>Allowed in the exam: <strong>only your own handwritten notebook</strong>, ID 260533 on the cover. No printouts. Copy by hand, in English (the exam is in English). Label page edges: <strong>FORMULAS · STAT · BIOINFO · AI-MED · RISKS · CASES · QUIZ</strong>. Quiz questions = mock questions of the final.</p>
 <table><thead><tr><th>Section</th><th>Notebook pages</th><th>Copy time</th></tr></thead><tbody>
 <tr><td>1. FORMULAS</td><td>2</td><td>25 min</td></tr>
@@ -39,11 +49,13 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 <tr><td><b>Total</b></td><td><b>≈ 20</b></td><td><b>≈ 4 h</b></td></tr></tbody></table>
 
 <h2 id="s1">1. FORMULAS — one look before every structured question</h2>
-<table><thead><tr><th>Topic</th><th>Formula</th><th>Worked example</th></tr></thead><tbody>
+<table class="fx"><thead><tr><th>Topic</th><th>Formula</th><th>Worked example</th></tr></thead><tbody>
 <tr><td>Mean / SD</td><td>x̄ = Σx/n; s² = Σ(x − x̄)²/(n − 1); s = √s²</td><td>12,15,18,22,27 → x̄ = 18.8</td></tr>
 <tr><td>Median / IQR</td><td>middle value; IQR = Q3 − Q1; outlier &lt; Q1 − 1.5·IQR or &gt; Q3 + 1.5·IQR</td><td>2…29 (10 values): Q1 5, Q3 19 → IQR 14</td></tr>
 <tr><td>z-score</td><td>z = (x − μ)/σ</td><td>(160 − 130)/15 = 2.0</td></tr>
 <tr><td>z-test</td><td>z = (x̄ − μ₀)/(σ/√n); |z| &gt; 1.96 → significant (α 0.05, two-sided)</td><td>(141.25 − 140)/(4/8) = 2.5 → significant</td></tr>
+<tr><td>p-value / errors</td><td>p &lt; α (0.05) → reject H₀ (significant). Type I error (α) = false positive: reject a true H₀. Type II error (β) = false negative: miss a real effect. Power = 1 − β</td><td>p 0.03 → significant; p 0.20 → not</td></tr>
+<tr><td>95% CI</td><td>CI = x̄ ± 1.96·σ/√n (t·s/√n if σ unknown). CI of RR/OR includes 1 → not significant; CI of a difference includes 0 → not significant</td><td>OR 2.1 (0.9–4.5) → includes 1 → not significant</td></tr>
 <tr><td>t-test</td><td>t = (x̄ − μ)/(s/√n), df = n − 1</td><td>σ unknown, n &lt; 30</td></tr>
 <tr><td>χ²</td><td>χ² = Σ(O − E)²/E; E = row total × column total / N</td><td>categorical data</td></tr>
 <tr><td>RR / OR</td><td>RR = [a/(a+b)]/[c/(c+d)]; OR = ad/bc</td><td>a30 b70 c10 d90 → RR 3.0, OR 3.86</td></tr>
