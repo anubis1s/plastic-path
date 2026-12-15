@@ -33,7 +33,7 @@ main strong,main b,main td:first-child{color:var(--pb)}
 .pens span{padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 @media print{main h2,main h3,main pre,.fx td:nth-child(2){color:#c62828!important}main strong,main b,main td:first-child{color:#1e56c8!important}}
 </style></head><body>
-<div class="top"><h1>AI &amp; Biostatistics — final notebook</h1><div class="nav"><a href="#s0">HOW TO USE</a><a href="#s1">FORMULAS</a><a href="#sh">HOW</a><a href="#s2">STAT</a><a href="#s3">BIOINFO</a><a href="#s4">AI-MED</a><a href="#s5">RISKS</a><a href="#s6">CASES</a><a href="#s7">QUIZ</a></div>
+<div class="top"><h1>AI &amp; Biostatistics — final notebook</h1><div class="nav"><a href="#s0">HOW TO USE</a><a href="#s1">FORMULAS</a><a href="#sh">HOW</a><a href="#s2">STAT</a><a href="#s3">BIOINFO</a><a href="#s4">AI-MED</a><a href="#s5">RISKS</a><a href="#s6">CASES</a><a href="#s7">QUIZ</a><a href="#s8">EXTRAS</a></div>
 <div class="bar"><input id="q" placeholder="Search: formula, term…" autocomplete="off"><button id="pr">Print</button></div></div>
 <main><h2 id="s0">HOW TO USE</h2>
 <p class="pens"><span style="color:var(--pr)">Red pen — headings and formulas</span><span style="color:var(--pb)">Blue pen — key terms, topic names, answers</span><span>Black — everything else</span></p>
@@ -47,6 +47,7 @@ main strong,main b,main td:first-child{color:var(--pb)}
 <tr><td>5. RISKS (Lec 14–15)</td><td>1</td><td>10 min</td></tr>
 <tr><td>6. CASES</td><td>1</td><td>15 min</td></tr>
 <tr><td>7. QUIZ answers</td><td>5</td><td>60 min</td></tr>
+<tr><td>8. MOCK EXTRAS</td><td>2</td><td>25 min</td></tr>
 <tr><td><b>Total</b></td><td><b>≈ 22</b></td><td><b>≈ 4.5 h</b></td></tr></tbody></table>
 
 <h2 id="s1">1. FORMULAS — one look before every structured question</h2>
@@ -228,6 +229,51 @@ M1→D 1/5, D→M3 1, M3→I 1/5, I→I 1/2, I→M4 1/2</code></pre>
 <p><strong>13-1 Imaging.</strong> Visualize structures + physiological phenomena · tomographic + MRI · MRI · high density + calcification white · Positron Emission Tomography · radiation exposure · SPECT = function, blood flow · tumors: PET (FDG), MRI soft tissue · M-mode · T1/T2 · PET annihilation · DSA subtraction · choice: question, tissue, dose, safety, cost · fMRI = brain activity via blood flow.</p>
 <p><strong>13-2 Image AI.</strong> Color-based not major · Otsu = inter-class variance · Marr–Hildreth = edge detection · CNN · ReLU · batch norm = stability/speed · softmax = probabilities · U-Net = segmentation · k-means = K classes · padding = extra pixels · resolution · deconvolution = increase dimensions · stride = step · conv [[4.94, 4.81], [3.69, 4.19]] · softmax 12 → 0.712, 11 → 0.262, 8 → 0.013 · A 568, B 564, C 282, D 278, E 274.</p>
 <p><strong>14 Precision medicine.</strong> Precision medicine · genetic variation · treatment by genetic profile · Human Genome Project · variety of phenotypes · not: RCT averages only, national standards · accessibility of genetic testing · better interventions by genes + lifestyle.</p>
+<h2 id="s8">8. MOCK EXTRAS — terms missing above (copy last)</h2>
+<h3>Image filters (denoising)</h3>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Low-pass filtering</td><td>keeps low frequency = <b>long wavelength</b> (smooth parts), removes high-frequency noise → blur/smoothing. Gaussian and mean filters are low-pass</td></tr>
+<tr><td>High-pass filtering</td><td>keeps high frequency = short wavelength (edges, fine detail), removes slow background → sharpening, edge detection</td></tr>
+<tr><td>Median filtering</td><td>median of neighbours; best for salt-and-pepper (dot) noise, keeps edges</td></tr>
+<tr><td>Gaussian / Mean filtering</td><td>weighted / plain average of neighbours → smooth, but edges get blurred</td></tr>
+<tr><td>Anisotropic diffusion</td><td>smooths inside regions but not across edges (edge-preserving)</td></tr>
+<tr><td>Frequency filtering (Fourier)</td><td>image → frequency domain → cut chosen frequencies → back. <b>Periodic dot pattern</b> = sharp peaks in frequency → remove them (notch) → best method</td></tr>
+<tr><td>Wavelet transformation</td><td>splits image into scales (coarse + detail); remove small noise coefficients, keep edges</td></tr>
+<tr><td>SNR</td><td>signal-to-noise ratio; higher = cleaner image</td></tr>
+<tr><td>FOV</td><td>field of view = area of the body shown in the image</td></tr>
+</tbody></table>
+<h3>Prompting and AI types</h3>
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Zero-Shot</td><td>ask AI with no examples; simple questions</td></tr>
+<tr><td>One-Shot</td><td>give one example, then ask</td></tr>
+<tr><td>Chain-of-Thought (CoT)</td><td>ask AI to reason step by step → deeper answers on complex topics</td></tr>
+<tr><td>Self-Consistency</td><td>several different reasoning paths → take the most common answer</td></tr>
+<tr><td>Generative AI</td><td>creates new data by modelling the data distribution (images, text, chatbots)</td></tr>
+<tr><td>Descriptive (discriminative) AI</td><td>classifies existing data by decision boundaries (spam, face recognition)</td></tr>
+<tr><td>Machine learning vs deep learning</td><td>ML = broad: learns from data without explicit programming. DL = part of ML with multilayer neural networks</td></tr>
+<tr><td>Denoising prompt (example)</td><td>"Remove periodic dot noise from this chest X-ray using frequency filtering; keep edges and lung detail; show before/after."</td></tr>
+</tbody></table>
+<h3>Quick facts often made false in Section 2</h3>
+<table><thead><tr><th>Term</th><th>True statement</th></tr></thead><tbody>
+<tr><td>Bootstrapping</td><td>resampling <b>with replacement</b>, same size as original sample → distribution of a statistic</td></tr>
+<tr><td>Accuracy</td><td>(TP + TN) / all predictions</td></tr>
+<tr><td>PPV = Precision</td><td>TP / (TP + FP)</td></tr>
+<tr><td>TNR = Specificity</td><td>TN / (TN + FP), among <b>actual</b> negatives</td></tr>
+<tr><td>ROC</td><td>sensitivity vs <b>1 − specificity</b> at many thresholds</td></tr>
+<tr><td>AUC</td><td>1 = perfect, 0.5 = random guessing</td></tr>
+<tr><td>Youden J</td><td>sens + spec − 1; <b>J = 1</b> perfect, J = 0 useless</td></tr>
+<tr><td>F1 score</td><td>2 · P · R / (P + R)</td></tr>
+<tr><td>Information gain</td><td>entropy(parent) − weighted entropy(children); split on max IG</td></tr>
+<tr><td>Gini</td><td>1 − Σ p²; 0 = pure node</td></tr>
+<tr><td>Covariance vs correlation</td><td>Σ(x − x̄)(y − ȳ)/(n − 1) = covariance; r = cov/(s_x·s_y). r = −0.7 → x up, y down</td></tr>
+<tr><td>PCA</td><td>transformed dimension is <b>lower</b> than original</td></tr>
+<tr><td>SVM</td><td>optimal hyperplane, maximum margin between classes</td></tr>
+<tr><td>EMR / EHR / PHR</td><td>EMR = one provider · EHR = many providers, shared · PHR = managed by the <b>patient</b></td></tr>
+<tr><td>Sanger / MS / NMR</td><td>Sanger = <b>DNA</b> sequencing (ddNTP) · mass spectrometry = m/z of ions · NMR = 3D structure in solution</td></tr>
+<tr><td>Phosphorylation · folding</td><td>activate/deactivate proteins · folding is NOT a PTM</td></tr>
+<tr><td>U-Net</td><td>CNN for <b>segmentation</b> of medical images</td></tr>
+<tr><td>Hit to Lead (H2L)</td><td>HTS hits → improved lead compounds</td></tr>
+</tbody></table>
 </main>
 <script>
 const q=document.getElementById('q');
