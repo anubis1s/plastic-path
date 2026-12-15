@@ -37,7 +37,7 @@ main strong,main b,main td:first-child{color:var(--pb)}
 <div class="bar"><input id="q" placeholder="Search: formula, term…" autocomplete="off"><button id="pr">Print</button></div></div>
 <main><h2 id="s0">HOW TO USE</h2>
 <p class="pens"><span style="color:var(--pr)">Red pen — headings and formulas</span><span style="color:var(--pb)">Blue pen — key terms, topic names, answers</span><span>Black — everything else</span></p>
-<p>Allowed in the exam: <strong>only your own handwritten notebook</strong>, ID 260533 on the cover. No printouts. Copy by hand, in English (the exam is in English). Label page edges: <strong>FORMULAS · STAT · BIOINFO · AI-MED · RISKS · CASES · QUIZ</strong>. Quiz questions = mock questions of the final.</p>
+<p>Allowed in the exam: <strong>only your own handwritten notebook</strong>, ID 260533 on the cover. No printouts. Copy by hand, in English (the exam is in English). Label page edges: <strong>FORMULAS · HOW · STAT · BIOINFO · AI-MED · RISKS · CASES · QUIZ · EXTRAS</strong>. Quiz questions = mock questions of the final.</p>
 <table><thead><tr><th>Section</th><th>Notebook pages</th><th>Copy time</th></tr></thead><tbody>
 <tr><td>1. FORMULAS</td><td>2</td><td>25 min</td></tr>
 <tr><td>1b. HOW TO SOLVE</td><td>2</td><td>30 min</td></tr>
@@ -63,7 +63,7 @@ main strong,main b,main td:first-child{color:var(--pb)}
 <tr><td>RR / OR</td><td>RR = [a/(a+b)]/[c/(c+d)]; OR = ad/bc</td><td>a30 b70 c10 d90 → RR 3.0, OR 3.86</td></tr>
 <tr><td>ARR / NNT</td><td>ARR = risk control − risk treated; NNT = 1/ARR</td><td>20% vs 15% → NNT 20</td></tr>
 <tr><td>Covariance / r</td><td>cov = Σ(x − x̄)(y − ȳ)/(n − 1); r = cov/(s_x·s_y)</td><td>r from −1 to +1</td></tr>
-<tr><td>Regression</td><td>y = a + bx; b = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²; a = ȳ − b·x̄; R² = r²</td><td>R² 0.17 = 17% explained</td></tr>
+<tr><td>Regression</td><td>y = a + bx; b = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²; a = ȳ − b·x̄; R² = r²</td><td>quiz 3: r 0.174 → R² 0.030 = 3% explained</td></tr>
 <tr><td>Logistic</td><td>z = β₀ + β₁x₁ + …; p = 1/(1 + e^(−z)); OR = e^β</td><td>stroke probability (quiz 10)</td></tr>
 <tr><td>Kaplan–Meier</td><td>S(t) = S(prev) × (n − d)/n; censored leave "at risk", not events</td><td>0.833 × 3/4 × 2/3 = 0.417</td></tr>
 <tr><td>Confusion matrix</td><td>Acc = (TP+TN)/all; Sens = TP/(TP+FN); Spec = TN/(TN+FP); PPV = TP/(TP+FP); NPV = TN/(TN+FN)</td><td>TP25 FP5 TN60 FN10 → Acc 0.85</td></tr>
@@ -203,7 +203,7 @@ Reverse causation possible</code></pre>
 
 <h2 id="s7">7. QUIZ — answers (mock questions of the final)</h2>
 <p><strong>2-2 Biostatistics.</strong> Mean 18.8 · Median 19 · Mode 8 · IQR 14 · Charts: fruit % across groups → histogram (key), vital signs over time → line, disease frequency across groups → bar/pie, correlation → scatter · Boxplot 130…175: median 147.5, Q1 140, Q3 160, IQR 20, fences 110/190 → no outliers · z = (160 − 130)/15 = 2.0 · Sodium: H₀ μ = 140, Hₐ μ ≠ 140; z-test (σ known, n = 64); z = 1.25/0.5 = 2.5 &gt; 1.96 → significant; difference 1.25 mmol/L is small, within normal range → statistically but not clinically important.</p>
-<p><strong>3 Linear regression.</strong> Var(x) = Σ(x − x̄)²/(n − 1); Cor = cov/(s_x·s_y); b = cov/Var(x), a = ȳ − b·x̄; R² = r².</p>
+<p><strong>3 Linear regression.</strong> Var(x) = Σ(x − x̄)²/(n − 1); Cor = cov/(s_x·s_y); b = cov/Var(x), a = ȳ − b·x̄; R² = r². Numbers (n = 9): Σx 168, Σy 2171, Σx² 4482, Σy² 1007419, Σxy 44967 → x̄ 18.67, ȳ 241.2 · Var(x) 168.25, Var(y) 60466 (with n − 1) · r = 0.174 (weak positive) · y = 179.6 + 3.30x · R² = 0.030 = 3%.</p>
 <p><strong>4 Survival.</strong> S(7) = 0.417 (table in STAT). Second: events 3, 8, 10, 15; censored 5, 12 → S(3) 0.833, S(8) 0.625, S(10) 0.417, S(15) 0.</p>
 <p><strong>5 Validation.</strong> (1) TP25 FP5 TN60 FN10: Acc 0.85, PPV 0.833, Sens 0.714, Spec 0.923. (2) TP25 FN5 FP10 TN60: Acc 0.85, Precision 0.714, Recall 0.833, F1 0.769. (3) AUC = 12/16 = 0.75; threshold 0.05: TP3 FP2 FN1 TN2 → Sens 0.75, Spec 0.5, J = 0.25. (4–8) all True.</p>
 <p><strong>6 Intro bioinformatics.</strong> Environmental science (not a field of bioinformatics) · secondary DB = curated data from primary DBs · supervised learning · Entrez · secondary database · FASTA = option 4 · PDB file method = solution NMR.</p>
