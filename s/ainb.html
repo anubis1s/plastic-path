@@ -141,7 +141,7 @@ Test −           FN           TN</code></pre>
 <tr><td>KNN</td><td>k = number of nearest neighbors; majority vote</td></tr>
 <tr><td>CNN</td><td>images (X-ray, CT, skin)</td></tr></tbody></table>
 <p><strong>Drug discovery.</strong> target → virtual screening / HTS → hits → lead (H2L) → lead optimization → pre-clinical → clinical phases I–IV. AI: docking, de novo design (GANs).</p>
-<p><strong>Clinical data mining.</strong> collect → clean (noise, missing values) → analyse → predict. Problem: too much messy data.</p>
+<p><strong>Medical data mining</strong> = finding patterns in big clinical data: collect → clean (noise, missing values) → analyse → predict. <b>Supervised</b> (has labels): regression, decision tree, competing-risk analysis, SVM, KNN. <b>Unsupervised</b> (no labels): PCA, clustering (k-means, hierarchical). Problem: too much messy data.</p>
 <p><strong>Records.</strong> EMR = one practice · EHR = shared across providers · PHR = managed by the patient. AI: speech-to-text, ICD coding, NLP.</p>
 <table><thead><tr><th>Modality</th><th>Principle</th><th>Best for</th></tr></thead><tbody>
 <tr><td>X-ray</td><td>attenuation; dense tissue (bone, calcification) = white</td><td>bones, chest; radiation</td></tr>
@@ -152,7 +152,7 @@ Test −           FN           TN</code></pre>
 <tr><td>SPECT</td><td>single gamma photons</td><td>blood flow, function</td></tr>
 <tr><td>Ultrasound</td><td>echo; A-, B-, M-mode (motion over time), Doppler (flow)</td><td>heart, pregnancy</td></tr>
 </tbody></table>
-<p><strong>Image AI (Lec 13).</strong> Segmentation: thresholding (Otsu = max inter-class variance), edge-based (Marr–Hildreth), region-based, clustering (k-means). CNN: convolution (kernel), stride = step size, padding = extra border pixels, pooling = downsample, ReLU = 0 for negatives, batch norm = stable/faster training, softmax = probabilities, deconvolution = upsampling with learned weights. U-Net = segmentation. IQA key factor = resolution.</p>
+<p><strong>Image AI (Lec 13).</strong> <b>Image segmentation</b> = split image into regions (organ, tumor). Methods: thresholding (Otsu = max inter-class variance), edge-based (Marr–Hildreth), region-based, clustering (k-means). CNN: convolution (kernel), stride = step size, padding = extra border pixels, pooling = downsample, ReLU = 0 for negatives, batch norm = stable/faster training, softmax = probabilities, deconvolution = upsampling with learned weights. U-Net = segmentation. IQA key factor = resolution.</p>
 
 <h2 id="s5">5. RISKS — Challenges and security (Lec 14–15)</h2>
 <p><strong>AI risks:</strong> privacy (HIPAA/GDPR), bias, hallucinations, black box, overreliance. <strong>Solutions:</strong> anonymization, encryption, diverse data, explainable AI, human oversight.</p>
@@ -170,7 +170,7 @@ Test −           FN           TN</code></pre>
 <tr><td>High-pass filtering</td><td>keeps high frequency = short wavelength (edges, fine detail), removes slow background → sharpening, edge detection</td></tr>
 <tr><td>Median filtering</td><td>median of neighbours; best for salt-and-pepper (dot) noise, keeps edges</td></tr>
 
-<tr><td>Anisotropic diffusion</td><td>smooths inside regions but not across edges (edge-preserving)</td></tr>
+<tr><td>Gaussian / Mean filtering</td><td>weighted / plain average of neighbours → smooth (low-pass), edges get blurred</td></tr><tr><td>Anisotropic diffusion</td><td>smooths inside regions but not across edges (edge-preserving)</td></tr>
 <tr><td>Frequency filtering (Fourier)</td><td>image → frequency domain → cut chosen frequencies → back. <b>Periodic dot pattern</b> = sharp peaks in frequency → remove them (notch) → best method</td></tr>
 <tr><td>Wavelet transformation</td><td>splits image into scales (coarse + detail); remove small noise coefficients, keep edges</td></tr>
 <tr><td>SNR</td><td>signal-to-noise ratio; higher = cleaner image</td></tr>
