@@ -466,23 +466,23 @@ details.fold[open]>summary::after{transform:rotate(225deg)}details.fold>*:not(su
  .course{flex-direction:column;align-items:flex-start}.course .cgo{align-self:stretch;justify-content:center}.fpill{bottom:24px}}
 @media(min-width:1000px) and (hover:hover) and (pointer:fine){.sheet{left:250px}.fpill{left:calc(50% + 125px)}.bar .hello{visibility:visible}}
 
-/* ===== Skin «Graphite Calm» (Dec 19) — graphite base, soft mint accent, amber highlights; calm for long sessions ===== */
+/* ===== Skin «Graphite Calm» (Dec 19) — graphite base, soft indigo accent, amber highlights; calm for long sessions ===== */
 :root:root:not([data-theme=light]){color-scheme:dark;
  --bg:#14171c;--card:#1c2027;--ink:#e6e8eb;--mute:#9aa3af;--line:#2a2f38;
- --g:#6fd6a5;--g2:rgb(111 214 165/.12);--coral:#f08a8a;
+ --g:#8b9cff;--g2:rgb(139 156 255/.14);--coral:#f08a8a;
  --sh:0 1px 0 rgb(255 255 255/.03) inset,0 8px 24px rgb(0 0 0/.28);
  --nav:rgb(22 25 31/.78);
  --anat:#f0a6c8;--bio:#6fd6a5;--chem:#7cc4f2;--latin:#f2a46d;--phys:#b8a4f2;--ai:#6fd0d6;--eng:#f2c46d;
  --ok:#6fd6a5;--warn2:#f2c46d;--bad2:#f08a8a;--grey:#2f3540;
- --ph-work1:#161a21;--ph-work2:#24403a;--ph-brk1:#161a21;--ph-brk2:#3d3422;--ph-lb1:#161a21;--ph-lb2:#2f2a45;--ph-ink:#eef1f4;--ph-acc:#6fd6a5}
+ --ph-work1:#161a21;--ph-work2:#2b3258;--ph-brk1:#161a21;--ph-brk2:#3d3422;--ph-lb1:#161a21;--ph-lb2:#2f2a45;--ph-ink:#eef1f4;--ph-acc:#a9b6ff}
 :root:root:not([data-theme=light]) body{background:var(--bg)}
-:root[data-theme=light]{--bg:#f8f7f4;--card:#ffffff;--ink:#1d242a;--mute:#5b6573;--line:#e7e9ee;--g:#2e8b66;--g2:#e5f3ec;--nav:rgb(255 255 255/.82)}
+:root[data-theme=light]{--bg:#f8f7f4;--card:#ffffff;--ink:#1d242a;--mute:#5b6573;--line:#e7e9ee;--g:#4a5bd9;--g2:#eceffd;--nav:rgb(255 255 255/.82)}
 /* glass only on chrome; cards matte with soft depth (like refs 1 & 3) */
 .nav,header,.sheet{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
 :root:root:not([data-theme=light]) .card{border:1px solid var(--line);box-shadow:var(--sh);background:linear-gradient(180deg,rgb(255 255 255/.025),transparent 40%),var(--card)}
 :root:root:not([data-theme=light]) .cta{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--sh)}
-:root:root:not([data-theme=light]) .cta .pl{background:var(--g);color:#0d1a14;box-shadow:0 0 0 6px rgb(111 214 165/.10)}
-:root:root:not([data-theme=light]) .btn.pri,:root:root:not([data-theme=light]) button.pri{color:#0d1a14}
+:root:root:not([data-theme=light]) .cta .pl{background:var(--g);color:#11142a;box-shadow:0 0 0 6px rgb(139 156 255/.12)}
+:root:root:not([data-theme=light]) .btn.pri,:root:root:not([data-theme=light]) button.pri{color:#11142a}
 /* motion: short, springy, calm */
 .view.on>*{animation:rise .35s var(--ease) both}
 .view.on>*:nth-child(2){animation-delay:.04s}.view.on>*:nth-child(3){animation-delay:.08s}.view.on>*:nth-child(4){animation-delay:.12s}.view.on>*:nth-child(5){animation-delay:.16s}
@@ -494,9 +494,9 @@ input[type=checkbox]:checked,.chk.on{animation:pop .3s var(--spring)}
 @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 
 :root:root:not([data-theme=light]) .cta2{background:var(--card)!important;border:1px solid var(--line);color:var(--ink)!important;box-shadow:var(--sh)}
-:root:root:not([data-theme=light]) .cta2 .pl{background:var(--g)!important;color:#0d1a14!important;box-shadow:0 0 0 6px rgb(111 214 165/.10)}
+:root:root:not([data-theme=light]) .cta2 .pl{background:var(--g)!important;color:#11142a!important;box-shadow:0 0 0 6px rgb(139 156 255/.12)}
 :root:root:not([data-theme=light]) .cta2 small{color:var(--mute)!important}
-:root:root:not([data-theme=light]) .cta2:hover{border-color:rgb(111 214 165/.35)}
+:root:root:not([data-theme=light]) .cta2:hover{border-color:rgb(139 156 255/.4)}
 
 :root:root:not([data-theme=light]) [aria-current="true"],:root:root:not([data-theme=light]) [aria-current="page"]{background:var(--g2)!important;color:var(--g)!important;box-shadow:none!important}
 /* tablet & laptop: bento */
