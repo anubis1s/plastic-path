@@ -1,0 +1,5126 @@
+{
+ "subject": "phys",
+ "name": "Medical Biophysics",
+ "name_ru": "Биофизика",
+ "exam": {
+  "when": "после 17 января (дата TBA)",
+  "need": "≈50/100 (midterm 90)",
+  "allowed": "только своя рукописная тетрадь с ID + калькулятор без текстового дисплея, студенческий",
+  "format": [
+   "Section 1: units — 10 из 15 × 2 = 20",
+   "Section 2: исправить неверное утверждение — 10 из 15 × 3 = 30",
+   "Section 3: короткие ответы — 10 из 15 × 3 = 30",
+   "Section 4: задачи — 4 из 7 × 5 (4 за ход + 1 за ответ) = 20",
+   "Вопросы повторяют прошлый финал, мок и банк Final Sample"
+  ]
+ },
+ "how": "Сначала 4 спец-темы (единицы, ловушки, прогоны), потом главы: «Учить» → переписать формулы в тетрадь → «Проверить себя» → «Как на экзамене». Ловушки каждой темы = Секция 2 экзамена.",
+ "units": [
+  {
+   "id": "u0",
+   "title": "Exam toolkit",
+   "title_ru": "Экзаменационный набор"
+  },
+  {
+   "id": "u1",
+   "title": "Biomechanics",
+   "title_ru": "Биомеханика"
+  },
+  {
+   "id": "u2",
+   "title": "Fluid dynamics",
+   "title_ru": "Гидродинамика"
+  },
+  {
+   "id": "u3",
+   "title": "Molecular biophysics & thermodynamics",
+   "title_ru": "Молекулы и термодинамика"
+  },
+  {
+   "id": "u4",
+   "title": "Acoustics",
+   "title_ru": "Акустика"
+  },
+  {
+   "id": "u5",
+   "title": "Electromagnetics & neurobiophysics",
+   "title_ru": "Электричество и нервы"
+  },
+  {
+   "id": "u6",
+   "title": "Optics & microscopy",
+   "title_ru": "Оптика и микроскопия"
+  },
+  {
+   "id": "u7",
+   "title": "Atomic, radiation & nano biophysics",
+   "title_ru": "Атом, радиация, нано"
+  }
+ ],
+ "topics": [
+  {
+   "id": "phys-01",
+   "unit": "u0",
+   "title": "Units & constants (Section 1)",
+   "title_ru": "Единицы и константы (Секция 1)",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Last year's final Section 1 (20)",
+    "Mock Section 1 (20) + unit bank",
+    "Final Sample: Force/Torque/Volume",
+    "Quiz MBP26_1, 9, 10-11"
+   ],
+   "learn": [
+    {
+     "h": "How Section 1 works",
+     "b": [
+      "Choose 10 of 15, 2 points each → up to 20 points almost free",
+      "Mock gives a unit bank to choose from: J/kg, m/s, m/s², m, s, W, J, kg/s², kg·m²/s², A, N, N/m, N·s/m², m⁻¹, V, N·m, J/(kg·K), J/K, Hz, W/m², F, A/V, J/s, dB, V/A, cal, mmHg, kg·m², m²/s, kg/s, rad/s, C, Sv, rad/s²",
+      "If no unit → write 'none (dimensionless)'",
+      "Trick: derive the unit from the formula (D from ⟨x²⟩ = 2Dt → m²/s)"
+     ],
+     "ru": "20 баллов почти даром"
+    },
+    {
+     "h": "Mechanics",
+     "b": [
+      "velocity m/s; acceleration m/s²; displacement m",
+      "force N = kg·m/s²; torque N·m; momentum kg·m/s",
+      "energy, work J = N·m = kg·m²/s²; power W = J/s",
+      "angular velocity rad/s; angular acceleration rad/s²; moment of inertia kg·m²",
+      "frequency Hz = 1/s; friction coefficient μ – none"
+     ]
+    },
+    {
+     "h": "Elasticity & fluids",
+     "b": [
+      "stress, pressure, Young's modulus: Pa = N/m²; strain – none",
+      "spring constant N/m; density kg/m³",
+      "viscosity η: Pa·s = N·s/m²",
+      "surface tension T: N/m = kg/s² = J/m²",
+      "flow rate Q: m³/s; Reynolds number – none",
+      "1 mmHg = 1 torr = 133 Pa = 13.5 mm H₂O; 1 atm = 1.01×10⁵ Pa = 760 mmHg"
+     ]
+    },
+    {
+     "h": "Molecules & heat",
+     "b": [
+      "diffusion coefficient D: m²/s",
+      "frictional (viscous) coefficient ξ = 6πηr: kg/s = N·s/m",
+      "heat Q: J or cal (1 cal = 4.184 J; 1 J = 0.239 cal)",
+      "specific heat c: J/(kg·K) (or cal/(g·°C))",
+      "entropy S: J/K; Gibbs free energy G: J; chemical potential μ: J (per molecule) or J/mol",
+      "fractal dimension – none; information – bits"
+     ]
+    },
+    {
+     "h": "Waves & sound",
+     "b": [
+      "wavelength λ: m; period T: s; frequency Hz",
+      "wave number k = 2π/λ: m⁻¹; angular frequency ω: rad/s",
+      "sound intensity I: W/m² (W/cm²); loudness (sound level): dB",
+      "acoustic impedance Z = ρv: kg/(m²·s)"
+     ]
+    },
+    {
+     "h": "Electricity",
+     "b": [
+      "charge C; electric potential, voltage V; electric field N/C = V/m",
+      "current A = C/s; resistance Ω = V/A; conductance S = A/V",
+      "capacitance F = C/V; resistivity Ω·m; electric power W = J/s",
+      "magnetic field T (tesla)"
+     ]
+    },
+    {
+     "h": "Optics, radiation, MRI",
+     "b": [
+      "power of lens: diopter = m⁻¹; focal length m",
+      "refractive index n, numerical aperture NA, magnification – none",
+      "resolution, depth of field (view): m",
+      "absorbed dose Gy = J/kg; equivalent/effective dose Sv; activity Bq",
+      "photon energy J or eV (1 eV = 1.6×10⁻¹⁹ J)",
+      "T1, T2: s; Larmor frequency Hz (rad/s)"
+     ]
+    },
+    {
+     "h": "Constants",
+     "b": [
+      "g = 9.8 m/s²; c = 3×10⁸ m/s; h = 6.63×10⁻³⁴ J·s",
+      "k_B = 1.38×10⁻²³ J/K; e = 1.6×10⁻¹⁹ C; k = 8.99×10⁹ N·m²/C²",
+      "I₀ = 10⁻¹² W/m² = 10⁻¹⁶ W/cm²",
+      "v sound: air 330–343 m/s; water/tissue ≈ 1500 m/s",
+      "m_e = 9.11×10⁻³¹ kg"
+     ]
+    },
+    {
+     "h": "✍ Notebook page",
+     "b": [
+      "Page 1 of the notebook: one table 'Quantity – symbol – unit' with ALL lines above",
+      "Second column: the formula the unit comes from",
+      "Box at the bottom: constants + conversions (cal, mmHg, atm, W/cm² → W/m² ×10⁴)"
+     ],
+     "ru": "переписать от руки"
+    }
+   ],
+   "check": [
+    {
+     "q": "Unit of diffusion coefficient?",
+     "a": "m²/s"
+    },
+    {
+     "q": "Unit of frictional viscous coefficient?",
+     "a": "kg/s (N·s/m)"
+    },
+    {
+     "q": "Unit of surface tension?",
+     "a": "N/m (kg/s²)"
+    },
+    {
+     "q": "Unit of entropy?",
+     "a": "J/K"
+    },
+    {
+     "q": "Unit of specific heat capacity?",
+     "a": "J/(kg·K)"
+    },
+    {
+     "q": "Unit of Gibbs free energy?",
+     "a": "J"
+    },
+    {
+     "q": "Unit of chemical potential?",
+     "a": "J (J/mol)"
+    },
+    {
+     "q": "Unit of fractal dimension?",
+     "a": "none"
+    },
+    {
+     "q": "Unit of wave number?",
+     "a": "m⁻¹"
+    },
+    {
+     "q": "Unit of loudness?",
+     "a": "dB"
+    },
+    {
+     "q": "Unit of sound intensity?",
+     "a": "W/m²"
+    },
+    {
+     "q": "Unit of conductance?",
+     "a": "S = A/V"
+    },
+    {
+     "q": "Unit of resistance?",
+     "a": "Ω = V/A"
+    },
+    {
+     "q": "Unit of capacitance?",
+     "a": "F = C/V"
+    },
+    {
+     "q": "Unit of power of lens?",
+     "a": "diopter = m⁻¹"
+    },
+    {
+     "q": "Unit of resolution / depth of view?",
+     "a": "m"
+    },
+    {
+     "q": "Absorbed vs effective dose?",
+     "a": "Gy (J/kg) vs Sv"
+    },
+    {
+     "q": "Unit of T1, T2?",
+     "a": "s"
+    },
+    {
+     "q": "Unit of viscosity?",
+     "a": "Pa·s = N·s/m²"
+    },
+    {
+     "q": "Unit of torque?",
+     "a": "N·m"
+    },
+    {
+     "q": "Unit of moment of inertia?",
+     "a": "kg·m²"
+    },
+    {
+     "q": "1 J = ? cal",
+     "a": "0.239 cal"
+    },
+    {
+     "q": "I₀ in W/cm²?",
+     "a": "10⁻¹⁶ W/cm²"
+    }
+   ],
+   "exam": [
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Velocity [   ]  (last year's final)",
+     "a": "m/s",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Displacement [   ]  (last year's final)",
+     "a": "m",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Surface tension [   ]  (last year's final)",
+     "a": "N/m (= kg/s² = J/m²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Diffusion coefficient [   ]  (last year's final)",
+     "a": "m²/s",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Frictional viscous coefficient [   ]  (last year's final)",
+     "a": "kg/s (= N·s/m)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Specific heat capacity [   ]  (last year's final)",
+     "a": "J/(kg·K)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Entropy [   ]  (last year's final)",
+     "a": "J/K",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Gibbs free energy [   ]  (last year's final)",
+     "a": "J",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Fractal dimension [   ]  (last year's final)",
+     "a": "none (dimensionless)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Frequency [   ]  (last year's final)",
+     "a": "Hz (= 1/s)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Intensity of sound [   ]  (last year's final)",
+     "a": "W/m² (also W/cm²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Loudness [   ]  (last year's final)",
+     "a": "dB",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Resistance [   ]  (last year's final)",
+     "a": "Ω (= V/A)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Conductance [   ]  (last year's final)",
+     "a": "S (siemens = A/V)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Electric power [   ]  (last year's final)",
+     "a": "W (= J/s)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Power of lens [   ]  (last year's final)",
+     "a": "m⁻¹ (diopter, D)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Resolution [   ]  (last year's final)",
+     "a": "m",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Radiation dose [   ]  (last year's final)",
+     "a": "Gy = J/kg (absorbed); Sv (effective)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: T1 and T2 relaxation in NMR [   ]  (last year's final)",
+     "a": "s",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Chemical potential [   ]  (last year's final)",
+     "a": "J (per molecule) or J/mol",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Wave number [   ]  (mock)",
+     "a": "m⁻¹",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Capacitance [   ]  (mock)",
+     "a": "F (= C/V)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Charge [   ]  (mock)",
+     "a": "C",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Electric potential [   ]  (mock)",
+     "a": "V",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Depth of view [   ]  (mock)",
+     "a": "m",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Optical resolution [   ]  (mock)",
+     "a": "m",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Radiation effective dose [   ]  (mock)",
+     "a": "Sv",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Force [   ]  (Final Sample)",
+     "a": "N (= kg·m/s²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Torque [   ]  (Final Sample)",
+     "a": "N·m (= kg·m²/s²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Volume [   ]  (Final Sample)",
+     "a": "m³",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Acceleration [   ]  (likely)",
+     "a": "m/s²",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Angular velocity [   ]  (likely)",
+     "a": "rad/s",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Angular acceleration [   ]  (likely)",
+     "a": "rad/s²",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Moment of inertia [   ]  (likely)",
+     "a": "kg·m²",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Momentum [   ]  (likely)",
+     "a": "kg·m/s",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Energy / work [   ]  (likely)",
+     "a": "J (= kg·m²/s²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Pressure / stress [   ]  (likely)",
+     "a": "Pa (= N/m²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Young's modulus [   ]  (likely)",
+     "a": "Pa (= N/m²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Viscosity [   ]  (likely)",
+     "a": "Pa·s (= N·s/m²)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Flow rate [   ]  (likely)",
+     "a": "m³/s",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Heat [   ]  (likely)",
+     "a": "J or cal",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Spring constant [   ]  (likely)",
+     "a": "N/m",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Electric field [   ]  (likely)",
+     "a": "N/C (= V/m)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Current [   ]  (likely)",
+     "a": "A",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Absorbed dose [   ]  (likely)",
+     "a": "Gy (= J/kg)",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Activity [   ]  (likely)",
+     "a": "Bq",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Blood pressure [   ]  (likely)",
+     "a": "mmHg",
+     "pts": 2
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit of the physical quantity: Strain / Reynolds number / refractive index / NA [   ]  (likely)",
+     "a": "none",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The unit of wave number is m.",
+     "right": "The unit of wave number k = 2π/λ is m⁻¹."
+    },
+    {
+     "wrong": "The unit of diffusion coefficient is m/s.",
+     "right": "The unit of diffusion coefficient is m²/s (⟨x²⟩ = 2Dt)."
+    },
+    {
+     "wrong": "Entropy is measured in J/kg.",
+     "right": "Entropy is measured in J/K."
+    },
+    {
+     "wrong": "Power of a lens is measured in meters.",
+     "right": "Power of a lens P = 1/f is measured in diopters = m⁻¹."
+    },
+    {
+     "wrong": "Conductance is measured in Ω.",
+     "right": "Conductance G = 1/R is measured in siemens S = A/V; Ω (V/A) is resistance."
+    },
+    {
+     "wrong": "Fractal dimension has the unit of length (m).",
+     "right": "Fractal dimension is dimensionless (no unit)."
+    },
+    {
+     "wrong": "Surface tension is measured in N/m².",
+     "right": "Surface tension T = F/L is measured in N/m (= kg/s²); N/m² is pressure."
+    },
+    {
+     "wrong": "The radiation absorbed dose is measured in Sv.",
+     "right": "Absorbed dose is in Gy = J/kg; Sv is for equivalent/effective dose."
+    }
+   ]
+  },
+  {
+   "id": "phys-02",
+   "unit": "u0",
+   "title": "Fix-the-statement traps (Section 2)",
+   "title_ru": "Исправить утверждение (Секция 2)",
+   "prio": 1,
+   "min": 50,
+   "src": [
+    "Last year's final Section 2 (20)",
+    "Mock Section 2 (25)",
+    "Final Sample Section 2 examples (16, 17)",
+    "Exam guideline"
+   ],
+   "learn": [
+    {
+     "h": "How Section 2 works",
+     "b": [
+      "Choose 10 of 15, 3 points each",
+      "Each statement has ONE changed word, sign or formula; find it",
+      "Write the FULL corrected sentence, not only one word",
+      "If the statement is actually correct, write 'correct' + one reason"
+     ],
+     "ru": "ищи одно подменённое слово"
+    },
+    {
+     "h": "Typical swaps the professor uses",
+     "b": [
+      "small ↔ big; increase ↔ decrease; higher ↔ lower",
+      "proportional ↔ inversely proportional",
+      "sin ↔ cos; series ↔ parallel; sum ↔ sum of reciprocals",
+      "electric ↔ magnetic; sodium ↔ calcium; photon ↔ electron",
+      "acute ↔ late; deterministic ↔ stochastic",
+      "wavelength ↔ period (x-axis time!); amplitude ↔ wave number",
+      "mass number ↔ atomic number; 1-D ↔ 3-D; SEM ↔ TEM",
+      "red → violet ↔ violet → red; units swapped (m ↔ m⁻¹, m/s ↔ rad/s)"
+     ]
+    },
+    {
+     "h": "Answer template",
+     "b": [
+      "1) cross out the wrong word",
+      "2) write: 'Correct: …' with the right word",
+      "3) add one short reason or formula (e.g. Δλ = h(1 − cosφ)/m₀c, m₀ = electron)"
+     ]
+    },
+    {
+     "h": "✍ Notebook page",
+     "b": [
+      "Two-column table 'Wrong (short) → Correct' for all 31 past statements",
+      "Put it right after the units page – fastest points in the exam"
+     ],
+     "ru": "таблица неверно → верно"
+    }
+   ],
+   "check": [
+    {
+     "q": "Chaos: small or big initial difference?",
+     "a": "small difference → big change"
+    },
+    {
+     "q": "Nature pursues?",
+     "a": "higher entropy, lower free energy"
+    },
+    {
+     "q": "Heat conduction is by?",
+     "a": "direct contact (collisions); fluids = convection"
+    },
+    {
+     "q": "Plateau of cardiac AP – which ion?",
+     "a": "Ca²⁺"
+    },
+    {
+     "q": "Gradient in MRI – electric or magnetic?",
+     "a": "magnetic"
+    },
+    {
+     "q": "DOS quantized when size …?",
+     "a": "decreases"
+    },
+    {
+     "q": "Nano color as size decreases?",
+     "a": "red → blue/violet"
+    },
+    {
+     "q": "m₀ in Compton formula?",
+     "a": "rest mass of the electron"
+    },
+    {
+     "q": "Dispersion: n vs λ?",
+     "a": "n inversely related to λ"
+    },
+    {
+     "q": "Brain signals?",
+     "a": "ECoG, EEG, MEG"
+    },
+    {
+     "q": "Deterministic effects are acute or late?",
+     "a": "acute (threshold)"
+    },
+    {
+     "q": "Gold melting point at nanoscale?",
+     "a": "decreases"
+    },
+    {
+     "q": "Torque formula?",
+     "a": "RF sinθ"
+    },
+    {
+     "q": "Why μs > μk?",
+     "a": "interlocking/more contact points at rest"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "In chaos theory, always occurs big changes by big different initiation.",
+     "a": "In chaos theory, SMALL differences in initial conditions cause big changes in the outcome (butterfly effect).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Nature always pursuits lower entropy and lower free energy.",
+     "a": "Nature always pursues HIGHER entropy and lower free energy (2nd law: ΔS ≥ 0 in spontaneous processes).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In nature, irregularity plays a crucial role in the formation of structural colors observed in various organisms, such as peacock feathers and butterfly wings. Irregularities always lead to chaos.",
+     "a": "Irregularities do NOT always lead to chaos; (partly) irregular nanostructures create structural colors (peacock, butterfly) without chaos.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Figure shows a sine wave in terms of time. C indicates wavelength and A does … If net force = 0, there is no translational motion and if net torque = 0, no rotational motion.",
+     "a": "The x-axis is time, so C is the PERIOD T (not wavelength). The second part is correct: ΣF = 0 → no translational acceleration; Στ = 0 → no rotational acceleration.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Heat conduction is the heat transferring by the fluids.",
+     "a": "Heat conduction is heat transfer by DIRECT CONTACT (molecular collisions) without bulk motion; heat transfer by moving fluids is CONVECTION.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An amplitude and a wavelength of the figured wave are B and C respectively. (graph y vs time)",
+     "a": "B is the amplitude, but C is the PERIOD T, because the horizontal axis is time (wavelength is read only on a y–x graph).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A wave function y = 6 cos(3x − 7t) in cm unit. Amplitude and angular velocity are 3 cm and 7 m/s.",
+     "a": "Amplitude = 6 cm and angular velocity ω = 7 rad/s (k = 3 cm⁻¹ is the wave number).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Applications of ultrasound in medicine are stethoscope, echocardiography, elastography, diathermy, and blood flow meter imaging.",
+     "a": "The STETHOSCOPE is not an ultrasound application (it uses audible sound). Echocardiography, elastography, diathermy and Doppler blood-flow imaging use ultrasound.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric current is the flow of voltage.",
+     "a": "Electric current is the flow (rate) of CHARGE, I = Q/t; voltage is the potential difference that drives it.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Total net resistance of a circuit that has four resistances (R1, R2, R3, and R4) connected in parallel will be R1+R2+R3+R4.",
+     "a": "In parallel: 1/R = 1/R1 + 1/R2 + 1/R3 + 1/R4. (R = R1 + R2 + R3 + R4 is for series.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Opening of sodium channels causes the plateau phase in cardiac action potentials.",
+     "a": "Opening of (L-type) CALCIUM (Ca²⁺) channels causes the plateau (phase 2); Na⁺ channels cause the fast depolarization (phase 0).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Select the devices in monitoring the signals of brain activity among ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "Brain activity is monitored by ECoG, EEG and MEG. (ECG/MCG – heart, EMG – muscle, EOG/ERG – eye, ECT/VNS – stimulation therapy, ICD – defibrillator.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The magnification will be 0.5 when an object places at 10 cm before 5 cm focal distanced concave mirror.",
+     "a": "1/di = 1/5 − 1/10 → di = 10 cm; m = −di/do = −10/10 = −1: real, inverted, SAME size (not 0.5). The object is at C (do = 2f = R).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Dept of field can be described by f-stop value likes F/1.5. Calculate f-stop, F/1.5 is for 5 cm focal distanced lens with 7.5 cm radiused aperture.",
+     "a": "f-number = f/D, D = 2r = 15 cm → 5/15 = 0.33 → F/0.33, not F/1.5.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A white ray splits into colored light called dispersion when it passes through glass prism because refraction index is proportional to wavelength.",
+     "a": "Dispersion happens because the refractive index is INVERSELY related to wavelength: shorter λ (violet) → larger n → bends most; red bends least.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Light behaves as both a wave and a particle, and light can be scattered by electrons of atom. The wavelength change Δλ = h(1 − cosφ)/m₀c with m₀ mass of photon and φ scattering angle.",
+     "a": "m₀ is the rest mass of the ELECTRON (a photon has no rest mass). Compton: Δλ = h(1 − cosφ)/(m₀c); the scattered wavelength increases.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Resonance frequency signals can be observed from odd atomic numbered nucleus only.",
+     "a": "NMR signals come from nuclei with non-zero spin: odd number of protons OR odd number of neutrons (¹H, ¹³C, ³¹P). Even–even nuclei (¹²C, ¹⁶O) give no signal.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric field should be applied in gradient manner to position of MRI image by frequency.",
+     "a": "A MAGNETIC field gradient is applied: Larmor frequency ω = γB then depends on position (frequency/phase encoding).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The density of state of materials turns to be quantized as size increases.",
+     "a": "The density of states becomes quantized (discrete) as size DECREASES to the nanoscale (quantum confinement).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Color of nanoparticle shifts from blue to red as the size of nanoparticle decreases.",
+     "a": "As size decreases the band gap increases, so the color shifts from RED to BLUE/violet (blue shift).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Diffusion erases the direction of motion.",
+     "a": "Random collisions in diffusion erase the direction (memory) of each molecule's motion, but the NET flow goes from high to low concentration (Fick: j = −D·dc/dx). (Friction erases directed motion.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A wave function y = 6 cos(3x − 7t) in cm unit. Wave number and frequency are 3 cm and 7 seconds.",
+     "a": "Wave number k = 3 cm⁻¹ (λ = 2π/3 ≈ 2.1 cm); 7 is the angular frequency ω = 7 rad/s, so f = 7/2π ≈ 1.1 Hz (T ≈ 0.9 s).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The melting point of gold increases rapidly as the particle size reached the nanometer scale.",
+     "a": "The melting point of gold DECREASES rapidly at the nanoscale: high surface/volume ratio, surface atoms have fewer bonds.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Radiation can interact with a biological system. The effects could be considered stochastic acute effect and late deterministic effects.",
+     "a": "Deterministic effects are ACUTE (early, have a threshold, severity ∝ dose); stochastic effects are LATE (cancer, genetic; no threshold, probability ∝ dose).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An object under white light which reflects green light and absorbs the other six colors of the spectrum will appear as a color of white again.",
+     "a": "It will appear GREEN (we see the color that is reflected).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electron energy level depends on quantum number as E = h²/(4πmλ²) = n²h²/(8πmL²). Color of materials shifts from violet to red as size of nanoparticle decreases.",
+     "a": "Smaller L → larger E (band gap) → shorter emitted λ: color shifts from RED to VIOLET as size decreases.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "X-ray beam is a type of a generated electron beam like a beam used in electron microscopy.",
+     "a": "X-rays are ELECTROMAGNETIC waves (high-energy photons), not an electron beam; they are produced when fast electrons hit a metal target.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Cryo-electron microscopy images the high resolution of electron density in 1-dimension by using a scanning electron microscopic (SEM) method.",
+     "a": "Cryo-EM gives high-resolution 3-DIMENSIONAL structures using TRANSMISSION EM (TEM) of frozen samples (many images averaged).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "For the symbol of Uranium-235 (²³⁵₉₂U), label should be the mass number 92 and atomic number 235.",
+     "a": "Top 235 = MASS number (protons + neutrons); bottom 92 = ATOMIC number (protons).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Rotational force (torque) = RF cosθ.",
+     "a": "Torque τ = R × F = RF SINθ (θ = angle between R and F).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The coefficient of static friction is larger than kinetic friction because motion produces lubrication.",
+     "a": "μs > μk because at rest the surface irregularities INTERLOCK and have more contact points; motion breaks these contacts (not lubrication).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "In chaos theory, always occurs big changes by big different initiation.",
+     "right": "Small differences in initial conditions cause big changes (butterfly effect)."
+    },
+    {
+     "wrong": "Nature always pursuits lower entropy and lower free energy.",
+     "right": "Nature pursues higher entropy and lower free energy."
+    },
+    {
+     "wrong": "Heat conduction is the heat transferring by the fluids.",
+     "right": "Conduction is by direct contact (molecular collisions); by fluids = convection."
+    },
+    {
+     "wrong": "Opening of sodium channels causes the plateau phase in cardiac action potentials.",
+     "right": "Opening of calcium channels causes the plateau phase."
+    },
+    {
+     "wrong": "Electric field should be applied in gradient manner to position of MRI image by frequency.",
+     "right": "A magnetic field gradient is applied."
+    },
+    {
+     "wrong": "The density of state of materials turns to be quantized as size increases.",
+     "right": "DOS becomes quantized as size decreases."
+    },
+    {
+     "wrong": "Electric current is the flow of voltage.",
+     "right": "Electric current is the flow of charge."
+    },
+    {
+     "wrong": "Dispersion happens because refraction index is proportional to wavelength.",
+     "right": "Refractive index is inversely related to wavelength (violet bends most)."
+    },
+    {
+     "wrong": "In Compton scattering m₀ is the mass of photon.",
+     "right": "m₀ is the rest mass of the electron."
+    },
+    {
+     "wrong": "Rotational force (torque) = RF cosθ.",
+     "right": "Torque = RF sinθ."
+    }
+   ]
+  },
+  {
+   "id": "phys-03",
+   "unit": "u0",
+   "title": "Last year's final — full run",
+   "title_ru": "Прошлогодний финал — полный прогон",
+   "prio": 1,
+   "min": 60,
+   "src": [
+    "All_Document_Reader (last year's final, 8 pages)",
+    "Answer key f.html"
+   ],
+   "learn": [
+    {
+     "h": "How to run it",
+     "b": [
+      "Set a 90-min timer, closed app, only your handwritten notebook",
+      "Do Section 1 → 2 → 3 in order; write every step of calculations",
+      "Then open model answers and mark: ✓ / half / ✗",
+      "Questions repeat: this paper + mock + Final Sample bank ≈ the real exam"
+     ],
+     "ru": "как на экзамене"
+    },
+    {
+     "h": "Section 3 problems you must be able to do without thinking",
+     "b": [
+      "Fick/diffusion graphs (a flat, b line, c bell)",
+      "Koch fractal D = log4/log3 = 1.26",
+      "ΔP = √(2ρvI) ≈ 5.1×10⁻⁴ Pa",
+      "Tissue heating ΔT = Q/(mc) ≈ 32 °C",
+      "HH terms; circuit 4.27 kΩ; camera 36.3 mm; f = R/2",
+      "tube 7λ/4; beats |f₁ − f₂|; 70 dB → 10⁻⁹ W/cm²; MRI pixels 10, 9, 13, 15",
+      "Transmission 4Z₁Z₂/(Z₁+Z₂)²; myelination table"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Copy each Section 3 problem with full solution under its chapter tab (not as a separate exam copy)"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Koch fractal D?",
+     "a": "log4/log3 ≈ 1.26"
+    },
+    {
+     "q": "ΔP for 3×10⁻¹⁴ W/cm²?",
+     "a": "≈ 5.1×10⁻⁴ Pa"
+    },
+    {
+     "q": "ΔT for 20 W, 0.15 cm³?",
+     "a": "≈ 32 °C"
+    },
+    {
+     "q": "Total R of last year's circuit?",
+     "a": "≈ 4.27 kΩ"
+    },
+    {
+     "q": "Film distance f = 35 mm, 1 m?",
+     "a": "≈ 36.3 mm"
+    },
+    {
+     "q": "Tube 300 nm, 7 quarter-waves?",
+     "a": "λ ≈ 171 nm"
+    },
+    {
+     "q": "MRI pixels a, b, c, d?",
+     "a": "10, 9, 13, 15"
+    },
+    {
+     "q": "Water→air transmission?",
+     "a": "≈ 0.12%"
+    }
+   ],
+   "exam": [
+    {
+     "t": "unit",
+     "q": "Section 1: Fill units of the following physical quantities: 1. Velocity; 2. Displacement; 3. Surface tension; 4. Diffusion coefficient; 5. Frictional viscous coefficient; 6. Specific heat capacity; 7. Entropy; 8. Gibbs free energy; 9. Fractal dimension; 10. Frequency; 11. Intensity of sound; 12. Loudness; 13. Resistance; 14. Conductance; 15. Electric power; 16. Power of lens; 17. Resolution; 18. Radiation dose; 19. T1 and T2 relaxation in NMR; 20. Chemical potential",
+     "a": "1. m/s; 2. m; 3. N/m (= kg/s² = J/m²); 4. m²/s; 5. kg/s (= N·s/m); 6. J/(kg·K); 7. J/K; 8. J; 9. none (dimensionless); 10. Hz (= 1/s); 11. W/m² (also W/cm²); 12. dB; 13. Ω (= V/A); 14. S (siemens = A/V); 15. W (= J/s); 16. m⁻¹ (diopter, D); 17. m; 18. Gy = J/kg (absorbed); Sv (effective); 19. s; 20. J (per molecule) or J/mol",
+     "pts": 40
+    },
+    {
+     "t": "fix",
+     "q": "In chaos theory, always occurs big changes by big different initiation.",
+     "a": "In chaos theory, SMALL differences in initial conditions cause big changes in the outcome (butterfly effect).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Nature always pursuits lower entropy and lower free energy.",
+     "a": "Nature always pursues HIGHER entropy and lower free energy (2nd law: ΔS ≥ 0 in spontaneous processes).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In nature, irregularity plays a crucial role in the formation of structural colors observed in various organisms, such as peacock feathers and butterfly wings. Irregularities always lead to chaos.",
+     "a": "Irregularities do NOT always lead to chaos; (partly) irregular nanostructures create structural colors (peacock, butterfly) without chaos.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Figure shows a sine wave in terms of time. C indicates wavelength and A does … If net force = 0, there is no translational motion and if net torque = 0, no rotational motion.",
+     "a": "The x-axis is time, so C is the PERIOD T (not wavelength). The second part is correct: ΣF = 0 → no translational acceleration; Στ = 0 → no rotational acceleration.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Heat conduction is the heat transferring by the fluids.",
+     "a": "Heat conduction is heat transfer by DIRECT CONTACT (molecular collisions) without bulk motion; heat transfer by moving fluids is CONVECTION.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An amplitude and a wavelength of the figured wave are B and C respectively. (graph y vs time)",
+     "a": "B is the amplitude, but C is the PERIOD T, because the horizontal axis is time (wavelength is read only on a y–x graph).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A wave function y = 6 cos(3x − 7t) in cm unit. Amplitude and angular velocity are 3 cm and 7 m/s.",
+     "a": "Amplitude = 6 cm and angular velocity ω = 7 rad/s (k = 3 cm⁻¹ is the wave number).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Applications of ultrasound in medicine are stethoscope, echocardiography, elastography, diathermy, and blood flow meter imaging.",
+     "a": "The STETHOSCOPE is not an ultrasound application (it uses audible sound). Echocardiography, elastography, diathermy and Doppler blood-flow imaging use ultrasound.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric current is the flow of voltage.",
+     "a": "Electric current is the flow (rate) of CHARGE, I = Q/t; voltage is the potential difference that drives it.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Total net resistance of a circuit that has four resistances (R1, R2, R3, and R4) connected in parallel will be R1+R2+R3+R4.",
+     "a": "In parallel: 1/R = 1/R1 + 1/R2 + 1/R3 + 1/R4. (R = R1 + R2 + R3 + R4 is for series.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Opening of sodium channels causes the plateau phase in cardiac action potentials.",
+     "a": "Opening of (L-type) CALCIUM (Ca²⁺) channels causes the plateau (phase 2); Na⁺ channels cause the fast depolarization (phase 0).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Select the devices in monitoring the signals of brain activity among ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "Brain activity is monitored by ECoG, EEG and MEG. (ECG/MCG – heart, EMG – muscle, EOG/ERG – eye, ECT/VNS – stimulation therapy, ICD – defibrillator.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The magnification will be 0.5 when an object places at 10 cm before 5 cm focal distanced concave mirror.",
+     "a": "1/di = 1/5 − 1/10 → di = 10 cm; m = −di/do = −10/10 = −1: real, inverted, SAME size (not 0.5). The object is at C (do = 2f = R).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Dept of field can be described by f-stop value likes F/1.5. Calculate f-stop, F/1.5 is for 5 cm focal distanced lens with 7.5 cm radiused aperture.",
+     "a": "f-number = f/D, D = 2r = 15 cm → 5/15 = 0.33 → F/0.33, not F/1.5.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A white ray splits into colored light called dispersion when it passes through glass prism because refraction index is proportional to wavelength.",
+     "a": "Dispersion happens because the refractive index is INVERSELY related to wavelength: shorter λ (violet) → larger n → bends most; red bends least.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Light behaves as both a wave and a particle, and light can be scattered by electrons of atom. The wavelength change Δλ = h(1 − cosφ)/m₀c with m₀ mass of photon and φ scattering angle.",
+     "a": "m₀ is the rest mass of the ELECTRON (a photon has no rest mass). Compton: Δλ = h(1 − cosφ)/(m₀c); the scattered wavelength increases.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Resonance frequency signals can be observed from odd atomic numbered nucleus only.",
+     "a": "NMR signals come from nuclei with non-zero spin: odd number of protons OR odd number of neutrons (¹H, ¹³C, ³¹P). Even–even nuclei (¹²C, ¹⁶O) give no signal.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric field should be applied in gradient manner to position of MRI image by frequency.",
+     "a": "A MAGNETIC field gradient is applied: Larmor frequency ω = γB then depends on position (frequency/phase encoding).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The density of state of materials turns to be quantized as size increases.",
+     "a": "The density of states becomes quantized (discrete) as size DECREASES to the nanoscale (quantum confinement).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Color of nanoparticle shifts from blue to red as the size of nanoparticle decreases.",
+     "a": "As size decreases the band gap increases, so the color shifts from RED to BLUE/violet (blue shift).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Figures (a) flat line, (b) straight descending line, (c) bell curve are three distributions of molecular concentration C(x). a) Explain which of them has molecular flow by using Fick's law.",
+     "a": "Fick: j = −D·dC/dx. (a) dC/dx = 0 → no flow. (b) constant slope → constant flow from high to low C. (c) slope ≠ 0 on both sides → flow outward from the peak (zero only at the top). So (b) and (c) have molecular flow.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "B) Explain which of the distributions (a, b, c) is changing the concentration distribution as time changes by using the diffusion equation.",
+     "a": "∂C/∂t = D·∂²C/∂x². (a) and (b) are straight lines → ∂²C/∂x² = 0 → do not change in time. (c) is curved → ∂²C/∂x² ≠ 0 → changes: the peak goes down and the curve spreads.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the fractal dimension of a given pattern (Koch curve: each segment replaced by 4 segments of 1/3 length).",
+     "a": "N = S^D → D = log N / log S. N = 4 pieces, S = 3 (scale 1/3). D = log4/log3 = 0.602/0.477 ≈ 1.26 (no unit).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the pressure variation corresponding to a sound intensity of 3×10⁻¹⁴ W/cm² at 0 °C air and 1 atm (air density = 1.29×10⁻³ g/cm³ and the speed of sound = 330 m/s).",
+     "a": "I = P₀²/(2ρv) → P₀ = √(2ρvI). SI: I = 3×10⁻¹⁴ W/cm² × 10⁴ = 3×10⁻¹⁰ W/m²; ρ = 1.29 kg/m³; v = 330 m/s. P₀ = √(2·1.29·330·3×10⁻¹⁰) = √(2.55×10⁻⁷) ≈ 5.1×10⁻⁴ Pa.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Estimate the increase in tissue temperature when 0.15 cm³ volume of tissue is exposed to 20 W of ultrasound for 1 s. Assume that the heat conducted away during the 1 s pulse is negligible (1 J = 0.239 cal).",
+     "a": "Q = P·t = 20 W·1 s = 20 J = 20·0.239 = 4.78 cal. m = ρV = 1 g/cm³·0.15 cm³ = 0.15 g; c = 1 cal/(g·°C). ΔT = Q/(mc) = 4.78/(0.15·1) ≈ 32 °C.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Hodgkin and Huxley built the transmembrane current on the axon as I = C_m dV/dt + g_K(V − V_K) + g_Na(V − V_Na) + g_L(V − V_L). Explain each term of the Hodgkin–Huxley current.",
+     "a": "I = total membrane current. C_m dV/dt = capacitive current (membrane acts as a capacitor). g_K(V − V_K) = potassium current. g_Na(V − V_Na) = sodium current. g_L(V − V_L) = leak current (mostly Cl⁻). g = conductance of each ion channel; (V − V_ion) = driving force (distance from that ion's equilibrium potential).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "What is total resistance of the given circuit? (12 V battery; R1 = 3 kΩ in series with R4 = 2 kΩ, which is in parallel with the branch R5 = 0.5 kΩ + R2 = 3 kΩ.)",
+     "a": "Series branch: R5 + R2 = 0.5 + 3 = 3.5 kΩ. Parallel with R4: 2·3.5/(2 + 3.5) = 1.27 kΩ. Add R1: R = 3 + 1.27 ≈ 4.27 kΩ. (Current I = V/R = 12/4270 ≈ 2.8 mA.)",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "How far from the lens must the film in a camera be, if the lens has a 35.0 mm focal length and is being used to photograph a flower 1 m away?",
+     "a": "1/f = 1/do + 1/di → 1/di = 1/35 − 1/1000 (mm). 1/di = 0.02857 − 0.00100 = 0.02757 mm⁻¹ → di ≈ 36.3 mm behind the lens.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Show that the focal distance (f) is half of radius (R) for a concave/convex mirror. f = R/2.",
+     "a": "Draw axis, center C, focus F, vertex V. A ray parallel to the axis hits the mirror at P; CP (radius) is the normal, so angle of incidence = angle of reflection = θ. Angle PCF = θ (alternate angles) → triangle C–F–P is isosceles → CF = FP. For small (paraxial) angles FP ≈ FV, so CF = FV = R/2 → f = R/2.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A tube of length A = 300 nm is filled with air. A standing sound wave is created by holding a tuning fork near the open end of the tube. What is the wavelength of the harmonic? (figure: 7 quarter-waves)",
+     "a": "Open end = antinode, closed end = node; between them an odd number of quarter-waves. Count on the figure: 7 quarter-waves → 7λ/4 = 300 nm → λ = 4·300/7 ≈ 171 nm.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Two different sounds cos(2πf₁t) and cos(2πf₂t) interfere and produce a beat sound 2cos(2π(f₁+f₂)t/2)·cos(2π(f₁−f₂)t/2). What would be a beat frequency? (e.g. f₁ = 140 Hz, f₂ = 50 Hz)",
+     "a": "Beat frequency f_b = |f₁ − f₂| = 140 − 50 = 90 Hz (beat period T_b = 1/90 ≈ 11 ms).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Today's reporter says that the noise level at the city center is 70 dB. What is actual noise intensity? (where N = 10 log(I/10⁻¹⁶ W/cm²))",
+     "a": "70 = 10·log(I/10⁻¹⁶) → log(I/10⁻¹⁶) = 7 → I = 10⁷·10⁻¹⁶ = 10⁻⁹ W/cm² (= 10⁻⁵ W/m²).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "How to compute the signal intensity on each pixel of MRI image? Fill a~d (2×2 grid: a b / c d) when MRI signals were detected the given directions: column sums a+c = 23, b+d = 24; row sums a+b = 19, c+d = 28; diagonal b+c = 22.",
+     "a": "Each detected signal = sum of the pixels along that direction. a+b = 19, a+c = 23, b+c = 22 → a = (19 + 23 − 22)/2 = 10; b = 9; c = 13; d = 28 − 13 = 15. Check: b+d = 24 ✓.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the rate of transmission intensity from water to muscle and from water to air. I_t/I_i = 4ρ₁v₁ρ₂v₂/(ρ₁v₁ + ρ₂v₂)². (water ρ = 1.00 g/cm³, v = 1496 m/s; muscle 1.07, 1580; air 0.00139, 331.45)",
+     "a": "Z = ρv: water 1496, muscle 1.07·1580 = 1691, air 0.00139·331.45 = 0.461. Water→muscle: 4·1496·1691/(3187)² ≈ 0.996 (99.6% transmitted). Water→air: 4·1496·0.461/(1496.5)² ≈ 1.2×10⁻³ (0.12%) → almost all reflected; that is why gel is used in ultrasound.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "The table shows conduction speed vs axon diameter (crab non-myelinated 30 µm 5 m/s; squid non-myelinated 500 µm 25 m/s; cat myelinated 20 µm 100 m/s; frog myelinated 16 µm 32 m/s). Describe the effect of myelination on the rate of conduction and explain how this effect is achieved.",
+     "a": "Myelinated axons conduct much faster even when thinner (cat 20 µm → 100 m/s vs crab 30 µm → 5 m/s). Myelin insulates the axon (high membrane resistance, low capacitance), so current flows inside to the next node of Ranvier and the AP jumps node to node = saltatory conduction. Larger diameter also increases speed (lower internal resistance): squid 500 µm → 25 m/s.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Amplitude and angular velocity of y = 6cos(3x − 7t) are 3 cm and 7 m/s.",
+     "right": "Amplitude 6 cm, angular velocity 7 rad/s."
+    },
+    {
+     "wrong": "Resonance frequency signals can be observed from odd atomic numbered nucleus only.",
+     "right": "From nuclei with odd protons OR odd neutrons (non-zero spin)."
+    },
+    {
+     "wrong": "Color of nanoparticle shifts from blue to red as size decreases.",
+     "right": "Red → blue as size decreases."
+    },
+    {
+     "wrong": "The magnification will be 0.5 when an object is 10 cm before a 5 cm concave mirror.",
+     "right": "m = −1 (di = 10 cm, real, inverted, same size)."
+    },
+    {
+     "wrong": "F/1.5 is for 5 cm focal lens with 7.5 cm radius aperture.",
+     "right": "f/D = 5/15 → F/0.33."
+    },
+    {
+     "wrong": "Irregularities always lead to chaos.",
+     "right": "Irregularities do not always lead to chaos (structural colors)."
+    },
+    {
+     "wrong": "Total resistance of four resistors in parallel is R1+R2+R3+R4.",
+     "right": "1/R = 1/R1 + 1/R2 + 1/R3 + 1/R4."
+    }
+   ]
+  },
+  {
+   "id": "phys-04",
+   "unit": "u0",
+   "title": "Mock — full run",
+   "title_ru": "Мок — полный прогон",
+   "prio": 1,
+   "min": 60,
+   "src": [
+    "MOCK for Medical Biophysics (Retake), 6 pages",
+    "Answer key k.html"
+   ],
+   "learn": [
+    {
+     "h": "How to run it",
+     "b": [
+      "Do it 3–4 days after the last-year run, 90-min timer",
+      "25 fix statements: 15 are the same as last year – they must be automatic",
+      "New in the mock: diffusion, gold melting, stochastic/deterministic, green object, nano violet/red, X-ray beam, cryo-EM, U-235"
+     ],
+     "ru": "повторяемость высокая"
+    },
+    {
+     "h": "Differences from last year's paper",
+     "b": [
+      "Tube length A = 20 cm → λ = 80/7 ≈ 11.4 cm",
+      "Beats f₁ = 50, f₂ = 140 Hz → 90 Hz",
+      "Wave y = 6cos(3x − 7t): wave number 3 cm⁻¹, ω = 7 rad/s, f ≈ 1.1 Hz"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Add the 10 new mock statements to your 'Wrong → Correct' table"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Mock tube A = 20 cm, 7 quarter-waves?",
+     "a": "λ ≈ 11.4 cm"
+    },
+    {
+     "q": "Beat 50 and 140 Hz?",
+     "a": "90 Hz"
+    },
+    {
+     "q": "Green-reflecting object appears?",
+     "a": "green"
+    },
+    {
+     "q": "X-ray beam is?",
+     "a": "EM photons, not electrons"
+    },
+    {
+     "q": "Cryo-EM gives?",
+     "a": "3-D structure by TEM"
+    },
+    {
+     "q": "U-235: 235 and 92 are?",
+     "a": "mass number, atomic number"
+    },
+    {
+     "q": "Diffusion erases?",
+     "a": "direction of each molecule; net flow high → low"
+    }
+   ],
+   "exam": [
+    {
+     "t": "unit",
+     "q": "Section 1: Identify the physical quantity by units (choose from the unit bank): 1. Velocity; 2. Displacement; 3. Surface tension; 4. Diffusion coefficient; 5. Specific heat capacity; 6. Entropy; 7. Fractal dimension; 8. Frequency; 9. Wave number; 10. Intensity of sound; 11. Loudness; 12. Capacitance; 13. Charge; 14. Electric potential; 15. Power of lens; 16. Depth of view; 17. Optical resolution; 18. Radiation effective dose; 19. T1 and T2 relaxation in NMR; 20. Chemical potential",
+     "a": "1. m/s; 2. m; 3. N/m (kg/s²); 4. m²/s; 5. J/(kg·K); 6. J/K; 7. none; 8. Hz; 9. m⁻¹; 10. W/m²; 11. dB; 12. F; 13. C; 14. V; 15. m⁻¹ (diopter); 16. m; 17. m; 18. Sv; 19. s; 20. J (J/mol)",
+     "pts": 40
+    },
+    {
+     "t": "fix",
+     "q": "Heat conduction is the heat transferring by the fluids.",
+     "a": "Heat conduction is heat transfer by DIRECT CONTACT (molecular collisions) without bulk motion; heat transfer by moving fluids is CONVECTION.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Diffusion erases the direction of motion.",
+     "a": "Random collisions in diffusion erase the direction (memory) of each molecule's motion, but the NET flow goes from high to low concentration (Fick: j = −D·dc/dx). (Friction erases directed motion.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In chaos theory, always occurs big changes by big different initiation.",
+     "a": "In chaos theory, SMALL differences in initial conditions cause big changes in the outcome (butterfly effect).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Nature always pursuits lower entropy and lower free energy.",
+     "a": "Nature always pursues HIGHER entropy and lower free energy (2nd law: ΔS ≥ 0 in spontaneous processes).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In nature, irregularity plays a crucial role in the formation of structural colors observed in various organisms, such as peacock feathers and butterfly wings. Irregularities always lead to chaos.",
+     "a": "Irregularities do NOT always lead to chaos; (partly) irregular nanostructures create structural colors (peacock, butterfly) without chaos.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A wave function y = 6 cos(3x − 7t) in cm unit. Wave number and frequency are 3 cm and 7 seconds.",
+     "a": "Wave number k = 3 cm⁻¹ (λ = 2π/3 ≈ 2.1 cm); 7 is the angular frequency ω = 7 rad/s, so f = 7/2π ≈ 1.1 Hz (T ≈ 0.9 s).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Applications of ultrasound in medicine are stethoscope, echocardiography, elastography, diathermy, and blood flow meter imaging.",
+     "a": "The STETHOSCOPE is not an ultrasound application (it uses audible sound). Echocardiography, elastography, diathermy and Doppler blood-flow imaging use ultrasound.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric current is the flow of voltage.",
+     "a": "Electric current is the flow (rate) of CHARGE, I = Q/t; voltage is the potential difference that drives it.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Total net resistance of a circuit that has four resistances (R1, R2, R3, and R4) connected in parallel will be R1+R2+R3+R4.",
+     "a": "In parallel: 1/R = 1/R1 + 1/R2 + 1/R3 + 1/R4. (R = R1 + R2 + R3 + R4 is for series.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The melting point of gold increases rapidly as the particle size reached the nanometer scale.",
+     "a": "The melting point of gold DECREASES rapidly at the nanoscale: high surface/volume ratio, surface atoms have fewer bonds.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Opening of sodium channels causes the plateau phase in cardiac action potentials.",
+     "a": "Opening of (L-type) CALCIUM (Ca²⁺) channels causes the plateau (phase 2); Na⁺ channels cause the fast depolarization (phase 0).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Select the devices in monitoring the signals of brain activity among ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "Brain activity is monitored by ECoG, EEG and MEG. (ECG/MCG – heart, EMG – muscle, EOG/ERG – eye, ECT/VNS – stimulation therapy, ICD – defibrillator.)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The magnification will be 0.5 when an object places at 10 cm before 5 cm focal distanced concave mirror.",
+     "a": "1/di = 1/5 − 1/10 → di = 10 cm; m = −di/do = −10/10 = −1: real, inverted, SAME size (not 0.5). The object is at C (do = 2f = R).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Dept of field can be described by f-stop value likes F/1.5. Calculate f-stop, F/1.5 is for 5 cm focal distanced lens with 7.5 cm radiused aperture.",
+     "a": "f-number = f/D, D = 2r = 15 cm → 5/15 = 0.33 → F/0.33, not F/1.5.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A white ray splits into colored light called dispersion when it passes through glass prism because refraction index is proportional to wavelength.",
+     "a": "Dispersion happens because the refractive index is INVERSELY related to wavelength: shorter λ (violet) → larger n → bends most; red bends least.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Light behaves as both a wave and a particle, and light can be scattered by electrons of atom. The wavelength change Δλ = h(1 − cosφ)/m₀c with m₀ mass of photon and φ scattering angle.",
+     "a": "m₀ is the rest mass of the ELECTRON (a photon has no rest mass). Compton: Δλ = h(1 − cosφ)/(m₀c); the scattered wavelength increases.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric field should be applied in gradient manner to position of MRI image by frequency.",
+     "a": "A MAGNETIC field gradient is applied: Larmor frequency ω = γB then depends on position (frequency/phase encoding).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The density of state of materials turns to be quantized as particle size increases.",
+     "a": "The density of states becomes quantized as particle size DECREASES.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Radiation can interact with a biological system. The effects could be considered stochastic acute effect and late deterministic effects.",
+     "a": "Deterministic effects are ACUTE (early, have a threshold, severity ∝ dose); stochastic effects are LATE (cancer, genetic; no threshold, probability ∝ dose).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An object under white light which reflects green light and absorbs the other six colors of the spectrum will appear as a color of white again.",
+     "a": "It will appear GREEN (we see the color that is reflected).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electron energy level depends on quantum number as E = h²/(4πmλ²) = n²h²/(8πmL²). Color of materials shifts from violet to red as size of nanoparticle decreases.",
+     "a": "Smaller L → larger E (band gap) → shorter emitted λ: color shifts from RED to VIOLET as size decreases.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "X-ray beam is a type of a generated electron beam like a beam used in electron microscopy.",
+     "a": "X-rays are ELECTROMAGNETIC waves (high-energy photons), not an electron beam; they are produced when fast electrons hit a metal target.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Cryo-electron microscopy images the high resolution of electron density in 1-dimension by using a scanning electron microscopic (SEM) method.",
+     "a": "Cryo-EM gives high-resolution 3-DIMENSIONAL structures using TRANSMISSION EM (TEM) of frozen samples (many images averaged).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "For the symbol of Uranium-235 (²³⁵₉₂U), label should be the mass number 92 and atomic number 235.",
+     "a": "Top 235 = MASS number (protons + neutrons); bottom 92 = ATOMIC number (protons).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An amplitude and a wavelength of the figured wave are B and C respectively. (graph y vs time)",
+     "a": "B is the amplitude, but C is the PERIOD T, because the horizontal axis is time (wavelength is read only on a y–x graph).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the fractal dimension of a given pattern (Koch curve: each segment replaced by 4 segments of 1/3 length).",
+     "a": "N = S^D → D = log N / log S. N = 4 pieces, S = 3 (scale 1/3). D = log4/log3 = 0.602/0.477 ≈ 1.26 (no unit).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the pressure variation corresponding to a sound intensity of 3×10⁻¹⁴ W/cm² at 0 °C air and 1 atm (air density = 1.29×10⁻³ g/cm³ and the speed of sound = 330 m/s).",
+     "a": "I = P₀²/(2ρv) → P₀ = √(2ρvI). SI: I = 3×10⁻¹⁴ W/cm² × 10⁴ = 3×10⁻¹⁰ W/m²; ρ = 1.29 kg/m³; v = 330 m/s. P₀ = √(2·1.29·330·3×10⁻¹⁰) = √(2.55×10⁻⁷) ≈ 5.1×10⁻⁴ Pa.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Estimate the increase in tissue temperature when 0.15 cm³ volume of tissue is exposed to 20 W of ultrasound for 1 s. Assume that the heat conducted away during the 1 s pulse is negligible (1 J = 0.239 cal).",
+     "a": "Q = P·t = 20 W·1 s = 20 J = 20·0.239 = 4.78 cal. m = ρV = 1 g/cm³·0.15 cm³ = 0.15 g; c = 1 cal/(g·°C). ΔT = Q/(mc) = 4.78/(0.15·1) ≈ 32 °C.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Hodgkin and Huxley built the transmembrane current on the axon as I = C_m dV/dt + g_K(V − V_K) + g_Na(V − V_Na) + g_L(V − V_L). Explain each term of the Hodgkin–Huxley current.",
+     "a": "I = total membrane current. C_m dV/dt = capacitive current (membrane acts as a capacitor). g_K(V − V_K) = potassium current. g_Na(V − V_Na) = sodium current. g_L(V − V_L) = leak current (mostly Cl⁻). g = conductance of each ion channel; (V − V_ion) = driving force (distance from that ion's equilibrium potential).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "What is total resistance of the given circuit? (12 V battery; R1 = 3 kΩ in series with R4 = 2 kΩ, which is in parallel with the branch R5 = 0.5 kΩ + R2 = 3 kΩ.)",
+     "a": "Series branch: R5 + R2 = 0.5 + 3 = 3.5 kΩ. Parallel with R4: 2·3.5/(2 + 3.5) = 1.27 kΩ. Add R1: R = 3 + 1.27 ≈ 4.27 kΩ. (Current I = V/R = 12/4270 ≈ 2.8 mA.)",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "How far from the lens must the film in a camera be, if the lens has a 35.0 mm focal length and is being used to photograph a flower 1 m away?",
+     "a": "1/f = 1/do + 1/di → 1/di = 1/35 − 1/1000 (mm). 1/di = 0.02857 − 0.00100 = 0.02757 mm⁻¹ → di ≈ 36.3 mm behind the lens.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Show that the focal distance (f) is half of radius (R) for a concave/convex mirror. f = R/2.",
+     "a": "Draw axis, center C, focus F, vertex V. A ray parallel to the axis hits the mirror at P; CP (radius) is the normal, so angle of incidence = angle of reflection = θ. Angle PCF = θ (alternate angles) → triangle C–F–P is isosceles → CF = FP. For small (paraxial) angles FP ≈ FV, so CF = FV = R/2 → f = R/2.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A tube of length A = 20 cm is filled with air. A standing sound wave is created by holding a tuning fork near the open end of the tube. What is the wavelength of the given harmonic in Figure? (7 quarter-waves)",
+     "a": "Open end = antinode, closed end = node → 7 quarter-waves: 7λ/4 = 20 cm → λ = 80/7 ≈ 11.4 cm (7th harmonic).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Two different sounds cos(2πf₁t) and cos(2πf₂t) interfere and produce a beat sound 2cos(2π(f₁+f₂)t/2)cos(2π(f₁−f₂)t/2) with f₁ = 50 Hz and f₂ = 140 Hz. What would be a beat frequency?",
+     "a": "f_b = |f₁ − f₂| = |50 − 140| = 90 Hz.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Today's reporter says that the noise level at the city center is 70 dB. What is actual noise intensity? (where N = 10 log(I/10⁻¹⁶ W/cm²))",
+     "a": "70 = 10·log(I/10⁻¹⁶) → log(I/10⁻¹⁶) = 7 → I = 10⁷·10⁻¹⁶ = 10⁻⁹ W/cm² (= 10⁻⁵ W/m²).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "How to compute the signal intensity on each pixel of MRI image? Fill a~d (2×2 grid: a b / c d) when MRI signals were detected the given directions: column sums a+c = 23, b+d = 24; row sums a+b = 19, c+d = 28; diagonal b+c = 22.",
+     "a": "Each detected signal = sum of the pixels along that direction. a+b = 19, a+c = 23, b+c = 22 → a = (19 + 23 − 22)/2 = 10; b = 9; c = 13; d = 28 − 13 = 15. Check: b+d = 24 ✓.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Diffusion erases the direction of motion (so there is no net flow).",
+     "right": "Collisions erase each molecule's direction, but net flow goes from high to low concentration."
+    },
+    {
+     "wrong": "The melting point of gold increases as particle size reaches nanoscale.",
+     "right": "It decreases."
+    },
+    {
+     "wrong": "Stochastic effects are acute and deterministic effects are late.",
+     "right": "Deterministic = acute (threshold); stochastic = late (no threshold)."
+    },
+    {
+     "wrong": "An object reflecting green appears white.",
+     "right": "It appears green."
+    },
+    {
+     "wrong": "X-ray beam is a generated electron beam.",
+     "right": "X-rays are electromagnetic photons."
+    },
+    {
+     "wrong": "Cryo-EM images electron density in 1-D by SEM.",
+     "right": "Cryo-EM gives 3-D structures by TEM."
+    },
+    {
+     "wrong": "For ²³⁵₉₂U the mass number is 92 and atomic number 235.",
+     "right": "Mass number 235, atomic number 92."
+    },
+    {
+     "wrong": "Wave number and frequency of y = 6cos(3x − 7t) are 3 cm and 7 s.",
+     "right": "k = 3 cm⁻¹; ω = 7 rad/s, f ≈ 1.1 Hz."
+    }
+   ]
+  },
+  {
+   "id": "phys-05",
+   "unit": "u1",
+   "title": "Statics, torque & friction",
+   "title_ru": "Статика, момент силы, трение",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Chap 1-2 Statics & Friction",
+    "Quiz MBP26_1 Statics",
+    "Final Sample Section 2 (16, 17)",
+    "Last year's final fix 4"
+   ],
+   "learn": [
+    {
+     "h": "Equilibrium",
+     "b": [
+      "ΣF = 0 (no translational acceleration) and Στ = 0 (no rotational acceleration)",
+      "Statics = forces in systems at rest; kinematics = motion without forces; kinetics = forces/torques that cause motion"
+     ],
+     "ru": "равновесие"
+    },
+    {
+     "h": "Torque",
+     "b": [
+      "τ = R × F = RF sinθ [N·m]",
+      "R – lever arm (m), F – force (N), θ – angle between R and F",
+      "clockwise vs anticlockwise torques cancel in equilibrium"
+     ],
+     "ru": "момент силы"
+    },
+    {
+     "h": "Vectors",
+     "b": [
+      "scalar: magnitude only; vector: magnitude + direction",
+      "A·B = AB cosθ (scalar product); |A×B| = AB sinθ, ⊥ to A and B (right-hand rule)"
+     ]
+    },
+    {
+     "h": "Levers & muscles",
+     "b": [
+      "Torque balance: d₁W = d₃F",
+      "Mechanical advantage M = W/F = (lever arm of F)/(lever arm of W) = v₂/v₁",
+      "Elbow, hip: muscle force ≫ load because muscle lever arm is short",
+      "Hip standing on one leg: F_m ≈ 1.6W, F_R ≈ 2.4W (muscle at ≈71°); limping/leaning over the hip lowers them (F_m ≈ 0.47W, F_R ≈ 1.28W)"
+     ],
+     "ru": "рычаги"
+    },
+    {
+     "h": "Friction",
+     "b": [
+      "F_f = μF_n (F_n = normal force) – does not depend on contact area",
+      "μ_s > μ_k: at rest surface irregularities interlock, more contact points",
+      "Incline: slides when tanθ > μ_s (onset: μW cosθ = W sinθ)",
+      "Joint: dry bone μ_k ≈ 0.3, lubricated synovial joint μ_k ≈ 0.003 (100× less)",
+      "Tribology = science of friction, lubrication and wear; osteoarthritis = wearing of cartilage → more friction"
+     ],
+     "ru": "трение"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "ΣF = 0, Στ = 0; τ = RF sinθ; M = W/F; F_f = μF_n; μ_s > μ_k (interlocking)",
+      "Small drawing: forearm lever with F_m, W and pivot"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Two conditions of equilibrium?",
+     "a": "ΣF = 0 and Στ = 0"
+    },
+    {
+     "q": "Torque formula?",
+     "a": "τ = RF sinθ"
+    },
+    {
+     "q": "Unit of torque?",
+     "a": "N·m"
+    },
+    {
+     "q": "Why μ_s > μ_k?",
+     "a": "surfaces interlock at rest, more contact points"
+    },
+    {
+     "q": "Friction force formula?",
+     "a": "F_f = μF_n"
+    },
+    {
+     "q": "Lubricated joint μ_k?",
+     "a": "≈ 0.003"
+    },
+    {
+     "q": "Scalar vs vector?",
+     "a": "vector has direction"
+    },
+    {
+     "q": "Mechanical advantage?",
+     "a": "M = W/F"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Rotational force (torque) = RF cosθ.",
+     "a": "Torque τ = R × F = RF SINθ (θ = angle between R and F).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The coefficient of static friction is larger than kinetic friction because motion produces lubrication.",
+     "a": "μs > μk because at rest the surface irregularities INTERLOCK and have more contact points; motion breaks these contacts (not lubrication).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Figure shows a sine wave in terms of time. C indicates wavelength and A does … If net force = 0, there is no translational motion and if net torque = 0, no rotational motion.",
+     "a": "The x-axis is time, so C is the PERIOD T (not wavelength). The second part is correct: ΣF = 0 → no translational acceleration; Στ = 0 → no rotational acceleration.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What are the conditions for static equilibrium of the human body?",
+     "a": "Net force ΣF = 0 (no translation) and net torque Στ = 0 (no rotation).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A 5 kg object is held in the hand 30 cm from the elbow. The biceps attaches 4 cm from the elbow and pulls vertically. Find the biceps force (neglect forearm weight).",
+     "a": "Στ = 0 about the elbow: F·4 cm = W·30 cm. W = 5·9.8 = 49 N. F = 49·30/4 ≈ 368 N (≈ 7.5 times the load).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A person stands on an incline in shoes with μ_s = 0.6. At what angle will he start to slide?",
+     "a": "Onset: μW cosθ = W sinθ → tanθ = μ = 0.6 → θ = arctan 0.6 ≈ 31°.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Why is the friction in a healthy joint so small, and what happens in osteoarthritis?",
+     "a": "Synovial fluid and cartilage lubricate and fill surface irregularities: μ_k ≈ 0.003 vs ≈ 0.3 for dry bone. In osteoarthritis cartilage wears out → friction ~100× higher, pain, wear.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Torque = RF cosθ.",
+     "right": "Torque = RF sinθ."
+    },
+    {
+     "wrong": "The coefficient of static friction is smaller than kinetic friction.",
+     "right": "μ_s > μ_k."
+    },
+    {
+     "wrong": "μ_s > μ_k because motion produces lubrication.",
+     "right": "Because at rest the surfaces interlock with more contact points."
+    },
+    {
+     "wrong": "Friction force increases with the contact area.",
+     "right": "F_f = μF_n: it depends on the normal force, not on area."
+    },
+    {
+     "wrong": "A body is in equilibrium if only the net force is zero.",
+     "right": "Both net force and net torque must be zero."
+    },
+    {
+     "wrong": "A lubricated joint has a higher friction coefficient than dry bone.",
+     "right": "Lubricated joint μ ≈ 0.003, about 100 times lower than dry bone (≈ 0.3)."
+    },
+    {
+     "wrong": "A scalar quantity has magnitude and direction.",
+     "right": "A vector has magnitude and direction; a scalar only magnitude."
+    }
+   ]
+  },
+  {
+   "id": "phys-06",
+   "unit": "u1",
+   "title": "Translational & rotational motion",
+   "title_ru": "Поступательное и вращательное движение",
+   "prio": 3,
+   "min": 30,
+   "src": [
+    "Chap 3-4 Motion (pptx)",
+    "Quiz MBP26_4 Rotational Motion"
+   ],
+   "learn": [
+    {
+     "h": "Kinematics (a = const)",
+     "b": [
+      "v = v₀ + at",
+      "x = v₀t + ½at²",
+      "v² − v₀² = 2ax",
+      "v [m/s], a [m/s²], x [m], t [s]"
+     ],
+     "ru": "кинематика"
+    },
+    {
+     "h": "Dynamics & energy",
+     "b": [
+      "F = ma [N]; W = mg; p = mv [kg·m/s]",
+      "Work W = Fd cosθ [J]; KE = ½mv²; PE = mgh; P = W/t [W]",
+      "Impulse FΔt = Δp",
+      "1 Cal (food) = 4184 J",
+      "Terminal velocity: net force = 0 → acceleration zero"
+     ]
+    },
+    {
+     "h": "Circular & rotational",
+     "b": [
+      "centripetal a_c = v²/r; F_c = mv²/r = Wv²/(gR)",
+      "ω = Δθ/Δt [rad/s]; v = rω; α [rad/s²]",
+      "τ = Iα; I = Σmr² [kg·m²]; thin rod about end I = ml²/3",
+      "L = Iω – constant if no external torque",
+      "Lean angle on a curve: tanθ = v²/(rg)"
+     ],
+     "ru": "вращение"
+    },
+    {
+     "h": "Oscillation",
+     "b": [
+      "f = 1/T; pendulum: f = cycles per second, T = time per cycle",
+      "x = A sin(ωt): v_max = Aω, a_max = Aω²"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "3 kinematic equations; F = ma; KE, PE; a_c = v²/r; τ = Iα; L = Iω; I_rod = ml²/3"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Angular momentum with no external torque?",
+     "a": "stays constant"
+    },
+    {
+     "q": "Rate of change of angular position?",
+     "a": "angular velocity"
+    },
+    {
+     "q": "Centripetal force?",
+     "a": "mv²/r"
+    },
+    {
+     "q": "Rod about its end, I = ?",
+     "a": "ml²/3"
+    },
+    {
+     "q": "v² − v₀² = ?",
+     "a": "2ax"
+    },
+    {
+     "q": "Kinematics vs kinetics?",
+     "a": "without forces vs with forces"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "What happens to the angular momentum of a spinning body when no external torque acts?",
+     "a": "It remains constant (L = Iω conserved): if I decreases (arms pulled in), ω increases.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A thin rod of length l falls from vertical, pivoting at its lower end. Find the linear acceleration of its top end at angle θ.",
+     "a": "τ = mg(l/2)sinθ = Iα, I = ml²/3 → α = 3g sinθ/(2l); a = αl = (3/2)g sinθ.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A runner on a curved track: v² = 16 m²/s², r = 20 m, g = 3.7 m/s² (quiz data). Find the lean angle.",
+     "a": "tanθ = v²/(rg) = 16/(20·3.7) = 0.216 → θ ≈ 12°.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Write the centripetal force for a body of weight W moving at speed v on a curve of radius R.",
+     "a": "F = mv²/R = Wv²/(gR).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Kinematics studies motion including the forces that cause it.",
+     "right": "Kinematics describes motion without forces; kinetics includes forces."
+    },
+    {
+     "wrong": "With no external torque angular momentum increases.",
+     "right": "It remains constant."
+    },
+    {
+     "wrong": "Centripetal acceleration = v/r.",
+     "right": "a_c = v²/r."
+    },
+    {
+     "wrong": "At terminal velocity the acceleration is maximal.",
+     "right": "At terminal velocity net force = 0, so acceleration = 0."
+    },
+    {
+     "wrong": "Kinetic energy = mv².",
+     "right": "KE = ½mv²."
+    },
+    {
+     "wrong": "Moment of inertia of a rod about its end is ml²/12.",
+     "right": "ml²/3 about the end (ml²/12 about the centre)."
+    }
+   ]
+  },
+  {
+   "id": "phys-07",
+   "unit": "u1",
+   "title": "Elasticity & strength of bone",
+   "title_ru": "Упругость и прочность кости",
+   "prio": 3,
+   "min": 30,
+   "src": [
+    "Chap 5 Elasticity & Strength",
+    "Quiz MBP26_5 Elasticity"
+   ],
+   "learn": [
+    {
+     "h": "Stress & strain",
+     "b": [
+      "stress S = F/A [Pa = N/m²]",
+      "strain St = Δl/l [no unit]",
+      "Hooke: S = Y·St, Y = Young's modulus [Pa]",
+      "spring form F = −kΔl, k = YA/l [N/m]"
+     ],
+     "ru": "напряжение/деформация"
+    },
+    {
+     "h": "Energy & fracture",
+     "b": [
+      "stored energy E = ½kΔl² = ½(YA/l)Δl² = ½·AlS²/Y",
+      "breaking stress S_B = F_B/A",
+      "energy absorbed by leg bones at fracture ≈ 15 J (S_B², Y, A = 6 cm², L = 90 cm)"
+     ]
+    },
+    {
+     "h": "Deformation types",
+     "b": [
+      "elastic – returns to original shape; plastic – permanent",
+      "tension, compression, shear, torsion (twist), bending",
+      "ductile vs brittle",
+      "viscoelastic (bone, tendon): response depends on loading rate; creep = time-dependent strain under constant stress"
+     ],
+     "ru": "виды"
+    },
+    {
+     "h": "Impulsive forces",
+     "b": [
+      "F_avg = Δp/Δt = m(v_f − v_i)/Δt",
+      "fall from h: v = √(2gh), F = (W/Δt)·√(2h/g)",
+      "longer stopping time/distance (airbag, bending knees) → smaller force",
+      "airbag: F = mv²/(2s)"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "S = F/A, St = Δl/l, S = Y·St, E = ½AlS²/Y, F = Δp/Δt"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Stress/strain ratio?",
+     "a": "Young's modulus"
+    },
+    {
+     "q": "Deformation that disappears?",
+     "a": "elastic"
+    },
+    {
+     "q": "Twisting load?",
+     "a": "torsion"
+    },
+    {
+     "q": "Pushing ends together?",
+     "a": "compression"
+    },
+    {
+     "q": "Creep?",
+     "a": "time-dependent strain under constant stress"
+    },
+    {
+     "q": "Unit of strain?",
+     "a": "none"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Energy to break leg bone: S_B = 27.5×10⁷ dyn/cm², Y = 14×10¹⁰ dyn/cm², A = 6 cm², L = 90 cm.",
+     "a": "E = ½·(S_B²/Y)·A·L = ½·(27.5×10⁷)²/(14×10¹⁰)·6·90 ≈ 1.46×10⁸ erg ≈ 15 J.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Whiplash: neck bone breaks at F = S_B·A = 5×10⁸ dyn, Δt = 10⁻² s, head mass 5 kg (5000 g). Find the speed change that breaks it.",
+     "a": "F = mΔv/Δt → Δv = FΔt/m = 5×10⁸·10⁻²/5000 = 1000 cm/s = 10 m/s.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Why do bending the knees on landing or an airbag reduce injury?",
+     "a": "F_avg = Δp/Δt: the same momentum change over a longer time (or distance, F = mv²/2s) gives a smaller force.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Stress = force × area.",
+     "right": "Stress = force / area."
+    },
+    {
+     "wrong": "Young's modulus = strain/stress.",
+     "right": "Y = stress/strain."
+    },
+    {
+     "wrong": "Elastic deformation is permanent.",
+     "right": "Elastic deformation disappears; plastic is permanent."
+    },
+    {
+     "wrong": "Strain is measured in meters.",
+     "right": "Strain Δl/l has no unit."
+    },
+    {
+     "wrong": "A longer collision time increases the impact force.",
+     "right": "A longer Δt decreases the average force (F = Δp/Δt)."
+    }
+   ]
+  },
+  {
+   "id": "phys-08",
+   "unit": "u2",
+   "title": "Fluids at rest: pressure, buoyancy, surface tension",
+   "title_ru": "Покоящиеся жидкости: давление, плавучесть, поверхностное натяжение",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Chap 7 Fluids",
+    "Quiz MBP26_7 Bio-Fluidics",
+    "Final Sample 31 (hydraulic lift)"
+   ],
+   "learn": [
+    {
+     "h": "Pressure",
+     "b": [
+      "P = F/A [Pa]",
+      "P₂ − P₁ = ρgh (ρ kg/m³, g 9.8, h m)",
+      "1 mmHg = 133 Pa = 13.5 mm H₂O = 1.33×10³ dyn/cm²",
+      "head-to-feet ΔP = 1060·9.8·1.7 ≈ 17 700 Pa ≈ 133 mmHg"
+     ],
+     "ru": "давление"
+    },
+    {
+     "h": "Pascal's principle",
+     "b": [
+      "pressure on a confined fluid is transmitted equally in all directions",
+      "F₁/A₁ = F₂/A₂; mechanical advantage M = A₂/A₁",
+      "hydrostatic skeleton (earthworm): P = f_M/r"
+     ],
+     "ru": "Паскаль"
+    },
+    {
+     "h": "Archimedes",
+     "b": [
+      "F_B = ρ_f gV = weight of displaced fluid",
+      "floats if ρ_body < ρ_fluid",
+      "body density: weigh in air W and under water W′: ρ = W/(W − W′)·ρ_water"
+     ],
+     "ru": "Архимед"
+    },
+    {
+     "h": "Surface tension",
+     "b": [
+      "T = F/L [N/m]",
+      "capillary rise h = 2T cosθ/(Rρg) → R doubles, h halves",
+      "Laplace (drop, alveolus): ΔP = 2T/R",
+      "adhesion = attraction to wall (different molecules); cohesion = same molecules",
+      "surfactant lowers T (73 → 30 dyn/cm): alveoli don't collapse; premature infants lack it",
+      "insect on water: W = LT sinθ"
+     ],
+     "ru": "поверхностное натяжение"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "P = ρgh; F₁/A₁ = F₂/A₂; F_B = ρgV; T = F/L; h = 2T cosθ/(Rρg); ΔP = 2T/R",
+      "Hydraulic lift solution (784 N)"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Capillary rise if radius doubles?",
+     "a": "halves"
+    },
+    {
+     "q": "Force/area in solid vs fluid?",
+     "a": "stress vs pressure"
+    },
+    {
+     "q": "Which fluid floats?",
+     "a": "lower density"
+    },
+    {
+     "q": "Archimedes?",
+     "a": "F_B = weight of displaced fluid"
+    },
+    {
+     "q": "Like vs unlike molecules attraction?",
+     "a": "cohesion vs adhesion"
+    },
+    {
+     "q": "Laplace for alveolus?",
+     "a": "ΔP = 2T/R"
+    },
+    {
+     "q": "Surfactant does?",
+     "a": "lowers surface tension"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "A hydraulic system is used to lift a 2000 kg vehicle in an auto garage. If the vehicle sits on a piston of area 0.5 m², and a force is applied to a piston of area 0.02 m², what is the minimum force that must be applied to lift the vehicle?",
+     "a": "Pascal: F₁/A₁ = F₂/A₂ → F = mg·A_small/A_big = 2000·9.8·0.02/0.5 = 784 N.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "How do you measure the density of a human body using Archimedes' principle?",
+     "a": "Weigh in air (W) and fully under water (W′). Buoyant force W − W′ = ρ_w gV → V = (W − W′)/(ρ_w g); ρ_body = W/(W − W′)·ρ_w (correct for air in the lungs).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why do premature infants have breathing problems (surfactant)?",
+     "a": "They lack surfactant. Surfactant lowers surface tension T; by Laplace ΔP = 2T/R small alveoli would need high pressure and collapse. Lower T keeps them open and reduces work of breathing.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What happens to the capillary rise when the tube radius doubles?",
+     "a": "h = 2T cosθ/(Rρg) ∝ 1/R → it halves.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Find the hydrostatic pressure difference between head and feet of a standing person (h = 1.7 m, ρ_blood = 1060 kg/m³).",
+     "a": "ΔP = ρgh = 1060·9.8·1.7 ≈ 1.77×10⁴ Pa ≈ 133 mmHg.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Pascal: pressure on a confined fluid is transmitted only downward.",
+     "right": "It is transmitted equally in all directions."
+    },
+    {
+     "wrong": "Buoyant force equals the weight of the object.",
+     "right": "It equals the weight of the displaced fluid."
+    },
+    {
+     "wrong": "Capillary rise increases with tube radius.",
+     "right": "h ∝ 1/R: narrower tube → higher rise."
+    },
+    {
+     "wrong": "Surfactant increases surface tension in alveoli.",
+     "right": "Surfactant decreases surface tension."
+    },
+    {
+     "wrong": "Laplace's law: ΔP = 2TR.",
+     "right": "ΔP = 2T/R."
+    },
+    {
+     "wrong": "Cohesion is attraction between different molecules.",
+     "right": "Cohesion = same molecules; adhesion = different (liquid–wall)."
+    },
+    {
+     "wrong": "A fluid with higher density floats on top.",
+     "right": "The one with lower density floats."
+    }
+   ]
+  },
+  {
+   "id": "phys-09",
+   "unit": "u2",
+   "title": "Motion of fluids: blood flow",
+   "title_ru": "Движение жидкостей: кровоток",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Chap 8-1 The Motion of Fluids",
+    "Quiz MBP26_8-1"
+   ],
+   "learn": [
+    {
+     "h": "Continuity",
+     "b": [
+      "A₁v₁ = A₂v₂ (Q = Av [m³/s] constant)",
+      "narrowing → speed increases"
+     ],
+     "ru": "неразрывность"
+    },
+    {
+     "h": "Bernoulli",
+     "b": [
+      "P + ½ρv² + ρgh = constant (energy density)",
+      "stenosis: v↑ → KE↑ → pressure on wall ↓ → vessel can collapse/flutter"
+     ],
+     "ru": "Бернулли"
+    },
+    {
+     "h": "Poiseuille (laminar)",
+     "b": [
+      "Q = πR⁴ΔP/(8ηL) = ΔP/R_e",
+      "R_e = 8ηL/(πR⁴)",
+      "R halves → resistance ×16, flow ÷16",
+      "BP = Q × R_e; Q (cardiac output) = HR × SV",
+      "v(r) = ΔP(R² − r²)/(4ηL) – parabolic profile"
+     ],
+     "ru": "Пуазёйль"
+    },
+    {
+     "h": "Reynolds number",
+     "b": [
+      "R_N = ρvR/η (or with diameter) – dimensionless",
+      "= ratio of inertial to viscous forces",
+      "small → laminar (quiet); > ~2000 → turbulent (noise: murmurs, Korotkoff sounds)",
+      "whale ~3×10⁸, bacterium ~3×10⁻⁵ (viscosity dominates)"
+     ],
+     "ru": "Рейнольдс"
+    },
+    {
+     "h": "Blood pressure",
+     "b": [
+      "systolic 120 mmHg – heart contracts; diastolic 80 – relaxes",
+      "arteriosclerosis: plaque → stenosis, less elasticity, lower natural frequency",
+      "heart power P_H = Q × (ΔP + ½ρv²)"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "A₁v₁ = A₂v₂; Bernoulli; Q = πR⁴ΔP/8ηL; R_e = 8ηL/πR⁴; R_N = ρvR/η; BP = Q·R_e"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Reynolds number = ratio of?",
+     "a": "inertial / viscous forces"
+    },
+    {
+     "q": "Q ∝ R to which power?",
+     "a": "R⁴"
+    },
+    {
+     "q": "Radius halves → resistance?",
+     "a": "×16"
+    },
+    {
+     "q": "Stenosis: velocity and pressure?",
+     "a": "v up, pressure down"
+    },
+    {
+     "q": "Which flow is noisy?",
+     "a": "turbulent"
+    },
+    {
+     "q": "Systolic?",
+     "a": "heart contracting"
+    },
+    {
+     "q": "Unit of R_N?",
+     "a": "none"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Blood ρ = 1060 kg/m³, v = 0.2 m/s, vessel diameter 1 cm, η = 0.0035 Pa·s. Find Reynolds number. Laminar or turbulent?",
+     "a": "R_N = ρvD/η = 1060·0.2·0.01/0.0035 ≈ 606 < 2000 → laminar. (Using radius: ≈ 303.)",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "r = 2 mm, ΔP = 100 Pa, η = 0.004 Pa·s, L = 0.1 m. Find the flow rate.",
+     "a": "Q = πr⁴ΔP/(8ηL) = π·(0.002)⁴·100/(8·0.004·0.1) ≈ 1.57×10⁻⁶ m³/s (≈ 1.6 mL/s).",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "What happens to flow resistance when vessel radius is halved?",
+     "a": "R_e = 8ηL/(πR⁴) → (1/2)⁻⁴ = 16 times larger; flow drops 16 times at the same ΔP.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain what happens to blood flow and pressure in a stenosis.",
+     "a": "Continuity: smaller A → larger v. Bernoulli: KE ↑ → internal pressure on the wall drops → the vessel may collapse; flow may become turbulent (noise, murmur).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Calculate Reynolds numbers of a 30 m whale at 10 m/s and a 1 µm bacterium at 30 µm/s. What do they mean?",
+     "a": "Whale ≈ 3×10⁸ ≫ 1: inertia dominates. Bacterium ≈ 3×10⁻⁵ ≪ 1: viscosity dominates, motion stops immediately, laminar.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Flow rate is proportional to the square of the radius.",
+     "right": "Q ∝ R⁴ (Poiseuille)."
+    },
+    {
+     "wrong": "Turbulent flow is quiet; laminar flow produces noise.",
+     "right": "Laminar is quiet; turbulent produces murmurs/noise."
+    },
+    {
+     "wrong": "In stenosis the blood pressure on the wall increases.",
+     "right": "Velocity rises, so pressure on the wall drops (Bernoulli)."
+    },
+    {
+     "wrong": "Reynolds number is the ratio of viscous to inertial forces.",
+     "right": "It is inertial / viscous."
+    },
+    {
+     "wrong": "Systolic pressure is measured when the heart relaxes.",
+     "right": "Systolic – heart contracts; diastolic – relaxes."
+    },
+    {
+     "wrong": "Flow rate is proportional to resistance.",
+     "right": "Q = ΔP/R_e: proportional to pressure difference, inversely to resistance."
+    }
+   ]
+  },
+  {
+   "id": "phys-10",
+   "unit": "u3",
+   "title": "Molecular biophysics: friction & diffusion",
+   "title_ru": "Молекулярная биофизика: трение и диффузия",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Chap 9 Molecular Biophysics",
+    "Quiz MBP26_9 Friction & Diffusion",
+    "Last year's final 1a/1b",
+    "Mock fix 2"
+   ],
+   "learn": [
+    {
+     "h": "Random walk",
+     "b": [
+      "⟨x²⟩ = 2Dt (1-D); ⟨r²⟩ = 4Dt (2-D); 6Dt (3-D)",
+      "D = diffusion coefficient [m²/s]; t [s]",
+      "diffusion time t ≈ x²/(2D) → grows with distance squared"
+     ],
+     "ru": "случайное блуждание"
+    },
+    {
+     "h": "Friction & Einstein relation",
+     "b": [
+      "Stokes friction ξ = 6πηr [kg/s] (η viscosity, r radius)",
+      "Einstein: D = k_BT/ξ = k_BT/(6πηr)",
+      "bigger molecule → larger r → smaller D (slower); D ∝ M^(−ν), ν ≈ 0.5–0.6 (sphere 1/3)",
+      "friction erases directed motion; random collisions erase the direction (memory) of each molecule"
+     ],
+     "ru": "трение"
+    },
+    {
+     "h": "Fick's law",
+     "b": [
+      "j = −D·dc/dx (flux, mol/(m²·s)) – from high to low c",
+      "flat profile (dc/dx = 0) → no flux; straight slope → constant flux; bell → flux outward from the peak"
+     ],
+     "ru": "закон Фика"
+    },
+    {
+     "h": "Diffusion equation",
+     "b": [
+      "∂c/∂t = D·∂²c/∂x²",
+      "c changes in time only where the profile is curved (∂²c/∂x² ≠ 0)",
+      "straight line or flat → steady; bell curve → peak falls and spreads"
+     ],
+     "ru": "уравнение диффузии"
+    },
+    {
+     "h": "Molecules",
+     "b": [
+      "mean KE of molecule = 3/2 k_BT",
+      "non-covalent bonds: electrostatic, hydrogen, van der Waals, hydrophobic",
+      "potential energy: bond stretching + angle bending + torsion + Coulomb q_iq_j/(εr) + van der Waals A/r¹² − B/r⁶",
+      "cells/bacteria are small: O₂ enters through surface (∝ r²) but used by volume (∝ r³)",
+      "low Reynolds number world: viscosity dominates (bacteria)"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Draw the 3 graphs (a flat, b line, c bell) with arrows of flux and 'changes / does not change'",
+      "⟨x²⟩ = 2Dt; ξ = 6πηr; D = k_BT/6πηr; j = −D dc/dx; ∂c/∂t = D ∂²c/∂x²"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Fick's first law?",
+     "a": "j = −D·dc/dx"
+    },
+    {
+     "q": "Diffusion equation?",
+     "a": "∂c/∂t = D·∂²c/∂x²"
+    },
+    {
+     "q": "Flat profile – flux?",
+     "a": "no flux"
+    },
+    {
+     "q": "Straight-line profile – changes in time?",
+     "a": "no (∂²c/∂x² = 0)"
+    },
+    {
+     "q": "Bell profile?",
+     "a": "flux outward and changes in time"
+    },
+    {
+     "q": "Einstein relation?",
+     "a": "D = k_BT/(6πηr)"
+    },
+    {
+     "q": "Units of D and ξ?",
+     "a": "m²/s and kg/s"
+    },
+    {
+     "q": "⟨x²⟩ in 1-D?",
+     "a": "2Dt"
+    },
+    {
+     "q": "Mean KE?",
+     "a": "3/2 k_BT"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Figures (a) flat line, (b) straight descending line, (c) bell curve are three distributions of molecular concentration C(x). a) Explain which of them has molecular flow by using Fick's law.",
+     "a": "Fick: j = −D·dC/dx. (a) dC/dx = 0 → no flow. (b) constant slope → constant flow from high to low C. (c) slope ≠ 0 on both sides → flow outward from the peak (zero only at the top). So (b) and (c) have molecular flow.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "B) Explain which of the distributions (a, b, c) is changing the concentration distribution as time changes by using the diffusion equation.",
+     "a": "∂C/∂t = D·∂²C/∂x². (a) and (b) are straight lines → ∂²C/∂x² = 0 → do not change in time. (c) is curved → ∂²C/∂x² ≠ 0 → changes: the peak goes down and the curve spreads.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Diffusion erases the direction of motion.",
+     "a": "Random collisions in diffusion erase the direction (memory) of each molecule's motion, but the NET flow goes from high to low concentration (Fick: j = −D·dc/dx). (Friction erases directed motion.)",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How does diffusion coefficient depend on molar mass? Explain with Stokes–Einstein.",
+     "a": "D = k_BT/(6πηr): larger molecule → larger radius → smaller D. On a log-log plot D ∝ M^(−ν), ν ≈ 0.5–0.6.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why can't cells (bacteria) grow very large?",
+     "a": "O₂ and nutrients enter by diffusion through the surface (∝ r²) but are used by the volume (∝ r³); diffusion time t ≈ r²/D grows quickly, so the centre of a large cell would starve.",
+     "pts": 3
+    },
+    {
+     "t": "unit",
+     "q": "Fill the units: diffusion coefficient [  ], frictional viscous coefficient [  ].",
+     "a": "D: m²/s; ξ: kg/s (= N·s/m).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Write the terms of the potential energy of a molecule (molecular mechanics).",
+     "a": "Bond stretching K_s(r − r₀)² + angle bending K_θ(θ − θ₀)² + torsion (dihedral) + electrostatic q_iq_j/(εr) + van der Waals A/r¹² − B/r⁶.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Fick's law: molecules flow from low to high concentration.",
+     "right": "They flow from high to low (j = −D dc/dx)."
+    },
+    {
+     "wrong": "A uniform (flat) concentration has the largest flux.",
+     "right": "dc/dx = 0 → no net flux."
+    },
+    {
+     "wrong": "A linear concentration profile changes with time.",
+     "right": "∂²c/∂x² = 0 → it does not change in time."
+    },
+    {
+     "wrong": "In random walk ⟨x²⟩ = 2Dt².",
+     "right": "⟨x²⟩ = 2Dt (linear in time)."
+    },
+    {
+     "wrong": "Larger molecules diffuse faster.",
+     "right": "D = k_BT/(6πηr): larger molecules diffuse slower."
+    },
+    {
+     "wrong": "Stokes friction coefficient ξ = 6πη/r.",
+     "right": "ξ = 6πηr."
+    },
+    {
+     "wrong": "Diffusion erases the direction of motion so there is no net flow.",
+     "right": "Net flow goes from high to low concentration."
+    }
+   ]
+  },
+  {
+   "id": "phys-11",
+   "unit": "u3",
+   "title": "Thermodynamics, entropy & information",
+   "title_ru": "Термодинамика, энтропия, информация",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Chap 10-11 Thermodynamics",
+    "Lect 0 Intro (Schrödinger)",
+    "Quiz MBP25_0, MBP26_10-11",
+    "Final fix 2, 5"
+   ],
+   "learn": [
+    {
+     "h": "Laws",
+     "b": [
+      "0th: two bodies in equilibrium with a third are in equilibrium with each other (temperature)",
+      "1st: ΔU = Q − W (Q > 0 heat added; W > 0 work done BY system)",
+      "2nd: in spontaneous processes entropy increases, ΔS > 0; heat flows hot → cold",
+      "efficiency = W/Q_in = 1 − T₂/T₁"
+     ],
+     "ru": "законы"
+    },
+    {
+     "h": "Entropy & free energy",
+     "b": [
+      "S = k_B lnΩ [J/K] (Ω = number of microstates)",
+      "Shannon H = −KΣP_i lnP_i; S = −k_BΣP_i lnP_i",
+      "information I = log₂Ω bits (N coins: Ω = 2ᴺ → N bits)",
+      "nature pursues HIGHER entropy and LOWER free energy",
+      "Gibbs G = H − TS [J]; μ = ∂G/∂n (per molecule/mol)"
+     ],
+     "ru": "энтропия"
+    },
+    {
+     "h": "Heat",
+     "b": [
+      "Q = cmΔT (c [J/(kg·K)] or cal/(g·°C); 1 J = 0.239 cal)",
+      "conduction – direct contact, molecular collisions, no bulk motion",
+      "convection – by moving fluid; radiation – EM waves; evaporation"
+     ],
+     "ru": "теплопередача"
+    },
+    {
+     "h": "Life & 2nd law",
+     "b": [
+      "organism = open system: keeps low entropy using ordered food energy, exports heat/waste → total entropy still increases",
+      "Schrödinger: genes = 'aperiodic crystal'; bond energy ≈ 60× thermal energy → genetic information is stable"
+     ]
+    },
+    {
+     "h": "Body energy",
+     "b": [
+      "body surface area = 0.202·M^0.425·H^0.725",
+      "metabolic rate ∝ M^(3/4) (Kleiber); ∝ M^(2/3) (Rubner, surface)",
+      "BMR measured at complete rest after fasting; decreases with age (less muscle)"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "ΔU = Q − W; ΔS > 0; S = k_B lnΩ; I = log₂Ω; Q = cmΔT; three heat-transfer definitions"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "1st law?",
+     "a": "ΔU = Q − W"
+    },
+    {
+     "q": "Nature pursues?",
+     "a": "higher entropy, lower free energy"
+    },
+    {
+     "q": "Conduction vs convection?",
+     "a": "contact vs moving fluid"
+    },
+    {
+     "q": "S = ?",
+     "a": "k_B lnΩ"
+    },
+    {
+     "q": "Bits for 3 coins?",
+     "a": "3 bits (Ω = 8)"
+    },
+    {
+     "q": "Does life violate 2nd law?",
+     "a": "no – open system"
+    },
+    {
+     "q": "Kleiber's law?",
+     "a": "BMR ∝ M^3/4"
+    },
+    {
+     "q": "Unit of specific heat?",
+     "a": "J/(kg·K)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Nature always pursuits lower entropy and lower free energy.",
+     "a": "Nature always pursues HIGHER entropy and lower free energy (2nd law: ΔS ≥ 0 in spontaneous processes).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Heat conduction is the heat transferring by the fluids.",
+     "a": "Heat conduction is heat transfer by DIRECT CONTACT (molecular collisions) without bulk motion; heat transfer by moving fluids is CONVECTION.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Does a living organism violate the 2nd law of thermodynamics? Explain.",
+     "a": "No. It is an open system: it decreases its own entropy (growth, order) by taking in ordered (low-entropy) food energy and releasing heat and waste, so the total entropy of organism + surroundings increases.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "State the 1st and 2nd laws of thermodynamics.",
+     "a": "1st: energy is conserved, ΔU = Q − W. 2nd: in spontaneous (irreversible) processes the entropy of an isolated system increases; heat flows from hot to cold.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "How much information (bits) is needed to store the result of tossing 10 coins?",
+     "a": "Ω = 2¹⁰ = 1024 → I = log₂Ω = 10 bits.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Why is genetic information (DNA) stable against thermal noise (Schrödinger)?",
+     "a": "It is stored in a long 'aperiodic crystal' (polymer) held by covalent bonds; bond energy ≈ 2.4×10⁻¹⁹ J ≈ 60× thermal energy k_BT, so spontaneous thermal mutations are rare.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Nature always pursuits lower entropy and lower free energy.",
+     "right": "Higher entropy and lower free energy."
+    },
+    {
+     "wrong": "Heat conduction is the heat transferring by the fluids.",
+     "right": "Conduction is by direct contact; fluids = convection."
+    },
+    {
+     "wrong": "1st law: ΔU = Q + W where W is work done by the system.",
+     "right": "ΔU = Q − W (W done by the system)."
+    },
+    {
+     "wrong": "Entropy decreases in spontaneous processes.",
+     "right": "Entropy increases (ΔS > 0)."
+    },
+    {
+     "wrong": "Living organisms violate the second law because they become ordered.",
+     "right": "They are open systems; total entropy still increases."
+    },
+    {
+     "wrong": "Boltzmann entropy S = k_B·Ω.",
+     "right": "S = k_B lnΩ."
+    },
+    {
+     "wrong": "Kleiber's law: metabolic rate ∝ M^(2/3).",
+     "right": "Kleiber: ∝ M^(3/4) (M^(2/3) is Rubner's surface law)."
+    }
+   ]
+  },
+  {
+   "id": "phys-12",
+   "unit": "u3",
+   "title": "Chaos & fractals",
+   "title_ru": "Хаос и фракталы",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Chap 10-11 (Irregularity, Fractal, Chaos)",
+    "Quiz MBP26_10-11",
+    "Last year's final fix 1, 3 and problem 2"
+   ],
+   "learn": [
+    {
+     "h": "Chaos",
+     "b": [
+      "deterministic nonlinear system, highly sensitive to initial conditions",
+      "SMALL change in initial conditions → huge difference (butterfly effect)",
+      "not random: each step follows known equations, but long-term prediction impossible",
+      "examples: weather, turbulent flow, population, stock market, traffic",
+      "medicine: healthy heartbeat and gait show chaotic variability → fast adaptation"
+     ],
+     "ru": "хаос"
+    },
+    {
+     "h": "Fractals",
+     "b": [
+      "self-similar pattern at different scales, made by iteration",
+      "N = S^D → D = log N / log S (N pieces, scale factor S)",
+      "Koch curve: N = 4, S = 3 → D = 1.26",
+      "coastline 1.25; broccoli 2.7; brain surface 2.79; lung surface 2.97",
+      "fractal dimension has no unit"
+     ],
+     "ru": "фракталы"
+    },
+    {
+     "h": "Irregularity",
+     "b": [
+      "most natural objects are irregular (calculus needs smooth shapes)",
+      "irregularity does NOT always lead to chaos",
+      "ordered + partly irregular nanostructures give structural colors (peacock, butterfly)",
+      "chaotic collisions → lose information → entropy increases"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "D = log N/log S + Koch drawing (1 segment → 4 pieces of 1/3)",
+      "'small difference → big change' and 'irregularity ≠ always chaos'"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Butterfly effect?",
+     "a": "small initial change → big outcome"
+    },
+    {
+     "q": "Is chaos random?",
+     "a": "no, deterministic but unpredictable"
+    },
+    {
+     "q": "Fractal dimension formula?",
+     "a": "D = log N / log S"
+    },
+    {
+     "q": "Koch curve D?",
+     "a": "1.26"
+    },
+    {
+     "q": "Lung surface D?",
+     "a": "2.97"
+    },
+    {
+     "q": "Do irregularities always lead to chaos?",
+     "a": "no"
+    },
+    {
+     "q": "Healthy heartbeat?",
+     "a": "chaotic variability"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "In chaos theory, always occurs big changes by big different initiation.",
+     "a": "In chaos theory, SMALL differences in initial conditions cause big changes in the outcome (butterfly effect).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In nature, irregularity plays a crucial role in the formation of structural colors observed in various organisms, such as peacock feathers and butterfly wings. Irregularities always lead to chaos.",
+     "a": "Irregularities do NOT always lead to chaos; (partly) irregular nanostructures create structural colors (peacock, butterfly) without chaos.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the fractal dimension of a given pattern (Koch curve: each segment replaced by 4 segments of 1/3 length).",
+     "a": "N = S^D → D = log N / log S. N = 4 pieces, S = 3 (scale 1/3). D = log4/log3 = 0.602/0.477 ≈ 1.26 (no unit).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the fractal dimension of the Sierpinski triangle (each triangle → 3 copies at half size).",
+     "a": "N = 3, S = 2 → D = log3/log2 ≈ 1.58.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "What is chaos and give medical examples.",
+     "a": "Unstable aperiodic behaviour of deterministic nonlinear systems, highly sensitive to initial conditions (small change → big difference). Medicine: healthy heartbeat and gait have chaotic variability that allows quick adaptation; loss of it indicates disease.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What are fractals? Give natural examples.",
+     "a": "Self-similar structures at different scales produced by iteration; D = log N/log S. Examples: lung bronchial tree (2.97), brain surface (2.79), coastline, snowflakes, broccoli.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "In chaos theory, always occurs big changes by big different initiation.",
+     "right": "Small differences in initial conditions cause big changes."
+    },
+    {
+     "wrong": "Chaotic systems are random.",
+     "right": "Chaos is deterministic (follows equations) but unpredictable in the long term."
+    },
+    {
+     "wrong": "Irregularities always lead to chaos.",
+     "right": "Irregularities do not always lead to chaos."
+    },
+    {
+     "wrong": "Fractal dimension D = log S / log N.",
+     "right": "D = log N / log S."
+    },
+    {
+     "wrong": "Fractal dimension is always an integer.",
+     "right": "It is usually non-integer (Koch 1.26)."
+    },
+    {
+     "wrong": "A healthy heart beats perfectly regularly; chaos means disease.",
+     "right": "Healthy heartbeat has chaotic variability; loss of variability is a sign of disease."
+    }
+   ]
+  },
+  {
+   "id": "phys-13",
+   "unit": "u4",
+   "title": "Waves: wave function, standing waves, beats",
+   "title_ru": "Волны: волновая функция, стоячие волны, биения",
+   "prio": 1,
+   "min": 50,
+   "src": [
+    "Chap 12 Sound Wave",
+    "Quiz MBP26-12",
+    "Final Sample Wave 1–6",
+    "Last year's final fix 4, 6, 7; problems 9, 10",
+    "Mock fix 6, 25; problems 8, 9"
+   ],
+   "learn": [
+    {
+     "h": "Wave function",
+     "b": [
+      "y = A sin(kx − ωt) or A cos(kx − ωt)",
+      "A = amplitude [m] (number in front)",
+      "k = 2π/λ = wave number [m⁻¹] (coefficient of x)",
+      "ω = 2π/T = 2πf = angular frequency [rad/s] (coefficient of t)",
+      "v = λf = λ/T = ω/k [m/s]; (kx − ωt) → +x direction, (kx + ωt) → −x"
+     ],
+     "ru": "волновая функция"
+    },
+    {
+     "h": "Reading graphs",
+     "b": [
+      "y vs x: one repeat = wavelength λ",
+      "y vs t: one repeat = period T (NOT wavelength!)",
+      "height from axis to crest = amplitude"
+     ],
+     "ru": "графики"
+    },
+    {
+     "h": "Types",
+     "b": [
+      "longitudinal: disturbance ∥ travel (sound = pressure wave)",
+      "transverse: disturbance ⊥ travel (light, string)",
+      "speed of sound v = √(B/ρ), B = bulk modulus"
+     ]
+    },
+    {
+     "h": "Standing waves",
+     "b": [
+      "nodes (no motion) and antinodes; resonance when driving f = natural f",
+      "string fixed at both ends: f_n = nv/(2L)",
+      "tube open at one end (tuning fork side) + closed end: open = antinode, closed = node → L = n·λ/4 (n odd)",
+      "count quarter-waves on the figure: λ = 4L/n"
+     ],
+     "ru": "стоячие волны"
+    },
+    {
+     "h": "Interference & beats",
+     "b": [
+      "constructive: ΔΦ = 2πn (path difference nλ) → amplitudes add; crest meets crest",
+      "destructive: ΔΦ = 2π(n + ½) → cancel",
+      "beats: 2cos(2π(f₁+f₂)t/2)·cos(2π(f₁−f₂)t/2)",
+      "beat frequency f_b = |f₁ − f₂|; beat period T_b = 1/f_b; beat wavelength λ_b = v/f_b"
+     ],
+     "ru": "интерференция, биения"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Box: y = A cos(kx − ωt) with arrows A, k, ω and v = ω/k, λ = 2π/k, T = 2π/ω, f = ω/2π",
+      "Two small graphs: y–x (λ) and y–t (T)",
+      "Tube drawing with quarter-waves; f_b = |f₁ − f₂|"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "k = ?",
+     "a": "2π/λ (m⁻¹)"
+    },
+    {
+     "q": "ω = ?",
+     "a": "2π/T = 2πf (rad/s)"
+    },
+    {
+     "q": "v from k and ω?",
+     "a": "v = ω/k"
+    },
+    {
+     "q": "y–t graph: repeat distance is?",
+     "a": "period T"
+    },
+    {
+     "q": "Open end of tube?",
+     "a": "antinode"
+    },
+    {
+     "q": "Closed end of tube?",
+     "a": "node"
+    },
+    {
+     "q": "Beat frequency?",
+     "a": "|f₁ − f₂|"
+    },
+    {
+     "q": "Sound wave is?",
+     "a": "longitudinal"
+    },
+    {
+     "q": "Constructive interference path difference?",
+     "a": "nλ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe the velocity of wave in terms of wave length, wave number, angular velocity, frequency, and period.",
+     "a": "v = λf = λ/T = ω/k (k = 2π/λ, ω = 2πf = 2π/T).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "There is a wave y = 5cos(6x + 3t). What is its velocity? What is period of a wave? What wave length will be for a wave? What frequency will be for a wave?",
+     "a": "k = 6, ω = 3. v = ω/k = 3/6 = 0.5 (moving in −x direction). T = 2π/ω = 2π/3 ≈ 2.09 s. λ = 2π/k = 2π/6 ≈ 1.05. f = 1/T = ω/2π ≈ 0.48 Hz. (A = 5)",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Mark at least five points of constructive interference on the following two wave sources (concentric circles from two slits).",
+     "a": "Mark points where a crest of one wave meets a crest of the other (solid circle crosses solid circle) or trough meets trough: path difference = nλ. They lie on lines (antinodal lines) going out from between the sources; the central line is one of them.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How many nodes on the following standing wave? (1.5 wavelengths, both ends on the axis)",
+     "a": "4 nodes (including both ends) and 3 antinodes.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A tube of length l = 300 nm is filled with air. A standing sound wave is created by holding a tuning fork near the open end of the tube. What is the wavelength of the harmonic? (figure: 5 quarter-waves)",
+     "a": "Open end antinode, closed end node: 5 quarter-waves → 5λ/4 = 300 nm → λ = 240 nm.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A tube of length A = 300 nm is filled with air. A standing sound wave is created by holding a tuning fork near the open end of the tube. What is the wavelength of the harmonic? (figure: 7 quarter-waves)",
+     "a": "Open end = antinode, closed end = node; between them an odd number of quarter-waves. Count on the figure: 7 quarter-waves → 7λ/4 = 300 nm → λ = 4·300/7 ≈ 171 nm.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A tube of length A = 20 cm is filled with air. A standing sound wave is created by holding a tuning fork near the open end of the tube. What is the wavelength of the given harmonic in Figure? (7 quarter-waves)",
+     "a": "Open end = antinode, closed end = node → 7 quarter-waves: 7λ/4 = 20 cm → λ = 80/7 ≈ 11.4 cm (7th harmonic).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Two different sounds cos(2πf₁t) and cos(2πf₂t) interfere and produce a beat sound 2cos(2π(f₁+f₂)t/2)cos(2π(f₁−f₂)t/2) with f₁ = 750 Hz and f₂ = 340 Hz. What would be a beat frequency? Beat period? Beating wavelength when the velocity of sound is 330 m/s?",
+     "a": "f_b = |f₁ − f₂| = 410 Hz. T_b = 1/f_b = 1/410 ≈ 2.4×10⁻³ s. λ_b = v/f_b = 330/410 ≈ 0.80 m.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Two different sounds cos(2πf₁t) and cos(2πf₂t) interfere and produce a beat sound 2cos(2π(f₁+f₂)t/2)·cos(2π(f₁−f₂)t/2). What would be a beat frequency? (e.g. f₁ = 140 Hz, f₂ = 50 Hz)",
+     "a": "Beat frequency f_b = |f₁ − f₂| = 140 − 50 = 90 Hz (beat period T_b = 1/90 ≈ 11 ms).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Two different sounds cos(2πf₁t) and cos(2πf₂t) interfere and produce a beat sound 2cos(2π(f₁+f₂)t/2)cos(2π(f₁−f₂)t/2) with f₁ = 50 Hz and f₂ = 140 Hz. What would be a beat frequency?",
+     "a": "f_b = |f₁ − f₂| = |50 − 140| = 90 Hz.",
+     "pts": 5
+    },
+    {
+     "t": "fix",
+     "q": "Figure shows a sine wave in terms of time. C indicates wavelength and A does … If net force = 0, there is no translational motion and if net torque = 0, no rotational motion.",
+     "a": "The x-axis is time, so C is the PERIOD T (not wavelength). The second part is correct: ΣF = 0 → no translational acceleration; Στ = 0 → no rotational acceleration.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An amplitude and a wavelength of the figured wave are B and C respectively. (graph y vs time)",
+     "a": "B is the amplitude, but C is the PERIOD T, because the horizontal axis is time (wavelength is read only on a y–x graph).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A wave function y = 6 cos(3x − 7t) in cm unit. Amplitude and angular velocity are 3 cm and 7 m/s.",
+     "a": "Amplitude = 6 cm and angular velocity ω = 7 rad/s (k = 3 cm⁻¹ is the wave number).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A wave function y = 6 cos(3x − 7t) in cm unit. Wave number and frequency are 3 cm and 7 seconds.",
+     "a": "Wave number k = 3 cm⁻¹ (λ = 2π/3 ≈ 2.1 cm); 7 is the angular frequency ω = 7 rad/s, so f = 7/2π ≈ 1.1 Hz (T ≈ 0.9 s).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Write a wave function that has amplitude 2 m with 30 Hz frequency and velocity of wave 20 m/s.",
+     "a": "λ = v/f = 20/30 = 2/3 m → k = 2π/λ = 3π m⁻¹; ω = 2πf = 60π rad/s → y = 2 sin(3πx − 60πt) (m).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A tube of length l = 100 nm is filled with air; tuning fork at the open end (figure: 7 quarter-waves). What is the wavelength of the harmonic?",
+     "a": "7λ/4 = 100 nm → λ = 400/7 ≈ 57 nm.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A wave function y = 6cos(3x − 7t) in cm: amplitude and angular velocity are 3 cm and 7 m/s.",
+     "right": "Amplitude 6 cm; ω = 7 rad/s."
+    },
+    {
+     "wrong": "For y = 6cos(3x − 7t) the wave number is 3 cm.",
+     "right": "k = 3 cm⁻¹ (unit m⁻¹/cm⁻¹)."
+    },
+    {
+     "wrong": "On a sine wave plotted against time, C indicates wavelength.",
+     "right": "On a y–t graph, C is the period T."
+    },
+    {
+     "wrong": "Wave velocity v = ωk.",
+     "right": "v = ω/k = λf."
+    },
+    {
+     "wrong": "Beat frequency f_b = f₁ + f₂.",
+     "right": "f_b = |f₁ − f₂|."
+    },
+    {
+     "wrong": "The open end of the tube is a node.",
+     "right": "Open end = antinode; closed end = node."
+    },
+    {
+     "wrong": "Sound is a transverse wave.",
+     "right": "Sound is a longitudinal (pressure) wave."
+    },
+    {
+     "wrong": "Constructive interference occurs when the path difference is (n + ½)λ.",
+     "right": "Constructive: path difference nλ; (n + ½)λ is destructive."
+    }
+   ]
+  },
+  {
+   "id": "phys-14",
+   "unit": "u4",
+   "title": "Sound, hearing & ultrasound",
+   "title_ru": "Звук, слух и ультразвук",
+   "prio": 1,
+   "min": 50,
+   "src": [
+    "Chap 12 Sound Wave",
+    "Quiz MBP26-12",
+    "Final Sample R1–R10",
+    "Last year's final 3, 4, 11, 13; fix 8"
+   ],
+   "learn": [
+    {
+     "h": "Intensity & pressure",
+     "b": [
+      "I = power/area [W/m²] = P₀²/(2ρv)",
+      "pressure amplitude P₀ = √(2ρvI) [Pa] (ρ kg/m³, v m/s, I W/m²)",
+      "convert W/cm² → W/m²: × 10⁴; g/cm³ → kg/m³: × 10³"
+     ],
+     "ru": "интенсивность"
+    },
+    {
+     "h": "Decibels",
+     "b": [
+      "β = 10·log(I/I₀) [dB], I₀ = 10⁻¹² W/m² = 10⁻¹⁶ W/cm² (threshold of hearing)",
+      "70 dB → I = 10⁷·I₀ = 10⁻⁹ W/cm²",
+      "×2 intensity → +3 dB; ×10 → +10 dB"
+     ],
+     "ru": "децибелы"
+    },
+    {
+     "h": "Hearing",
+     "b": [
+      "human 20–20 000 Hz (best ≈ 100/200–2000 Hz); infrasound < 20 Hz; ultrasound > 20 kHz",
+      "loudness ↔ intensity (amplitude); pitch ↔ frequency; quality (timbre) ↔ wave pattern/shape",
+      "amplification: ear canal ×2 (resonance ≈ 3000 Hz), eardrum ×30, ossicles ×2",
+      "we don't hear chewing/head motion: very low f (infrasound), low intensity, acoustic reflex/adaptation"
+     ],
+     "ru": "слух"
+    },
+    {
+     "h": "Impedance & transmission",
+     "b": [
+      "Z = ρv [kg/(m²·s)]",
+      "I_t/I_i = 4Z₁Z₂/(Z₁ + Z₂)²",
+      "air ↔ water/tissue: ≈ 0.1% transmitted, 99.9% reflected → coupling gel",
+      "water → muscle ≈ 99.6% transmitted"
+     ],
+     "ru": "импеданс"
+    },
+    {
+     "h": "Echolocation & resolution",
+     "b": [
+      "distance d = v·t/2 (there and back)",
+      "max range for pulse interval t: d = vt/2",
+      "objects smaller than λ diffract waves → no echo; resolution ≈ λ",
+      "higher f → better resolution, less penetration (more attenuation)",
+      "attenuation: reflection, refraction, scattering, divergence, absorption"
+     ],
+     "ru": "эхолокация"
+    },
+    {
+     "h": "Medical ultrasound",
+     "b": [
+      "applications: echocardiography, elastography, diathermy (heating), Doppler blood-flow imaging; NOT stethoscope (audible)",
+      "2–5 MHz deep organs; 7–15 MHz superficial",
+      "tissue heating: Q = P·t; ΔT = Q/(mc), m = ρV"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "P₀ = √(2ρvI); β = 10 log(I/10⁻¹⁶ W/cm²); Z = ρv; I_t/I_i = 4Z₁Z₂/(Z₁+Z₂)²; d = vt/2; ΔT = Q/mc",
+      "Loudness–pitch–quality table; ultrasound apps list (no stethoscope)"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "I₀ in W/cm²?",
+     "a": "10⁻¹⁶"
+    },
+    {
+     "q": "70 dB = ?",
+     "a": "10⁻⁹ W/cm²"
+    },
+    {
+     "q": "Pressure amplitude formula?",
+     "a": "P₀ = √(2ρvI)"
+    },
+    {
+     "q": "Pitch depends on?",
+     "a": "frequency"
+    },
+    {
+     "q": "Loudness depends on?",
+     "a": "intensity (amplitude)"
+    },
+    {
+     "q": "Quality depends on?",
+     "a": "wave shape/pattern"
+    },
+    {
+     "q": "Echo distance?",
+     "a": "d = vt/2"
+    },
+    {
+     "q": "Why gel?",
+     "a": "air/skin impedance mismatch → 99.9% reflected"
+    },
+    {
+     "q": "Higher f in ultrasound?",
+     "a": "better resolution, less penetration"
+    },
+    {
+     "q": "Is stethoscope ultrasound?",
+     "a": "no – audible sound"
+    },
+    {
+     "q": "Hearing range?",
+     "a": "20–20 000 Hz"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Calculate the pressure variation corresponding to a sound intensity of 3×10⁻¹⁴ W/cm² at 0 °C air and 1 atm (air density = 1.29×10⁻³ g/cm³ and the speed of sound = 330 m/s).",
+     "a": "I = P₀²/(2ρv) → P₀ = √(2ρvI). SI: I = 3×10⁻¹⁴ W/cm² × 10⁴ = 3×10⁻¹⁰ W/m²; ρ = 1.29 kg/m³; v = 330 m/s. P₀ = √(2·1.29·330·3×10⁻¹⁰) = √(2.55×10⁻⁷) ≈ 5.1×10⁻⁴ Pa.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Estimate the increase in tissue temperature when 0.15 cm³ volume of tissue is exposed to 20 W of ultrasound for 1 s. Assume that the heat conducted away during the 1 s pulse is negligible (1 J = 0.239 cal).",
+     "a": "Q = P·t = 20 W·1 s = 20 J = 20·0.239 = 4.78 cal. m = ρV = 1 g/cm³·0.15 cm³ = 0.15 g; c = 1 cal/(g·°C). ΔT = Q/(mc) = 4.78/(0.15·1) ≈ 32 °C.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Estimate the increase in tissue temperature when 0.15 cm³ volume of tissue is exposed to 12 W of ultrasound for 1 s (heat conducted away negligible; 1 J = 0.239 cal). Density of tissue is 5 g/cm³ and the specific heat capacity is 1 cal/g°C.",
+     "a": "Q = 12 J = 12·0.239 = 2.87 cal. m = ρV = 5·0.15 = 0.75 g. ΔT = Q/(mc) = 2.87/(0.75·1) ≈ 3.8 °C.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Today's reporter says that the noise level at the city center is 70 dB. What is actual noise intensity? (where N = 10 log(I/10⁻¹⁶ W/cm²))",
+     "a": "70 = 10·log(I/10⁻¹⁶) → log(I/10⁻¹⁶) = 7 → I = 10⁷·10⁻¹⁶ = 10⁻⁹ W/cm² (= 10⁻⁵ W/m²).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the rate of transmission intensity from water to muscle and from water to air. I_t/I_i = 4ρ₁v₁ρ₂v₂/(ρ₁v₁ + ρ₂v₂)². (water ρ = 1.00 g/cm³, v = 1496 m/s; muscle 1.07, 1580; air 0.00139, 331.45)",
+     "a": "Z = ρv: water 1496, muscle 1.07·1580 = 1691, air 0.00139·331.45 = 0.461. Water→muscle: 4·1496·1691/(3187)² ≈ 0.996 (99.6% transmitted). Water→air: 4·1496·0.461/(1496.5)² ≈ 1.2×10⁻³ (0.12%) → almost all reflected; that is why gel is used in ultrasound.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "List at least three ways how a wave interacts with matters.",
+     "a": "Reflection, refraction (transmission), absorption; also scattering and diffraction.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Our hearing ear can sense at 20~20,000 Hz sound in the ways of loudness, pitch and ( ).",
+     "a": "Quality (timbre).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How bat can get the distance and size of object?",
+     "a": "Echolocation: distance d = v·t/2 from the echo delay t. Size: from echo strength and frequency content — small objects reflect less and only short wavelengths (high f); size ≈ λ of the lowest strongly reflected frequency.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "If a bat emits an ultrasound pulse at 3 seconds interval, what will be maximum distance a bat can detect?",
+     "a": "The echo must return before the next pulse: d = v·t/2 = 330·3/2 = 495 m.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Explain the following plot for the clinical application of ultrasound imaging (resolution and penetration vs frequency 0–15 MHz).",
+     "a": "Higher frequency → shorter λ → better resolution (≈0.62 mm at 2.5 MHz, 0.30 mm at 5 MHz) but more attenuation → less penetration. Low f (2–5 MHz) for deep organs (abdomen, heart); high f (7–15 MHz) for superficial ones (thyroid, eye, vessels). Choose a compromise.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Introduce the method to improve the resolution of ultrasonographic imaging.",
+     "a": "Use higher frequency (shorter λ), shorter pulses, focusing with array transducers, harmonic imaging, contrast agents (microbubbles); good coupling gel.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why we cannot hear the sounds from our head motion and chewing well?",
+     "a": "Their frequencies are very low (infrasound < 20 Hz) or the intensity is too low, where the ear is insensitive; the middle-ear muscles (acoustic reflex) and brain adaptation also damp self-generated sounds.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Match between characteristics of sound and its causes: Loudness, Pitch, Quality ↔ intensity, frequency, amplitude, wave pattern, wave shape.",
+     "a": "Loudness – intensity (amplitude of the pressure wave); Pitch – frequency; Quality (timbre) – wave pattern / wave shape.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "In terms of diffraction theory, discuss the resolution limitations on the size of the object.",
+     "a": "Waves bend (diffract) around objects smaller than about the wavelength, so such objects give no clear echo/image. Smallest resolvable size ≈ λ/2 (Rayleigh Δd = 1.22λ/(2n sinθ)). Better resolution: shorter λ (higher frequency) or larger NA.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Applications of ultrasound in medicine are stethoscope, echocardiography, elastography, diathermy, and blood flow meter imaging.",
+     "a": "The STETHOSCOPE is not an ultrasound application (it uses audible sound). Echocardiography, elastography, diathermy and Doppler blood-flow imaging use ultrasound.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "With a 70 ms space between chirps, what is the farthest distance at which a bat can detect an object (v = 343 m/s)?",
+     "a": "d = v·t/2 = 343·0.07/2 ≈ 12 m.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Estimate the increase in tissue temperature when 0.15 cm³ of tissue (ρ = 1 g/cm³, c = 1 cal/g°C) is exposed to 12 W of ultrasound for 1 s (1 J = 0.239 cal).",
+     "a": "Q = 12 J = 2.87 cal; m = 0.15 g; ΔT = 2.87/0.15 ≈ 19 °C.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Applications of ultrasound in medicine are stethoscope, echocardiography, elastography, diathermy, blood flow imaging.",
+     "right": "Stethoscope is not ultrasound (audible sound)."
+    },
+    {
+     "wrong": "Loudness depends on the frequency of sound.",
+     "right": "Loudness depends on intensity (amplitude); pitch on frequency."
+    },
+    {
+     "wrong": "Quality (timbre) of sound depends on intensity.",
+     "right": "Quality depends on wave pattern/shape."
+    },
+    {
+     "wrong": "The reference intensity for dB is 10⁻¹⁶ W/m².",
+     "right": "I₀ = 10⁻¹² W/m² = 10⁻¹⁶ W/cm²."
+    },
+    {
+     "wrong": "Higher ultrasound frequency gives better penetration.",
+     "right": "Higher frequency gives better resolution but less penetration."
+    },
+    {
+     "wrong": "Most ultrasound energy is transmitted from air into tissue.",
+     "right": "≈ 99.9% is reflected (impedance mismatch) → gel is needed."
+    },
+    {
+     "wrong": "Echo distance d = v·t.",
+     "right": "d = v·t/2 (sound goes there and back)."
+    },
+    {
+     "wrong": "Doubling the intensity doubles the sound level in dB.",
+     "right": "Doubling intensity adds only ≈ 3 dB."
+    }
+   ]
+  },
+  {
+   "id": "phys-15",
+   "unit": "u5",
+   "title": "Electricity & circuits",
+   "title_ru": "Электричество и цепи",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Chap 13 Electricity",
+    "Quiz MBP26_13",
+    "Final Sample Electro 3–9, R6",
+    "Last year's final 6; fix 9, 10"
+   ],
+   "learn": [
+    {
+     "h": "Electrostatics",
+     "b": [
+      "Coulomb F = kq₁q₂/r² [N], k = 8.99×10⁹ N·m²/C²",
+      "field E = F/q = kq/r² [N/C = V/m]",
+      "potential V = kq/r [V = J/C]"
+     ],
+     "ru": "электростатика"
+    },
+    {
+     "h": "Current & resistance",
+     "b": [
+      "current = flow of CHARGE: I = Q/t = V/R = P/V [A]",
+      "voltage = potential difference (drives current)",
+      "Ohm: V = IR; R = ρL/A = L/(σA) [Ω], σ = 1/ρ conductivity",
+      "conductance G = 1/R [S = A/V]"
+     ],
+     "ru": "ток"
+    },
+    {
+     "h": "Power & capacitance",
+     "b": [
+      "P = VI = I²R = V²/R [W]",
+      "C = Q/V [F]; plates C = ε₀A/d",
+      "stored energy U = ½CV² = Q²/(2C) [J]"
+     ],
+     "ru": "мощность, ёмкость"
+    },
+    {
+     "h": "Circuits",
+     "b": [
+      "series: R = R₁ + R₂ + R₃ + R₄ (same current)",
+      "parallel: 1/R = 1/R₁ + 1/R₂ + … (same voltage); two: R = R₁R₂/(R₁+R₂)",
+      "capacitors: the opposite (parallel add, series reciprocals)",
+      "solve: inner series → parallel → outer series → I = V/R_total"
+     ],
+     "ru": "цепи"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Formula match table F, E, V, I, R, G, C with units",
+      "I = Q/t = V/R = P/V; P = VI = I²R = V²/R; series/parallel",
+      "Both solved circuits (4.27 kΩ; 5 Ω → 4 A)"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Current in 3 ways?",
+     "a": "Q/t = V/R = P/V"
+    },
+    {
+     "q": "Power in 3 ways?",
+     "a": "VI = I²R = V²/R"
+    },
+    {
+     "q": "R via conductivity?",
+     "a": "L/(σA)"
+    },
+    {
+     "q": "Parallel 4 resistors?",
+     "a": "1/R = Σ1/Rᵢ"
+    },
+    {
+     "q": "Capacitance?",
+     "a": "C = Q/V"
+    },
+    {
+     "q": "Energy in capacitor?",
+     "a": "½CV²"
+    },
+    {
+     "q": "Electric field of point charge?",
+     "a": "kq/r²"
+    },
+    {
+     "q": "Current is the flow of?",
+     "a": "charge"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Electric current is a charge flow rate. Formulate the current in three different ways.",
+     "a": "I = Q/t = V/R = P/V (unit A).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Formulate the electrical power in three different ways.",
+     "a": "P = VI = I²R = V²/R (unit W).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Electrical resistance can be formulated as R = ρL/A with resistivity ρ, length L and cross section area A of a wire. Describe resistance in terms of conductivity.",
+     "a": "Conductivity σ = 1/ρ → R = L/(σA).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe capacitance that is the ability of a device to store energy in the form of charge.",
+     "a": "C = Q/V (unit F = C/V); parallel plates C = ε₀A/d; stored energy U = ½CV² = Q²/(2C).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What is the equivalent resistance to total resistance for 4 different resistors in a serial circuit?",
+     "a": "R = R₁ + R₂ + R₃ + R₄.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What is the equivalent resistance to total resistance for 4 different resistors in parallels?",
+     "a": "1/R = 1/R₁ + 1/R₂ + 1/R₃ + 1/R₄.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "How much current flows out of 20 V battery in Figure? Where R is 3 Ω. (two R in series on top, parallel with one R below; then one R in series)",
+     "a": "Top branch R + R = 6 Ω; parallel with 3 Ω: 6·3/(6+3) = 2 Ω; plus series R: 2 + 3 = 5 Ω. I = V/R = 20/5 = 4 A. (If the figure says 10 V: I = 2 A.)",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "What is total resistance of the given circuit? (12 V battery; R1 = 3 kΩ in series with R4 = 2 kΩ, which is in parallel with the branch R5 = 0.5 kΩ + R2 = 3 kΩ.)",
+     "a": "Series branch: R5 + R2 = 0.5 + 3 = 3.5 kΩ. Parallel with R4: 2·3.5/(2 + 3.5) = 1.27 kΩ. Add R1: R = 3 + 1.27 ≈ 4.27 kΩ. (Current I = V/R = 12/4270 ≈ 2.8 mA.)",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Match the following quantity with formulation: Electric/Coulombic force (1), Electric field (2), Electric potential (3), Current (4), Resistance (5), Conductance (6), Capacitance (7).",
+     "a": "(1) F = kq₁q₂/r² [N]; (2) E = F/q = kq/r² [N/C]; (3) V = kq/r [V]; (4) I = Q/t [A]; (5) R = V/I [Ω]; (6) G = 1/R [S]; (7) C = Q/V [F].",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric current is the flow of voltage.",
+     "a": "Electric current is the flow (rate) of CHARGE, I = Q/t; voltage is the potential difference that drives it.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Total net resistance of a circuit that has four resistances (R1, R2, R3, and R4) connected in parallel will be R1+R2+R3+R4.",
+     "a": "In parallel: 1/R = 1/R1 + 1/R2 + 1/R3 + 1/R4. (R = R1 + R2 + R3 + R4 is for series.)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Electric current is the flow of voltage.",
+     "right": "Current is the flow of charge."
+    },
+    {
+     "wrong": "Four resistors in parallel: R = R1 + R2 + R3 + R4.",
+     "right": "Parallel: 1/R = Σ1/Rᵢ."
+    },
+    {
+     "wrong": "Electrical power P = V/I.",
+     "right": "P = VI = I²R = V²/R."
+    },
+    {
+     "wrong": "Resistance R = ρA/L.",
+     "right": "R = ρL/A."
+    },
+    {
+     "wrong": "Capacitance C = QV.",
+     "right": "C = Q/V."
+    },
+    {
+     "wrong": "Conductance is measured in ohms.",
+     "right": "Conductance G = 1/R is in siemens (A/V)."
+    },
+    {
+     "wrong": "Electric potential V = kq/r².",
+     "right": "V = kq/r; E = kq/r² is the field."
+    }
+   ]
+  },
+  {
+   "id": "phys-16",
+   "unit": "u5",
+   "title": "Neurobiophysics: membrane & action potential",
+   "title_ru": "Нейробиофизика: мембрана и потенциал действия",
+   "prio": 1,
+   "min": 50,
+   "src": [
+    "Chap 13 Electricity & Neurobiophysics",
+    "Electro (ECG lecture)",
+    "Quiz MBP26_13",
+    "Final Sample 32, Electro 2, 10, 11, R1–R5",
+    "Last year's final 5, 14; fix 11"
+   ],
+   "learn": [
+    {
+     "h": "Resting potential",
+     "b": [
+      "≈ −70 mV inside",
+      "membrane mostly permeable to K⁺ → K⁺ leaks out, inside negative",
+      "Na⁺/K⁺ pump: 3 Na⁺ out, 2 K⁺ in (keeps gradients)",
+      "Nernst: ΔV = (k_BT/q)·ln(c_out/c_in)"
+     ],
+     "ru": "потенциал покоя"
+    },
+    {
+     "h": "Action potential",
+     "b": [
+      "threshold ≈ −55 mV",
+      "depolarization: Na⁺ influx → up to ≈ +30 mV",
+      "repolarization: K⁺ efflux; then hyperpolarization below −70",
+      "ΔV during AP = +30 − (−70) = 100 mV"
+     ],
+     "ru": "ПД"
+    },
+    {
+     "h": "Hodgkin–Huxley",
+     "b": [
+      "I = C_m dV/dt + g_K(V − V_K) + g_Na(V − V_Na) + g_L(V − V_L)",
+      "C_m dV/dt – capacitive current; g_K(…) – K⁺ current; g_Na(…) – Na⁺ current; g_L(…) – leak (Cl⁻)",
+      "g = conductance [S]; V − V_ion = driving force"
+     ],
+     "ru": "Ходжкин–Хаксли"
+    },
+    {
+     "h": "Conduction",
+     "b": [
+      "cable: V = V₀e^(−x/λ); λ ≈ 16 mm myelinated, 0.8 mm unmyelinated",
+      "velocity depends on: axon diameter, myelination, temperature",
+      "myelin: insulation (high R, low C) → AP jumps node to node of Ranvier = saltatory conduction",
+      "energy per length E = ½CΔV², C = c_m·2πr per length"
+     ],
+     "ru": "проведение"
+    },
+    {
+     "h": "Cardiac vs skeletal AP",
+     "b": [
+      "cardiac: phase 0 Na⁺ in, 1 early repolarization, 2 PLATEAU (L-type Ca²⁺ in balanced by K⁺ out), 3 K⁺ repolarization, 4 rest",
+      "cardiac ≈ 200–300 ms, long refractory → no tetanus; skeletal ≈ 2–5 ms, no plateau, can tetanize",
+      "ECG: P – atrial depolarization; QRS – ventricular depolarization; T – ventricular repolarization; HR = 60/RR(s)"
+     ],
+     "ru": "сердце"
+    },
+    {
+     "h": "Piezoelectric bone",
+     "b": [
+      "stress on bone → electric potential (compressed side negative) → osteoblasts deposit bone where stressed"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "AP graph (−70, −55, +30, Na⁺ in, K⁺ out) – copy the drawing",
+      "HH equation with each term labelled",
+      "Myelination table + 3 factors of speed; cardiac phases 0–4"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Resting potential and main ion?",
+     "a": "−70 mV, K⁺ leak"
+    },
+    {
+     "q": "Na/K pump ratio?",
+     "a": "3 Na⁺ out, 2 K⁺ in"
+    },
+    {
+     "q": "Depolarization ion?",
+     "a": "Na⁺ influx"
+    },
+    {
+     "q": "Repolarization ion?",
+     "a": "K⁺ efflux"
+    },
+    {
+     "q": "Cardiac plateau ion?",
+     "a": "Ca²⁺"
+    },
+    {
+     "q": "3 factors of AP speed?",
+     "a": "diameter, myelination, temperature"
+    },
+    {
+     "q": "Saltatory conduction?",
+     "a": "AP jumps node to node"
+    },
+    {
+     "q": "λ myelinated vs unmyelinated?",
+     "a": "16 mm vs 0.8 mm"
+    },
+    {
+     "q": "HH g_L term?",
+     "a": "leak current"
+    },
+    {
+     "q": "QRS = ?",
+     "a": "ventricular depolarization"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Why the resting membrane potential at the axon membrane turns to be −70 mV?",
+     "a": "At rest the membrane is mainly permeable to K⁺: K⁺ leaks out down its gradient, leaving negative charge inside. The Na⁺/K⁺ pump (3 Na⁺ out, 2 K⁺ in) keeps the gradients. So V_rest ≈ −70 mV, close to the K⁺ equilibrium (Nernst) potential.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Hodgkin and Huxley suggested a model I = C_m dV/dt + g_K(V − V_K) + g_Na(V − V_Na) + g_L(V − V_L). Explain their suggested models term by term.",
+     "a": "C_m dV/dt – capacitive current (charging the membrane); g_K(V − V_K) – K⁺ current; g_Na(V − V_Na) – Na⁺ current; g_L(V − V_L) – leak current (Cl⁻ and others). g – conductance; V − V_ion – driving force.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Hodgkin and Huxley built the transmembrane current on the axon as I = C_m dV/dt + g_K(V − V_K) + g_Na(V − V_Na) + g_L(V − V_L). Explain each term of the Hodgkin–Huxley current.",
+     "a": "I = total membrane current. C_m dV/dt = capacitive current (membrane acts as a capacitor). g_K(V − V_K) = potassium current. g_Na(V − V_Na) = sodium current. g_L(V − V_L) = leak current (mostly Cl⁻). g = conductance of each ion channel; (V − V_ion) = driving force (distance from that ion's equilibrium potential).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Electric potential changes with propagating distance as V_b = V_a e^(−Δx/λ), with λ = 16 mm and 0.8 mm for myelinated and nonmyelinated axon. Calculate the potential at 5 mm propagation of action potential (30 mV).",
+     "a": "Myelinated: V = 30·e^(−5/16) = 30·e^(−0.3125) ≈ 21.9 mV. Non-myelinated: V = 30·e^(−5/0.8) = 30·e^(−6.25) ≈ 0.058 mV (almost zero) → myelin carries the signal much farther.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Velocity of action potential in a neuron will be depended on 1) … 2) … 3) …",
+     "a": "1) axon diameter (bigger → faster); 2) myelination (saltatory conduction); 3) temperature.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare between action potential in cardiac muscle and in skeletal muscle.",
+     "a": "Cardiac: long (≈250 ms), plateau from Ca²⁺ influx, long refractory period → no tetanus. Skeletal: short (≈2–5 ms), no plateau, short refractory period → can summate into tetanus.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why the action potential in cardiac muscle shows the broad longer period of action potential than that in skeletal muscle?",
+     "a": "Cardiac AP has a PLATEAU (phase 2): slow Ca²⁺ influx through L-type channels is balanced by K⁺ efflux → AP lasts ≈ 200–300 ms with a long refractory period (no tetanus, time for filling). Skeletal AP ≈ 2–5 ms, no plateau.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What roles of piezoelectric effects in bone reconstruction process are?",
+     "a": "Mechanical stress on bone (collagen/hydroxyapatite) produces electric potentials (compressed side negative). These signals stimulate osteoblasts → bone is deposited where it is stressed (Wolff's law); used in electrical stimulation of fracture healing.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "The table shows conduction speed vs axon diameter (crab non-myelinated 30 µm 5 m/s; squid non-myelinated 500 µm 25 m/s; cat myelinated 20 µm 100 m/s; frog myelinated 16 µm 32 m/s). Describe the effect of myelination on the rate of conduction and explain how this effect is achieved.",
+     "a": "Myelinated axons conduct much faster even when thinner (cat 20 µm → 100 m/s vs crab 30 µm → 5 m/s). Myelin insulates the axon (high membrane resistance, low capacitance), so current flows inside to the next node of Ranvier and the AP jumps node to node = saltatory conduction. Larger diameter also increases speed (lower internal resistance): squid 500 µm → 25 m/s.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate how much energy can be recharged per unit length of axon membrane by the potential changes (AP from −70 mV to +30 mV).",
+     "a": "ΔV = 30 − (−70) = 100 mV = 0.1 V. E/L = ½·C·ΔV², C per unit length = c_m·2πr. Example (quiz): C = 3×10⁻⁷ F/m → E = ½·3×10⁻⁷·(0.1)² = 1.5×10⁻⁹ J per metre per impulse.",
+     "pts": 5
+    },
+    {
+     "t": "fix",
+     "q": "Opening of sodium channels causes the plateau phase in cardiac action potentials.",
+     "a": "Opening of (L-type) CALCIUM (Ca²⁺) channels causes the plateau (phase 2); Na⁺ channels cause the fast depolarization (phase 0).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Signal 30 mV after 10 mm: myelinated λ = 16 mm, unmyelinated λ = 0.8 mm. Find the potentials.",
+     "a": "Myelinated: 30·e^(−10/16) ≈ 16 mV; unmyelinated: 30·e^(−12.5) ≈ 1.1×10⁻⁴ mV ≈ 0.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Opening of sodium channels causes the plateau phase in cardiac action potentials.",
+     "right": "Calcium channels cause the plateau."
+    },
+    {
+     "wrong": "Resting potential is −70 mV because Na⁺ leaks into the cell.",
+     "right": "Mainly because K⁺ leaks out (membrane permeable to K⁺)."
+    },
+    {
+     "wrong": "Myelination decreases conduction speed.",
+     "right": "Myelin increases speed (saltatory conduction)."
+    },
+    {
+     "wrong": "Depolarization is caused by K⁺ efflux.",
+     "right": "Depolarization = Na⁺ influx; repolarization = K⁺ efflux."
+    },
+    {
+     "wrong": "The length constant λ is smaller in myelinated axons.",
+     "right": "λ is larger in myelinated axons (16 mm vs 0.8 mm)."
+    },
+    {
+     "wrong": "Larger axon diameter decreases conduction velocity.",
+     "right": "Larger diameter increases velocity (lower internal resistance)."
+    },
+    {
+     "wrong": "In HH model, g_Na(V − V_Na) is the leak current.",
+     "right": "It is the sodium current; g_L(V − V_L) is leak."
+    },
+    {
+     "wrong": "Na⁺/K⁺ pump moves 3 K⁺ in and 2 Na⁺ out.",
+     "right": "3 Na⁺ out, 2 K⁺ in."
+    }
+   ]
+  },
+  {
+   "id": "phys-17",
+   "unit": "u5",
+   "title": "Electrical technology in medicine",
+   "title_ru": "Электрические технологии в медицине",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "Chap 14 Electrical Technology",
+    "Quiz MBP26_14",
+    "Final Sample R7, R8",
+    "Last year's final fix 12"
+   ],
+   "learn": [
+    {
+     "h": "Full names",
+     "b": [
+      "ECoG – electrocorticography (brain, electrodes on cortex)",
+      "ECG – electrocardiography (heart); MCG – magnetocardiography",
+      "EEG – electroencephalography; MEG – magnetoencephalography (brain)",
+      "EMG – electromyography (muscle)",
+      "EOG – electrooculography / ERG – electroretinography (eye)",
+      "ECT – electroconvulsive therapy; ICD – implantable cardioverter-defibrillator; VNS – vagus nerve stimulation"
+     ],
+     "ru": "расшифровки"
+    },
+    {
+     "h": "Groups",
+     "b": [
+      "brain activity: ECoG, EEG, MEG",
+      "heart: ECG, MCG (therapy ICD)",
+      "magnetic field: MCG, MEG",
+      "non-invasive recordings: ECG, EMG (surface), EEG, EOG/ERG, MCG, MEG",
+      "therapy/stimulation: ECT, ICD, VNS"
+     ],
+     "ru": "группы"
+    },
+    {
+     "h": "Other facts",
+     "b": [
+      "sensory limits: vision 380–720 nm, hearing 20–20 000 Hz",
+      "defibrillator stores energy in a capacitor U = ½CV²",
+      "feedback amplifier A_f = A/(1 − βA)",
+      "EEG rhythms: delta 0.5–4 Hz deep sleep; theta 4–8; alpha 8–13 relaxed eyes closed; beta 13–30 active; gamma > 30",
+      "Einthoven leads: I (L+, R−), II (F+, R−), III (F+, L−)"
+     ]
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Table: abbreviation – full name – organ – electric/magnetic – recording/therapy"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "ECoG?",
+     "a": "electrocorticography"
+    },
+    {
+     "q": "MEG?",
+     "a": "magnetoencephalography"
+    },
+    {
+     "q": "ICD?",
+     "a": "implantable cardioverter-defibrillator"
+    },
+    {
+     "q": "VNS?",
+     "a": "vagus nerve stimulation"
+    },
+    {
+     "q": "ECT?",
+     "a": "electroconvulsive therapy"
+    },
+    {
+     "q": "Brain signals?",
+     "a": "ECoG, EEG, MEG"
+    },
+    {
+     "q": "Magnetic devices?",
+     "a": "MCG, MEG"
+    },
+    {
+     "q": "ERG?",
+     "a": "electroretinography"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Identify the full name of the following electrical applications in medicine: ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "ECoG electrocorticography; ECG electrocardiography; EMG electromyography; EEG electroencephalography; EOG electrooculography / ERG electroretinography; ECT electroconvulsive therapy; ICD implantable cardioverter-defibrillator; MCG magnetocardiography; MEG magnetoencephalography; VNS vagus nerve stimulation.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Select the applications utilizing magnetic field among ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "MCG and MEG (magnetocardiography, magnetoencephalography).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Select the devices in monitoring the signals of brain activity among ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "Brain activity is monitored by ECoG, EEG and MEG. (ECG/MCG – heart, EMG – muscle, EOG/ERG – eye, ECT/VNS – stimulation therapy, ICD – defibrillator.)",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Select the non-invasive recordings among ECoG; ECG; EMG; EEG; EOG/ERG; ECT; ICD; MCG; MEG; VNS.",
+     "a": "ECG, EMG (surface), EEG, EOG/ERG, MCG, MEG.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Which devices are used for therapy (stimulation), not recording?",
+     "a": "ECT (electroconvulsive therapy), ICD (defibrillator), VNS (vagus nerve stimulation).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Brain activity is monitored by ECoG, ECG and EMG.",
+     "right": "Brain: ECoG, EEG, MEG (ECG – heart, EMG – muscle)."
+    },
+    {
+     "wrong": "MEG records the electric field of the brain.",
+     "right": "MEG records the magnetic field of the brain."
+    },
+    {
+     "wrong": "EMG records eye movement.",
+     "right": "EMG records muscle; EOG records eye movement."
+    },
+    {
+     "wrong": "ICD stands for intracranial cortical device.",
+     "right": "ICD = implantable cardioverter-defibrillator."
+    },
+    {
+     "wrong": "Applications using magnetic field are ECG and EEG.",
+     "right": "MCG and MEG."
+    },
+    {
+     "wrong": "ECT is an electrocardiographic technique.",
+     "right": "ECT = electroconvulsive therapy."
+    }
+   ]
+  },
+  {
+   "id": "phys-18",
+   "unit": "u6",
+   "title": "Optics: mirrors, lenses & the eye",
+   "title_ru": "Оптика: зеркала, линзы, глаз",
+   "prio": 1,
+   "min": 50,
+   "src": [
+    "Chap 15-1 Optics",
+    "Quiz MBP26_15-1",
+    "Final Sample Optics 1–4, R1–R8",
+    "Last year's final 7, 8; fix 13, 14, 15",
+    "Mock fix 20"
+   ],
+   "learn": [
+    {
+     "h": "Reflection & refraction",
+     "b": [
+      "reflection: θ_i = θ_r",
+      "n = c/v (no unit); c = 3×10⁸ m/s",
+      "Snell: n₁ sinθ₁ = n₂ sinθ₂; into lower n → bends away from normal",
+      "critical angle: sinθ_c = n₂/n₁ (from higher n to lower n)",
+      "total internal reflection when θ ≥ θ_c → optical fibers, endoscope",
+      "apparent depth = real depth / n"
+     ],
+     "ru": "преломление"
+    },
+    {
+     "h": "Mirror & lens equation",
+     "b": [
+      "1/f = 1/d_o + 1/d_i; power P = 1/f [diopter = m⁻¹]",
+      "magnification m = −d_i/d_o (− = inverted, |m| > 1 bigger)",
+      "mirror f = R/2 (isosceles triangle proof)",
+      "thin lens: 1/f = (n − 1)(1/R₁ − 1/R₂)",
+      "lenses in contact: powers add"
+     ],
+     "ru": "формула линзы"
+    },
+    {
+     "h": "Image cases (concave mirror / convex lens)",
+     "b": [
+      "d_o > 2f: between f and 2f, real, inverted, smaller (d_o = 3f → d_i = 1.5f, m = −0.5)",
+      "d_o = 2f (= C): at 2f, real, inverted, same size (m = −1)",
+      "f < d_o < 2f (between C and F): beyond 2f, real, inverted, magnified",
+      "d_o < f: virtual, upright, magnified (magnifier)",
+      "converging: convex lens, concave mirror"
+     ],
+     "ru": "построение"
+    },
+    {
+     "h": "Color & dispersion",
+     "b": [
+      "n larger for shorter λ → violet bends most, red least → spectrum (VIBGYOR)",
+      "frequency does not change in a new medium, λ and v change",
+      "object appears the color it reflects (reflects green → green)"
+     ],
+     "ru": "дисперсия"
+    },
+    {
+     "h": "Camera & eye",
+     "b": [
+      "f-number = f/D (D = 2 × aperture radius); larger f-number (smaller aperture) → greater depth of field",
+      "hyperopia (short eye, flat cornea) → convex (+D) lens",
+      "myopia (long eye, too curved) → concave (−D) lens",
+      "astigmatism → cylindrical; presbyopia → bifocals",
+      "retina absorbs light → electrical signals; cones (color, S/M/L), rods (dim light)"
+     ],
+     "ru": "глаз"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Optics formula box (exactly as on the Final Sample slide)",
+      "3 ray diagrams: mirror object between C and F; lens d_o = 3f; f = R/2 proof drawing",
+      "Eye defects table"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "n = ?",
+     "a": "c/v"
+    },
+    {
+     "q": "Critical angle?",
+     "a": "sinθ_c = n₂/n₁"
+    },
+    {
+     "q": "Medical use of TIR?",
+     "a": "endoscope / optical fibers"
+    },
+    {
+     "q": "Magnification?",
+     "a": "m = −d_i/d_o"
+    },
+    {
+     "q": "f vs R for mirror?",
+     "a": "f = R/2"
+    },
+    {
+     "q": "f-number?",
+     "a": "f/D, D = 2r"
+    },
+    {
+     "q": "Myopia correction?",
+     "a": "concave (diverging)"
+    },
+    {
+     "q": "Hyperopia correction?",
+     "a": "convex (converging)"
+    },
+    {
+     "q": "Which color bends most?",
+     "a": "violet"
+    },
+    {
+     "q": "Unit of lens power?",
+     "a": "diopter = m⁻¹"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "An object was located at the position O (between C and F) before a concave mirror. Figure out the image location and size with describing the properties of images.",
+     "a": "Image is beyond C: real, inverted, magnified (larger). Rays: one parallel to axis → reflects through F; one through C → reflects back on itself; they cross beyond C.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "An object was located at the position d₀ = 3f before a convex lens. Draw the image location and size, and calculate position of image and magnification.",
+     "a": "1/di = 1/f − 1/(3f) = 2/(3f) → di = 1.5f (other side). m = −di/do = −1.5f/3f = −0.5: real, inverted, half size. (Ray parallel → through F; ray through centre straight.)",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Explain by using of refraction index and wavelength why a white ray splits into colored light called dispersion when it passes through glass prism.",
+     "a": "n depends on wavelength: shorter λ → larger n → more bending. Violet bends most, red least, so white light spreads into a spectrum (n is inversely related to λ).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Fill empty section on the table: Hyperopia (short eyeball / cornea not curved enough) → correction?; Myopia (long eyeball / cornea too curved) → correction?",
+     "a": "Hyperopia → convex (converging, +D) lens. Myopia → concave (diverging, −D) lens. (Astigmatism → cylindrical lens; presbyopia → bifocals.)",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Depth of field can be described by f-stop value like F/1.5. Calculate f-stop for 10 cm focal distanced lens with 3 cm radiused aperture.",
+     "a": "f-number = f/D, D = 2r = 6 cm → 10/6 ≈ 1.67 → F/1.67.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Introduce a medical application of total internal reflection principle.",
+     "a": "Optical fibers in endoscopes (also fiber-optic catheters): light hitting the fiber wall at angle > critical angle is totally reflected and travels along the fiber.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "An object under white light which reflects green light and absorbs the other six colors of the spectrum will appear the color of ___.",
+     "a": "Green.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the index of refraction for a medium in which the speed of light is 2.012×10⁸ m/s (speed of light in vacuum 3×10⁸ m/s). (the paper prints 10³ — a typo)",
+     "a": "n = c/v = 3×10⁸/2.012×10⁸ ≈ 1.49 (no unit).",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Show that the focal distance (f) is half of radius (R) for a concave/convex mirror. f = R/2.",
+     "a": "Paraxial ray parallel to the axis hits the mirror at P; radius CP is the normal; incidence = reflection = θ; angle FCP = θ too → triangle CFP is isosceles → CF = FP ≈ FV for small θ → CF = FV = R/2 → f = R/2.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the magnification when an object places at 12 cm before 5 cm focal distanced concave mirror.",
+     "a": "1/di = 1/5 − 1/12 = 7/60 → di = 8.57 cm. m = −di/do = −8.57/12 ≈ −0.71: real, inverted, smaller.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A coin placed at the depth of 15 cm in a water. Calculate the apparent depth of coin (refraction index of water is 4/3).",
+     "a": "Apparent depth d_a = d/n = 15/(4/3) = 11.25 cm.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "How far from the lens must the film in a camera be, if the lens has a 35.0 mm focal length and is being used to photograph a flower 75.0 cm away?",
+     "a": "1/di = 1/35 − 1/750 (mm) = 0.028571 − 0.001333 = 0.027238 → di ≈ 36.7 mm.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "How far from the lens must the film in a camera be, if the lens has a 35.0 mm focal length and is being used to photograph a flower 1 m away?",
+     "a": "1/f = 1/do + 1/di → 1/di = 1/35 − 1/1000 (mm). 1/di = 0.02857 − 0.00100 = 0.02757 mm⁻¹ → di ≈ 36.3 mm behind the lens.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Show that the focal distance (f) is half of radius (R) for a concave/convex mirror. f = R/2.",
+     "a": "Draw axis, center C, focus F, vertex V. A ray parallel to the axis hits the mirror at P; CP (radius) is the normal, so angle of incidence = angle of reflection = θ. Angle PCF = θ (alternate angles) → triangle C–F–P is isosceles → CF = FP. For small (paraxial) angles FP ≈ FV, so CF = FV = R/2 → f = R/2.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The magnification will be 0.5 when an object places at 10 cm before 5 cm focal distanced concave mirror.",
+     "a": "1/di = 1/5 − 1/10 → di = 10 cm; m = −di/do = −10/10 = −1: real, inverted, SAME size (not 0.5). The object is at C (do = 2f = R).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Dept of field can be described by f-stop value likes F/1.5. Calculate f-stop, F/1.5 is for 5 cm focal distanced lens with 7.5 cm radiused aperture.",
+     "a": "f-number = f/D, D = 2r = 15 cm → 5/15 = 0.33 → F/0.33, not F/1.5.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A white ray splits into colored light called dispersion when it passes through glass prism because refraction index is proportional to wavelength.",
+     "a": "Dispersion happens because the refractive index is INVERSELY related to wavelength: shorter λ (violet) → larger n → bends most; red bends least.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An object under white light which reflects green light and absorbs the other six colors of the spectrum will appear as a color of white again.",
+     "a": "It will appear GREEN (we see the color that is reflected).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Find the critical angle for light going from a medium with n = 1.75 to n = 1.33.",
+     "a": "sinθ_c = n₂/n₁ = 1.33/1.75 = 0.76 → θ_c ≈ 49.5°.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "An object is 2 cm from a convex lens of focal length 3 cm. Find the image and magnification.",
+     "a": "1/d_i = 1/3 − 1/2 = −1/6 → d_i = −6 cm (virtual, same side); m = −(−6)/2 = +3: upright, ×3 (magnifier).",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The magnification will be 0.5 when an object is placed 10 cm before a 5 cm focal concave mirror.",
+     "right": "d_i = 10 cm, m = −1 (same size, inverted)."
+    },
+    {
+     "wrong": "F/1.5 is for a 5 cm focal lens with 7.5 cm radius aperture.",
+     "right": "f/D = 5/15 → F/0.33."
+    },
+    {
+     "wrong": "Dispersion: refraction index is proportional to wavelength.",
+     "right": "n is inversely related to λ (violet bends most)."
+    },
+    {
+     "wrong": "An object reflecting green and absorbing other colors appears white.",
+     "right": "It appears green."
+    },
+    {
+     "wrong": "Hyperopia is corrected with a concave lens.",
+     "right": "Hyperopia – convex (converging); myopia – concave."
+    },
+    {
+     "wrong": "Total internal reflection occurs when light goes from low n to high n.",
+     "right": "From high n to low n, at θ ≥ θ_c."
+    },
+    {
+     "wrong": "For a spherical mirror f = 2R.",
+     "right": "f = R/2."
+    },
+    {
+     "wrong": "Power of a lens P = f, measured in meters.",
+     "right": "P = 1/f, in diopters (m⁻¹)."
+    }
+   ]
+  },
+  {
+   "id": "phys-19",
+   "unit": "u6",
+   "title": "Microscopy & resolution",
+   "title_ru": "Микроскопия и разрешение",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Chap 15-2 Optics Microscopy",
+    "Quiz MBP26_15-2",
+    "Final Sample R9 (table), Atomic 2",
+    "Mock fix 23"
+   ],
+   "learn": [
+    {
+     "h": "Magnification & resolution",
+     "b": [
+      "M = M_objective × M_eyepiece (40× · 10× = 400×)",
+      "NA = n sinθ (no unit)",
+      "Rayleigh: Δd = 1.22λ/(2n sinθ) = 0.61λ/NA [m]",
+      "limit ≈ λ/2 ≈ 200 nm for visible light",
+      "better resolution: shorter λ, larger NA (oil immersion n ≈ 1.5)"
+     ],
+     "ru": "разрешение"
+    },
+    {
+     "h": "Light microscopes",
+     "b": [
+      "bright field: absorption; staining increases contrast",
+      "dark field: only scattered light → bright object on dark background",
+      "phase contrast / DIC: phase shifts → contrast for unstained cells",
+      "fluorescence: absorbs short λ, emits longer λ (Stokes shift); problems: photobleaching, autofluorescence",
+      "confocal: laser + pinhole removes out-of-focus light → optical sections, 3-D",
+      "two-photon: two IR photons, deeper penetration, excitation only at focus",
+      "super-resolution (STED, PALM/STORM): beats the diffraction limit"
+     ],
+     "ru": "световые"
+    },
+    {
+     "h": "Electron & probe",
+     "b": [
+      "de Broglie λ = h/p = h/√(2mE) (100 keV → 3.9 pm)",
+      "magnetic lenses focus electrons",
+      "TEM: electrons pass through very thin specimen (< 100 nm), ~0.2 nm resolution, fixed dead samples",
+      "SEM: scans surface, 3-D-looking image, metal coating",
+      "cryo-EM: frozen hydrated samples + TEM, thousands of images averaged → 3-D near-atomic structure",
+      "STM: tunneling current (needs conducting sample); AFM: force between tip and sample (any sample)"
+     ],
+     "ru": "электронная"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Rayleigh formula + 'shorter λ, bigger NA'",
+      "9-row table of microscopes (bright field … cryo-EM) with one line each"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "NA = ?",
+     "a": "n sinθ"
+    },
+    {
+     "q": "Rayleigh resolution?",
+     "a": "0.61λ/NA"
+    },
+    {
+     "q": "Why oil immersion?",
+     "a": "raises n → bigger NA → smaller Δd"
+    },
+    {
+     "q": "Confocal key part?",
+     "a": "pinhole"
+    },
+    {
+     "q": "EM lenses?",
+     "a": "magnetic"
+    },
+    {
+     "q": "Fluorescence emits shorter or longer λ?",
+     "a": "longer"
+    },
+    {
+     "q": "Cryo-EM gives?",
+     "a": "3-D structure (TEM)"
+    },
+    {
+     "q": "STM needs?",
+     "a": "conducting sample"
+    },
+    {
+     "q": "Staining improves?",
+     "a": "contrast"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Explain how to improve the quality of images to see things clearer and in more detail for each microscopy: bright field, dark field, oil immersed, fluorescence, confocal, electron, super-resolution, scanning probe, cryo-electron. (Rayleigh Δd = 1.22λ/(2n sinθ))",
+     "a": "Bright field – staining for contrast, higher NA objective. Dark field – only scattered light: bright object on dark background. Oil immersion – oil raises n → bigger NA → smaller Δd. Fluorescence – labels emit light (longer λ): high contrast, specific. Confocal – pinhole removes out-of-focus light → optical sections, 3-D. Electron – very short electron λ (pm) → nm/Å resolution. Super-resolution (STED, PALM/STORM) – beats diffraction limit. Scanning probe (AFM/STM) – sharp tip scans the surface, atomic resolution. Cryo-EM – frozen hydrated samples, many TEM images averaged → 3-D near-atomic structure.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why transmission electron microscopy needs very thin specimen to visualize in ~Å resolution?",
+     "a": "Electrons must pass THROUGH the specimen; they are strongly scattered/absorbed by matter, so only a very thin section (< ~100 nm) lets enough electrons through with little multiple scattering to form a sharp, high-resolution image.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Cryo-electron microscopy images the high resolution of electron density in 1-dimension by using a scanning electron microscopic (SEM) method.",
+     "a": "Cryo-EM gives high-resolution 3-DIMENSIONAL structures using TRANSMISSION EM (TEM) of frozen samples (many images averaged).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Find the resolution for λ = 500 nm and NA = 1.4.",
+     "a": "Δd = 0.61λ/NA = 0.61·500/1.4 ≈ 218 nm (0.22 µm).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Find NA for n = 1.5 and sinθ = 0.5.",
+     "a": "NA = n sinθ = 1.5·0.5 = 0.75.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Find the de Broglie wavelength of 100 keV electrons.",
+     "a": "E = 100 keV = 1.6×10⁻¹⁴ J; p = √(2mE) = √(2·9.11×10⁻³¹·1.6×10⁻¹⁴) ≈ 1.71×10⁻²² kg·m/s; λ = h/p ≈ 3.9×10⁻¹² m (3.9 pm).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Objective 40×, eyepiece 10×. Total magnification?",
+     "a": "M = 40·10 = 400×.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Cryo-EM images electron density in 1-dimension by SEM.",
+     "right": "Cryo-EM gives 3-D structure by TEM."
+    },
+    {
+     "wrong": "Longer wavelength gives better resolution.",
+     "right": "Shorter wavelength gives better (smaller) Δd."
+    },
+    {
+     "wrong": "Oil immersion decreases numerical aperture.",
+     "right": "Oil raises n → larger NA → better resolution."
+    },
+    {
+     "wrong": "Fluorescent molecules emit light of shorter wavelength than they absorb.",
+     "right": "They emit longer wavelength (Stokes shift)."
+    },
+    {
+     "wrong": "TEM needs thick specimens.",
+     "right": "TEM needs very thin specimens (electrons must pass through)."
+    },
+    {
+     "wrong": "Confocal microscopy uses a pinhole to add out-of-focus light.",
+     "right": "The pinhole removes out-of-focus light."
+    },
+    {
+     "wrong": "STM can image any non-conducting sample.",
+     "right": "STM needs a conducting sample; AFM works for any sample."
+    }
+   ]
+  },
+  {
+   "id": "phys-20",
+   "unit": "u7",
+   "title": "Atomic physics: X-rays, Compton, CT, laser, OCT",
+   "title_ru": "Атомная физика: рентген, Комптон, КТ, лазер, ОКТ",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Chap 16 Atomic Physics",
+    "Chap 16-18 Atomic Radiation Nuclear",
+    "Quiz MBP26_16",
+    "Final Sample Atomic 1, 4, 8, 9",
+    "Last year's final fix 16; mock fix 22"
+   ],
+   "learn": [
+    {
+     "h": "Photons & levels",
+     "b": [
+      "E = hf = hc/λ [J, eV]",
+      "particle in a box: λ = 2L/n, E = n²h²/(8mL²)",
+      "de Broglie p = h/λ"
+     ],
+     "ru": "фотоны"
+    },
+    {
+     "h": "X-rays",
+     "b": [
+      "electromagnetic photons (NOT electron beam), λ ≈ 0.01–10 nm",
+      "produced: electrons accelerated by high voltage hit metal target (W): bremsstrahlung (continuous) + characteristic (inner-shell vacancy filled)",
+      "hard > 5–10 keV (< 0.1–0.2 nm); soft < 5–10 keV",
+      "keV photons ≫ ionization energy (~10 eV) → ionize, break bonds"
+     ],
+     "ru": "рентген"
+    },
+    {
+     "h": "Compton effect",
+     "b": [
+      "photon scatters on a (free) electron and loses energy → wavelength INCREASES",
+      "Δλ = λ_f − λ_i = h(1 − cosφ)/(m₀c), m₀ = rest mass of ELECTRON",
+      "h/(m₀c) = 2.43 pm; Δλ = 0 at φ = 0, max 2h/m₀c at 180°",
+      "proves light is wave + particle"
+     ],
+     "ru": "Комптон"
+    },
+    {
+     "h": "CT & crystallography",
+     "b": [
+      "CT: narrow beam rotated around body, many projections → computer (filtered) back-projection → slices → 3-D",
+      "X-ray crystallography: crystal → diffraction (Bragg 2d sinθ = nλ) → electron density → structure",
+      "fluoroscopy: real-time X-ray; radiotherapy kills tumor cells"
+     ],
+     "ru": "КТ"
+    },
+    {
+     "h": "Laser & OCT",
+     "b": [
+      "LASER = Light Amplification by Stimulated Emission of Radiation; coherent, monochromatic",
+      "uses: LASIK, laser therapy (wound healing, anti-inflammatory)",
+      "OCT: near-IR (810 nm) interference, non-invasive, resolution ~10–30 µm, depth 1–2 mm",
+      "ultrasound: ~0.1–1 mm resolution, cm depth"
+     ],
+     "ru": "лазер, ОКТ"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Compton formula with 'm₀ = electron' circled",
+      "X-ray tube sketch (cathode → target, 2 mechanisms)",
+      "OCT vs ultrasound table"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Compton: what happens to λ?",
+     "a": "increases"
+    },
+    {
+     "q": "m₀ in Compton?",
+     "a": "electron rest mass"
+    },
+    {
+     "q": "h/m₀c?",
+     "a": "2.43 pm"
+    },
+    {
+     "q": "X-rays are?",
+     "a": "EM photons"
+    },
+    {
+     "q": "Two X-ray mechanisms?",
+     "a": "bremsstrahlung + characteristic"
+    },
+    {
+     "q": "LASER?",
+     "a": "Light Amplification by Stimulated Emission of Radiation"
+    },
+    {
+     "q": "OCT uses?",
+     "a": "near-IR light interference"
+    },
+    {
+     "q": "CT reconstruction?",
+     "a": "back-projection of many projections"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe how to visualize 3d images in CT imaging.",
+     "a": "A narrow X-ray beam and detectors rotate around the patient; attenuation is measured from many angles (projections). A computer reconstructs each slice by (filtered) back-projection; the slices are stacked to form a 3-D image.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain the principles to generate X-ray beam.",
+     "a": "Electrons from a heated cathode are accelerated by high voltage and hit a metal target (tungsten). Braking of electrons → continuous bremsstrahlung X-rays; knocking out inner-shell electrons → vacancy filled by outer electron → characteristic X-rays.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe the x-ray crystallographic process to determine molecular structure in crystal.",
+     "a": "Grow a crystal of the molecule → X-rays (λ ≈ 0.1 nm) diffract on lattice planes (Bragg 2d sinθ = nλ) → record diffraction spots → Fourier transform → electron-density map → build atomic model.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare Optical Coherence Tomography (OCT) and Sonography (ultrasonic image).",
+     "a": "OCT: near-infrared light (~810 nm), interference of back-scattered light, resolution ~µm (10–30 µm), depth only 1–2 mm (retina, skin), no contact. Ultrasound: sound echoes, resolution ~0.1–1 mm, depth many cm, needs gel.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Light behaves as both a wave and a particle, and light can be scattered by electrons of atom. The wavelength change Δλ = h(1 − cosφ)/m₀c with m₀ mass of photon and φ scattering angle.",
+     "a": "m₀ is the rest mass of the ELECTRON (a photon has no rest mass). Compton: Δλ = h(1 − cosφ)/(m₀c); the scattered wavelength increases.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "X-ray beam is a type of a generated electron beam like a beam used in electron microscopy.",
+     "a": "X-rays are ELECTROMAGNETIC waves (high-energy photons), not an electron beam; they are produced when fast electrons hit a metal target.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain the Compton effect.",
+     "a": "A high-energy photon collides with a loosely bound (free) electron, gives it part of its energy and momentum; the scattered photon has a longer wavelength: Δλ = h(1 − cosφ)/(m₀c), m₀ = electron rest mass. Shows particle nature of light; causes ionization.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why can X-rays damage tissue and how is this used in medicine?",
+     "a": "X-ray photon energy (keV) ≫ ionization energy (~10 eV) → ionization, free radicals, DNA damage. Used in radiotherapy (kill tumor cells), imaging (different absorption), sterilization.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Compton: Δλ = h(1 − cosφ)/m₀c with m₀ mass of photon.",
+     "right": "m₀ = rest mass of the electron."
+    },
+    {
+     "wrong": "In Compton scattering the photon wavelength decreases.",
+     "right": "The wavelength increases (photon loses energy)."
+    },
+    {
+     "wrong": "X-ray beam is a generated electron beam like in electron microscopy.",
+     "right": "X-rays are electromagnetic photons."
+    },
+    {
+     "wrong": "CT uses a broad X-ray beam from one direction.",
+     "right": "CT uses a narrow beam rotated around the body (many angles)."
+    },
+    {
+     "wrong": "Laser light is incoherent.",
+     "right": "Laser light is coherent (stimulated emission)."
+    },
+    {
+     "wrong": "OCT penetrates deeper than ultrasound.",
+     "right": "OCT has better resolution but only 1–2 mm depth; ultrasound goes cm deep."
+    },
+    {
+     "wrong": "Hard X-rays have longer wavelength than soft X-rays.",
+     "right": "Hard X-rays: higher energy, shorter λ."
+    }
+   ]
+  },
+  {
+   "id": "phys-21",
+   "unit": "u7",
+   "title": "Radiation & nuclear physics",
+   "title_ru": "Радиация и ядерная физика",
+   "prio": 1,
+   "min": 35,
+   "src": [
+    "Chap 16-18 (Ch 17 Radiation)",
+    "Quiz MBP26_17",
+    "Final Sample Atomic 5–7, R1",
+    "Mock fix 19, 24"
+   ],
+   "learn": [
+    {
+     "h": "Nucleus notation",
+     "b": [
+      "ᴬ_Z X: A (top) = mass number = protons + neutrons; Z (bottom) = atomic number = protons",
+      "²³⁵₉₂U: A = 235, Z = 92"
+     ],
+     "ru": "обозначение"
+    },
+    {
+     "h": "Decay table",
+     "b": [
+      "α: He nucleus ⁴₂He; A −4, Z −2; charge +2; least penetrating",
+      "β⁻: electron (+ antineutrino); A 0, Z +1; charge −1",
+      "β⁺: positron (+ neutrino); A 0, Z −1; charge +1 (PET, FDG)",
+      "γ: photon; no change in A or Z; charge 0; most penetrating"
+     ],
+     "ru": "распады"
+    },
+    {
+     "h": "Dose",
+     "b": [
+      "absorbed dose D [Gy = J/kg]",
+      "equivalent/effective dose H = Q × D [Sv]; Q = 1 for X/γ, 20 for α",
+      "1 Sv = 100 rem; mammography ≈ 0.01 mSv",
+      "attenuation I = I₀e^(−μx)",
+      "dosimeter monitors exposure of personnel"
+     ],
+     "ru": "доза"
+    },
+    {
+     "h": "Biological effects",
+     "b": [
+      "radiation → ionization → free radicals → DNA damage",
+      "deterministic (ACUTE): cell death, threshold, severity ∝ dose, nonlinear (radiation sickness, burns, cataract)",
+      "stochastic (LATE): mutated surviving cells, no threshold, linear, probability ∝ dose (cancer, genetic)",
+      "protons/carbon ions: Bragg peak – max energy at a chosen depth, spares surface tissue"
+     ],
+     "ru": "эффекты"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "Decay table (copy exactly as Final Sample asks: change in mass, charge)",
+      "Deterministic vs stochastic two-column table; Gy vs Sv"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "235 in ²³⁵₉₂U?",
+     "a": "mass number"
+    },
+    {
+     "q": "92?",
+     "a": "atomic number"
+    },
+    {
+     "q": "Helium nucleus emitted in?",
+     "a": "α decay"
+    },
+    {
+     "q": "β⁺ particle?",
+     "a": "positron, +1"
+    },
+    {
+     "q": "γ changes A or Z?",
+     "a": "no"
+    },
+    {
+     "q": "Gy = ?",
+     "a": "J/kg"
+    },
+    {
+     "q": "Q for α?",
+     "a": "20"
+    },
+    {
+     "q": "Deterministic: threshold?",
+     "a": "yes, acute"
+    },
+    {
+     "q": "Stochastic examples?",
+     "a": "cancer, genetic"
+    },
+    {
+     "q": "Bragg peak used in?",
+     "a": "proton/carbon-ion therapy"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "For the symbol of Uranium-235 (²³⁵₉₂U), label the mass number and atomic number.",
+     "a": "235 (top) = mass number A (protons + neutrons); 92 (bottom) = atomic number Z (protons).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Complete the chart for each of the three types of radioactive decay: change in mass, charge of emitted particle (α, β⁺, β⁻, γ).",
+     "a": "α: mass −4 (Z −2), charge +2 (He nucleus). β⁺: mass 0 (Z −1), charge +1 (positron). β⁻: mass 0 (Z +1), charge −1 (electron). γ: mass 0, charge 0 (photon).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "In which decay is the Helium nucleus emitted?",
+     "a": "Alpha (α) decay.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Radiation can interact with a biological system. Describe acute (deterministic) effect and late (stochastic) effects.",
+     "a": "Deterministic (acute): cells killed; has a threshold dose; severity increases with dose; early (skin burns, radiation sickness, cataract). Stochastic (late): surviving cells mutated; no threshold; probability (not severity) increases with dose, linear; cancer and genetic effects.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Radiation can interact with a biological system. The effects could be considered stochastic acute effect and late deterministic effects.",
+     "a": "Deterministic effects are ACUTE (early, have a threshold, severity ∝ dose); stochastic effects are LATE (cancer, genetic; no threshold, probability ∝ dose).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "For the symbol of Uranium-235 (²³⁵₉₂U), label should be the mass number 92 and atomic number 235.",
+     "a": "Top 235 = MASS number (protons + neutrons); bottom 92 = ATOMIC number (protons).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "U-238 emits 2 α and 2 β⁻ particles. What nucleus is formed?",
+     "a": "2α: A −8, Z −4; 2β⁻: Z +2 → A = 230, Z = 90 → ²³⁰₉₀Th (thorium-230).",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "What is the advantage of proton or carbon-ion therapy?",
+     "a": "They deposit most energy at the Bragg peak at a chosen depth (high LET), so the tumor gets a high dose and surface/deeper tissues are spared.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "For ²³⁵₉₂U the mass number is 92 and atomic number 235.",
+     "right": "Mass number 235, atomic number 92."
+    },
+    {
+     "wrong": "Stochastic effects are acute and deterministic effects are late.",
+     "right": "Deterministic = acute; stochastic = late."
+    },
+    {
+     "wrong": "Deterministic effects have no threshold.",
+     "right": "Deterministic effects have a threshold; stochastic have none."
+    },
+    {
+     "wrong": "Alpha particle has charge +1 and mass change −2.",
+     "right": "α: charge +2, mass number −4."
+    },
+    {
+     "wrong": "β⁻ decay decreases the mass number by 4.",
+     "right": "β⁻: mass number unchanged, Z +1."
+    },
+    {
+     "wrong": "Gamma emission changes the atomic number.",
+     "right": "γ: no change in A or Z."
+    },
+    {
+     "wrong": "For α particles 1 Gy = 1 Sv.",
+     "right": "For α, Q = 20: 1 Gy = 20 Sv (1 Gy = 1 Sv for X/γ)."
+    }
+   ]
+  },
+  {
+   "id": "phys-22",
+   "unit": "u7",
+   "title": "NMR & MRI",
+   "title_ru": "ЯМР и МРТ",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Chap 16-18 (Ch 18 Nuclear/MRI)",
+    "Quiz MBP26_18",
+    "Final Sample R2, R9",
+    "Last year's final 12; fix 17, 18"
+   ],
+   "learn": [
+    {
+     "h": "Which nuclei give signal",
+     "b": [
+      "nuclei with non-zero spin: odd number of protons OR odd number of neutrons (¹H, ¹³C, ³¹P)",
+      "even–even (¹²C, ¹⁶O): spin 0 → no signal",
+      "MRI images ¹H (water, fat)"
+     ],
+     "ru": "ядра"
+    },
+    {
+     "h": "Resonance",
+     "b": [
+      "Larmor: ω = γB₀ (f = γB₀/2π), γ = gyromagnetic ratio",
+      "ΔE = γħB₀ = hf",
+      "RF pulse at Larmor frequency → resonance, magnetization tipped",
+      "chemical shift = relative resonance frequency of a nucleus (environment)"
+     ],
+     "ru": "резонанс"
+    },
+    {
+     "h": "Relaxation",
+     "b": [
+      "T1 = spin–lattice (longitudinal): M_z = M₀(1 − e^(−t/T1)) – recovery along z",
+      "T2 = spin–spin (transverse): M_xy = M₀e^(−t/T2) – decay of signal (FID)",
+      "T2 < T1; unit s",
+      "T1-weighted: fat bright, water dark (anatomy); T2-weighted: water bright (edema, pathology)"
+     ],
+     "ru": "релаксация"
+    },
+    {
+     "h": "Localization",
+     "b": [
+      "MAGNETIC field gradients make ω = γB(x) depend on position",
+      "slice-selection (z), phase-encoding (y), frequency-encoding (x) → Fourier transform",
+      "signal intensity ∝ number of protons (proton density)",
+      "projection/back-projection grids (CT/MRI): each measured value = sum of pixels along the ray"
+     ],
+     "ru": "локализация"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "ω = γB₀; T1/T2 definitions + curves; T1/T2 table water/fat",
+      "Solved 2×2 pixel grid (10, 9, 13, 15) + method"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "T1?",
+     "a": "spin–lattice, longitudinal recovery"
+    },
+    {
+     "q": "T2?",
+     "a": "spin–spin, transverse decay"
+    },
+    {
+     "q": "Larmor?",
+     "a": "ω = γB₀"
+    },
+    {
+     "q": "Gradient type in MRI?",
+     "a": "magnetic"
+    },
+    {
+     "q": "No NMR signal nuclei?",
+     "a": "¹²C, ¹⁶O"
+    },
+    {
+     "q": "Chemical shift?",
+     "a": "relative resonance frequency"
+    },
+    {
+     "q": "T2-weighted water?",
+     "a": "bright"
+    },
+    {
+     "q": "Unit of T1, T2?",
+     "a": "s"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe MRI principle.",
+     "a": "¹H nuclei in a strong field B₀ align and precess at the Larmor frequency ω = γB₀. An RF pulse at this frequency causes resonance (tips magnetization). After the pulse they relax (T1 longitudinal recovery, T2 transverse decay) and emit an RF signal detected by coils. Gradients localize the signal; contrast comes from proton density, T1 and T2.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe the way to identify the position of MRI signal.",
+     "a": "Magnetic field gradients make B, and therefore Larmor frequency ω = γB, depend on position: slice-selection gradient (z), phase-encoding (y), frequency-encoding (x). Fourier transform of the signal gives the position of each voxel.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "How to compute the signal intensity on each pixel of MRI image? Fill a~d (2×2 grid: a b / c d) when MRI signals were detected the given directions: column sums a+c = 23, b+d = 24; row sums a+b = 19, c+d = 28; diagonal b+c = 22.",
+     "a": "Each detected signal = sum of the pixels along that direction. a+b = 19, a+c = 23, b+c = 22 → a = (19 + 23 − 22)/2 = 10; b = 9; c = 13; d = 28 − 13 = 15. Check: b+d = 24 ✓.",
+     "pts": 5
+    },
+    {
+     "t": "fix",
+     "q": "Resonance frequency signals can be observed from odd atomic numbered nucleus only.",
+     "a": "NMR signals come from nuclei with non-zero spin: odd number of protons OR odd number of neutrons (¹H, ¹³C, ³¹P). Even–even nuclei (¹²C, ¹⁶O) give no signal.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electric field should be applied in gradient manner to position of MRI image by frequency.",
+     "a": "A MAGNETIC field gradient is applied: Larmor frequency ω = γB then depends on position (frequency/phase encoding).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "2×2 MRI pixels (a b / c d): a+c = 14, b+d = 17, a+b = 12, c+d = 19, diagonal b+c = 16. Find a–d.",
+     "a": "a = (a+b + a+c − (b+c))/2 = (12 + 14 − 16)/2 = 5; b = 7; c = 9; d = 19 − 9 = 10. Check b+d = 17 ✓.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Which nuclei cannot give NMR signal: ¹H, ¹³C, ¹²C, ¹⁶O, ³¹P?",
+     "a": "¹²C and ¹⁶O (even protons and even neutrons → spin 0).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Electric field gradient is applied to position the MRI signal.",
+     "right": "Magnetic field gradient."
+    },
+    {
+     "wrong": "NMR signals come from odd atomic numbered nuclei only.",
+     "right": "Odd protons OR odd neutrons (e.g. ¹³C with Z = 6)."
+    },
+    {
+     "wrong": "T1 is spin–spin relaxation.",
+     "right": "T1 = spin–lattice; T2 = spin–spin."
+    },
+    {
+     "wrong": "Larmor frequency ω = γ/B₀.",
+     "right": "ω = γB₀."
+    },
+    {
+     "wrong": "On T2-weighted images water is dark.",
+     "right": "Water is bright on T2 (dark on T1)."
+    },
+    {
+     "wrong": "MRI signal intensity is proportional to the number of electrons.",
+     "right": "It is proportional to proton density (¹H)."
+    },
+    {
+     "wrong": "T2 is longer than T1.",
+     "right": "T2 < T1."
+    }
+   ]
+  },
+  {
+   "id": "phys-23",
+   "unit": "u7",
+   "title": "Nanomaterials",
+   "title_ru": "Наноматериалы",
+   "prio": 1,
+   "min": 45,
+   "src": [
+    "Chap 19 Nano Property",
+    "Quiz MBP26_19",
+    "Final Sample Atomic 3, 10, R3–R8",
+    "Last year's final fix 19, 20; mock fix 10, 18, 21"
+   ],
+   "learn": [
+    {
+     "h": "Size & classification",
+     "b": [
+      "nano = 1–100 nm (in principle up to 1000 nm)",
+      "0-D: all 3 dimensions nano (quantum dot) – confined in 3 directions",
+      "1-D: 2 dimensions nano (nanowire, nanotube); 2-D: 1 dimension nano (film, graphene); 3-D: bulk nanostructured",
+      "confinement in nano dimensions, delocalization in macro dimensions"
+     ],
+     "ru": "классификация"
+    },
+    {
+     "h": "Surface",
+     "b": [
+      "A/V = 3/r (sphere), 6/a (cube) → ∝ 1/r",
+      "sphere R₀ cut into radius r: n = (R₀/r)³, total area = 4πR₀³/r (∝ 1/r)",
+      "1 cm cube cut into 1 nm cubes: area 6 cm² → 6×10⁷ cm²",
+      "surface energy γ = ∂G/∂A [J/m²]"
+     ],
+     "ru": "поверхность"
+    },
+    {
+     "h": "Chemical potential & solubility",
+     "b": [
+      "μ = ∂G/∂n; μ = 2γV_m/R (Young–Laplace) → increases as R decreases",
+      "gas: μ = μ₀ + k_BT ln(P/P₀)",
+      "solubility ln(S_c/S_∞) = 2γV_m/(Rk_BT): small particles dissolve more → Ostwald ripening (big grow, small shrink)",
+      "Au (inert in bulk) becomes catalytic at 3–5 nm (many active surface atoms)"
+     ],
+     "ru": "хим. потенциал"
+    },
+    {
+     "h": "Quantum confinement",
+     "b": [
+      "particle in box: λ = 2L/n, E = n²h²/(8mL²)",
+      "L↓ → E↑ → band gap ↑ → DOS becomes discrete (quantized) as size DECREASES",
+      "emission shifts to shorter λ: RED → BLUE/VIOLET (blue shift)"
+     ],
+     "ru": "квантовый размер"
+    },
+    {
+     "h": "Size-dependent properties",
+     "b": [
+      "melting point ↓ (surface atoms have fewer bonds)",
+      "hardness ↑ (fewer defects, Hall–Petch, self-purification)",
+      "optical: blue shift, surface plasmon resonance (metals)",
+      "electrical conductivity changes; magnetic: ferromagnetic → superparamagnetic",
+      "catalytic activity ↑; solubility ↑"
+     ],
+     "ru": "свойства"
+    },
+    {
+     "h": "✍ Notebook",
+     "b": [
+      "A/V = 3/r; total area 4πR₀³/r; μ = 2γV_m/R; E = n²h²/8mL²",
+      "Arrow chain: size ↓ → A/V ↑, μ ↑, melting ↓, gap ↑, color red → violet, DOS discrete"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Nanoscale range?",
+     "a": "1–100 nm"
+    },
+    {
+     "q": "0-D material?",
+     "a": "quantum dot (all dims nano)"
+    },
+    {
+     "q": "A/V of sphere?",
+     "a": "3/r"
+    },
+    {
+     "q": "μ as size decreases?",
+     "a": "increases"
+    },
+    {
+     "q": "Melting point of nano-gold?",
+     "a": "decreases"
+    },
+    {
+     "q": "Band gap as size decreases?",
+     "a": "increases"
+    },
+    {
+     "q": "Color shift as size decreases?",
+     "a": "red → violet (blue shift)"
+    },
+    {
+     "q": "DOS quantized when?",
+     "a": "size decreases"
+    },
+    {
+     "q": "Magnetic change?",
+     "a": "superparamagnetism"
+    },
+    {
+     "q": "Ostwald ripening?",
+     "a": "small dissolve, large grow"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Electron energy level depends on quantum number as E = h²/(4πmλ²) = n²h²/(8πmL²). Explain why color shifts from red to violet as size of nanoparticle decreases.",
+     "a": "E ∝ 1/L²: smaller particle (L↓) → energy levels further apart → larger band gap → emitted/absorbed photons have higher energy (E = hc/λ) → shorter λ → color shifts from red toward violet (blue shift).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Classify the nanomaterials in terms of confined dimension with explanation of electron confinement against the size of nanoparticles.",
+     "a": "0-D: all 3 dimensions nano (quantum dots) – electrons confined in 3 directions. 1-D: 2 dimensions nano (nanowires, nanotubes) – free along 1. 2-D: 1 dimension nano (thin films, graphene) – free in a plane. 3-D: bulk nanostructured. Electrons are confined in the nano dimensions and delocalized in macro ones; smaller size → stronger confinement → discrete levels, bigger gap.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What properties will be affected by electron delocalization on each nanomaterial?",
+     "a": "Optical (color, plasmon resonance, absorption/emission), electrical (conductivity), magnetic, and chemical (catalytic) properties.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "When a metal sphere with radius R₀ was used to produce spherical nano-particles of radius r, how is total surface area related to the size of produced particles?",
+     "a": "Volume conserved: n·(4/3)πr³ = (4/3)πR₀³ → n = (R₀/r)³. Total area = n·4πr² = 4πR₀³/r = 4πR₀²·(R₀/r) → total area ∝ 1/r: increases as particles get smaller.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Why the density of state of materials turns to be quantized as size decreases?",
+     "a": "When size becomes comparable to the electron de Broglie wavelength, electrons are confined (particle in a box: λ = 2L/n, E = n²h²/8mL²), so only discrete energy levels are allowed → DOS becomes discrete.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why the melting point of gold decreases rapidly as the particle size reached the nanometer scale?",
+     "a": "Very high surface/volume ratio: a large fraction of atoms are on the surface with fewer bonds (high surface energy), so less energy is needed to break the lattice → lower melting point.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "If the shape of materials is a sphere, what is the surface ratio to volume?",
+     "a": "A/V = 4πr²/((4/3)πr³) = 3/r → increases as r decreases.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "What correlation between chemical potential and the size of particle is? Explain the improvement of catalytic activity of Au nanoparticles as the particle size decreases.",
+     "a": "μ = 2γV_m/R (Young–Laplace): chemical potential INCREASES as size decreases (∝ 1/R). Small Au particles (3–5 nm) have many high-energy surface atoms/active sites → bulk-inert gold becomes catalytically active.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The density of state of materials turns to be quantized as size increases.",
+     "a": "The density of states becomes quantized (discrete) as size DECREASES to the nanoscale (quantum confinement).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Color of nanoparticle shifts from blue to red as the size of nanoparticle decreases.",
+     "a": "As size decreases the band gap increases, so the color shifts from RED to BLUE/violet (blue shift).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The melting point of gold increases rapidly as the particle size reached the nanometer scale.",
+     "a": "The melting point of gold DECREASES rapidly at the nanoscale: high surface/volume ratio, surface atoms have fewer bonds.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The density of state of materials turns to be quantized as particle size increases.",
+     "a": "The density of states becomes quantized as particle size DECREASES.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Electron energy level depends on quantum number as E = h²/(4πmλ²) = n²h²/(8πmL²). Color of materials shifts from violet to red as size of nanoparticle decreases.",
+     "a": "Smaller L → larger E (band gap) → shorter emitted λ: color shifts from RED to VIOLET as size decreases.",
+     "pts": 3
+    },
+    {
+     "t": "unit",
+     "q": "Fill the unit: chemical potential [   ]",
+     "a": "J (per molecule) or J/mol.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "A 1 cm cube is cut into cubes of 1 nm. How does the total surface area change?",
+     "a": "Number of cubes = (10⁻²/10⁻⁹)³ = 10²¹; each area 6 nm² = 6×10⁻¹⁴ cm² → total 6×10⁷ cm² vs 6 cm² at start: 10⁷ times larger.",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The density of state of materials turns to be quantized as size increases.",
+     "right": "DOS becomes quantized as size decreases."
+    },
+    {
+     "wrong": "Color of nanoparticle shifts from blue to red as size decreases.",
+     "right": "Red → blue/violet as size decreases."
+    },
+    {
+     "wrong": "The melting point of gold increases as particle size reaches nanometer scale.",
+     "right": "It decreases."
+    },
+    {
+     "wrong": "Surface-to-volume ratio of a sphere is r/3.",
+     "right": "A/V = 3/r (increases as r decreases)."
+    },
+    {
+     "wrong": "Chemical potential decreases as particle size decreases.",
+     "right": "μ = 2γV_m/R increases as size decreases."
+    },
+    {
+     "wrong": "0-D nanomaterials have one dimension at nanoscale.",
+     "right": "0-D: all three dimensions at nanoscale (quantum dots)."
+    },
+    {
+     "wrong": "Band gap decreases as nanoparticle size decreases.",
+     "right": "Band gap increases (quantum confinement)."
+    },
+    {
+     "wrong": "Ferromagnetism appears in nanoparticles.",
+     "right": "Ferromagnetism disappears → superparamagnetism."
+    }
+   ]
+  }
+ ]
+}

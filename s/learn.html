@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Учёба — Plastic Path</title><link rel="stylesheet" href="../theme.css"><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.55 Manrope,system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.tw{max-width:760px;margin:0 auto}
+.trow{display:flex;align-items:center;gap:10px}
+.back{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h1{font:700 17px/1.25 Unbounded,Manrope,sans-serif;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--muted);font-size:12.5px;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:14px 16px 140px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.muted{color:var(--muted);font-size:13.5px}
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:10px}
+.seg button{flex:1;padding:8px 4px;border-radius:10px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.hero{display:flex;gap:16px;align-items:center}
+.ring{width:76px;height:76px;flex:none;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 17px Manrope,system-ui,sans-serif}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kv span{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--accent)}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;background:var(--acc-soft);color:var(--accent);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}.btn.w{width:100%}
+.btn.bad{background:var(--bad-soft);color:var(--bad)}.btn.mid{background:var(--warn-soft);color:var(--warn)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.unit{font:800 12px Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 4px 8px}
+.topic{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.topic:active{transform:scale(.99)}
+.tn{flex:1;min-width:0}.tn b{display:block;font-weight:800;line-height:1.3}.tn small{color:var(--muted);font-size:12.5px;font-weight:700}
+.dots{display:flex;gap:4px;flex:none}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.ok{background:var(--accent)}.dots i.half{background:var(--warn)}
+.pr{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px;vertical-align:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px 0 2px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:13px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* stepper */
+.steps{display:flex;gap:6px;margin-top:10px}
+.steps button{flex:1;padding:9px 4px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+.steps button em{font-style:normal;font-size:11px;font-weight:700}
+.steps button.on{border-color:var(--accent);color:var(--ink);box-shadow:0 0 0 2px var(--acc-soft)}
+.steps button.ok{color:var(--accent)}
+.li{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;background:var(--surface)}
+.li h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.li h3 .ru{font-weight:700;font-size:12.5px;color:var(--muted);text-align:right}
+.li ul{margin:4px 0 0;padding-left:18px}.li li{margin:2px 0}
+.li.hide ul{filter:blur(6px);user-select:none}.li.hide{cursor:pointer}
+.li.got{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--acc-soft) 45%,var(--surface))}
+.tick{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-weight:900;color:var(--accent-ink)}
+.got .tick{background:var(--accent);border-color:var(--accent)}
+.fc{min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px 18px}
+.fc .q{font:800 20px/1.35 Manrope,system-ui,sans-serif}.fc .a{margin-top:14px;font-size:17px;color:var(--accent);font-weight:700;white-space:pre-line}
+.bar{height:8px;border-radius:6px;background:var(--acc-soft);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.eq{white-space:pre-line}.eq .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--acc-soft);color:var(--accent);margin-bottom:6px}
+textarea{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:15px/1.5 Manrope;resize:vertical;margin:10px 0}
+.model{background:var(--acc-soft);border-radius:14px;padding:12px 14px;white-space:pre-line;margin:8px 0 10px}
+.model b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;background:var(--bg);font-weight:700}
+.opt.sel{border-color:var(--accent)}
+.trap{border-radius:16px;border:1px solid var(--line);background:var(--surface);padding:12px 14px;margin-bottom:8px}
+.trap .w{color:var(--bad);font-weight:700}.trap .w::before{content:"✗ ";}
+.trap .r{color:var(--accent);font-weight:700;margin-top:6px}.trap .r::before{content:"✓ "}
+.trap.hid .r{filter:blur(6px)}
+.err{border-left:4px solid var(--bad)}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.why button{padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:800}
+.why button.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.done{text-align:center;padding:26px 16px}.done .big{font-size:44px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+.sticky .tw{display:flex;gap:8px}.sticky .btn{flex:1}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style></head><body>
+<div class="top"><div class="tw"><div class="trow"><button class="back" id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1;min-width:0"><h1 id="ttl">Учёба</h1><div class="sub" id="tsub"></div></div></div><div id="tnav"></div></div></div>
+<main id="app"><div class="empty">Загружаю…</div></main>
+<div class="sticky" id="stk" hidden><div class="tw" id="stkb"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SUBJ={bio:'Биология',chem:'Химия',phys:'Биофизика',anat:'Анатомия',eng:'Английский'};
+const P=window.parent&&window.parent!==window&&window.parent.PP_BRIDGE;
+const Q=new URLSearchParams(location.search);let S=Q.get('s')||'bio';
+let C=null,view='home',tab=(new URLSearchParams(location.search)).get('tab')||'topics',T=null,step='learn',flt='all',fcI=0,fcQ=[],exI=0,showAns=false,mcSel=null,trapHide=true;
+/* ---------- progress: {t:{id:{l:{i:1},c:{q:1|0},e:{q:'ok'|'mid'|'bad'},last}}, err:[], trap:{}} ---------- */
+let K={t:{},err:[],trap:{}};
+try{Object.assign(K,(P&&P.get('learn'))||JSON.parse(localStorage.getItem('pp-learn')||'{}'))}catch(e){}
+K.t=K.t||{};K.err=K.err||[];K.trap=K.trap||{};
+function save(){K._u=Date.now();try{localStorage.setItem('pp-learn',JSON.stringify(K))}catch(e){}if(P){try{P.save('learn',K)}catch(e){}}}
+const tp=id=>K.t[id]=K.t[id]||{l:{},c:{},e:{}};
+function stat(t){const p=K.t[t.id]||{l:{},c:{},e:{}};
+  const l=t.learn.length?Object.keys(p.l||{}).filter(i=>p.l[i]).length/t.learn.length:1;
+  const c=t.check.length?Object.values(p.c||{}).filter(v=>v===1).length/t.check.length:1;
+  const ev=p.e||{},e=t.exam.length?Object.keys(ev).length/t.exam.length:1,eok=t.exam.length?Object.values(ev).filter(v=>v==='ok').length/t.exam.length:1;
+  return{l,c,e,eok,all:(l+c+e)/3}}
+const lvl=x=>x>=.999?'ok':x>0?'half':'';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function setSticky(h){$('stk').hidden=!h;$('stkb').innerHTML=h||''}
+/* ---------- load ---------- */
+async function load(){try{const r=await fetch('learn/'+S+'.json?v='+(window.LV||Date.now()).toString().slice(0,8));C=await r.json()}catch(e){$('app').innerHTML='<div class="empty">Курс «'+esc(SUBJ[S]||S)+'» ещё готовится.</div>';return}
+  const tid=Q.get('t');if(tid&&C.topics.some(t=>t.id===tid)){openTopic(tid,Q.get('step')||null)}else draw()}
+$('back').onclick=()=>{if(view==='topic'){view='home';T=null;draw();scrollTo(0,0)}else if(P&&P.go)P.go('study');else history.back()};
+/* ---------- home ---------- */
+function draw(){if(view==='topic')return drawTopic();
+  $('ttl').textContent=C.name_ru||SUBJ[S];$('tsub').textContent=C.name||'';
+  const hasTraps=C.topics.some(t=>(t.traps||[]).length),errs=K.err.filter(e=>e.s===S&&!e.fixed).length;
+  $('tnav').innerHTML=`<div class="seg">${[['topics','Темы'],hasTraps?['traps','Ловушки']:null,['errors','Ошибки'+(errs?' · '+errs:'')]].filter(Boolean).map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw();scrollTo(0,0)});
+  setSticky('');
+  if(tab==='traps')return drawTraps();if(tab==='errors')return drawErrors();
+  const st=C.topics.map(stat),avg=st.reduce((a,s)=>a+s.all,0)/Math.max(1,st.length),done=st.filter(s=>s.all>=.999).length;
+  const next=C.topics.find((t,i)=>st[i].all<.999);
+  const R=34,L=2*Math.PI*R;
+  let h=`<div class="card"><div class="hero"><div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="none" stroke="var(--acc-soft)" stroke-width="9"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-avg)}"/></svg><b>${Math.round(avg*100)}%</b></div>
+   <div style="flex:1;min-width:0"><div style="font-weight:800">${done} из ${C.topics.length} тем готово</div>
+   ${C.exam?`<div class="muted">Экзамен: ${esc(C.exam.when||'')}${C.exam.need?' · нужно '+esc(C.exam.need):''}</div>${C.exam.allowed?`<div class="muted">Можно: ${esc(C.exam.allowed)}</div>`:''}`:''}</div></div>
+   ${C.how?`<div class="muted" style="margin-top:10px">${esc(C.how)}</div>`:''}
+   ${next?`<button class="btn pri w" style="margin-top:12px" id="cont">${st.some(s=>s.all>0)?'Продолжить':'Начать'}: ${esc(next.title_ru||next.title)}</button>`:'<div style="margin-top:10px;font-weight:800;color:var(--accent)">Все темы пройдены. Повторяйте ошибки и ловушки.</div>'}</div>`;
+  h+=`<div class="chips">${[['all','Все темы'],['p1','★ Важные'],['todo','Не пройдено']].map(([k,n])=>`<button class="chip ${flt===k?'on':''}" data-f="${k}">${n}</button>`).join('')}</div>`;
+  const units=C.units&&C.units.length?C.units:[{id:null,title:''}];
+  units.forEach(u=>{const ts=C.topics.map((t,i)=>[t,st[i]]).filter(([t])=>u.id==null||t.unit===u.id).filter(([t,s])=>flt==='all'||(flt==='p1'&&t.prio===1)||(flt==='todo'&&s.all<.999));
+    if(!ts.length)return;if(u.title)h+=`<div class="unit">${esc(u.title_ru||u.title)}</div>`;
+    ts.forEach(([t,s])=>{h+=`<button class="topic" data-t="${t.id}"><div class="tn"><b>${esc(t.title_ru||t.title)}${t.prio===1?'<span class="pr">★</span>':''}</b><small>${esc(t.title)} · ${t.min||30} мин</small></div><div class="dots" title="Учить · Проверить · Экзамен"><i class="${lvl(s.l)}"></i><i class="${lvl(s.c)}"></i><i class="${lvl(s.e)}"></i></div></button>`})});
+  $('app').innerHTML=h;
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;draw()});
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openTopic(b.dataset.t));
+  if($('cont'))$('cont').onclick=()=>openTopic(next.id)}
+/* ---------- topic ---------- */
+function openTopic(id,st){T=C.topics.find(t=>t.id===id);view='topic';const s=stat(T);step=st||(s.l<.999?'learn':s.c<.999?'check':'exam');resetStep();draw();scrollTo(0,0);K.t[id]=tp(id);K.t[id].last=Date.now();save()}
+function resetStep(){fcI=0;exI=0;showAns=false;mcSel=null;fcQ=T.check.map((_,i)=>i).filter(i=>(K.t[T.id]&&K.t[T.id].c&&K.t[T.id].c[i])!==1);if(!fcQ.length)fcQ=T.check.map((_,i)=>i)}
+function drawTopic(){const s=stat(T);$('ttl').textContent=T.title_ru||T.title;$('tsub').textContent=T.title+(T.src&&T.src.length?' · '+T.src.join(', '):'');
+  const S3=[['learn','1. Учить',T.learn.length+' пунктов',s.l],['check','2. Проверить',T.check.length+' карточек',s.c],['exam','3. Экзамен',T.exam.length+' вопросов',s.e]];
+  $('tnav').innerHTML=`<div class="steps">${S3.map(([k,n,m,v])=>`<button data-s="${k}" class="${step===k?'on':''} ${v>=.999?'ok':''}">${v>=.999?'✓ ':''}${n}<em>${m}</em></button>`).join('')}</div>`;
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{step=b.dataset.s;resetStep();drawTopic();scrollTo(0,0)});
+  if(step==='learn')return drawLearn();if(step==='check')return drawCheck();return drawExam()}
+function drawLearn(){const p=tp(T.id);let hide=!!p.hideMode;
+  let h=`<div class="row" style="margin-bottom:10px"><button class="btn ${hide?'pri':''}" id="hm">${hide?'Режим зубрёжки: вкл':'Режим зубрёжки'}</button></div>
+  <div class="muted" style="margin:0 4px 10px">${hide?'Скажите вслух, что помните, потом нажмите на карточку, чтобы проверить.':'Прочитайте и запомните. Отметьте галочкой, когда можете повторить без подсказки.'}</div>`;
+  T.learn.forEach((it,i)=>{const got=p.l[i];h+=`<div class="li ${got?'got':''} ${hide&&!got?'hide':''}" data-li="${i}"><h3><span>${esc(it.h)}</span><span style="display:flex;gap:8px;align-items:flex-start">${it.ru?`<span class="ru">${esc(it.ru)}</span>`:''}<button class="tick" data-tk="${i}" aria-label="Запомнил">${got?'✓':''}</button></span></h3><ul>${(it.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`});
+  $('app').innerHTML=h;
+  $('hm').onclick=()=>{p.hideMode=!hide;save();drawLearn()};
+  document.querySelectorAll('.li.hide').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-tk]'))return;e.classList.remove('hide')});
+  document.querySelectorAll('[data-tk]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=b.dataset.tk;p.l[i]=p.l[i]?0:1;save();drawTopic()});
+  const all=T.learn.every((_,i)=>p.l[i]);
+  setSticky(all?`<button class="btn pri" id="nx">Дальше: проверить себя →</button>`:`<button class="btn" id="allk">Отметить всё</button><button class="btn pri" id="nx">Проверить себя →</button>`);
+  $('nx').onclick=()=>{step='check';resetStep();drawTopic();scrollTo(0,0)};if($('allk'))$('allk').onclick=()=>{T.learn.forEach((_,i)=>p.l[i]=1);save();drawTopic()}}
+function drawCheck(){const p=tp(T.id);if(!T.check.length){$('app').innerHTML='<div class="empty">В этой теме нет карточек.</div>';setSticky(`<button class="btn pri" id="nx">К вопросам экзамена →</button>`);$('nx').onclick=()=>{step='exam';resetStep();drawTopic()};return}
+  if(fcI>=fcQ.length){const known=Object.values(p.c).filter(v=>v===1).length;
+    $('app').innerHTML=`<div class="card done"><div class="big">${known===T.check.length?'🎉':'💪'}</div><h2 style="margin:6px 0">${known} из ${T.check.length} знаю</h2><div class="muted">${known===T.check.length?'Все карточки выучены.':'Повторите те, что не знали, пока не будет 100%.'}</div></div>`;
+    setSticky(known<T.check.length?`<button class="btn" id="again">Повторить незнакомые</button><button class="btn pri" id="nx">К экзамену →</button>`:`<button class="btn pri" id="nx">К вопросам экзамена →</button>`);
+    $('nx').onclick=()=>{step='exam';resetStep();drawTopic();scrollTo(0,0)};if($('again'))$('again').onclick=()=>{resetStep();drawCheck()};return}
+  const c=T.check[fcQ[fcI]];
+  $('app').innerHTML=`<div class="muted">Карточка ${fcI+1} из ${fcQ.length}</div><div class="bar"><i style="width:${fcI/fcQ.length*100}%"></i></div>
+   <div class="card fc" id="fc"><div class="q">${esc(c.q)}</div>${showAns?`<div class="a">${esc(c.a)}</div>`:'<div class="muted" style="margin-top:14px">Ответьте вслух или в уме, потом нажмите</div>'}</div>`;
+  if(!showAns){setSticky(`<button class="btn pri" id="sh">Показать ответ</button>`);$('sh').onclick=()=>{showAns=true;drawCheck()};$('fc').onclick=()=>{showAns=true;drawCheck()}}
+  else{setSticky(`<button class="btn bad" id="no">Не знал</button><button class="btn pri" id="yes">Знал</button>`);
+    const ans=v=>{p.c[fcQ[fcI]]=v;if(!v)fcQ.push(fcQ[fcI]);if(fcQ.length>T.check.length*3)fcQ=fcQ.slice(0,T.check.length*3);fcI++;showAns=false;save();drawTopic()};
+    $('no').onclick=()=>ans(0);$('yes').onclick=()=>ans(1)}}
+const TT={short:'Короткий ответ',calc:'Задача',case:'Кейс',mcq:'Тест',label:'Подписать',fix:'Исправить утверждение',unit:'Единица измерения'};
+const WHY=[['fact','не знал факт'],['eng','не понял английский'],['form','не та формула'],['math','арифметика'],['rush','поспешил']];
+function drawExam(){const p=tp(T.id);if(!T.exam.length){$('app').innerHTML='<div class="empty">В этой теме нет вопросов.</div>';setSticky('');return}
+  if(exI>=T.exam.length){const v=Object.values(p.e),ok=v.filter(x=>x==='ok').length,mid=v.filter(x=>x==='mid').length;
+    $('app').innerHTML=`<div class="card done"><div class="big">${ok===T.exam.length?'🏆':'📝'}</div><h2 style="margin:6px 0">Верно ${ok} · частично ${mid} · из ${T.exam.length}</h2><div class="muted">Ошибки сохранены во вкладке «Ошибки». Через 2–3 дня перерешайте их.</div></div>`;
+    const ni=C.topics.indexOf(T)+1,nt=C.topics[ni];
+    setSticky(`<button class="btn" id="again">Ещё раз</button>${nt?`<button class="btn pri" id="nt">Следующая тема →</button>`:`<button class="btn pri" id="hm2">К списку тем</button>`}`);
+    $('again').onclick=()=>{exI=0;showAns=false;drawExam()};if($('nt'))$('nt').onclick=()=>openTopic(nt.id);if($('hm2'))$('hm2').onclick=()=>{view='home';draw()};return}
+  const q=T.exam[exI],draft=(p.d||{})[exI]||'';
+  let h=`<div class="muted">Вопрос ${exI+1} из ${T.exam.length}${q.pts?' · '+q.pts+' балл.':''}</div><div class="bar"><i style="width:${exI/T.exam.length*100}%"></i></div><div class="card eq"><span class="tag">${TT[q.t]||'Вопрос'}</span><div style="font-weight:700">${esc(q.q)}</div>`;
+  if(q.t==='mcq'&&q.opts)h+=q.opts.map((o,i)=>`<button class="opt ${mcSel===i?'sel':''}" data-o="${i}">${esc(o)}</button>`).join('');
+  else h+=`<textarea id="ta" placeholder="Напишите свой ответ по-английски, потом откройте образец">${esc(draft)}</textarea>`;
+  if(showAns)h+=`<div class="model"><b>Образец ответа</b>${esc(q.a)}</div>`;
+  h+='</div>';
+  if(showAns)h+=`<div class="card" id="whyc"><div class="muted">Как ответили?</div><div class="row" style="margin-top:8px"><button class="btn bad" data-g="bad">✗ Неверно</button><button class="btn mid" data-g="mid">≈ Частично</button><button class="btn pri" data-g="ok">✓ Верно</button></div><div id="wy"></div></div>`;
+  $('app').innerHTML=h;
+  if($('ta'))$('ta').oninput=e=>{p.d=p.d||{};p.d[exI]=e.target.value;clearTimeout(drawExam._t);drawExam._t=setTimeout(save,600)};
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{mcSel=+b.dataset.o;showAns=true;drawExam()});
+  if(!showAns){setSticky(`<button class="btn" id="sk">Пропустить</button><button class="btn pri" id="sh">Показать ответ</button>`);$('sh').onclick=()=>{showAns=true;drawExam()};$('sk').onclick=()=>{exI++;mcSel=null;drawExam();scrollTo(0,0)}}
+  else{setSticky('');document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;p.e[exI]=g;
+      const k=S+'|'+T.id+'|'+exI,ex=K.err.find(e=>e.k===k);
+      if(g==='ok'){if(ex)ex.fixed=Date.now();save();exI++;showAns=false;mcSel=null;drawExam();scrollTo(0,0);return}
+      if(!ex)K.err.unshift({k,s:S,id:T.id,qi:exI,ts:Date.now(),why:null});else{ex.fixed=0;ex.ts=Date.now()}save();
+      $('wy').innerHTML=`<div class="muted" style="margin-top:12px">Почему ошибся? (для журнала ошибок)</div><div class="why">${WHY.map(([w,n])=>`<button data-w="${w}">${n}</button>`).join('')}</div><button class="btn pri w" style="margin-top:12px" id="go">Дальше →</button>`;
+      document.querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>{const e=K.err.find(e=>e.k===k);e.why=x.dataset.w;save();document.querySelectorAll('[data-w]').forEach(y=>y.classList.toggle('on',y===x))});
+      $('go').onclick=()=>{exI++;showAns=false;mcSel=null;drawExam();scrollTo(0,0)}})}}
+/* ---------- traps ---------- */
+function drawTraps(){const L=[];C.topics.forEach(t=>(t.traps||[]).forEach((x,i)=>L.push([t,x,t.id+'|'+i])));
+  let h=`<div class="card"><b>Найди ошибку</b><div class="muted">Прочитайте ложное утверждение, скажите, как правильно, потом нажмите. Так тренируется задание «исправить утверждение».</div><div class="row" style="margin-top:10px"><button class="btn ${trapHide?'pri':''}" id="th">${trapHide?'Ответы скрыты':'Ответы видны'}</button></div></div>`;
+  let last=null;L.forEach(([t,x,k])=>{if(t!==last){h+=`<div class="unit">${esc(t.title_ru||t.title)}</div>`;last=t}h+=`<div class="trap ${trapHide&&!K.trap[k]?'hid':''}" data-k="${k}"><div class="w">${esc(x.wrong)}</div><div class="r">${esc(x.right)}</div></div>`});
+  $('app').innerHTML=h;$('th').onclick=()=>{trapHide=!trapHide;drawTraps()};
+  document.querySelectorAll('.trap').forEach(e=>e.onclick=()=>{e.classList.remove('hid');K.trap[e.dataset.k]=1;save()})}
+/* ---------- errors ---------- */
+function drawErrors(){const L=K.err.filter(e=>e.s===S&&!e.fixed);const WN=Object.fromEntries(WHY);
+  if(!L.length){$('app').innerHTML='<div class="empty">Журнал ошибок пуст. Ошибки появятся, когда отметите «Неверно» или «Частично» в вопросах экзамена.</div>';return}
+  const cnt={};L.forEach(e=>{if(e.why)cnt[e.why]=(cnt[e.why]||0)+1});
+  let h=`<div class="card"><b>${L.length} ошибок к перерешиванию</b>${Object.keys(cnt).length?`<div class="kv">${Object.entries(cnt).map(([w,n])=>`<span>${WN[w]}: ${n}</span>`).join('')}</div>`:''}<div class="muted" style="margin-top:6px">Перерешайте через 2–3 дня. Ответили верно — ошибка уходит из списка.</div></div>`;
+  L.forEach(e=>{const t=C.topics.find(x=>x.id===e.id),q=t&&t.exam[e.qi];if(!q)return;h+=`<button class="topic err" data-er="${e.id}|${e.qi}"><div class="tn"><b>${esc(q.q.slice(0,140))}${q.q.length>140?'…':''}</b><small>${esc(t.title_ru||t.title)}${e.why?' · '+WN[e.why]:''}</small></div></button>`});
+  $('app').innerHTML=h;document.querySelectorAll('[data-er]').forEach(b=>b.onclick=()=>{const [id,qi]=b.dataset.er.split('|');openTopic(id,'exam');exI=+qi;showAns=false;drawTopic()})}
+if(P){const fixBack=()=>{$('back').style.visibility=(view==='home')?'hidden':'visible'};const _d=draw;draw=function(){_d();fixBack()};}
+load();
+</script></body></html>

@@ -1,0 +1,2907 @@
+{
+ "subject": "eng",
+ "name": "English for Medical Studies & IELTS",
+ "name_ru": "Английский",
+ "exam": {
+  "when": "ежедневно; цель 1 — финалы после 17 января 2027 (bio/chem/phys/anat), цель 2 — IELTS/TOEFL (лето 2027)",
+  "need": "понимать формулировки экзамена и писать короткие научные ответы; позже IELTS ≈6.0–6.5 (уточнить в CAU)",
+  "allowed": "—",
+  "format": [
+   "Not a graded subject here: supports all finals",
+   "Exam answers in English: command words, 3-sentence answers, case stems",
+   "IELTS Academic: Listening, Reading, Writing, Speaking (bands 0–9)"
+  ]
+ },
+ "how": "15–25 минут в день: одна маленькая тема — выучи фразы, пройди карточки, напиши 1–2 ответа и сверь с моделью. Сначала блок «Exam English» и грамматика ответов (до финалов), после 18 января — IELTS; каждый день 10 минут разговора с Ари.",
+ "units": [
+  {
+   "id": "u1",
+   "title": "Exam English",
+   "title_ru": "Экзаменационный английский"
+  },
+  {
+   "id": "u2",
+   "title": "Scientific vocabulary in context",
+   "title_ru": "Научная лексика в контексте"
+  },
+  {
+   "id": "u3",
+   "title": "Grammar for exam answers",
+   "title_ru": "Грамматика для ответов"
+  },
+  {
+   "id": "u4",
+   "title": "Speaking & listening",
+   "title_ru": "Говорение и аудирование"
+  },
+  {
+   "id": "u5",
+   "title": "IELTS starter",
+   "title_ru": "Старт IELTS"
+  }
+ ],
+ "topics": [
+  {
+   "id": "eng-01",
+   "unit": "u1",
+   "title": "Command words 1: define, state, name, identify, label",
+   "title_ru": "Командные слова 1: дать определение, назвать, подписать",
+   "prio": 1,
+   "min": 15,
+   "src": [
+    "Command words used in CAU finals/quizzes (bio, chem, biophysics, anatomy)",
+    "Cambridge/IB command-term conventions"
+   ],
+   "learn": [
+    {
+     "h": "Define",
+     "b": [
+      "give the exact meaning in one sentence",
+      "pattern: X is a ... that ...",
+      "e.g. 'An enzyme is a biological catalyst that speeds up a reaction without being used up.'"
+     ],
+     "ru": "дать определение (одно точное предложение)"
+    },
+    {
+     "h": "State / Name",
+     "b": [
+      "short answer, no explanation needed",
+      "one word, a number or a short phrase",
+      "e.g. 'State the function of ribosomes.' → 'Protein synthesis.'"
+     ],
+     "ru": "назвать коротко, без объяснения"
+    },
+    {
+     "h": "Identify",
+     "b": [
+      "pick out / recognise from a picture, data or list",
+      "e.g. 'Identify the bone labelled X.' → 'Femur.'"
+     ],
+     "ru": "узнать и назвать (по рисунку/данным)"
+    },
+    {
+     "h": "Label",
+     "b": [
+      "write names on a diagram with lines pointing to parts",
+      "spell the term correctly — spelling often counts"
+     ],
+     "ru": "подписать рисунок"
+    },
+    {
+     "h": "List / Give",
+     "b": [
+      "write several items, no detail",
+      "'Give two examples of …' → exactly two, not five"
+     ],
+     "ru": "перечислить; дать ровно столько, сколько просят"
+    }
+   ],
+   "check": [
+    {
+     "q": "Как начать ответ на 'Define'?",
+     "a": "X is a … that …"
+    },
+    {
+     "q": "'State' требует объяснения?",
+     "a": "No — a short answer is enough"
+    },
+    {
+     "q": "'Give two examples' — сколько писать?",
+     "a": "Exactly two"
+    },
+    {
+     "q": "Identify = ?",
+     "a": "recognise and name from a picture/data/list"
+    },
+    {
+     "q": "Gap: 'Osmosis ___ the movement of water across a semi-permeable membrane.'",
+     "a": "is"
+    },
+    {
+     "q": "Label = ?",
+     "a": "write the names of parts on a diagram"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Define 'buffer solution'.",
+     "a": "A buffer solution is a solution that resists changes in pH when small amounts of acid or base are added.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "State the unit of electric current.",
+     "a": "The ampere (A).",
+     "pts": 1
+    },
+    {
+     "t": "short",
+     "q": "Name the organelle where aerobic respiration mainly takes place.",
+     "a": "The mitochondrion (plural: mitochondria).",
+     "pts": 1
+    },
+    {
+     "t": "fix",
+     "q": "Correct the answer. Q: 'State the charge of an electron.' A: 'The electron is a very small particle which goes around the nucleus and it has negative charge because…'",
+     "a": "Too long for 'state'. Correct answer: 'Negative (−1, about −1.6 × 10⁻¹⁹ C).'",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Define osmosis: 'Osmosis is when water moves.'",
+     "right": "Osmosis is the net movement of water molecules across a partially permeable membrane from a dilute solution to a more concentrated solution."
+    },
+    {
+     "wrong": "Writing a long explanation for 'state' or 'name'",
+     "right": "Short answer only; extra text wastes time and can contain errors that lose marks"
+    },
+    {
+     "wrong": "'Give two examples' → writing four, one of them wrong",
+     "right": "Write exactly two correct examples"
+    }
+   ]
+  },
+  {
+   "id": "eng-02",
+   "unit": "u1",
+   "title": "Command words 2: describe, explain, outline, compare, contrast",
+   "title_ru": "Командные слова 2: описать, объяснить, кратко изложить, сравнить",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Command words used in CAU finals/quizzes (bio, chem, biophysics, anatomy)",
+    "Cambridge/IB command-term conventions"
+   ],
+   "learn": [
+    {
+     "h": "Describe",
+     "b": [
+      "say WHAT happens / what it looks like",
+      "no reasons needed",
+      "for a graph: trend + numbers ('increases from 2 to 8 mmol/L')"
+     ],
+     "ru": "описать: что происходит, без причин"
+    },
+    {
+     "h": "Explain",
+     "b": [
+      "say WHY or HOW — give the reason or mechanism",
+      "use 'because', 'so', 'this leads to'",
+      "describe = what; explain = why"
+     ],
+     "ru": "объяснить: почему/как (механизм)"
+    },
+    {
+     "h": "Outline",
+     "b": [
+      "main points briefly, in order",
+      "2–4 short steps, no deep detail"
+     ],
+     "ru": "кратко перечислить основные этапы"
+    },
+    {
+     "h": "Compare",
+     "b": [
+      "similarities AND differences",
+      "use pairs: 'X …, whereas Y …'; 'Both X and Y …'"
+     ],
+     "ru": "сравнить: и сходства, и различия"
+    },
+    {
+     "h": "Contrast / Distinguish",
+     "b": [
+      "differences only",
+      "always mention BOTH items in each point"
+     ],
+     "ru": "только различия, называть оба объекта"
+    }
+   ],
+   "check": [
+    {
+     "q": "Describe отвечает на вопрос…",
+     "a": "What? (what happens / what it looks like)"
+    },
+    {
+     "q": "Explain отвечает на вопрос…",
+     "a": "Why? / How?"
+    },
+    {
+     "q": "Compare = только различия?",
+     "a": "No — similarities and differences"
+    },
+    {
+     "q": "Contrast = ?",
+     "a": "differences only"
+    },
+    {
+     "q": "Outline = ?",
+     "a": "main points briefly, in order"
+    },
+    {
+     "q": "Gap: 'Arteries have thick walls, ___ veins have thin walls.'",
+     "a": "whereas"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe the trend: pulse rises from 70 to 120 beats/min during 5 minutes of exercise, then stays at 120.",
+     "a": "The heart rate increases steadily from 70 to 120 beats per minute during the first five minutes and then remains constant (plateaus) at 120 beats per minute.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Explain why heart rate increases during exercise.",
+     "a": "Muscles need more oxygen and glucose for aerobic respiration and produce more CO₂. Therefore the heart beats faster, which increases blood flow to the muscles and removes CO₂ faster.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare mitosis and meiosis (two points).",
+     "a": "Both are types of nuclear division that start with DNA replication. However, mitosis produces two genetically identical diploid cells, whereas meiosis produces four genetically different haploid cells.",
+     "pts": 3
+    },
+    {
+     "t": "mcq",
+     "q": "'Outline the stages of DNA replication' means:",
+     "a": "B",
+     "pts": 1,
+     "opts": [
+      "A explain each stage in full detail with reasons",
+      "B give the main stages briefly in order",
+      "C draw a diagram only",
+      "D give one example"
+     ]
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Explain: 'Heart rate goes up during exercise.' (only describing)",
+     "right": "Add the reason: '… because muscles need more oxygen, so the heart pumps blood faster.'"
+    },
+    {
+     "wrong": "Contrast: 'Arteries have thick walls.' (only one item)",
+     "right": "Mention both: 'Arteries have thick walls, whereas veins have thin walls.'"
+    },
+    {
+     "wrong": "Compare: listing only differences",
+     "right": "Compare = at least one similarity + differences"
+    }
+   ]
+  },
+  {
+   "id": "eng-03",
+   "unit": "u1",
+   "title": "Command words 3: calculate, justify, suggest, predict, discuss",
+   "title_ru": "Командные слова 3: вычислить, обосновать, предположить",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Command words used in CAU finals/quizzes (bio, chem, biophysics, anatomy)",
+    "Cambridge/IB command-term conventions"
+   ],
+   "learn": [
+    {
+     "h": "Calculate / Determine",
+     "b": [
+      "show working: formula → numbers → answer with unit",
+      "'Show your working' = marks for steps"
+     ],
+     "ru": "вычислить, показать ход решения"
+    },
+    {
+     "h": "Justify",
+     "b": [
+      "give evidence/reasons that support an answer or choice",
+      "pattern: 'X, because the data show …'"
+     ],
+     "ru": "обосновать (доказательства)"
+    },
+    {
+     "h": "Suggest",
+     "b": [
+      "give a reasonable idea — there may be several right answers",
+      "use 'This may be because …', 'One possible reason is …'"
+     ],
+     "ru": "предположить (возможная причина)"
+    },
+    {
+     "h": "Predict",
+     "b": [
+      "say what will happen (+ often why)",
+      "'If the temperature increases to 60 °C, the enzyme will denature, so the rate will fall.'"
+     ],
+     "ru": "предсказать, что произойдёт"
+    },
+    {
+     "h": "Discuss / Evaluate",
+     "b": [
+      "give arguments for and against / strengths and weaknesses",
+      "end with a short conclusion: 'Overall, …'"
+     ],
+     "ru": "обсудить/оценить: за и против + вывод"
+    }
+   ],
+   "check": [
+    {
+     "q": "Что нужно в ответе на 'Calculate'?",
+     "a": "formula, substitution, answer with unit"
+    },
+    {
+     "q": "Justify = ?",
+     "a": "support your answer with evidence/reasons"
+    },
+    {
+     "q": "Фраза для 'suggest'",
+     "a": "One possible reason is … / This may be because …"
+    },
+    {
+     "q": "Predict → что использовать?",
+     "a": "will: 'The rate will decrease.'"
+    },
+    {
+     "q": "Чем заканчивается 'evaluate'?",
+     "a": "a conclusion: 'Overall, …'"
+    },
+    {
+     "q": "Gap: 'Show your ___.' (= ход решения)",
+     "a": "working"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Calculate the frequency of a wave with a period of 0.02 s.",
+     "a": "f = 1/T = 1/0.02 s = 50 Hz.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Suggest one reason why a patient's enzyme activity is low.",
+     "a": "One possible reason is a high fever: the high temperature may change the shape of the active site, so the enzyme is less active. (Other acceptable ideas: wrong pH, inhibitor, lack of cofactor.)",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Predict what happens to the rate of an enzyme reaction if the substrate concentration doubles when the enzyme is not saturated. Justify.",
+     "a": "The rate will increase, because more substrate molecules collide with free active sites per second, so more enzyme–substrate complexes form.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Calculate: writing only '50'",
+     "right": "Write formula + substitution + unit: f = 1/T = 1/0.02 s = 50 Hz"
+    },
+    {
+     "wrong": "Suggest: 'I don't know the exact reason.'",
+     "right": "Give any reasonable scientific idea: 'This may be because …'"
+    },
+    {
+     "wrong": "Evaluate: giving only advantages",
+     "right": "Give advantages AND disadvantages + a conclusion"
+    }
+   ]
+  },
+  {
+   "id": "eng-04",
+   "unit": "u1",
+   "title": "Linking words: cause, effect, contrast, sequence",
+   "title_ru": "Связки: причина, следствие, контраст, порядок",
+   "prio": 1,
+   "min": 15,
+   "src": [
+    "Model answers in CAU finals",
+    "Academic Word List basics"
+   ],
+   "learn": [
+    {
+     "h": "Cause → effect",
+     "b": [
+      "X leads to / results in / causes Y",
+      "X increases → so / therefore / as a result Y …",
+      "e.g. 'Dehydration leads to a decrease in blood volume.'"
+     ],
+     "ru": "приводит к; в результате"
+    },
+    {
+     "h": "Effect ← cause",
+     "b": [
+      "Y is caused by X / results from X",
+      "Y happens because of / due to X (+ noun)",
+      "Y happens because + clause"
+     ],
+     "ru": "из-за; вызвано"
+    },
+    {
+     "h": "because vs because of / due to",
+     "b": [
+      "because + subject + verb: 'because the pH falls'",
+      "because of / due to + noun: 'due to the fall in pH'"
+     ],
+     "ru": "because + предложение; due to + существительное"
+    },
+    {
+     "h": "Contrast",
+     "b": [
+      "whereas / while (in one sentence)",
+      "However, … (new sentence, comma after)",
+      "although + clause"
+     ],
+     "ru": "тогда как; однако; хотя"
+    },
+    {
+     "h": "Adding & sequence",
+     "b": [
+      "In addition, / Moreover, / Also",
+      "First, … Then, … Next, … Finally, …"
+     ],
+     "ru": "кроме того; сначала… затем…"
+    }
+   ],
+   "check": [
+    {
+     "q": "приводит к",
+     "a": "leads to / results in"
+    },
+    {
+     "q": "вызвано (чем-то)",
+     "a": "is caused by"
+    },
+    {
+     "q": "из-за высокой температуры",
+     "a": "due to / because of the high temperature"
+    },
+    {
+     "q": "тогда как (в одном предложении)",
+     "a": "whereas"
+    },
+    {
+     "q": "Однако, (в начале предложения)",
+     "a": "However,"
+    },
+    {
+     "q": "Gap: 'Smoking ___ lung cancer.' (results)",
+     "a": "results in / leads to / causes"
+    },
+    {
+     "q": "Gap: 'The enzyme denatures ___ the temperature is too high.'",
+     "a": "because"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Join with a cause–effect link: 'Insulin is released. Blood glucose decreases.'",
+     "a": "Insulin is released, which leads to a decrease in blood glucose. / The release of insulin results in a decrease in blood glucose.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Join with a contrast link: 'DNA contains thymine. RNA contains uracil.'",
+     "a": "DNA contains thymine, whereas RNA contains uracil.",
+     "pts": 1
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The cell swells due to water enters by osmosis.'",
+     "a": "The cell swells because water enters by osmosis. / The cell swells due to the entry of water by osmosis.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "due to the temperature is high",
+     "right": "because the temperature is high / due to the high temperature"
+    },
+    {
+     "wrong": "Smoking leads to cancer development of lungs.",
+     "right": "Smoking leads to the development of lung cancer."
+    },
+    {
+     "wrong": "However the rate decreases. (no comma, joined to previous sentence with a comma)",
+     "right": "… . However, the rate decreases."
+    }
+   ]
+  },
+  {
+   "id": "eng-05",
+   "unit": "u1",
+   "title": "Writing a 3-sentence scientific answer",
+   "title_ru": "Короткий научный ответ из 3 предложений",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Short-answer questions in bio/chem/biophysics finals"
+   ],
+   "learn": [
+    {
+     "h": "Formula: Point → Mechanism → Result",
+     "b": [
+      "1) Point: answer the question directly (use words from the question)",
+      "2) Mechanism: how/why, with key terms",
+      "3) Result / link: consequence for the cell, patient or system"
+     ],
+     "ru": "тезис → механизм → итог"
+    },
+    {
+     "h": "Example",
+     "b": [
+      "Q: Explain why red blood cells burst in distilled water.",
+      "1) Red blood cells burst because water enters them by osmosis.",
+      "2) Distilled water has a higher water potential than the cytoplasm, so water moves into the cell.",
+      "3) The cell has no cell wall, so it swells and bursts (haemolysis)."
+     ],
+     "ru": "пример"
+    },
+    {
+     "h": "Style rules",
+     "b": [
+      "present simple + passive for facts",
+      "one idea per sentence, 10–20 words",
+      "use exact terms (osmosis, not 'water goes in')",
+      "no 'I think', no slang, no abbreviations unless standard (ATP, DNA)"
+     ],
+     "ru": "стиль: коротко, точно, термины"
+    },
+    {
+     "h": "Use the question words",
+     "b": [
+      "start by reusing the question: 'Red blood cells burst because …'",
+      "the examiner sees immediately that you answer THIS question"
+     ],
+     "ru": "повторяй слова вопроса"
+    }
+   ],
+   "check": [
+    {
+     "q": "3 части короткого ответа",
+     "a": "point, mechanism, result"
+    },
+    {
+     "q": "Сколько слов в одном предложении — ориентир?",
+     "a": "about 10–20"
+    },
+    {
+     "q": "Как начать ответ 'Explain why X happens'?",
+     "a": "X happens because …"
+    },
+    {
+     "q": "Вместо 'water goes in' пишем…",
+     "a": "water enters by osmosis"
+    },
+    {
+     "q": "Какие времена для фактов?",
+     "a": "present simple (+ passive)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Explain why enzymes stop working at very high temperatures. (3 marks)",
+     "a": "Enzymes stop working at high temperatures because they are denatured. Heat breaks the hydrogen bonds that hold the tertiary structure, so the shape of the active site changes. As a result, the substrate no longer fits and no enzyme–substrate complexes are formed.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain why a buffer keeps blood pH stable. (3 marks)",
+     "a": "Blood pH stays stable because the carbonic acid–bicarbonate buffer neutralises added acid or base. Added H⁺ ions react with HCO₃⁻ to form H₂CO₃, and added OH⁻ ions react with H₂CO₃ to form HCO₃⁻ and water. Therefore the concentration of H⁺ changes very little.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Improve this answer: 'Muscle contracts because calcium. Then actin myosin. So it is short.'",
+     "a": "A muscle contracts when Ca²⁺ is released from the sarcoplasmic reticulum. Ca²⁺ binds to troponin, which exposes binding sites on actin, so myosin heads form cross-bridges and pull the actin filaments. As a result, the sarcomere shortens.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Answering with one word for a 3-mark 'explain'",
+     "right": "3 marks ≈ 3 points/sentences"
+    },
+    {
+     "wrong": "I think the cell maybe bursts because water.",
+     "right": "The cell bursts because water enters by osmosis."
+    },
+    {
+     "wrong": "Starting with background that does not answer the question",
+     "right": "Sentence 1 answers the question directly"
+    }
+   ]
+  },
+  {
+   "id": "eng-06",
+   "unit": "u1",
+   "title": "Reading a case stem (clinical vignette)",
+   "title_ru": "Как читать ситуационную задачу (case)",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Practice assessment case questions (biology, biochemistry)"
+   ],
+   "learn": [
+    {
+     "h": "Order of reading",
+     "b": [
+      "1) read the LAST line (the actual question) first",
+      "2) read the stem and underline: age, sex, symptoms, lab values, time",
+      "3) answer only what is asked"
+     ],
+     "ru": "сначала вопрос в конце, потом условие"
+    },
+    {
+     "h": "Typical stem words",
+     "b": [
+      "presents with = приходит с (жалобой)",
+      "complains of = жалуется на",
+      "history of = в анамнезе",
+      "on examination = при осмотре",
+      "reveals / shows = выявляет",
+      "elevated / raised = повышенный; decreased / low = сниженный"
+     ],
+     "ru": "типичные слова условия"
+    },
+    {
+     "h": "Typical question lines",
+     "b": [
+      "What is the most likely diagnosis/cause?",
+      "Which enzyme is deficient?",
+      "Which of the following best explains …?",
+      "most likely = самый вероятный; best = лучший; EXCEPT = кроме"
+     ],
+     "ru": "типичные вопросы"
+    },
+    {
+     "h": "Negative questions",
+     "b": [
+      "'All of the following are true EXCEPT' → look for the FALSE one",
+      "'Which is NOT …' → circle NOT"
+     ],
+     "ru": "вопросы с EXCEPT/NOT"
+    }
+   ],
+   "check": [
+    {
+     "q": "жалуется на боль в груди",
+     "a": "complains of chest pain"
+    },
+    {
+     "q": "в анамнезе диабет",
+     "a": "a history of diabetes"
+    },
+    {
+     "q": "при осмотре",
+     "a": "on examination"
+    },
+    {
+     "q": "повышенный уровень глюкозы",
+     "a": "elevated / raised glucose level"
+    },
+    {
+     "q": "'EXCEPT' — что ищем?",
+     "a": "the false / wrong option"
+    },
+    {
+     "q": "Что читать первым в case?",
+     "a": "the last line — the question"
+    },
+    {
+     "q": "most likely = ?",
+     "a": "самый вероятный"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "Read and answer: 'A 6-month-old boy presents with vomiting and jaundice after starting fruit juice. Lab tests reveal fructose in the urine. Which enzyme is most likely deficient?' — First write the key words you underlined, then answer.",
+     "a": "Key words: 6-month-old, after fruit juice (fructose), vomiting, jaundice, fructose in urine. Answer: aldolase B (hereditary fructose intolerance).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Пациентка 45 лет жалуется на слабость; анализ крови выявил низкий гемоглобин.'",
+     "a": "A 45-year-old female patient complains of weakness; a blood test reveals low haemoglobin.",
+     "pts": 2
+    },
+    {
+     "t": "mcq",
+     "q": "'All of the following are functions of the liver EXCEPT:' — what are you looking for?",
+     "a": "C",
+     "pts": 1,
+     "opts": [
+      "A the most important function",
+      "B all true functions",
+      "C the one that is NOT a liver function",
+      "D two correct answers"
+     ]
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "a 45 years old patient",
+     "right": "a 45-year-old patient (hyphens, 'year' without s)"
+    },
+    {
+     "wrong": "He complains on pain.",
+     "right": "He complains of pain."
+    },
+    {
+     "wrong": "Reading EXCEPT questions as normal questions",
+     "right": "EXCEPT/NOT → choose the false option"
+    }
+   ]
+  },
+  {
+   "id": "eng-07",
+   "unit": "u2",
+   "title": "Cell & genetics words in context",
+   "title_ru": "Лексика: клетка и генетика",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Medical Biology & Genetics lectures"
+   ],
+   "learn": [
+    {
+     "h": "Cell",
+     "b": [
+      "cell membrane / plasma membrane",
+      "nucleus (pl. nuclei), mitochondrion (pl. mitochondria)",
+      "ribosome, endoplasmic reticulum (rough/smooth), Golgi apparatus, lysosome",
+      "cytoplasm, cytoskeleton, vesicle"
+     ],
+     "ru": "клетка и органоиды (обрати внимание на мн. число)"
+    },
+    {
+     "h": "Genetics nouns",
+     "b": [
+      "gene, allele, locus, genotype, phenotype",
+      "dominant / recessive, homozygous / heterozygous",
+      "chromosome, chromatid, centromere",
+      "mutation, carrier, inheritance, offspring"
+     ],
+     "ru": "гены, аллели, носитель, потомство"
+    },
+    {
+     "h": "Process verbs",
+     "b": [
+      "DNA replicates (replication)",
+      "a gene is transcribed (transcription) and translated (translation)",
+      "a cell divides (division), differentiates",
+      "a mutation occurs / arises"
+     ],
+     "ru": "глаголы процессов"
+    },
+    {
+     "h": "Word families",
+     "b": [
+      "divide → division → dividing cell",
+      "inherit → inheritance → inherited",
+      "express → expression (gene expression)"
+     ],
+     "ru": "словообразование"
+    }
+   ],
+   "check": [
+    {
+     "q": "носитель (рецессивного аллеля)",
+     "a": "carrier"
+    },
+    {
+     "q": "потомство",
+     "a": "offspring"
+    },
+    {
+     "q": "мн. число: nucleus →",
+     "a": "nuclei"
+    },
+    {
+     "q": "мн. число: mitochondrion →",
+     "a": "mitochondria"
+    },
+    {
+     "q": "Gap: 'mRNA is ___ into a polypeptide at the ribosome.'",
+     "a": "translated"
+    },
+    {
+     "q": "гетерозиготный",
+     "a": "heterozygous"
+    },
+    {
+     "q": "наследование",
+     "a": "inheritance"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Explain the difference between genotype and phenotype in two sentences.",
+     "a": "The genotype is the set of alleles an organism has for a gene (e.g. Aa). The phenotype is the observable characteristic that results from the genotype and the environment.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Оба родителя являются носителями рецессивного аллеля.'",
+     "a": "Both parents are carriers of the recessive allele.",
+     "pts": 1
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The mitochondrias produce ATP and the nucleus contain DNA.'",
+     "a": "The mitochondria produce ATP and the nucleus contains DNA.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "mitochondrias / nucleuses",
+     "right": "mitochondria / nuclei"
+    },
+    {
+     "wrong": "The gene is translated into mRNA.",
+     "right": "The gene is transcribed into mRNA; mRNA is translated into a protein."
+    },
+    {
+     "wrong": "He is carrier of the disease.",
+     "right": "He is a carrier of the disease allele."
+    }
+   ]
+  },
+  {
+   "id": "eng-08",
+   "unit": "u2",
+   "title": "Chemistry lab & reaction words",
+   "title_ru": "Лексика: химическая лаборатория и реакции",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "General & Bioorganic Chemistry lab reports (titration, KMnO₄)"
+   ],
+   "learn": [
+    {
+     "h": "Equipment",
+     "b": [
+      "burette, pipette, volumetric flask, conical (Erlenmeyer) flask",
+      "beaker, measuring cylinder, test tube, funnel",
+      "indicator, balance (scales)"
+     ],
+     "ru": "бюретка, пипетка, мерная колба…"
+    },
+    {
+     "h": "Lab verbs",
+     "b": [
+      "dissolve, dilute, add dropwise, stir, heat, filter",
+      "titrate (titration), record, rinse",
+      "'The solution was diluted to 100 mL.'"
+     ],
+     "ru": "растворить, разбавить, по каплям, перемешать"
+    },
+    {
+     "h": "Reaction words",
+     "b": [
+      "reactant → product; reagent",
+      "precipitate (осадок), solute, solvent, solution",
+      "endpoint / equivalence point, colour change",
+      "oxidation (loss of e⁻), reduction (gain of e⁻)",
+      "oxidising agent / reducing agent"
+     ],
+     "ru": "реагент, продукт, осадок, точка эквивалентности"
+    },
+    {
+     "h": "Concentration",
+     "b": [
+      "concentrated / dilute (adjective)",
+      "molar concentration (mol/L), mass fraction",
+      "excess / limiting reagent"
+     ],
+     "ru": "концентрированный/разбавленный; избыток"
+    }
+   ],
+   "check": [
+    {
+     "q": "осадок",
+     "a": "precipitate"
+    },
+    {
+     "q": "растворитель / растворённое вещество",
+     "a": "solvent / solute"
+    },
+    {
+     "q": "добавлять по каплям",
+     "a": "add dropwise"
+    },
+    {
+     "q": "разбавленный раствор",
+     "a": "dilute solution"
+    },
+    {
+     "q": "Gap: 'Oxidation is the ___ of electrons.'",
+     "a": "loss"
+    },
+    {
+     "q": "бюретка",
+     "a": "burette"
+    },
+    {
+     "q": "точка эквивалентности",
+     "a": "equivalence point"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Rewrite in lab-report style (passive, past): 'I put 10 mL of HCl in a flask and I added 3 drops of phenolphthalein.'",
+     "a": "10 mL of HCl was pipetted into a conical flask, and three drops of phenolphthalein were added.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Define 'reducing agent'.",
+     "a": "A reducing agent is a substance that donates electrons to another substance and is itself oxidised.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The solution was diluted by adding more solute.'",
+     "a": "The solution was diluted by adding more solvent (water).",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The solution is diluted (adjective meaning 'weak')",
+     "right": "a dilute solution (adjective); 'diluted' = the action was done"
+    },
+    {
+     "wrong": "Oxidation is gain of electrons.",
+     "right": "Oxidation is loss of electrons (OIL RIG: oxidation is loss, reduction is gain)."
+    },
+    {
+     "wrong": "The reactive was added.",
+     "right": "The reagent was added."
+    }
+   ]
+  },
+  {
+   "id": "eng-09",
+   "unit": "u2",
+   "title": "Physics words: quantities, units, waves, current",
+   "title_ru": "Лексика физики: величины, единицы, волны, ток",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Medical Biophysics lectures & practicals"
+   ],
+   "learn": [
+    {
+     "h": "Quantities and units",
+     "b": [
+      "force – newton (N); pressure – pascal (Pa)",
+      "energy/work – joule (J); power – watt (W)",
+      "current – ampere (A); voltage (potential difference) – volt (V); resistance – ohm (Ω)",
+      "frequency – hertz (Hz)"
+     ],
+     "ru": "величины и единицы"
+    },
+    {
+     "h": "Waves",
+     "b": [
+      "wavelength (λ), frequency (f), period (T), amplitude",
+      "speed: v = fλ",
+      "longitudinal (sound, ultrasound) vs transverse (light)",
+      "reflection, refraction, absorption, attenuation"
+     ],
+     "ru": "волны: длина, частота, затухание"
+    },
+    {
+     "h": "Electricity",
+     "b": [
+      "current flows through a conductor",
+      "resistance opposes the current",
+      "Ohm's law: V = IR",
+      "in series / in parallel"
+     ],
+     "ru": "электричество: ток, сопротивление"
+    },
+    {
+     "h": "Describing relationships",
+     "b": [
+      "X is directly proportional to Y",
+      "X is inversely proportional to Y",
+      "X increases as Y decreases"
+     ],
+     "ru": "прямо/обратно пропорционально"
+    }
+   ],
+   "check": [
+    {
+     "q": "длина волны",
+     "a": "wavelength"
+    },
+    {
+     "q": "затухание",
+     "a": "attenuation"
+    },
+    {
+     "q": "единица мощности",
+     "a": "watt (W)"
+    },
+    {
+     "q": "напряжение (разность потенциалов)",
+     "a": "voltage / potential difference"
+    },
+    {
+     "q": "обратно пропорционально",
+     "a": "inversely proportional"
+    },
+    {
+     "q": "Gap: 'Frequency is the number of oscillations ___ second.'",
+     "a": "per"
+    },
+    {
+     "q": "последовательно / параллельно",
+     "a": "in series / in parallel"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "State the relationship between frequency and wavelength at constant speed.",
+     "a": "Wavelength is inversely proportional to frequency (λ = v/f): when frequency increases, wavelength decreases.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "Ultrasound travels in soft tissue at 1540 m/s with a frequency of 2 MHz. Calculate its wavelength.",
+     "a": "λ = v/f = 1540 m/s ÷ (2 × 10⁶ Hz) = 7.7 × 10⁻⁴ m = 0.77 mm.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'Current is the force that pushes electrons, measured in volts.'",
+     "a": "Voltage (potential difference) drives the current and is measured in volts; current is the rate of flow of charge, measured in amperes.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Ultrasound is a transverse wave.",
+     "right": "Ultrasound is a longitudinal wave."
+    },
+    {
+     "wrong": "The current goes trough the resistor.",
+     "right": "The current flows through the resistor."
+    },
+    {
+     "wrong": "Frequency is measured in seconds.",
+     "right": "Frequency is measured in hertz (Hz = s⁻¹); period is measured in seconds."
+    }
+   ]
+  },
+  {
+   "id": "eng-10",
+   "unit": "u2",
+   "title": "Anatomy directional terms in English",
+   "title_ru": "Анатомия: термины направлений на английском",
+   "prio": 1,
+   "min": 15,
+   "src": [
+    "Anatomy module 1 (Latin terms) → English usage in finals"
+   ],
+   "learn": [
+    {
+     "h": "Pairs (Latin → English)",
+     "b": [
+      "superior / inferior (cranialis / caudalis) – above / below",
+      "anterior / posterior (ventralis / dorsalis) – front / back",
+      "medial / lateral – closer to / further from the midline",
+      "proximal / distal – closer to / further from the trunk (limbs)",
+      "superficial / deep – near the surface / further inside"
+     ],
+     "ru": "верхний/нижний, передний/задний, медиальный/латеральный…"
+    },
+    {
+     "h": "How to use in a sentence",
+     "b": [
+      "'The sternum is anterior to the heart.'",
+      "'The ulna is medial to the radius.'",
+      "'The elbow is proximal to the wrist.'",
+      "pattern: X is ___ to Y"
+     ],
+     "ru": "X is ... to Y"
+    },
+    {
+     "h": "Positions",
+     "b": [
+      "anatomical position: standing, face forward, palms forward",
+      "supine (on the back) / prone (face down)",
+      "ipsilateral (same side) / contralateral (opposite side)"
+     ],
+     "ru": "анатомическое положение; лёжа на спине/животе"
+    }
+   ],
+   "check": [
+    {
+     "q": "ближе к туловищу (конечность)",
+     "a": "proximal"
+    },
+    {
+     "q": "дальше от средней линии",
+     "a": "lateral"
+    },
+    {
+     "q": "лёжа на спине",
+     "a": "supine"
+    },
+    {
+     "q": "на той же стороне",
+     "a": "ipsilateral"
+    },
+    {
+     "q": "Gap: 'The knee is ___ to the ankle.'",
+     "a": "proximal"
+    },
+    {
+     "q": "Gap: 'The skin is ___ to the muscles.'",
+     "a": "superficial"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe the position of the radius relative to the ulna in the anatomical position.",
+     "a": "In the anatomical position, the radius is lateral to the ulna (on the thumb side of the forearm).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Сердце расположено кзади от грудины и медиально от лёгких.'",
+     "a": "The heart is posterior to the sternum and medial to the lungs.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The wrist is proximal from the elbow.'",
+     "a": "The wrist is distal to the elbow.",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The heart is posterior from the sternum.",
+     "right": "The heart is posterior to the sternum."
+    },
+    {
+     "wrong": "Proximal/distal used for the trunk ('the neck is proximal to the abdomen')",
+     "right": "Proximal/distal are used mainly for limbs; for the trunk use superior/inferior"
+    },
+    {
+     "wrong": "Prone = lying on the back",
+     "right": "Prone = face down; supine = on the back"
+    }
+   ]
+  },
+  {
+   "id": "eng-11",
+   "unit": "u2",
+   "title": "Movements & body planes",
+   "title_ru": "Движения и плоскости тела",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Anatomy module 1: joints and muscles (actions)"
+   ],
+   "learn": [
+    {
+     "h": "Movements",
+     "b": [
+      "flexion / extension – bending / straightening",
+      "abduction / adduction – away from / towards the midline",
+      "medial (internal) / lateral (external) rotation",
+      "pronation / supination – palm down / palm up",
+      "elevation / depression; protraction / retraction (scapula, mandible)",
+      "dorsiflexion / plantar flexion (ankle)"
+     ],
+     "ru": "сгибание/разгибание, отведение/приведение…"
+    },
+    {
+     "h": "Planes",
+     "b": [
+      "sagittal (median = midsagittal) – divides into left and right",
+      "frontal (coronal) – anterior and posterior",
+      "transverse (horizontal) – superior and inferior"
+     ],
+     "ru": "сагиттальная, фронтальная, горизонтальная"
+    },
+    {
+     "h": "Action sentences",
+     "b": [
+      "'The deltoid abducts the arm at the shoulder joint.'",
+      "'The biceps brachii flexes the elbow and supinates the forearm.'",
+      "verb forms: flex, extend, abduct, adduct, rotate, pronate, supinate, elevate"
+     ],
+     "ru": "как писать действие мышцы"
+    }
+   ],
+   "check": [
+    {
+     "q": "отведение",
+     "a": "abduction"
+    },
+    {
+     "q": "приведение",
+     "a": "adduction"
+    },
+    {
+     "q": "ладонью вверх",
+     "a": "supination"
+    },
+    {
+     "q": "плоскость: делит на переднюю и заднюю части",
+     "a": "frontal (coronal) plane"
+    },
+    {
+     "q": "Gap: 'The trapezius ___ the scapula.' (поднимает)",
+     "a": "elevates"
+    },
+    {
+     "q": "тыльное сгибание стопы",
+     "a": "dorsiflexion"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "State two actions of the biceps brachii.",
+     "a": "It flexes the elbow (and shoulder) and supinates the forearm.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Name the plane that divides the body into superior and inferior parts.",
+     "a": "The transverse (horizontal) plane.",
+     "pts": 1
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The deltoid makes abduction of the arm.'",
+     "a": "The deltoid abducts the arm (at the shoulder joint).",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Abduction = moving towards the midline",
+     "right": "Abduction = away from the midline; adduction = towards it (ADD = add to the body)"
+    },
+    {
+     "wrong": "The muscle makes flexion of the elbow.",
+     "right": "The muscle flexes the elbow. / The muscle produces flexion of the elbow."
+    },
+    {
+     "wrong": "Frontal plane divides the body into left and right.",
+     "right": "The sagittal plane divides it into left and right; the frontal plane into anterior and posterior."
+    }
+   ]
+  },
+  {
+   "id": "eng-12",
+   "unit": "u2",
+   "title": "Prefixes: from Latin/Greek to English medical words",
+   "title_ru": "Приставки: от латыни к английским медицинским словам",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Latin course (archived) → English medical terminology"
+   ],
+   "learn": [
+    {
+     "h": "Quantity & size",
+     "b": [
+      "hyper- (above, too much): hyperglycaemia",
+      "hypo- (below, too little): hypotension",
+      "micro- / macro-: microscope, macrophage",
+      "poly- (many): polyuria; oligo- (few): oliguria"
+     ],
+     "ru": "больше/меньше нормы, много/мало"
+    },
+    {
+     "h": "Position",
+     "b": [
+      "intra- (inside): intracellular",
+      "extra- (outside): extracellular",
+      "inter- (between): intercostal",
+      "sub- (under): subcutaneous; supra- (above): suprarenal",
+      "peri- (around): pericardium; endo- (inside): endocardium"
+     ],
+     "ru": "внутри, снаружи, между, под, над, вокруг"
+    },
+    {
+     "h": "Other",
+     "b": [
+      "a-/an- (without): anaemia, anuria",
+      "brady- (slow) / tachy- (fast): bradycardia, tachycardia",
+      "dys- (abnormal, difficult): dyspnoea",
+      "anti- (against): antibody, antibiotic"
+     ],
+     "ru": "без, медленно/быстро, нарушение, против"
+    }
+   ],
+   "check": [
+    {
+     "q": "межрёберный",
+     "a": "intercostal"
+    },
+    {
+     "q": "подкожный",
+     "a": "subcutaneous"
+    },
+    {
+     "q": "учащённое сердцебиение",
+     "a": "tachycardia"
+    },
+    {
+     "q": "одышка (затруднённое дыхание)",
+     "a": "dyspnoea (US: dyspnea)"
+    },
+    {
+     "q": "hypo- = ?",
+     "a": "below / too little"
+    },
+    {
+     "q": "внутриклеточный",
+     "a": "intracellular"
+    },
+    {
+     "q": "Gap: '___glycaemia' — низкий сахар",
+     "a": "hypoglycaemia"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Explain the meaning of 'hypernatraemia' from its parts.",
+     "a": "hyper- = too much, natr- = sodium (natrium), -aemia = in the blood: a too high sodium concentration in the blood.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Внеклеточная жидкость содержит больше ионов натрия, чем внутриклеточная.'",
+     "a": "Extracellular fluid contains more sodium ions than intracellular fluid.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'Bradycardia means a fast heart rate.'",
+     "a": "Bradycardia means a slow heart rate (usually < 60 beats/min); tachycardia means a fast one (> 100 beats/min).",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "inter- and intra- are the same",
+     "right": "inter- = between (intercellular); intra- = inside (intracellular)"
+    },
+    {
+     "wrong": "hypo- = high",
+     "right": "hypo- = low/under; hyper- = high/over"
+    },
+    {
+     "wrong": "ante- and anti- are the same",
+     "right": "ante- = before (antenatal); anti- = against (antibiotic)"
+    }
+   ]
+  },
+  {
+   "id": "eng-13",
+   "unit": "u2",
+   "title": "Suffixes & word roots in medical English",
+   "title_ru": "Суффиксы и корни в медицинском английском",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Latin course (archived) → English medical terminology"
+   ],
+   "learn": [
+    {
+     "h": "Disease & state",
+     "b": [
+      "-itis (inflammation): hepatitis, arthritis",
+      "-osis (condition, often abnormal): fibrosis, thrombosis",
+      "-oma (tumour): carcinoma, lipoma",
+      "-pathy (disease): neuropathy",
+      "-aemia (in blood): anaemia, leukaemia"
+     ],
+     "ru": "воспаление, состояние, опухоль, болезнь"
+    },
+    {
+     "h": "Procedures",
+     "b": [
+      "-ectomy (removal): appendectomy",
+      "-otomy (cutting into): tracheotomy",
+      "-ostomy (making an opening): colostomy",
+      "-scopy (looking inside): endoscopy",
+      "-gram (record) / -graphy (process of recording): ECG, radiography"
+     ],
+     "ru": "удаление, разрез, отверстие, осмотр"
+    },
+    {
+     "h": "Roots (Latin/Greek → English adjective)",
+     "b": [
+      "cor / cardi- → cardiac (heart)",
+      "ren / nephr- → renal (kidney)",
+      "hepar / hepat- → hepatic (liver)",
+      "pulmo / pneum- → pulmonary (lung)",
+      "os / oste- → osseous, osteoporosis (bone)"
+     ],
+     "ru": "корни: сердце, почка, печень, лёгкое, кость"
+    }
+   ],
+   "check": [
+    {
+     "q": "воспаление печени",
+     "a": "hepatitis"
+    },
+    {
+     "q": "удаление аппендикса",
+     "a": "appendectomy"
+    },
+    {
+     "q": "почечный",
+     "a": "renal"
+    },
+    {
+     "q": "лёгочный",
+     "a": "pulmonary"
+    },
+    {
+     "q": "-oma = ?",
+     "a": "tumour"
+    },
+    {
+     "q": "-scopy = ?",
+     "a": "looking inside with an instrument"
+    },
+    {
+     "q": "Gap: 'Inflammation of the kidney = ___itis'",
+     "a": "nephritis"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Explain the difference between gastrotomy and gastrectomy.",
+     "a": "Gastrotomy is a surgical cut into the stomach; gastrectomy is the (partial or total) removal of the stomach.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Give the English adjective for: cor, ren, hepar, pulmo.",
+     "a": "cardiac, renal, hepatic, pulmonary.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'Osteoporosis is inflammation of bones.'",
+     "a": "Osteoporosis is a condition of reduced bone density (porous bones); inflammation of bone is osteitis / osteomyelitis.",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "-itis = tumour",
+     "right": "-itis = inflammation; -oma = tumour"
+    },
+    {
+     "wrong": "-ectomy = cutting into",
+     "right": "-ectomy = removal; -otomy = cutting into"
+    },
+    {
+     "wrong": "The kidneys problem (adjective)",
+     "right": "a renal problem / a kidney problem"
+    }
+   ]
+  },
+  {
+   "id": "eng-14",
+   "unit": "u2",
+   "title": "Reading numbers, formulas & units aloud",
+   "title_ru": "Как читать вслух числа, формулы и единицы",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Biophysics & chemistry oral questions"
+   ],
+   "learn": [
+    {
+     "h": "Numbers",
+     "b": [
+      "0.05 = 'zero point zero five' (not 'zero comma')",
+      "2.5 × 10⁻³ = 'two point five times ten to the minus three'",
+      "1/2 half, 1/4 a quarter, 3/4 three quarters",
+      "% = per cent"
+     ],
+     "ru": "дробная часть — point, не comma"
+    },
+    {
+     "h": "Formulas",
+     "b": [
+      "V = IR: 'V equals I times R'",
+      "a/b: 'a divided by b' / 'a over b'",
+      "x²: 'x squared'; x³: 'x cubed'; √x: 'the square root of x'",
+      "Δ: 'delta' = change in"
+     ],
+     "ru": "читаем формулы"
+    },
+    {
+     "h": "Chemistry",
+     "b": [
+      "H₂O: 'H two O'; CO₂: 'C O two'",
+      "Fe³⁺: 'iron three plus ion' / 'iron(III) ion'",
+      "→: 'gives / produces / yields'",
+      "pH 7.4: 'pH seven point four'"
+     ],
+     "ru": "химические формулы вслух"
+    },
+    {
+     "h": "Units",
+     "b": [
+      "m/s: 'metres per second'",
+      "mmol/L: 'millimoles per litre'",
+      "kPa: 'kilopascals'; mmHg: 'millimetres of mercury'"
+     ],
+     "ru": "единицы: per = в/на"
+    }
+   ],
+   "check": [
+    {
+     "q": "Read: 0.25",
+     "a": "zero point two five / nought point two five"
+    },
+    {
+     "q": "Read: 10⁻⁶",
+     "a": "ten to the minus six"
+    },
+    {
+     "q": "Read: x²",
+     "a": "x squared"
+    },
+    {
+     "q": "Read: mmHg",
+     "a": "millimetres of mercury"
+    },
+    {
+     "q": "Read: 120/80 mmHg (BP)",
+     "a": "one twenty over eighty"
+    },
+    {
+     "q": "Read: Ca²⁺",
+     "a": "calcium two plus (ion)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Write in words how to read: 'P = F/A, P = 2.0 × 10⁵ Pa'.",
+     "a": "P equals F divided by A (F over A); P equals two point zero times ten to the fifth pascals.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Write in words: '5.5 mmol/L glucose'.",
+     "a": "Five point five millimoles per litre of glucose.",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "zero comma five",
+     "right": "zero point five (0.5)"
+    },
+    {
+     "wrong": "ten in minus three degree",
+     "right": "ten to the minus three"
+    },
+    {
+     "wrong": "meters in second",
+     "right": "metres per second"
+    }
+   ]
+  },
+  {
+   "id": "eng-15",
+   "unit": "u3",
+   "title": "Present simple for scientific facts",
+   "title_ru": "Present Simple для научных фактов",
+   "prio": 1,
+   "min": 15,
+   "src": [
+    "Grammar for exam answers"
+   ],
+   "learn": [
+    {
+     "h": "Use",
+     "b": [
+      "general facts and processes: 'The heart pumps blood.'",
+      "definitions: 'Osmosis is …'",
+      "NOT present continuous for facts ('is pumping' ✗)"
+     ],
+     "ru": "факты — Present Simple"
+    },
+    {
+     "h": "-s rule",
+     "b": [
+      "he/she/it/singular noun + verb-s: 'The enzyme binds', 'DNA contains'",
+      "plural: 'Enzymes bind', 'Cells divide'",
+      "the most common error in answers!"
+     ],
+     "ru": "окончание -s в 3-м лице ед. ч."
+    },
+    {
+     "h": "Negatives & questions",
+     "b": [
+      "does not (doesn't) + base verb: 'RNA does not contain thymine.'",
+      "Does + subject + base verb?: 'Does the enzyme change?'"
+     ],
+     "ru": "отрицание и вопрос с does"
+    },
+    {
+     "h": "Uncountable science nouns take singular verb",
+     "b": [
+      "DNA, blood, water, oxygen, information, research, data (often singular in speech)",
+      "'Blood carries oxygen.' / 'Research shows …'"
+     ],
+     "ru": "неисчисляемые — глагол в ед. ч."
+    }
+   ],
+   "check": [
+    {
+     "q": "Gap: 'The kidney ___ (filter) blood.'",
+     "a": "filters"
+    },
+    {
+     "q": "Gap: 'Red blood cells ___ (carry) oxygen.'",
+     "a": "carry"
+    },
+    {
+     "q": "Gap: 'RNA ___ (not contain) thymine.'",
+     "a": "does not contain"
+    },
+    {
+     "q": "Gap: 'Blood ___ (consist) of plasma and cells.'",
+     "a": "consists"
+    },
+    {
+     "q": "Gap: '___ insulin decrease blood glucose?'",
+     "a": "Does"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Correct the mistakes: 'The heart is pumping blood and the lungs takes oxygen. The DNA contain genes.'",
+     "a": "The heart pumps blood and the lungs take in oxygen. DNA contains genes.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Фермент не расходуется в реакции.'",
+     "a": "The enzyme is not used up in the reaction. / An enzyme is not consumed in the reaction.",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The enzyme bind to the substrate.",
+     "right": "The enzyme binds to the substrate."
+    },
+    {
+     "wrong": "Mitochondria produces ATP.",
+     "right": "Mitochondria produce ATP. (plural)"
+    },
+    {
+     "wrong": "The heart is pumping blood. (as a general fact)",
+     "right": "The heart pumps blood."
+    }
+   ]
+  },
+  {
+   "id": "eng-16",
+   "unit": "u3",
+   "title": "Passive voice in science",
+   "title_ru": "Пассивный залог в научном английском",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lab reports & exam answers (bio, chem)"
+   ],
+   "learn": [
+    {
+     "h": "Form",
+     "b": [
+      "be + past participle (V3)",
+      "present: is/are + V3: 'Glucose is absorbed in the small intestine.'",
+      "past: was/were + V3: 'The solution was heated.'",
+      "with modal: can/must be + V3: 'Proteins can be denatured.'"
+     ],
+     "ru": "be + V3"
+    },
+    {
+     "h": "Why",
+     "b": [
+      "focus on the process, not the person",
+      "lab reports: 'The sample was centrifuged' (not 'I centrifuged')",
+      "add the agent with 'by' only if important: 'Insulin is produced by β-cells.'"
+     ],
+     "ru": "фокус на процессе, а не на исполнителе"
+    },
+    {
+     "h": "Common science V3",
+     "b": [
+      "produced, released, transported, absorbed, secreted",
+      "broken down, converted, formed, stored, filtered, reabsorbed",
+      "carried, controlled (regulated), measured, added"
+     ],
+     "ru": "частые причастия"
+    },
+    {
+     "h": "Irregular V3 to know",
+     "b": [
+      "break → broken; take → taken; make → made; give → given",
+      "found, held, known, shown, bound, drawn, built"
+     ],
+     "ru": "неправильные глаголы"
+    }
+   ],
+   "check": [
+    {
+     "q": "Passive: 'The liver stores glycogen.' →",
+     "a": "Glycogen is stored in the liver."
+    },
+    {
+     "q": "Gap: 'Oxygen ___ (transport) by haemoglobin.'",
+     "a": "is transported"
+    },
+    {
+     "q": "Gap: 'The solution ___ (heat) to 60 °C.' (past)",
+     "a": "was heated"
+    },
+    {
+     "q": "V3 of 'break'",
+     "a": "broken"
+    },
+    {
+     "q": "Gap: 'Bile ___ (produce) by the liver and ___ (store) in the gallbladder.'",
+     "a": "is produced; is stored"
+    },
+    {
+     "q": "Gap: 'Proteins can ___ (denature) by heat.'",
+     "a": "be denatured"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Rewrite in the passive: 'The pancreas secretes insulin. Insulin stimulates the uptake of glucose.'",
+     "a": "Insulin is secreted by the pancreas (β-cells). The uptake of glucose is stimulated by insulin.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Rewrite in lab-report passive: 'We added 5 mL of KMnO₄ and we recorded the colour change.'",
+     "a": "5 mL of KMnO₄ was added and the colour change was recorded.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Explain how glucose enters the blood in 3 sentences using at least two passive forms.",
+     "a": "Starch is broken down into glucose by amylase and maltase. Glucose is absorbed by the epithelial cells of the small intestine by co-transport with Na⁺. It is then transported into the blood capillaries of the villi.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'Glucose is absorb in small intestine.'",
+     "a": "Glucose is absorbed in the small intestine.",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Oxygen is transport by haemoglobin.",
+     "right": "Oxygen is transported by haemoglobin."
+    },
+    {
+     "wrong": "ATP is produce in mitochondria.",
+     "right": "ATP is produced in the mitochondria."
+    },
+    {
+     "wrong": "The solution heated to 60 °C. (meaning someone heated it)",
+     "right": "The solution was heated to 60 °C."
+    }
+   ]
+  },
+  {
+   "id": "eng-17",
+   "unit": "u3",
+   "title": "Comparatives & superlatives",
+   "title_ru": "Сравнительная и превосходная степень",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Compare/contrast questions"
+   ],
+   "learn": [
+    {
+     "h": "Short adjectives",
+     "b": [
+      "thick → thicker → the thickest",
+      "large → larger; thin → thinner (double the consonant)",
+      "irregular: good → better → the best; bad → worse → the worst; far → further"
+     ],
+     "ru": "короткие: -er/-est"
+    },
+    {
+     "h": "Long adjectives",
+     "b": [
+      "more / the most + adjective: more permeable, the most efficient",
+      "less / the least: less soluble"
+     ],
+     "ru": "длинные: more/most"
+    },
+    {
+     "h": "Comparison phrases",
+     "b": [
+      "X is higher than Y",
+      "X is twice as large as Y",
+      "X is not as fast as Y",
+      "The higher the temperature, the faster the reaction (up to the optimum)."
+     ],
+     "ru": "чем; в 2 раза; чем…, тем…"
+    },
+    {
+     "h": "Science pairs",
+     "b": [
+      "higher/lower concentration",
+      "greater/smaller pressure",
+      "more/less acidic",
+      "stronger/weaker acid"
+     ],
+     "ru": "типичные пары"
+    }
+   ],
+   "check": [
+    {
+     "q": "толще (comparative)",
+     "a": "thicker"
+    },
+    {
+     "q": "более проницаемый",
+     "a": "more permeable"
+    },
+    {
+     "q": "хуже",
+     "a": "worse"
+    },
+    {
+     "q": "в два раза больше, чем",
+     "a": "twice as large as"
+    },
+    {
+     "q": "Чем выше температура, тем быстрее реакция",
+     "a": "The higher the temperature, the faster the reaction."
+    },
+    {
+     "q": "Gap: 'HCl is a ___ acid than acetic acid.' (strong)",
+     "a": "stronger"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Compare the walls of the left and right ventricles in one sentence.",
+     "a": "The wall of the left ventricle is thicker than the wall of the right ventricle, because it pumps blood into the systemic circulation at a higher pressure.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'Arteries have more thick walls than veins and the blood pressure is more high.'",
+     "a": "Arteries have thicker walls than veins, and the blood pressure in them is higher.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Чем больше концентрация субстрата, тем выше скорость реакции (до насыщения).'",
+     "a": "The higher the substrate concentration, the higher the rate of reaction (until saturation).",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "more thicker / more higher",
+     "right": "thicker / higher"
+    },
+    {
+     "wrong": "Veins are less thick as arteries.",
+     "right": "Veins are less thick than arteries. / Veins are not as thick as arteries."
+    },
+    {
+     "wrong": "the most good method",
+     "right": "the best method"
+    }
+   ]
+  },
+  {
+   "id": "eng-18",
+   "unit": "u3",
+   "title": "Articles: a / an / the / no article",
+   "title_ru": "Артикли: a / an / the / без артикля",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Most frequent B1 errors of Russian speakers"
+   ],
+   "learn": [
+    {
+     "h": "a / an",
+     "b": [
+      "one of many, first mention, singular countable",
+      "'A cell is the basic unit of life.'",
+      "an before a vowel SOUND: an enzyme, an hour, an MRI; but a university, a unit"
+     ],
+     "ru": "один из многих, впервые"
+    },
+    {
+     "h": "the",
+     "b": [
+      "specific / already mentioned / only one: 'the heart', 'the nucleus of this cell'",
+      "with superlatives: the largest organ",
+      "with organs in a body: 'the liver produces bile'",
+      "with of-phrases: the rate of reaction, the structure of DNA"
+     ],
+     "ru": "конкретный, единственный, уже упомянутый"
+    },
+    {
+     "h": "No article",
+     "b": [
+      "uncountable in general: 'Water is polar.' 'Oxygen is needed.'",
+      "plural in general: 'Enzymes are proteins.'",
+      "names of substances/diseases: glucose, diabetes, DNA (usually)"
+     ],
+     "ru": "без артикля: обобщение, вещества"
+    },
+    {
+     "h": "Quick test",
+     "b": [
+      "Is it countable singular? → it needs a/an/the (never bare)",
+      "'Patient has fever' ✗ → 'The patient has a fever' ✓"
+     ],
+     "ru": "ед. ч. исчисляемое никогда без артикля"
+    }
+   ],
+   "check": [
+    {
+     "q": "Gap: '___ enzyme is ___ biological catalyst.'",
+     "a": "An; a"
+    },
+    {
+     "q": "Gap: '___ liver is ___ largest internal organ.'",
+     "a": "The; the"
+    },
+    {
+     "q": "Gap: '___ glucose is ___ monosaccharide.'",
+     "a": "— (no article); a"
+    },
+    {
+     "q": "Gap: '___ patient complains of ___ headache.'",
+     "a": "The / A; a"
+    },
+    {
+     "q": "a или an: ___ hour, ___ university",
+     "a": "an hour; a university"
+    },
+    {
+     "q": "Gap: '___ proteins are made of ___ amino acids.' (в общем)",
+     "a": "— ; —"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Correct: 'Patient has high temperature. Doctor measured blood pressure and it was normal.'",
+     "a": "The patient has a high temperature. The doctor measured his blood pressure, and it was normal.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The water is a polar molecule and the oxygen is needed for the respiration.'",
+     "a": "Water is a polar molecule, and oxygen is needed for respiration.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Сердце — это мышечный орган, который качает кровь.'",
+     "a": "The heart is a muscular organ that pumps blood.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Heart pumps blood.",
+     "right": "The heart pumps blood."
+    },
+    {
+     "wrong": "an university / a enzyme",
+     "right": "a university / an enzyme"
+    },
+    {
+     "wrong": "The glucose is a source of the energy. (general)",
+     "right": "Glucose is a source of energy."
+    }
+   ]
+  },
+  {
+   "id": "eng-19",
+   "unit": "u3",
+   "title": "Prepositions in scientific English",
+   "title_ru": "Предлоги в научном английском",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Most frequent B1 errors of Russian speakers"
+   ],
+   "learn": [
+    {
+     "h": "Verb + preposition",
+     "b": [
+      "depend on (зависеть от — not 'from')",
+      "consist of (состоять из)",
+      "be composed of / be made up of",
+      "bind to, react with, convert into, break down into",
+      "differ from, result in / result from"
+     ],
+     "ru": "глагол + предлог"
+    },
+    {
+     "h": "Places & processes",
+     "b": [
+      "in the cell / in the blood / in the small intestine",
+      "on the membrane surface; at the active site",
+      "across the membrane; through the channel; along the axon"
+     ],
+     "ru": "в, на, через, вдоль"
+    },
+    {
+     "h": "Numbers & change",
+     "b": [
+      "increase by 10% (на 10%) / increase to 120 (до 120)",
+      "from … to …; between … and …",
+      "at 37 °C, at pH 7.4, at a rate of …"
+     ],
+     "ru": "на/до; при 37 °C"
+    },
+    {
+     "h": "Time",
+     "b": [
+      "in 5 minutes / after 5 minutes",
+      "during exercise, for 2 hours"
+     ],
+     "ru": "время"
+    }
+   ],
+   "check": [
+    {
+     "q": "зависеть от",
+     "a": "depend on"
+    },
+    {
+     "q": "состоять из",
+     "a": "consist of"
+    },
+    {
+     "q": "реагировать с",
+     "a": "react with"
+    },
+    {
+     "q": "увеличиться на 20%",
+     "a": "increase by 20%"
+    },
+    {
+     "q": "при температуре 37 °C",
+     "a": "at 37 °C"
+    },
+    {
+     "q": "Gap: 'Ions move ___ the membrane through channels.'",
+     "a": "across"
+    },
+    {
+     "q": "отличаться от",
+     "a": "differ from"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Correct: 'The rate depends from temperature. Blood consists from plasma and cells.'",
+     "a": "The rate depends on temperature. Blood consists of plasma and cells.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Частота сердечных сокращений увеличилась на 30 уд/мин до 100 уд/мин во время нагрузки.'",
+     "a": "Heart rate increased by 30 beats/min to 100 beats/min during exercise.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The substrate binds with the active site in 37 °C.'",
+     "a": "The substrate binds to the active site at 37 °C.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "depends from",
+     "right": "depends on"
+    },
+    {
+     "wrong": "consists from",
+     "right": "consists of"
+    },
+    {
+     "wrong": "increased on 10%",
+     "right": "increased by 10%"
+    }
+   ]
+  },
+  {
+   "id": "eng-20",
+   "unit": "u3",
+   "title": "Word order & false friends",
+   "title_ru": "Порядок слов и «ложные друзья»",
+   "prio": 1,
+   "min": 15,
+   "src": [
+    "Most frequent B1 errors of Russian speakers"
+   ],
+   "learn": [
+    {
+     "h": "Word order",
+     "b": [
+      "Subject + Verb + Object + Place + Time: 'Cells divide by mitosis in the skin every day.'",
+      "adverbs of frequency before the main verb: 'It usually occurs …'",
+      "questions: auxiliary first: 'Why does the cell swell?' (not 'Why the cell swells?')",
+      "indirect question = normal order: 'Can you explain why the cell swells?'"
+     ],
+     "ru": "подлежащее → сказуемое → дополнение"
+    },
+    {
+     "h": "False friends 1",
+     "b": [
+      "magazine = журнал (глянцевый), NOT магазин (shop)",
+      "accurate = точный, NOT аккуратный (neat/tidy)",
+      "control = управлять/контролировать; 'контрольная' = test",
+      "sympathetic = сочувствующий (and SNS!), NOT симпатичный (nice-looking)"
+     ],
+     "ru": "ложные друзья"
+    },
+    {
+     "h": "False friends 2",
+     "b": [
+      "preparation = подготовка; 'препарат' = drug / medication",
+      "analysis = анализ данных; 'сдать анализы' = have tests done",
+      "decade = десятилетие, NOT декада (10 days)",
+      "intelligent = умный, NOT интеллигентный (cultured)",
+      "angina = стенокардия, NOT ангина (tonsillitis / sore throat)"
+     ],
+     "ru": "ещё ложные друзья (медицина)"
+    }
+   ],
+   "check": [
+    {
+     "q": "магазин",
+     "a": "shop / store (не magazine)"
+    },
+    {
+     "q": "аккуратный",
+     "a": "neat / tidy (не accurate)"
+    },
+    {
+     "q": "точный (результат)",
+     "a": "accurate"
+    },
+    {
+     "q": "препарат (лекарство)",
+     "a": "drug / medication"
+    },
+    {
+     "q": "ангина (горло)",
+     "a": "tonsillitis / sore throat"
+    },
+    {
+     "q": "angina (EN) = ?",
+     "a": "стенокардия"
+    },
+    {
+     "q": "Порядок: 'why / the heart / does / beat faster?'",
+     "a": "Why does the heart beat faster?"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Correct: 'Why the blood pressure increases at exercise?'",
+     "a": "Why does blood pressure increase during exercise?",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'I need to make analyses and buy a preparation in the magazine.'",
+     "a": "I need to have some tests done and buy a medication at the pharmacy (shop).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Мой результат измерения был точным, но записи были неаккуратными.'",
+     "a": "My measurement was accurate, but my notes were untidy (messy).",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Can you explain why does the cell swell?",
+     "right": "Can you explain why the cell swells?"
+    },
+    {
+     "wrong": "The patient has angina (meaning a sore throat).",
+     "right": "The patient has tonsillitis / a sore throat."
+    },
+    {
+     "wrong": "I always am late.",
+     "right": "I am always late. (with 'be' the adverb goes after it)"
+    }
+   ]
+  },
+  {
+   "id": "eng-21",
+   "unit": "u4",
+   "title": "Describing a process aloud",
+   "title_ru": "Рассказ о процессе вслух",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Oral questions, practicals, group project presentations"
+   ],
+   "learn": [
+    {
+     "h": "Sequence frame",
+     "b": [
+      "First, … / To begin with, …",
+      "Then, … / Next, … / After that, …",
+      "At the same time, … / Meanwhile, …",
+      "Finally, … / As a result, …"
+     ],
+     "ru": "сначала… затем… в итоге"
+    },
+    {
+     "h": "Example: blood clotting (simple)",
+     "b": [
+      "First, a blood vessel is damaged and platelets stick to the wall.",
+      "Then, clotting factors are activated and prothrombin is converted into thrombin.",
+      "Next, thrombin converts fibrinogen into fibrin.",
+      "Finally, fibrin threads trap blood cells and a clot is formed."
+     ],
+     "ru": "пример: свёртывание крови"
+    },
+    {
+     "h": "Fillers that buy time",
+     "b": [
+      "'Let me think…', 'Basically, …', 'What I mean is …'",
+      "'In other words, …' (to rephrase)",
+      "slow down; short sentences are fine"
+     ],
+     "ru": "фразы, чтобы выиграть время"
+    }
+   ],
+   "check": [
+    {
+     "q": "Затем (3 варианта)",
+     "a": "Then / Next / After that"
+    },
+    {
+     "q": "В то же время",
+     "a": "At the same time / Meanwhile"
+    },
+    {
+     "q": "Другими словами",
+     "a": "In other words"
+    },
+    {
+     "q": "Дай подумать",
+     "a": "Let me think…"
+    },
+    {
+     "q": "Gap: 'Fibrinogen is ___ into fibrin.'",
+     "a": "converted"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Say aloud (record yourself, 60 s) and then write: describe how urine is formed in a nephron in 4 steps.",
+     "a": "First, blood is filtered in the glomerulus and the filtrate enters Bowman's capsule. Then, glucose, amino acids, most of the water and Na⁺ are reabsorbed in the proximal tubule. Next, water and ions are reabsorbed in the loop of Henle and distal tubule, and some substances (e.g. H⁺, K⁺) are secreted. Finally, the collecting duct reabsorbs more water under the control of ADH, and the urine flows to the renal pelvis.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Say aloud (60 s) then write: describe how an action potential passes along a neuron in 3–4 steps.",
+     "a": "First, at rest the membrane potential is about −70 mV. Then, when the threshold is reached, Na⁺ channels open and Na⁺ enters, so the membrane depolarises. Next, K⁺ channels open and K⁺ leaves, so the membrane repolarises. Finally, this change spreads along the axon to the next segment (jumping between nodes of Ranvier in myelinated axons).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "After, the blood is filtered.",
+     "right": "After that, the blood is filtered. / Afterwards, …"
+    },
+    {
+     "wrong": "Speaking with no sequence words (a list of facts)",
+     "right": "Use First / Then / Next / Finally so the listener can follow"
+    },
+    {
+     "wrong": "In the end of the process … (meaning 'finally')",
+     "right": "At the end of the process … / Finally, …"
+    }
+   ]
+  },
+  {
+   "id": "eng-22",
+   "unit": "u4",
+   "title": "Asking the professor & clarifying",
+   "title_ru": "Как задать вопрос преподавателю и переспросить",
+   "prio": 2,
+   "min": 15,
+   "src": [
+    "Lectures & office hours at CAU"
+   ],
+   "learn": [
+    {
+     "h": "Polite openings",
+     "b": [
+      "Excuse me, Professor …, could I ask a question?",
+      "Sorry to bother you, do you have a minute?"
+     ],
+     "ru": "вежливое начало"
+    },
+    {
+     "h": "When you didn't understand",
+     "b": [
+      "Could you repeat that, please?",
+      "Could you explain the last part again, more slowly?",
+      "Sorry, what does '…' mean?",
+      "Could you give an example, please?"
+     ],
+     "ru": "если не понял"
+    },
+    {
+     "h": "Checking understanding",
+     "b": [
+      "So, do you mean that …?",
+      "Just to check: is it correct that …?",
+      "Will this topic be on the final exam?",
+      "What format will the exam have? / How many questions?"
+     ],
+     "ru": "уточнение"
+    },
+    {
+     "h": "Email in one minute",
+     "b": [
+      "Dear Professor [Surname],",
+      "I am a first-year MD student (group …). Could you please tell me which topics will be included in the final exam?",
+      "Thank you in advance. Best regards, [Full name, ID]"
+     ],
+     "ru": "короткое письмо преподавателю"
+    }
+   ],
+   "check": [
+    {
+     "q": "Не могли бы вы повторить?",
+     "a": "Could you repeat that, please?"
+    },
+    {
+     "q": "Что означает это слово?",
+     "a": "What does this word mean?"
+    },
+    {
+     "q": "То есть вы имеете в виду, что…?",
+     "a": "So, do you mean that …?"
+    },
+    {
+     "q": "Будет ли эта тема на экзамене?",
+     "a": "Will this topic be on the exam?"
+    },
+    {
+     "q": "Заранее спасибо",
+     "a": "Thank you in advance"
+    },
+    {
+     "q": "Gap: 'Could you give ___ example, please?'",
+     "a": "an"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Write a 3–4 sentence email asking the biology professor which topics will be on the final and whether calculators are allowed.",
+     "a": "Dear Professor [Surname], I am a first-year MD student from group MS4. Could you please tell me which topics will be included in the biology final exam? I would also like to know whether we are allowed to use a calculator. Thank you in advance. Best regards, [Name Surname, ID].",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'Professor, repeat please, I not understand what is mean this word.'",
+     "a": "Sorry, Professor, could you repeat that, please? I don't understand what this word means.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "What does mean 'osmolarity'?",
+     "right": "What does 'osmolarity' mean?"
+    },
+    {
+     "wrong": "Hello teacher!",
+     "right": "Excuse me, Professor [Surname] / Dr [Surname]"
+    },
+    {
+     "wrong": "I didn't understand nothing.",
+     "right": "I didn't understand anything. / I didn't understand that part."
+    }
+   ]
+  },
+  {
+   "id": "eng-23",
+   "unit": "u4",
+   "title": "Self-introduction as a (future) doctor",
+   "title_ru": "Самопрезентация будущего врача",
+   "prio": 3,
+   "min": 15,
+   "src": [
+    "Clinical communication basics",
+    "IELTS Speaking Part 1"
+   ],
+   "learn": [
+    {
+     "h": "To a patient",
+     "b": [
+      "Hello, my name is Anis. I'm a first-year medical student.",
+      "Could you tell me your name and age, please?",
+      "What brings you here today? / What seems to be the problem?",
+      "When did it start? Where does it hurt? How bad is it from 1 to 10?"
+     ],
+     "ru": "представиться пациенту, сбор жалоб"
+    },
+    {
+     "h": "About yourself (IELTS Part 1 style)",
+     "b": [
+      "I'm from Tajikistan; I grew up in Russia and now I study medicine in Tashkent.",
+      "I speak Russian, Uzbek and Tajik, and I'm improving my English.",
+      "I chose medicine because …"
+     ],
+     "ru": "о себе"
+    },
+    {
+     "h": "Extend answers",
+     "b": [
+      "answer + reason + example: 'I like anatomy because it's very visual — for example, …'",
+      "avoid one-word answers"
+     ],
+     "ru": "ответ + причина + пример"
+    }
+   ],
+   "check": [
+    {
+     "q": "Что вас беспокоит?",
+     "a": "What brings you here today? / What seems to be the problem?"
+    },
+    {
+     "q": "Когда это началось?",
+     "a": "When did it start?"
+    },
+    {
+     "q": "Где болит?",
+     "a": "Where does it hurt?"
+    },
+    {
+     "q": "Я студент первого курса медицинского",
+     "a": "I'm a first-year medical student."
+    },
+    {
+     "q": "Я выбрал медицину, потому что…",
+     "a": "I chose medicine because …"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Write (then say aloud in 45 s) a short introduction of yourself for a new English teacher: origin, studies, languages, goal.",
+     "a": "Model: Hello, my name is Anis. I was born in Tajikistan, grew up in Russia, and now I'm a first-year medical student at Central Asian University in Tashkent. I speak Russian, Uzbek and Tajik, and my English is around B1. My goal is to understand lectures fully and to get a good IELTS score next year.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Translate: 'Здравствуйте, я студент-медик. Расскажите, пожалуйста, что вас беспокоит и как давно.'",
+     "a": "Hello, I'm a medical student. Could you tell me what is bothering you and how long it has been going on?",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "I am student of first course.",
+     "right": "I am a first-year student."
+    },
+    {
+     "wrong": "I study on medicine faculty.",
+     "right": "I study medicine / I study at the Faculty of Medicine."
+    },
+    {
+     "wrong": "Where is it hurting you?",
+     "right": "Where does it hurt?"
+    }
+   ]
+  },
+  {
+   "id": "eng-24",
+   "unit": "u4",
+   "title": "Talk with Ари: daily conversation practice",
+   "title_ru": "Разговор с Ари: ежедневная практика",
+   "prio": 1,
+   "min": 15,
+   "src": [
+    "Daily practice with Claude (Ари) as English teacher"
+   ],
+   "learn": [
+    {
+     "h": "Daily 10-minute routine",
+     "b": [
+      "Message Ари: 'Ари, English practice: topic = …, correct my mistakes after each answer.'",
+      "Answer in 3–5 sentences, by voice or text",
+      "Copy every correction into a 'mistakes' note; repeat the corrected sentence aloud"
+     ],
+     "ru": "10 минут разговора с Ари каждый день"
+    },
+    {
+     "h": "Topic ideas",
+     "b": [
+      "Explain today's lecture in simple English",
+      "Describe a process from biology/biophysics",
+      "IELTS Part 1: hometown, studies, free time, sport, food",
+      "Role-play: doctor–patient, student–professor"
+     ],
+     "ru": "темы для разговора"
+    },
+    {
+     "h": "Useful requests",
+     "b": [
+      "'Please correct my grammar and give a more natural version.'",
+      "'Ask me follow-up questions like an IELTS examiner.'",
+      "'Give me 3 new words from my answer topic.'"
+     ],
+     "ru": "полезные просьбы к Ари"
+    }
+   ],
+   "check": [
+    {
+     "q": "Попроси исправлять ошибки",
+     "a": "Please correct my mistakes."
+    },
+    {
+     "q": "Попроси более естественный вариант",
+     "a": "Could you give me a more natural version?"
+    },
+    {
+     "q": "Попроси задавать уточняющие вопросы",
+     "a": "Please ask me follow-up questions."
+    },
+    {
+     "q": "Сколько предложений в ответе — ориентир?",
+     "a": "3–5"
+    },
+    {
+     "q": "Что делать с исправлениями?",
+     "a": "write them in a mistakes note and say the correct sentence aloud"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Today's task: in 4–5 sentences, explain to Ари in English one topic from today's study block (any subject). Then paste Ари's corrected version below and underline your 2 most frequent mistakes.",
+     "a": "No single model answer. Check: present simple for facts, articles before singular nouns, at least one linking word (because / whereas / therefore) and one passive form.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Write 3 questions you can ask Ари to practise IELTS Speaking Part 1.",
+     "a": "e.g. 'Ask me 5 IELTS Part 1 questions about my hometown.' / 'Rate my answer using the IELTS speaking criteria.' / 'Give me a band estimate and two tips to improve.'",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Practising only when there is free time",
+     "right": "10 minutes every day beats 1 hour once a week"
+    },
+    {
+     "wrong": "Reading the correction and moving on",
+     "right": "Repeat the corrected sentence aloud and save it in the mistakes note"
+    },
+    {
+     "wrong": "Writing in Russian when a word is unknown",
+     "right": "Describe it in simple English: 'the thing that …' — then ask Ари for the word"
+    }
+   ]
+  },
+  {
+   "id": "eng-25",
+   "unit": "u5",
+   "title": "IELTS basics: format & band descriptors",
+   "title_ru": "IELTS: формат и критерии оценивания",
+   "prio": 3,
+   "min": 20,
+   "src": [
+    "IELTS Academic official format (ielts.org)",
+    "Plan: IELTS/TOEFL for CAU scholarship discount"
+   ],
+   "learn": [
+    {
+     "h": "Format (Academic)",
+     "b": [
+      "Listening: ~30 min, 4 parts, 40 questions",
+      "Reading: 60 min, 3 long texts, 40 questions",
+      "Writing: 60 min — Task 1 (describe a graph/diagram, ≥150 words, ~20 min) + Task 2 (essay, ≥250 words, ~40 min; worth twice as much)",
+      "Speaking: 11–14 min, 3 parts, face-to-face with an examiner"
+     ],
+     "ru": "формат IELTS Academic"
+    },
+    {
+     "h": "Bands",
+     "b": [
+      "each skill: band 0–9 in half bands (6.0, 6.5 …)",
+      "overall = average of 4 skills rounded to the nearest half band (.25 → up to .5; .75 → up to next whole band)",
+      "B1 ≈ 4.0–5.0; B2 ≈ 5.5–6.5; C1 ≈ 7.0–8.0"
+     ],
+     "ru": "баллы 0–9, округление до 0.5"
+    },
+    {
+     "h": "Writing criteria (25% each)",
+     "b": [
+      "Task Achievement (Task 1) / Task Response (Task 2)",
+      "Coherence and Cohesion",
+      "Lexical Resource",
+      "Grammatical Range and Accuracy"
+     ],
+     "ru": "4 критерия письма"
+    },
+    {
+     "h": "Speaking criteria (25% each)",
+     "b": [
+      "Fluency and Coherence",
+      "Lexical Resource",
+      "Grammatical Range and Accuracy",
+      "Pronunciation"
+     ],
+     "ru": "4 критерия устной части"
+    },
+    {
+     "h": "TOEFL note",
+     "b": [
+      "TOEFL iBT format and scoring were updated in 2026 — check ets.org before choosing",
+      "first ask CAU which test and which score give the discount"
+     ],
+     "ru": "TOEFL: уточнить актуальный формат и требование CAU"
+    }
+   ],
+   "check": [
+    {
+     "q": "Сколько длится Reading?",
+     "a": "60 minutes"
+    },
+    {
+     "q": "Минимум слов в Writing Task 2",
+     "a": "250"
+    },
+    {
+     "q": "Минимум слов в Writing Task 1",
+     "a": "150"
+    },
+    {
+     "q": "Какая задача Writing весит больше?",
+     "a": "Task 2 (twice as much as Task 1)"
+    },
+    {
+     "q": "Coherence and Cohesion = ?",
+     "a": "логичность и связность текста"
+    },
+    {
+     "q": "Overall: L 6.0, R 6.5, W 5.5, S 6.0 → ?",
+     "a": "6.0 (average 6.0)"
+    },
+    {
+     "q": "4 критерия Speaking",
+     "a": "Fluency & Coherence, Lexical Resource, Grammar, Pronunciation"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Calculate the overall band: Listening 6.5, Reading 6.0, Writing 5.5, Speaking 6.0.",
+     "a": "(6.5 + 6.0 + 5.5 + 6.0)/4 = 24.0/4 = 6.0 → overall band 6.0.",
+     "pts": 1
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the overall band: Listening 7.0, Reading 6.5, Writing 6.0, Speaking 6.5.",
+     "a": "(7.0 + 6.5 + 6.0 + 6.5)/4 = 26.0/4 = 6.5 → overall band 6.5.",
+     "pts": 1
+    },
+    {
+     "t": "short",
+     "q": "Write one sentence in English: which IELTS skill is your weakest now and what you will do daily to improve it.",
+     "a": "e.g. 'My weakest skill is listening, so I will listen to a 10-minute medical podcast every day and write down five new words.'",
+     "pts": 1
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Writing Task 1 and Task 2 have equal weight.",
+     "right": "Task 2 counts about twice as much as Task 1."
+    },
+    {
+     "wrong": "Writing fewer than 250 words in Task 2 is fine if the ideas are good.",
+     "right": "Under 250 words is penalised (Task Response)."
+    },
+    {
+     "wrong": "IELTS General Training is the same as Academic.",
+     "right": "Universities usually require IELTS Academic; Reading and Writing are different."
+    }
+   ]
+  },
+  {
+   "id": "eng-26",
+   "unit": "u5",
+   "title": "IELTS Writing Task 1: describing trends",
+   "title_ru": "IELTS Writing Task 1: описание графиков и трендов",
+   "prio": 3,
+   "min": 20,
+   "src": [
+    "IELTS Academic Writing Task 1 (line/bar graphs)"
+   ],
+   "learn": [
+    {
+     "h": "Verbs → nouns",
+     "b": [
+      "rise / increase → a rise / an increase",
+      "fall / decrease / decline / drop → a fall …",
+      "fluctuate → a fluctuation; remain stable / level off / plateau",
+      "peak at / reach a peak of; hit a low of"
+     ],
+     "ru": "глаголы и существительные трендов"
+    },
+    {
+     "h": "Degree & speed",
+     "b": [
+      "dramatically, sharply, significantly (big)",
+      "moderately, steadily, gradually (medium/slow)",
+      "slightly, marginally (small)",
+      "adj + noun: 'a sharp rise', 'a gradual decline'"
+     ],
+     "ru": "насколько сильно/быстро"
+    },
+    {
+     "h": "Structure (4 paragraphs)",
+     "b": [
+      "1) Introduction: paraphrase the task ('The line graph illustrates …')",
+      "2) Overview: 1–2 main trends, no numbers ('Overall, … whereas …')",
+      "3–4) Details with numbers and comparisons",
+      "no opinion, no conclusion with reasons"
+     ],
+     "ru": "структура: введение, обзор, детали"
+    },
+    {
+     "h": "Numbers",
+     "b": [
+      "rose from 20% to 35% (from … to …)",
+      "increased by 15 percentage points",
+      "doubled / tripled; a third of; just under/over half"
+     ],
+     "ru": "работа с числами"
+    }
+   ],
+   "check": [
+    {
+     "q": "резко вырос",
+     "a": "rose sharply / increased dramatically"
+    },
+    {
+     "q": "постепенное снижение",
+     "a": "a gradual decline / decrease"
+    },
+    {
+     "q": "достиг пика в 80",
+     "a": "peaked at 80 / reached a peak of 80"
+    },
+    {
+     "q": "колебаться",
+     "a": "fluctuate"
+    },
+    {
+     "q": "выровняться",
+     "a": "level off / remain stable"
+    },
+    {
+     "q": "Чем начинается overview?",
+     "a": "Overall, …"
+    },
+    {
+     "q": "Нужно ли мнение в Task 1?",
+     "a": "No"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Write 2 sentences: blood glucose was 5 mmol/L at 0 min, rose sharply to 9 mmol/L at 30 min after a meal, then fell gradually to 5.5 mmol/L at 120 min.",
+     "a": "Blood glucose rose sharply from 5 to 9 mmol/L in the first 30 minutes after the meal. It then fell gradually, reaching 5.5 mmol/L at 120 minutes.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Write an overview sentence for a graph where the number of medical students rose from 2000 to 2020 while the number of engineering students fell.",
+     "a": "Overall, the number of medical students increased over the period, whereas the number of engineering students declined.",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Correct: 'The number of patients was increased sharp in 2010 and reached the peak on 500.'",
+     "a": "The number of patients increased sharply in 2010 and reached a peak of 500. / … and peaked at 500.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The number was increased. (intransitive verb in passive)",
+     "right": "The number increased."
+    },
+    {
+     "wrong": "rose sharp / a sharply rise",
+     "right": "rose sharply / a sharp rise"
+    },
+    {
+     "wrong": "Giving reasons/opinions ('because people became healthier')",
+     "right": "Task 1 = describe only the data, no reasons or opinions"
+    }
+   ]
+  }
+ ]
+}

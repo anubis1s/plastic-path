@@ -26,3 +26,13 @@ button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid #ff6b4a!important;outline-offset:2px}
 ::selection{background:#bfe9d2;color:#0c1712}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Skin «Aurora Night» for study pages ===== */
+:root:root:root:not([data-theme=light]){
+ --bg:#08090e;--surface:#12141c;--card:#12141c;--ink:#f2f3f8;--muted:#8d93a7;--line:rgb(255 255 255/.09);
+ --accent:#8b7bff;--accent-ink:#ffffff;--acc:#8b7bff;--acc-soft:rgb(139 123 255/.16);
+ --good:#34d399;--good-soft:rgb(52 211 153/.14);--bad:#ff7a90;--bad-soft:rgb(255 122 144/.14);--warn:#fbbf24;--warn-soft:rgb(251 191 36/.14);
+ --bone:#fbbf24;--new:#60a5fa;color-scheme:dark;
+ --g:#8b7bff;--g2:rgb(139 123 255/.16);--mute:#8d93a7}
+:root:root:root:not([data-theme=light]) body{background:radial-gradient(60vmax 50vmax at 10% -10%,rgb(124 108 255/.16),transparent 60%),radial-gradient(50vmax 40vmax at 110% 10%,rgb(34 211 238/.08),transparent 60%),var(--bg);background-attachment:fixed}
+::selection{background:#8b7bff;color:#fff}

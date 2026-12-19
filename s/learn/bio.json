@@ -1,0 +1,5281 @@
+{
+ "subject": "bio",
+ "name": "Medical Biology & Genetics 1",
+ "name_ru": "Биология",
+ "exam": {
+  "when": "после 17 января (дата TBA)",
+  "need": "≈42/100",
+  "allowed": "ничего — без тетради и конспекта (калькулятор уточнить)",
+  "format": [
+   "Письменно, на английском: кейсы (case study) + подвопросы, короткие ответы с ключевыми словами",
+   "По словам одногруппников: 15 кейсов + 1 бонусный",
+   "≈40% финала — как Practice Final Assessment (12 кейсов, 100 баллов)",
+   "Баллы practice: репликация ДНК 23 · сцепление 20 · метаболизм 20 · клеточный цикл 16 · мейоз 10 · RER/SER 7 · микроскоп 4",
+   "Задачи по генетике: формула → все шаги → ответ (частичные баллы за шаги)",
+   "Все темы недель 1–9 (Ch 1–9), включая транскрипцию/трансляцию",
+   "Ответ на «identify»: термин + функция + «because…» по условию кейса"
+  ]
+ },
+ "how": "Каждая тема: 1) «Учить» — вызубри ровно эти пункты; 2) «Проверить себя» — карточки, пока всё не будет «знаю»; 3) «Как на экзамене» — сначала пиши ответ сам, потом открывай модельный. Сначала темы prio 1 (★ — где больше всего баллов), ловушки читай перед экзаменом.",
+ "units": [
+  {
+   "id": "u1",
+   "title": "Introduction & the microscope",
+   "title_ru": "Введение и микроскоп"
+  },
+  {
+   "id": "u2",
+   "title": "Chemistry of life",
+   "title_ru": "Химия жизни"
+  },
+  {
+   "id": "u3",
+   "title": "Cell structure & transport",
+   "title_ru": "Клетка и транспорт"
+  },
+  {
+   "id": "u4",
+   "title": "Energy & metabolism",
+   "title_ru": "Энергия и метаболизм"
+  },
+  {
+   "id": "u5",
+   "title": "Cell cycle, mitosis & regulation",
+   "title_ru": "Клеточный цикл и митоз"
+  },
+  {
+   "id": "u6",
+   "title": "Meiosis & chromosomes",
+   "title_ru": "Мейоз и хромосомы"
+  },
+  {
+   "id": "u7",
+   "title": "Mendelian inheritance",
+   "title_ru": "Менделевское наследование"
+  },
+  {
+   "id": "u8",
+   "title": "Linked genes",
+   "title_ru": "Сцепленные гены"
+  },
+  {
+   "id": "u9",
+   "title": "DNA structure & replication",
+   "title_ru": "Структура и репликация ДНК"
+  },
+  {
+   "id": "u10",
+   "title": "Gene expression & regulation",
+   "title_ru": "Экспрессия генов"
+  },
+  {
+   "id": "u11",
+   "title": "Labs",
+   "title_ru": "Лабораторные"
+  }
+ ],
+ "topics": [
+  {
+   "id": "bio-01",
+   "unit": "u1",
+   "title": "Introduction: life, cells, DNA and disease",
+   "title_ru": "Введение: жизнь, клетка, ДНК и болезнь",
+   "prio": 3,
+   "min": 30,
+   "src": [
+    "Week 1 lecture (Introduction)",
+    "Study guide Weeks 1–6: Week 1 + practice Q1–33"
+   ],
+   "learn": [
+    {
+     "h": "Biology",
+     "b": [
+      "bios = life, logos = study → the scientific study of life",
+      "Medicine link: normal biology → altered process → disease → diagnosis & treatment"
+     ],
+     "ru": "биология"
+    },
+    {
+     "h": "Levels of organization (small → large)",
+     "b": [
+      "atom → molecule → organelle → cell → tissue → organ → organ system → organism",
+      "→ population (one species) → community (different species) → ecosystem (community + non-living environment) → biosphere"
+     ],
+     "ru": "уровни организации"
+    },
+    {
+     "h": "3 big ideas of biology",
+     "b": [
+      "1 matter & energy (metabolism)",
+      "2 genetic information (DNA)",
+      "3 interactions (with organisms and environment)"
+     ],
+     "ru": "3 главные идеи"
+    },
+    {
+     "h": "Characteristics of life + lecture example",
+     "b": [
+      "cellular composition; growth (child grows); reproduction (skin cells divide by mitosis)",
+      "movement (WBC move to infection); adaptation/evolution (antibiotic-resistant bacteria)",
+      "metabolism (glucose → ATP); specific organization (cardiac cell → tissue → heart → CV system)",
+      "homeostasis (sweating cools body); responsiveness (withdraw hand from hot surface)"
+     ],
+     "ru": "признаки живого"
+    },
+    {
+     "h": "Cell theory (3 principles)",
+     "b": [
+      "all living organisms are made of one or more cells",
+      "the cell is the basic unit of structure and function",
+      "cells arise only from pre-existing cells"
+     ],
+     "ru": "клеточная теория"
+    },
+    {
+     "h": "DNA → gene → chromosome → genome",
+     "b": [
+      "DNA: molecule that stores genetic information",
+      "gene: functional region of DNA → functional product (protein or RNA)",
+      "chromosome: long DNA molecule + proteins, many genes",
+      "genome: complete genetic material of a cell/organism; somatic cell 46 (23 pairs), gamete 23"
+     ],
+     "ru": "ДНК, ген, хромосома, геном"
+    },
+    {
+     "h": "Central dogma",
+     "b": [
+      "DNA → RNA → protein",
+      "transcription: DNA → mRNA; translation: mRNA → protein (ribosome)",
+      "mRNA carries message; tRNA delivers amino acids; rRNA = part of ribosome",
+      "DNA bases A,T,G,C (double strand); RNA A,U,G,C (single strand)"
+     ],
+     "ru": "центральная догма"
+    },
+    {
+     "h": "Same genome, different cells",
+     "b": [
+      "cells express different sets of genes → different proteins → different functions",
+      "neuron: electrical signaling genes; muscle: contraction; liver: metabolism/detox; β-cell: insulin"
+     ],
+     "ru": "экспрессия генов"
+    },
+    {
+     "h": "Mutation → disease (sickle cell)",
+     "b": [
+      "mutation = change in DNA sequence; not all cause disease",
+      "HBB gene mutation → altered hemoglobin → sickle red cells, less flexible → block blood flow → disease",
+      "chain: gene → protein → cell → tissue → disease"
+     ],
+     "ru": "мутация → болезнь"
+    }
+   ],
+   "check": [
+    {
+     "q": "Smallest structural and functional unit of life?",
+     "a": "The cell"
+    },
+    {
+     "q": "Population vs community?",
+     "a": "Population = one species in an area; community = populations of different species"
+    },
+    {
+     "q": "Ecosystem = ?",
+     "a": "Community + its non-living environment"
+    },
+    {
+     "q": "Define homeostasis (example).",
+     "a": "Keeping a stable internal environment despite external change; sweating cools the body"
+    },
+    {
+     "q": "Define metabolism.",
+     "a": "All chemical reactions by which cells obtain, transform and use energy and materials"
+    },
+    {
+     "q": "DNA vs gene?",
+     "a": "DNA = the molecule; gene = a functional region of DNA coding a functional product"
+    },
+    {
+     "q": "Define genome.",
+     "a": "The complete genetic material of a cell/organism"
+    },
+    {
+     "q": "Chromosomes in a human somatic cell / gamete?",
+     "a": "46 (23 pairs) / 23"
+    },
+    {
+     "q": "Transcription = ?",
+     "a": "Copying DNA information into RNA (mRNA)"
+    },
+    {
+     "q": "Translation = ?",
+     "a": "Ribosome reads mRNA and assembles a protein"
+    },
+    {
+     "q": "Why is DNA packaged with histones?",
+     "a": "Forms chromatin: fits in nucleus, protects, organizes, regulates gene access, accurate distribution in division"
+    },
+    {
+     "q": "Which organelle is abundant in a high-energy cell?",
+     "a": "Mitochondria (make ATP)"
+    },
+    {
+     "q": "Order: organ, cell, organ system, tissue",
+     "a": "Cell → tissue → organ → organ system"
+    },
+    {
+     "q": "Why are siblings genetically different?",
+     "a": "Each parent's gametes carry different combinations of alleles"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "A child with sickle cell disease has episodes of pain caused by blocked small blood vessels. Explain the chain of events from the gene to the disease.",
+     "a": "Mutation in the HBB gene → altered hemoglobin (HbS) → red blood cells become sickle-shaped and less flexible → they block blood flow in small vessels → tissue damage and pain. Key idea: gene → protein → cell → tissue → disease.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Neurons, muscle cells and liver cells contain the same genome. Why do they have different functions?",
+     "a": "They express different sets of genes (gene expression). Different active genes → different proteins → different structure and function (e.g. neurons: electrical signaling; liver: metabolism and detoxification).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "State the three principles of cell theory.",
+     "a": "1) All living organisms are made of one or more cells. 2) The cell is the basic unit of structure and function. 3) Cells arise from pre-existing cells.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Name four characteristics of living things and give one example for each.",
+     "a": "Any four: homeostasis – sweating cools the body; responsiveness – withdrawing hand from a hot surface; metabolism – breaking glucose to make ATP; growth – child grows by cell division; movement – white blood cells move to infection; adaptation – bacteria evolve antibiotic resistance; reproduction – skin cells divide by mitosis; organization – cardiac cells → tissue → heart.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Distinguish DNA, gene, chromosome and genome.",
+     "a": "DNA – molecule that stores genetic information. Gene – functional region of DNA that codes a functional product. Chromosome – long DNA molecule packaged with proteins, carrying many genes. Genome – the complete genetic material of the cell/organism.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Describe the central dogma and name the two processes.",
+     "a": "DNA → RNA → protein. Transcription copies DNA into mRNA; translation: the ribosome reads mRNA and builds a protein. Proteins perform cell functions.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain how heredity works in humans in terms of chromosome numbers.",
+     "a": "Each parent gives a gamete with 23 chromosomes; fertilization forms a zygote with 46 (23 from mother + 23 from father). Chromosomes carry genes, so offspring inherit traits; different gene combinations → variation.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A community is a group of individuals of the same species.",
+     "right": "That is a population; a community includes populations of different species."
+    },
+    {
+     "wrong": "DNA and gene mean the same thing.",
+     "right": "A gene is only a functional region of DNA."
+    },
+    {
+     "wrong": "All mutations cause disease.",
+     "right": "Many mutations have little or no effect."
+    },
+    {
+     "wrong": "Different body cells have different DNA.",
+     "right": "They have the same genome but express different genes."
+    }
+   ]
+  },
+  {
+   "id": "bio-02",
+   "unit": "u1",
+   "title": "The light microscope",
+   "title_ru": "Световой микроскоп",
+   "prio": 2,
+   "min": 25,
+   "src": [
+    "Week 1 The Light Microscope",
+    "Week 3 microscopy",
+    "Practice assessment Case 4"
+   ],
+   "learn": [
+    {
+     "h": "Light path",
+     "b": [
+      "light source → iris diaphragm → condenser → specimen on stage → objective → body tube → ocular (eyepiece) → eye"
+     ],
+     "ru": "ход луча"
+    },
+    {
+     "h": "Iris (aperture) diaphragm",
+     "b": [
+      "regulates the amount of light reaching the specimen (and contrast)",
+      "too bright → close the diaphragm"
+     ],
+     "ru": "ирисовая диафрагма"
+    },
+    {
+     "h": "Other parts",
+     "b": [
+      "condenser: below stage, focuses light onto the specimen",
+      "stage: holds slide at 90° to light path",
+      "objective: first magnification; ocular: magnifies again",
+      "coarse focus at low power, fine focus at high power; 100× = oil immersion"
+     ],
+     "ru": "части"
+    },
+    {
+     "h": "Total magnification",
+     "b": [
+      "= ocular × objective",
+      "10× × 40× = 400×"
+     ],
+     "ru": "увеличение"
+    },
+    {
+     "h": "Magnification / resolution / contrast",
+     "b": [
+      "magnification: how much larger it appears",
+      "resolution: ability to see two close points as separate",
+      "contrast: difference between structure and background (staining ↑)"
+     ],
+     "ru": "разрешение"
+    },
+    {
+     "h": "Limits",
+     "b": [
+      "resolution ≈ 0.2 µm (200 nm); useful magnification ≈ 1000–1500×",
+      "cannot resolve most viruses, ribosomes → electron microscope (TEM shows internal ultrastructure)"
+     ],
+     "ru": "пределы"
+    },
+    {
+     "h": "Types",
+     "b": [
+      "bright-field: dark/stained specimen on bright background (teaching labs)",
+      "phase-contrast: living unstained cells",
+      "dark-field: bright specimen on dark background (thin transparent microbes)",
+      "fluorescence: fluorescent dyes label molecules; confocal: laser, optical sections, 3D"
+     ],
+     "ru": "типы"
+    },
+    {
+     "h": "Advantages / disadvantages",
+     "b": [
+      "+ easy, living specimens in real time, visible light, cheap, not affected by EM fields",
+      "− limited resolution & magnification, needs thin and often stained specimens"
+     ],
+     "ru": "плюсы/минусы"
+    }
+   ],
+   "check": [
+    {
+     "q": "Part that regulates the amount of light?",
+     "a": "Iris diaphragm"
+    },
+    {
+     "q": "Part that focuses light onto the specimen?",
+     "a": "Condenser"
+    },
+    {
+     "q": "Formula for total magnification?",
+     "a": "Ocular × objective"
+    },
+    {
+     "q": "10× eyepiece with 100× objective = ?",
+     "a": "1000×"
+    },
+    {
+     "q": "Resolution limit of a light microscope?",
+     "a": "≈ 0.2 µm (200 nm)"
+    },
+    {
+     "q": "Define resolution.",
+     "a": "Ability to distinguish two nearby points as separate"
+    },
+    {
+     "q": "Best microscope for living unstained cells?",
+     "a": "Phase-contrast"
+    },
+    {
+     "q": "Bright specimen on dark background?",
+     "a": "Dark-field"
+    },
+    {
+     "q": "Laser + optical sections + 3D?",
+     "a": "Confocal"
+    },
+    {
+     "q": "Why can't a light microscope show ribosomes?",
+     "a": "They are smaller than its ~0.2 µm resolution"
+    },
+    {
+     "q": "Which focus knob at high power?",
+     "a": "Fine focus only"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 4 [4]: A student examines human cheek cells under a compound light microscope. The image is too bright, making it difficult to distinguish cellular structures. Which microscope part should the student adjust to regulate the amount of light passing through the specimen?",
+     "a": "The iris (aperture) diaphragm: close it to reduce the light passing through the specimen → better contrast, structures become visible. (The condenser also focuses light onto the specimen; light intensity can be dimmed.)",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "A microscope has a 10× ocular and 4×, 10×, 40× and 100× objectives. Calculate the total magnification for each.",
+     "a": "Total = ocular × objective: 10×4 = 40×; 10×10 = 100×; 10×40 = 400×; 10×100 = 1000×.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "Total magnification is 400× with a 10× ocular. Which objective is used?",
+     "a": "Objective = total ÷ ocular = 400 ÷ 10 = 40×.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Trace the path of light through a compound light microscope.",
+     "a": "Light source → iris diaphragm (controls amount) → condenser (focuses) → specimen on stage → objective (magnifies) → body tube → ocular (magnifies again) → eye.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Distinguish magnification, resolution and contrast.",
+     "a": "Magnification: how much larger the image appears. Resolution: ability to distinguish two close points as separate. Contrast: difference between a structure and its surroundings (improved by staining).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "A student wants to observe living, unstained cells and then fluorescently labelled proteins. Which microscopes should be used?",
+     "a": "Living unstained cells → phase-contrast (increases contrast without staining). Labelled proteins → fluorescence microscope (confocal for sharp 3D optical sections).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Give two advantages and two disadvantages of the light microscope.",
+     "a": "Advantages: easy to use; can observe living specimens in real time; uses visible light; low cost. Disadvantages: limited resolution (~0.2 µm) and magnification (~1000–1500×); specimens must be thin and often stained.",
+     "pts": 4
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "To reduce brightness, use the coarse focus knob.",
+     "right": "Light is regulated by the iris diaphragm (and condenser); focus knobs change sharpness."
+    },
+    {
+     "wrong": "Total magnification = ocular + objective.",
+     "right": "Total magnification = ocular × objective."
+    },
+    {
+     "wrong": "Higher magnification always gives more detail.",
+     "right": "Detail depends on resolution (~0.2 µm limit)."
+    },
+    {
+     "wrong": "Phase-contrast is used for stained specimens.",
+     "right": "Phase-contrast is for living unstained cells; bright-field for stained."
+    }
+   ]
+  },
+  {
+   "id": "bio-03",
+   "unit": "u2",
+   "title": "Atoms, bonds, water and pH",
+   "title_ru": "Атомы, связи, вода и pH",
+   "prio": 3,
+   "min": 30,
+   "src": [
+    "Week 2 Chemistry of Life",
+    "Study guide Weeks 1–6: Week 2"
+   ],
+   "learn": [
+    {
+     "h": "Atom",
+     "b": [
+      "protons (+) and neutrons (0) in nucleus; electrons (−) around",
+      "atomic number = protons; mass number = protons + neutrons",
+      "isotopes: same protons, different neutrons (C-14 = 6p + 8n); radioisotopes used as tracers/imaging",
+      "lose e⁻ → cation; gain e⁻ → anion (Na⁺, K⁺, Ca²⁺, Cl⁻)"
+     ],
+     "ru": "атом"
+    },
+    {
+     "h": "Bonds",
+     "b": [
+      "ionic: attraction of opposite ions (Na⁺Cl⁻)",
+      "covalent: shared electrons; polar = unequal (O–H in water), nonpolar = equal",
+      "hydrogen bond: weak; stabilizes water, DNA base pairs, α-helix/β-sheet",
+      "van der Waals: weak attractions; hair keratin shape = disulfide bonds (cysteine)"
+     ],
+     "ru": "связи"
+    },
+    {
+     "h": "Water properties",
+     "b": [
+      "polar → good solvent (hydration shells around ions)",
+      "high heat capacity → stable body temperature",
+      "high heat of vaporization → sweating cools",
+      "cohesion (water–water), adhesion (water–surface), surface tension, capillary action"
+     ],
+     "ru": "вода"
+    },
+    {
+     "h": "pH",
+     "b": [
+      "pH relates to H⁺ concentration; 1 pH unit = 10× change in H⁺",
+      "acid ↑ H⁺; base accepts H⁺",
+      "arterial blood pH 7.35–7.45 (below = acidemia, above = alkalemia)"
+     ],
+     "ru": "pH"
+    },
+    {
+     "h": "Bicarbonate buffer",
+     "b": [
+      "CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻",
+      "buffer resists sudden pH change; lungs regulate CO₂, kidneys H⁺ and HCO₃⁻"
+     ],
+     "ru": "буфер"
+    },
+    {
+     "h": "Carbon & isomers",
+     "b": [
+      "carbon forms 4 covalent bonds (chains, rings)",
+      "isomers: same formula, different arrangement (structural; cis/trans; enantiomers = mirror images)",
+      "cis fatty acid bent; trans straight; industrial trans fats ↑LDL ↓HDL → cardiovascular risk",
+      "human proteins use L-amino acids"
+     ],
+     "ru": "углерод, изомеры"
+    },
+    {
+     "h": "MRI",
+     "b": [
+      "detects signals mainly from hydrogen nuclei in water and fat in a magnetic field"
+     ],
+     "ru": "МРТ"
+    }
+   ],
+   "check": [
+    {
+     "q": "Atomic number = ?",
+     "a": "Number of protons"
+    },
+    {
+     "q": "Mass number = ?",
+     "a": "Protons + neutrons"
+    },
+    {
+     "q": "Isotopes differ in?",
+     "a": "Number of neutrons"
+    },
+    {
+     "q": "Polar covalent bond?",
+     "a": "Electrons shared unequally"
+    },
+    {
+     "q": "Why is water a good solvent?",
+     "a": "It is polar; partial charges surround ions and polar molecules"
+    },
+    {
+     "q": "Which water property makes sweating cool the body?",
+     "a": "High heat of vaporization (evaporative cooling)"
+    },
+    {
+     "q": "pH 4 vs pH 7: how many times more H⁺?",
+     "a": "1000× (10³)"
+    },
+    {
+     "q": "Normal arterial blood pH?",
+     "a": "7.35–7.45"
+    },
+    {
+     "q": "Write the bicarbonate buffer equation.",
+     "a": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻"
+    },
+    {
+     "q": "Cohesion vs adhesion?",
+     "a": "Cohesion: water–water attraction; adhesion: water–other surface"
+    },
+    {
+     "q": "Enantiomers?",
+     "a": "Non-superimposable mirror-image molecules"
+    },
+    {
+     "q": "What does MRI mainly detect?",
+     "a": "Hydrogen nuclei in water and fat"
+    },
+    {
+     "q": "Effect of industrial trans fats on cholesterol?",
+     "a": "↑LDL, ↓HDL → ↑cardiovascular risk"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Why can water dissolve many ionic and polar substances?",
+     "a": "Water is polar: partially negative O and partially positive H interact with ions and polar molecules, forming hydration shells, so they dissolve.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Explain how water helps regulate body temperature.",
+     "a": "High heat capacity (hydrogen bonds absorb heat → temperature changes slowly) and high heat of vaporization (evaporating sweat removes heat from the skin).",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "A patient's blood pH is 7.20. Is this normal? Explain the role of the bicarbonate buffer.",
+     "a": "Not normal: below 7.35 → acidemia. Bicarbonate buffer CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻: HCO₃⁻ binds excess H⁺; lungs remove CO₂ and kidneys regulate H⁺/HCO₃⁻ to restore pH.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Compare ionic, covalent and hydrogen bonds with one biological example each.",
+     "a": "Ionic: attraction between opposite ions (Na⁺Cl⁻). Covalent: shared electrons (O–H in water; peptide bond). Hydrogen: weak attraction between partially positive H and O/N (DNA base pairs, α-helix).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How are industrial trans fats associated with cholesterol levels and cardiovascular risk?",
+     "a": "They increase LDL and decrease HDL cholesterol → increased cardiovascular risk. Trans double bonds give straight chains that pack differently from bent cis chains.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "What produces the signals detected in MRI?",
+     "a": "Mainly hydrogen nuclei in water and fat placed in a magnetic field; tissues differ in composition, so signals differ.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A change of 1 pH unit doubles the H⁺ concentration.",
+     "right": "1 pH unit = 10-fold change in H⁺."
+    },
+    {
+     "wrong": "Isotopes have different numbers of protons.",
+     "right": "Isotopes differ in neutrons; protons are the same."
+    },
+    {
+     "wrong": "Hydrogen bonds are stronger than covalent bonds.",
+     "right": "Individually weaker, but many together stabilize structures."
+    }
+   ]
+  },
+  {
+   "id": "bio-04",
+   "unit": "u2",
+   "title": "Macromolecules: carbohydrates, lipids, proteins, nucleic acids",
+   "title_ru": "Макромолекулы",
+   "prio": 2,
+   "min": 40,
+   "src": [
+    "Week 2 Chemistry of Life",
+    "Study guide Weeks 1–6: Week 2 practice Q1–9"
+   ],
+   "learn": [
+    {
+     "h": "Build / break",
+     "b": [
+      "dehydration synthesis: joins monomers, releases H₂O",
+      "hydrolysis: breaks bonds by adding water (digestion)"
+     ],
+     "ru": "синтез/гидролиз"
+    },
+    {
+     "h": "Carbohydrates",
+     "b": [
+      "monosaccharides: glucose, fructose, galactose",
+      "disaccharides: sucrose = glucose + fructose; lactose = glucose + galactose (lactase)",
+      "starch (plants), glycogen (animals: liver, muscle), cellulose (plant wall, fiber), chitin (fungi, arthropods)"
+     ],
+     "ru": "углеводы"
+    },
+    {
+     "h": "Lactose intolerance",
+     "b": [
+      "lactase deficiency → lactose stays in gut → bloating, gas, osmotic diarrhea"
+     ],
+     "ru": "непереносимость лактозы"
+    },
+    {
+     "h": "Lipids",
+     "b": [
+      "hydrophobic; not true polymers",
+      "triglyceride = glycerol + 3 fatty acids (long-term energy storage)",
+      "saturated: no C=C; unsaturated: ≥1 C=C; essential fatty acids from diet",
+      "phospholipids → bilayer; steroids = 4 rings (cholesterol, hormones); bile salts form micelles"
+     ],
+     "ru": "липиды"
+    },
+    {
+     "h": "Proteins",
+     "b": [
+      "monomer amino acid; peptide bond",
+      "1° sequence; 2° α-helix/β-sheet (H-bonds); 3° 3D shape of one chain; 4° several subunits (hemoglobin = 4 globins)",
+      "denaturation: loss of 3D shape → loss of function; chaperones help folding",
+      "keratin = hair; sickle cell: Glu → Val in β-globin"
+     ],
+     "ru": "белки"
+    },
+    {
+     "h": "Nucleic acids",
+     "b": [
+      "nucleotide = sugar + phosphate + nitrogenous base",
+      "phosphodiester bonds; DNA has T + deoxyribose, RNA has U + ribose",
+      "ATP = nucleotide derivative that transfers energy"
+     ],
+     "ru": "нуклеиновые кислоты"
+    }
+   ],
+   "check": [
+    {
+     "q": "Process that breaks bonds using water?",
+     "a": "Hydrolysis"
+    },
+    {
+     "q": "Lactose = ?",
+     "a": "Glucose + galactose"
+    },
+    {
+     "q": "Sucrose = ?",
+     "a": "Glucose + fructose"
+    },
+    {
+     "q": "Storage glucose in animals and where?",
+     "a": "Glycogen; liver and skeletal muscle"
+    },
+    {
+     "q": "Triglyceride = ?",
+     "a": "Glycerol + 3 fatty acids"
+    },
+    {
+     "q": "Saturated vs unsaturated fatty acid?",
+     "a": "Saturated: no C=C; unsaturated: one or more C=C"
+    },
+    {
+     "q": "Primary protein structure?",
+     "a": "Linear amino acid sequence"
+    },
+    {
+     "q": "Secondary structure stabilized by?",
+     "a": "Hydrogen bonds (α-helix, β-sheet)"
+    },
+    {
+     "q": "Quaternary structure example?",
+     "a": "Hemoglobin: 4 globin subunits"
+    },
+    {
+     "q": "Bond joining amino acids?",
+     "a": "Peptide bond"
+    },
+    {
+     "q": "Bond joining nucleotides?",
+     "a": "Phosphodiester bond"
+    },
+    {
+     "q": "Does DNA contain uracil?",
+     "a": "No: DNA has thymine; RNA has uracil"
+    },
+    {
+     "q": "Main structural protein of hair?",
+     "a": "Keratin"
+    },
+    {
+     "q": "Function of molecular chaperones?",
+     "a": "Help proteins fold correctly"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "What are the four major classes of biological molecules and their main functions?",
+     "a": "Carbohydrates: energy and structure. Lipids: energy storage, membranes, insulation, signaling. Proteins: enzymes, structure, transport, signaling, defense. Nucleic acids: store and express genetic information.",
+     "pts": 4
+    },
+    {
+     "t": "case",
+     "q": "After drinking milk, a patient gets bloating, gas and diarrhea. Explain at the molecular level.",
+     "a": "Lactase deficiency: lactose (glucose + galactose) is not hydrolyzed → stays in the intestine → draws water (osmotic diarrhea); bacteria ferment it → gas and bloating.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe the four levels of protein structure.",
+     "a": "1°: amino acid sequence. 2°: α-helices and β-sheets stabilized by H-bonds. 3°: overall 3D shape of one polypeptide. 4°: two or more polypeptide subunits (hemoglobin = 4).",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "What is protein denaturation and why does it matter?",
+     "a": "Disruption of the normal 3D structure (by heat, pH etc.) → loss of function; the amino acid sequence remains.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Explain how one amino acid change causes sickle cell disease.",
+     "a": "HBB mutation: glutamate → valine in β-globin → HbS molecules stick together (polymerize) at low O₂ → red cells become sickle-shaped and stiff → block vessels.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare dehydration synthesis and hydrolysis.",
+     "a": "Dehydration synthesis joins monomers by removing H₂O (forms a covalent bond). Hydrolysis breaks the bond by adding H₂O (e.g. digestion of starch to glucose).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Compare DNA and RNA (sugar, bases, strands).",
+     "a": "DNA: deoxyribose, A T G C, double-stranded, stores information. RNA: ribose, A U G C, usually single-stranded, uses information (mRNA, tRNA, rRNA).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Lipids are polymers made of repeating monomers.",
+     "right": "Lipids are not true polymers."
+    },
+    {
+     "wrong": "Glycogen is the storage form of glucose in plants.",
+     "right": "Plants store starch; animals store glycogen."
+    },
+    {
+     "wrong": "Denaturation breaks peptide bonds.",
+     "right": "Denaturation disrupts 3D shape; the primary sequence stays."
+    },
+    {
+     "wrong": "Triglyceride = glycerol + 2 fatty acids.",
+     "right": "Glycerol + 3 fatty acids."
+    }
+   ]
+  },
+  {
+   "id": "bio-05",
+   "unit": "u3",
+   "title": "Cell types and organelles (RER vs SER)",
+   "title_ru": "Типы клеток и органеллы (шЭПС/гЭПС)",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Week 1 & Week 3 lectures",
+    "Study guide Weeks 1–6: Week 3",
+    "Practice assessment Case 12"
+   ],
+   "learn": [
+    {
+     "h": "Prokaryotic vs eukaryotic",
+     "b": [
+      "prokaryote: no membrane-bound nucleus or organelles; circular DNA in nucleoid; plasmids; peptidoglycan cell wall; capsule, pili, flagella (bacteria, archaea)",
+      "eukaryote: true nucleus + membrane-bound organelles; larger (animals, plants, fungi, protists)",
+      "all cells: plasma membrane, cytoplasm, DNA, ribosomes"
+     ],
+     "ru": "прокариоты/эукариоты"
+    },
+    {
+     "h": "Rough ER (RER)",
+     "b": [
+      "ribosomes attached to surface",
+      "synthesizes proteins for secretion, membranes, lysosomes; folding and initial processing → Golgi",
+      "abundant in cells that export protein (pancreas, plasma cells, liver)"
+     ],
+     "ru": "шероховатая ЭПС"
+    },
+    {
+     "h": "Smooth ER (SER)",
+     "b": [
+      "no ribosomes",
+      "lipid and steroid synthesis; detoxification of drugs (liver); carbohydrate metabolism",
+      "Ca²⁺ storage (muscle cells)"
+     ],
+     "ru": "гладкая ЭПС"
+    },
+    {
+     "h": "Nucleus & nucleolus",
+     "b": [
+      "nucleus: stores most DNA, controls activities; double nuclear envelope; nuclear pores control RNA/protein traffic",
+      "chromatin = DNA + proteins; condenses into chromosomes in division",
+      "nucleolus: makes rRNA, assembles ribosomal subunits"
+     ],
+     "ru": "ядро"
+    },
+    {
+     "h": "Golgi, ribosomes",
+     "b": [
+      "Golgi: modifies, sorts, packages proteins & lipids; cis face receives from ER, trans face ships out",
+      "ribosomes: protein synthesis; free → cytosolic proteins; ER-bound → secreted/membrane proteins",
+      "secretion path: RER → vesicle → Golgi → vesicle → exocytosis"
+     ],
+     "ru": "Гольджи"
+    },
+    {
+     "h": "Mitochondria",
+     "b": [
+      "ATP by cellular respiration; cristae ↑ surface area; matrix enzymes",
+      "own DNA and ribosomes; role in apoptosis; dysfunction hits heart and muscle"
+     ],
+     "ru": "митохондрии"
+    },
+    {
+     "h": "Lysosome, peroxisome, others",
+     "b": [
+      "lysosome: digestive enzymes break macromolecules, damaged organelles (mannose-6-phosphate tag targets enzymes)",
+      "peroxisome: breaks fatty acids; catalase H₂O₂ → H₂O + O₂",
+      "centrosome: organizes microtubules, spindle; vesicles transport",
+      "plant only: cell wall, chloroplast (own DNA; thylakoids, stroma), central vacuole (turgor)"
+     ],
+     "ru": "лизосома, пероксисома"
+    }
+   ],
+   "check": [
+    {
+     "q": "Main difference prokaryote vs eukaryote?",
+     "a": "Prokaryotes lack a membrane-bound nucleus and organelles"
+    },
+    {
+     "q": "Where is DNA in a prokaryote?",
+     "a": "Nucleoid (+ plasmids)"
+    },
+    {
+     "q": "Four structures in all cells?",
+     "a": "Plasma membrane, cytoplasm, DNA, ribosomes"
+    },
+    {
+     "q": "RER function?",
+     "a": "Synthesis and initial processing of secreted/membrane proteins"
+    },
+    {
+     "q": "SER functions?",
+     "a": "Lipid/steroid synthesis, detoxification, Ca²⁺ storage"
+    },
+    {
+     "q": "Why is RER 'rough'?",
+     "a": "Ribosomes attached to its surface"
+    },
+    {
+     "q": "Nucleolus function?",
+     "a": "Makes rRNA and assembles ribosomal subunits"
+    },
+    {
+     "q": "Golgi function?",
+     "a": "Modifies, sorts and packages proteins and lipids"
+    },
+    {
+     "q": "Cis face vs trans face of Golgi?",
+     "a": "Cis receives from ER; trans sorts and ships out"
+    },
+    {
+     "q": "Function of cristae?",
+     "a": "Increase surface area for ATP production"
+    },
+    {
+     "q": "Peroxisome enzyme and reaction?",
+     "a": "Catalase: H₂O₂ → H₂O + O₂"
+    },
+    {
+     "q": "Organelle with digestive enzymes?",
+     "a": "Lysosome"
+    },
+    {
+     "q": "Free vs ER-bound ribosomes?",
+     "a": "Free: cytosolic proteins; ER-bound: secreted/membrane proteins"
+    },
+    {
+     "q": "Bacterial cell wall contains?",
+     "a": "Peptidoglycan"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 12 [7]: Students examine two liver cells. The first produces and exports large amounts of proteins; the second is involved in drug detoxification, lipid synthesis and calcium storage. One membrane network has numerous small structures attached to its surface, the other has few or none. Identify both membrane structures and describe the main function of each.",
+     "a": "Cell 1 → rough endoplasmic reticulum (RER): ribosomes attached to its surface; synthesizes, folds and initially processes proteins for secretion/membranes and sends them to the Golgi. Cell 2 → smooth endoplasmic reticulum (SER): no ribosomes; synthesizes lipids and steroids, detoxifies drugs (liver), stores Ca²⁺.",
+     "pts": 7
+    },
+    {
+     "t": "short",
+     "q": "Trace the pathway of a secreted protein from synthesis to leaving the cell.",
+     "a": "Ribosome on RER synthesizes it → folds in RER → transport vesicle → Golgi (cis → trans: modified, sorted, packaged) → secretory vesicle → exocytosis at plasma membrane.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Compare prokaryotic and eukaryotic cells (nucleus, DNA location, organelles, examples).",
+     "a": "Prokaryotic: no membrane-bound nucleus, DNA in nucleoid (+ plasmids), no membrane-bound organelles, small; bacteria, archaea. Eukaryotic: nucleus, membrane-bound organelles, larger; animals, plants, fungi, protists.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Which organelle would be abundant in a cardiac muscle cell and why? Name two other features of it.",
+     "a": "Mitochondria – produce ATP for high energy demand. They have cristae (increase surface area), their own DNA and ribosomes, and take part in apoptosis.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "State the function of the nucleus, nuclear pores and nucleolus.",
+     "a": "Nucleus: stores most DNA and controls cell activities. Nuclear pores: regulate movement of RNA and proteins between nucleus and cytoplasm. Nucleolus: makes rRNA and assembles ribosomal subunits.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why do differences between bacterial and human cells matter in medicine?",
+     "a": "Antimicrobial drugs can target bacterial structures absent in human cells (e.g. peptidoglycan cell wall, 70S ribosomes), killing bacteria while limiting harm to human cells.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "A cell has a defect in peroxisomes. Which functions are affected?",
+     "a": "Breakdown of (very long) fatty acids and oxidation reactions; catalase cannot convert H₂O₂ to H₂O + O₂ → lipid metabolism and nervous system damage.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Smooth ER synthesizes proteins for export.",
+     "right": "RER (with ribosomes) synthesizes export proteins; SER makes lipids, detoxifies, stores Ca²⁺."
+    },
+    {
+     "wrong": "Prokaryotes have no ribosomes.",
+     "right": "All cells have ribosomes."
+    },
+    {
+     "wrong": "The nucleus produces ribosomal RNA.",
+     "right": "The nucleolus (inside the nucleus) produces rRNA and assembles ribosomal subunits."
+    },
+    {
+     "wrong": "Lysosomes break down H₂O₂.",
+     "right": "Peroxisomes (catalase) break down H₂O₂; lysosomes digest macromolecules."
+    }
+   ]
+  },
+  {
+   "id": "bio-06",
+   "unit": "u3",
+   "title": "Plasma membrane, cytoskeleton and membrane transport",
+   "title_ru": "Мембрана, цитоскелет, транспорт",
+   "prio": 2,
+   "min": 40,
+   "src": [
+    "Week 3 lecture",
+    "Study guide Weeks 1–6: Week 3 practice Q1–10"
+   ],
+   "learn": [
+    {
+     "h": "Fluid mosaic model",
+     "b": [
+      "phospholipid bilayer: hydrophilic heads out, hydrophobic tails in",
+      "cholesterol regulates fluidity; integral proteins (channels, carriers, receptors, pumps, enzymes); peripheral proteins on surface",
+      "glycoproteins/glycolipids → cell recognition; HIV binds CD4 + co-receptor"
+     ],
+     "ru": "жидкостно-мозаичная модель"
+    },
+    {
+     "h": "Cytoskeleton",
+     "b": [
+      "microfilaments: actin; shape, movement, contraction, cytokinesis (myosin uses ATP)",
+      "intermediate filaments: mechanical strength (keratin)",
+      "microtubules: tubulin; transport, cilia, flagella, mitotic spindle"
+     ],
+     "ru": "цитоскелет"
+    },
+    {
+     "h": "Junctions & ECM",
+     "b": [
+      "tight junctions: seal gaps (barrier)",
+      "desmosomes: strong adhesion vs mechanical stress",
+      "gap junctions: channels for ions/small molecules",
+      "ECM: collagen + proteoglycans; plant plasmodesmata"
+     ],
+     "ru": "контакты"
+    },
+    {
+     "h": "Passive transport",
+     "b": [
+      "diffusion: high → low concentration, no ATP (O₂, CO₂ cross bilayer)",
+      "facilitated diffusion: down gradient via channels (aquaporins) or carriers (GLUT for glucose)"
+     ],
+     "ru": "пассивный транспорт"
+    },
+    {
+     "h": "Osmosis & tonicity",
+     "b": [
+      "water moves toward higher solute concentration",
+      "hypotonic outside → cell swells (RBC may burst = hemolysis)",
+      "hypertonic → cell shrinks; isotonic → no change"
+     ],
+     "ru": "осмос"
+    },
+    {
+     "h": "Active transport",
+     "b": [
+      "against gradient, needs energy",
+      "Na⁺/K⁺-ATPase pump: essential for nerve impulses; cardiac glycosides act on it",
+      "electrochemical gradient = concentration + charge difference"
+     ],
+     "ru": "активный транспорт"
+    },
+    {
+     "h": "Endocytosis",
+     "b": [
+      "phagocytosis: large particles/microbes (immune cells)",
+      "pinocytosis: fluid",
+      "receptor-mediated: specific molecules, e.g. LDL"
+     ],
+     "ru": "эндоцитоз"
+    }
+   ],
+   "check": [
+    {
+     "q": "Role of cholesterol in membrane?",
+     "a": "Regulates fluidity"
+    },
+    {
+     "q": "Membrane carbohydrates do what?",
+     "a": "Cell recognition and communication"
+    },
+    {
+     "q": "Receptor used by HIV to enter cells?",
+     "a": "CD4 (+ co-receptor)"
+    },
+    {
+     "q": "Microfilaments are made of?",
+     "a": "Actin"
+    },
+    {
+     "q": "Microtubules are made of and do?",
+     "a": "Tubulin; transport, cilia, flagella, spindle"
+    },
+    {
+     "q": "Junction that seals spaces between cells?",
+     "a": "Tight junction"
+    },
+    {
+     "q": "Junction allowing ions to pass between cells?",
+     "a": "Gap junction"
+    },
+    {
+     "q": "Diffusion vs facilitated diffusion?",
+     "a": "Both down gradient, no ATP; facilitated needs channel/carrier proteins"
+    },
+    {
+     "q": "Glucose transporter by facilitated diffusion?",
+     "a": "GLUT"
+    },
+    {
+     "q": "Water channel?",
+     "a": "Aquaporin"
+    },
+    {
+     "q": "RBC in hypotonic solution?",
+     "a": "Swells, may burst (hemolysis)"
+    },
+    {
+     "q": "RBC in hypertonic solution?",
+     "a": "Shrinks"
+    },
+    {
+     "q": "Example of active transport?",
+     "a": "Na⁺/K⁺-ATPase pump"
+    },
+    {
+     "q": "Uptake of LDL uses?",
+     "a": "Receptor-mediated endocytosis"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "By mistake, a patient receives an IV solution of pure water. What happens to the red blood cells? Explain.",
+     "a": "Pure water is hypotonic to RBCs → water enters by osmosis (toward higher solute) → cells swell and may burst (hemolysis). IV fluids must be isotonic.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What is the difference between passive and active transport? Give one example of each.",
+     "a": "Passive: down the gradient, no direct ATP (diffusion of O₂; facilitated diffusion of glucose via GLUT). Active: against the gradient, needs energy (Na⁺/K⁺-ATPase).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe the fluid mosaic model of the plasma membrane.",
+     "a": "Phospholipid bilayer (hydrophilic heads outward, hydrophobic tails inward) with embedded integral and peripheral proteins, cholesterol (fluidity) and carbohydrates (glycoproteins, glycolipids for recognition); components move laterally.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "How do tight junctions, desmosomes and gap junctions differ?",
+     "a": "Tight: seal spaces between cells, maintain barriers. Desmosomes: strong adhesion, resist mechanical stress. Gap: channels letting ions/small molecules pass between cells.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Name the three cytoskeleton fibers and one function of each.",
+     "a": "Microfilaments (actin): contraction, cytokinesis. Intermediate filaments (e.g. keratin): mechanical strength. Microtubules (tubulin): transport, cilia/flagella, mitotic spindle.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why are Na⁺ and K⁺ gradients medically important?",
+     "a": "Na⁺/K⁺-ATPase maintains them; they are essential for nerve impulses and muscle excitability; ion channel defects affect nerves, muscle contraction and heart rhythm; cardiac glycosides act on the pump.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Compare phagocytosis, pinocytosis and receptor-mediated endocytosis.",
+     "a": "Phagocytosis: uptake of large particles, e.g. microbes by immune cells. Pinocytosis: uptake of extracellular fluid. Receptor-mediated: selective uptake of molecules bound to receptors, e.g. LDL.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "In a hypertonic solution a cell swells.",
+     "right": "Hypertonic → water leaves → cell shrinks; hypotonic → swells."
+    },
+    {
+     "wrong": "Facilitated diffusion requires ATP.",
+     "right": "Facilitated diffusion is passive, through proteins, down the gradient."
+    },
+    {
+     "wrong": "Water moves toward the lower solute concentration.",
+     "right": "Water moves toward the higher solute concentration."
+    }
+   ]
+  },
+  {
+   "id": "bio-07",
+   "unit": "u4",
+   "title": "Metabolism, ATP and enzymes",
+   "title_ru": "Метаболизм, АТФ, ферменты",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Week 4 How Cells Obtain Energy",
+    "Study guide Weeks 1–6: Week 4 Q1–3"
+   ],
+   "learn": [
+    {
+     "h": "Anabolism vs catabolism",
+     "b": [
+      "anabolism builds large molecules, requires energy (protein, DNA synthesis)",
+      "catabolism breaks molecules, releases energy captured in ATP",
+      "kinetic energy = motion; potential = stored (chemical energy)"
+     ],
+     "ru": "анаболизм/катаболизм"
+    },
+    {
+     "h": "ATP",
+     "b": [
+      "adenosine triphosphate = main energy carrier",
+      "ADP + Pi + energy → ATP; ATP hydrolysis → ADP + Pi + usable energy",
+      "used for active transport, muscle contraction, synthesis"
+     ],
+     "ru": "АТФ"
+    },
+    {
+     "h": "Free energy",
+     "b": [
+      "exergonic: releases energy, ΔG < 0",
+      "endergonic: needs energy, ΔG > 0; cells couple them",
+      "activation energy = initial energy barrier"
+     ],
+     "ru": "свободная энергия"
+    },
+    {
+     "h": "Enzymes",
+     "b": [
+      "biological catalysts: lower activation energy; do NOT change ΔG",
+      "substrate binds active site; induced fit = small shape change",
+      "affected by temperature, pH, ions"
+     ],
+     "ru": "ферменты"
+    },
+    {
+     "h": "Inhibition & regulation",
+     "b": [
+      "competitive: binds active site; more substrate overcomes it",
+      "noncompetitive: binds another site; more substrate does not restore max rate",
+      "allosteric regulation: other site, activates or inhibits",
+      "feedback inhibition: end product inhibits an earlier step"
+     ],
+     "ru": "ингибирование"
+    },
+    {
+     "h": "Cofactors, carriers",
+     "b": [
+      "cofactor: inorganic ion (Fe²⁺, Mg²⁺); coenzyme: organic, often vitamin-derived",
+      "NAD⁺ → NADH, FAD → FADH₂: electron carriers, NOT ATP"
+     ],
+     "ru": "кофакторы"
+    }
+   ],
+   "check": [
+    {
+     "q": "Anabolic vs catabolic?",
+     "a": "Anabolic builds and uses energy; catabolic breaks down and releases energy"
+    },
+    {
+     "q": "ΔG of an exergonic reaction?",
+     "a": "Negative (ΔG < 0)"
+    },
+    {
+     "q": "What do enzymes lower?",
+     "a": "Activation energy"
+    },
+    {
+     "q": "Do enzymes change ΔG?",
+     "a": "No"
+    },
+    {
+     "q": "Induced fit?",
+     "a": "Substrate binding slightly changes enzyme shape, improving the fit"
+    },
+    {
+     "q": "Competitive inhibitor binds where?",
+     "a": "Active site; overcome by more substrate"
+    },
+    {
+     "q": "Noncompetitive inhibitor binds where?",
+     "a": "Away from the active site; more substrate doesn't restore Vmax"
+    },
+    {
+     "q": "Feedback inhibition?",
+     "a": "End product inhibits an earlier enzyme in the pathway"
+    },
+    {
+     "q": "Cofactor vs coenzyme?",
+     "a": "Cofactor: inorganic ion (Mg²⁺); coenzyme: organic (vitamin-derived)"
+    },
+    {
+     "q": "Are NADH and FADH₂ ATP?",
+     "a": "No, they are electron carriers"
+    },
+    {
+     "q": "ATP hydrolysis products?",
+     "a": "ADP + Pi + energy"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "What is the difference between anabolic and catabolic reactions? Give an example of each.",
+     "a": "Anabolic: build larger molecules and require energy (protein synthesis). Catabolic: break molecules down and release energy captured as ATP (glucose breakdown in respiration).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "What is ATP, and why is it important for cells?",
+     "a": "Adenosine triphosphate – main energy-carrying molecule; hydrolysis to ADP + Pi releases usable energy for active transport, muscle contraction and synthesis.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Explain how enzymes speed up reactions. Do they change ΔG?",
+     "a": "They lower the activation energy by binding the substrate at the active site (induced fit). They do not change the overall free-energy change (ΔG).",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "A drug resembles the substrate of an enzyme. When more substrate is added, the enzyme rate returns to normal. Identify the type of inhibition and explain.",
+     "a": "Competitive inhibition: the drug competes with the substrate for the active site; high substrate concentration outcompetes it, restoring the rate.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "In a pathway A → B → C → D, product D accumulates and the first enzyme slows. What is this called and why is it useful?",
+     "a": "Feedback inhibition: the end product D inhibits an earlier enzyme (often allosterically) → prevents unnecessary overproduction, saves energy and materials.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Distinguish exergonic and endergonic reactions and explain coupling.",
+     "a": "Exergonic: release free energy, ΔG < 0. Endergonic: require energy, ΔG > 0. Cells couple endergonic reactions to exergonic ones, usually ATP hydrolysis.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Enzymes make reactions more exergonic (lower ΔG).",
+     "right": "Enzymes lower activation energy only; ΔG is unchanged."
+    },
+    {
+     "wrong": "A noncompetitive inhibitor is overcome by adding substrate.",
+     "right": "Only a competitive inhibitor is overcome by more substrate."
+    },
+    {
+     "wrong": "NADH is a form of ATP.",
+     "right": "NADH is an electron carrier."
+    }
+   ]
+  },
+  {
+   "id": "bio-08",
+   "unit": "u4",
+   "title": "Glycolysis, pyruvate oxidation and the Krebs cycle",
+   "title_ru": "Гликолиз, окисление пирувата, цикл Кребса",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Week 4 lecture",
+    "Study guide Weeks 1–6: Week 4 Q4–6",
+    "Practice assessment Case 10"
+   ],
+   "learn": [
+    {
+     "h": "Glycolysis",
+     "b": [
+      "where: cytoplasm; no O₂ needed",
+      "glucose (6C) → 2 pyruvate (3C)",
+      "net per glucose: 2 ATP + 2 NADH + 2 pyruvate (makes 4 ATP, invests 2)",
+      "phases: energy investment + energy payoff"
+     ],
+     "ru": "гликолиз"
+    },
+    {
+     "h": "Pyruvate oxidation",
+     "b": [
+      "where: mitochondrial matrix",
+      "pyruvate → acetyl-CoA (2C) + CO₂ + NADH (×2 per glucose)",
+      "acetyl group attaches to coenzyme A; links glycolysis to Krebs"
+     ],
+     "ru": "окисление пирувата"
+    },
+    {
+     "h": "Krebs (citric acid, TCA) cycle",
+     "b": [
+      "where: mitochondrial matrix; turns 2× per glucose",
+      "per glucose: 6 NADH, 2 FADH₂, 2 ATP (or GTP), 4 CO₂",
+      "main job: make reduced electron carriers for oxidative phosphorylation"
+     ],
+     "ru": "цикл Кребса"
+    },
+    {
+     "h": "Totals per glucose (before ETC)",
+     "b": [
+      "NADH: 2 + 2 + 6 = 10; FADH₂: 2",
+      "CO₂: 2 + 4 = 6; ATP made directly: 2 + 2 = 4"
+     ],
+     "ru": "итоги"
+    }
+   ],
+   "check": [
+    {
+     "q": "Where does glycolysis occur?",
+     "a": "Cytoplasm"
+    },
+    {
+     "q": "Net products of glycolysis per glucose?",
+     "a": "2 ATP, 2 NADH, 2 pyruvate"
+    },
+    {
+     "q": "Does glycolysis need oxygen?",
+     "a": "No"
+    },
+    {
+     "q": "Carbon count: glucose → pyruvate?",
+     "a": "6C → two 3C molecules"
+    },
+    {
+     "q": "Where are pyruvate oxidation and Krebs cycle?",
+     "a": "Mitochondrial matrix"
+    },
+    {
+     "q": "Pyruvate oxidation products (per pyruvate)?",
+     "a": "Acetyl-CoA, CO₂, NADH"
+    },
+    {
+     "q": "How many Krebs turns per glucose?",
+     "a": "Two"
+    },
+    {
+     "q": "Krebs products per glucose?",
+     "a": "6 NADH, 2 FADH₂, 2 ATP/GTP, 4 CO₂"
+    },
+    {
+     "q": "Total CO₂ per glucose?",
+     "a": "6 (2 pyruvate oxidation + 4 Krebs)"
+    },
+    {
+     "q": "Total NADH per glucose?",
+     "a": "10"
+    },
+    {
+     "q": "Main contribution of the Krebs cycle?",
+     "a": "Reduced electron carriers (NADH, FADH₂) for the ETC"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 10 [6]: A six-carbon sugar is broken down in the cytoplasm into two molecules, each containing three carbon atoms. The process also produces a small amount of ATP and transfers high-energy electrons to a carrier molecule. Identify this metabolic process and describe its main products.",
+     "a": "Glycolysis (cytoplasm, no O₂ needed). Glucose (6C) → 2 pyruvate (3C). Net products per glucose: 2 ATP (4 made − 2 used), 2 NADH (electrons transferred to NAD⁺), 2 pyruvate. Pyruvate goes to the mitochondria (aerobic) or fermentation (no O₂).",
+     "pts": 6
+    },
+    {
+     "t": "short",
+     "q": "Where does glycolysis occur, and what is its net yield per glucose?",
+     "a": "Cytoplasm. Net 2 ATP, 2 NADH and 2 pyruvate per glucose.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "What happens during pyruvate oxidation?",
+     "a": "In the mitochondrial matrix pyruvate is converted to acetyl-CoA: CO₂ is released, NAD⁺ is reduced to NADH, and the acetyl group attaches to coenzyme A.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What are the products of the citric acid cycle per glucose molecule?",
+     "a": "6 NADH, 2 FADH₂, 4 CO₂ and 2 ATP (or GTP) – the cycle turns twice per glucose.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Calculate the total NADH, FADH₂ and CO₂ produced from one glucose by glycolysis, pyruvate oxidation and the Krebs cycle.",
+     "a": "NADH: 2 (glycolysis) + 2 (pyruvate oxidation) + 6 (Krebs) = 10. FADH₂: 2 (Krebs). CO₂: 2 (pyruvate oxidation) + 4 (Krebs) = 6.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why is the Krebs cycle important even though it makes only 2 ATP per glucose?",
+     "a": "It produces most of the reduced electron carriers (6 NADH, 2 FADH₂) that donate electrons to the electron transport chain, where most ATP is made.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Glycolysis produces a net 4 ATP.",
+     "right": "4 ATP made, 2 used → net 2 ATP."
+    },
+    {
+     "wrong": "Glycolysis occurs in the mitochondria.",
+     "right": "Glycolysis is in the cytoplasm; Krebs is in the matrix."
+    },
+    {
+     "wrong": "The Krebs cycle turns once per glucose.",
+     "right": "Twice – one glucose gives two acetyl-CoA."
+    },
+    {
+     "wrong": "Glycolysis requires oxygen.",
+     "right": "Glycolysis does not directly need O₂."
+    }
+   ]
+  },
+  {
+   "id": "bio-09",
+   "unit": "u4",
+   "title": "Electron transport chain and oxidative phosphorylation",
+   "title_ru": "Дыхательная цепь и окислительное фосфорилирование",
+   "prio": 1,
+   "min": 35,
+   "src": [
+    "Week 4 lecture",
+    "Study guide Weeks 1–6: Week 4 Q7–9",
+    "Practice assessment Case 9"
+   ],
+   "learn": [
+    {
+     "h": "Location",
+     "b": [
+      "inner mitochondrial membrane"
+     ],
+     "ru": "место"
+    },
+    {
+     "h": "NADH vs FADH₂",
+     "b": [
+      "NADH donates electrons to Complex I",
+      "FADH₂ enters at Complex II, which does NOT pump H⁺",
+      "→ FADH₂ gives fewer H⁺ pumped → less ATP (≈1.5 vs ≈2.5 ATP per carrier)"
+     ],
+     "ru": "NADH и FADH₂"
+    },
+    {
+     "h": "Proton pumping",
+     "b": [
+      "energy from electrons pumps H⁺ from matrix → intermembrane space",
+      "Complexes I, III, IV pump H⁺ → electrochemical proton gradient"
+     ],
+     "ru": "протонный градиент"
+    },
+    {
+     "h": "Oxygen",
+     "b": [
+      "final electron acceptor at Complex IV",
+      "O₂ + electrons + H⁺ → H₂O"
+     ],
+     "ru": "кислород"
+    },
+    {
+     "h": "Chemiosmosis",
+     "b": [
+      "H⁺ flows back into matrix through ATP synthase",
+      "this flow drives ADP + Pi → ATP",
+      "oxidative phosphorylation makes most ATP; total ≈ 30–32 ATP per glucose"
+     ],
+     "ru": "хемиосмос"
+    }
+   ],
+   "check": [
+    {
+     "q": "Where is the ETC?",
+     "a": "Inner mitochondrial membrane"
+    },
+    {
+     "q": "NADH gives electrons to which complex?",
+     "a": "Complex I"
+    },
+    {
+     "q": "FADH₂ enters at which complex?",
+     "a": "Complex II"
+    },
+    {
+     "q": "Does Complex II pump H⁺?",
+     "a": "No"
+    },
+    {
+     "q": "H⁺ is pumped from where to where?",
+     "a": "Matrix → intermembrane space"
+    },
+    {
+     "q": "Final electron acceptor?",
+     "a": "O₂ (forms H₂O at Complex IV)"
+    },
+    {
+     "q": "Enzyme that makes ATP using H⁺ flow?",
+     "a": "ATP synthase"
+    },
+    {
+     "q": "Chemiosmosis?",
+     "a": "H⁺ flowing back through ATP synthase drives ATP synthesis"
+    },
+    {
+     "q": "ATP per glucose in aerobic respiration?",
+     "a": "≈ 30–32"
+    },
+    {
+     "q": "Approx. ATP per NADH vs per FADH₂?",
+     "a": "≈2.5 vs ≈1.5"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 9 [7]: Researchers compare two electron carriers in cellular respiration. One delivers electrons to the first protein complex of the electron transport chain, while the other enters through a later complex. Cells receiving electrons from the second carrier produce less ATP because fewer hydrogen ions are moved across the inner mitochondrial membrane. Identify the two electron carriers and explain why they contribute differently to ATP production.",
+     "a": "Carrier 1 = NADH → donates electrons to Complex I. Carrier 2 = FADH₂ → enters at Complex II, which does not pump H⁺, so its electrons bypass Complex I. Fewer H⁺ are pumped from the matrix into the intermembrane space → smaller proton gradient → less H⁺ flow through ATP synthase → less ATP (≈1.5 ATP per FADH₂ vs ≈2.5 per NADH).",
+     "pts": 7
+    },
+    {
+     "t": "short",
+     "q": "How does ATP synthase produce ATP?",
+     "a": "The ETC creates an H⁺ gradient across the inner mitochondrial membrane; H⁺ flows back into the matrix through ATP synthase, and this energy drives ADP + Pi → ATP (chemiosmosis).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What is the role of oxygen in aerobic cellular respiration?",
+     "a": "Oxygen is the final electron acceptor at Complex IV; it accepts electrons and combines with H⁺ to form water, keeping the chain moving.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "A poison blocks Complex IV. Predict the effect on the proton gradient and ATP production.",
+     "a": "Electrons cannot pass to O₂ → the chain stops → no H⁺ pumping → proton gradient disappears → ATP synthase makes almost no ATP; cell relies on glycolysis/fermentation (2 ATP).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Estimate the ATP yield of one glucose using 2.5 ATP/NADH and 1.5 ATP/FADH₂.",
+     "a": "10 NADH × 2.5 = 25; 2 FADH₂ × 1.5 = 3; + 4 ATP made directly (2 glycolysis + 2 Krebs) = 32 ATP (≈30–32).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What are the roles of NADH and FADH₂ in cellular respiration?",
+     "a": "They carry high-energy electrons from glycolysis/Krebs to the ETC; energy released as electrons move is used to pump H⁺ and create the gradient for ATP synthesis.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "H⁺ is pumped into the mitochondrial matrix.",
+     "right": "H⁺ is pumped out of the matrix into the intermembrane space; it flows back through ATP synthase."
+    },
+    {
+     "wrong": "FADH₂ gives electrons to Complex I.",
+     "right": "NADH → Complex I; FADH₂ → Complex II."
+    },
+    {
+     "wrong": "Oxygen is needed in glycolysis.",
+     "right": "Oxygen is the final electron acceptor in the ETC."
+    },
+    {
+     "wrong": "Complex II pumps protons.",
+     "right": "Complex II does not pump H⁺ – why FADH₂ yields less ATP."
+    }
+   ]
+  },
+  {
+   "id": "bio-10",
+   "unit": "u4",
+   "title": "Fermentation and other fuels (fats, proteins, glycogen)",
+   "title_ru": "Брожение и другие источники энергии",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Week 4 lecture",
+    "Study guide Weeks 1–6: Week 4 Q9–10",
+    "Practice assessment Case 11"
+   ],
+   "learn": [
+    {
+     "h": "Fermentation",
+     "b": [
+      "when O₂-dependent respiration cannot continue",
+      "purpose: regenerate NAD⁺ from NADH so glycolysis continues",
+      "no extra ATP: net 2 ATP per glucose (from glycolysis); no ETC"
+     ],
+     "ru": "брожение"
+    },
+    {
+     "h": "Two types",
+     "b": [
+      "lactic acid: pyruvate + NADH → lactate + NAD⁺ (muscle)",
+      "alcohol: pyruvate → ethanol + CO₂, regenerating NAD⁺ (yeast)"
+     ],
+     "ru": "типы"
+    },
+    {
+     "h": "Aerobic vs anaerobic",
+     "b": [
+      "aerobic: O₂ final acceptor, ≈30–32 ATP",
+      "anaerobic respiration: another final acceptor, yield varies"
+     ],
+     "ru": "аэробное/анаэробное"
+    },
+    {
+     "h": "Triglycerides (fasting)",
+     "b": [
+      "glycerol → enters glycolysis (early stage of glucose metabolism)",
+      "fatty acids → β-oxidation → acetyl-CoA (2C units) → Krebs cycle (mitochondria) → NADH, FADH₂ → ETC → ATP"
+     ],
+     "ru": "триглицериды"
+    },
+    {
+     "h": "Glycogen & proteins",
+     "b": [
+      "glycogen → broken into intermediates entering glycolysis",
+      "amino acids: amino group removed → carbon skeletons enter as pyruvate, acetyl-CoA or Krebs intermediates"
+     ],
+     "ru": "гликоген, белки"
+    }
+   ],
+   "check": [
+    {
+     "q": "Main purpose of fermentation?",
+     "a": "Regenerate NAD⁺ so glycolysis can continue"
+    },
+    {
+     "q": "ATP from fermentation itself?",
+     "a": "None; net 2 ATP come from glycolysis"
+    },
+    {
+     "q": "Lactic acid fermentation product?",
+     "a": "Lactate (+ NAD⁺)"
+    },
+    {
+     "q": "Alcohol fermentation products?",
+     "a": "Ethanol + CO₂ (+ NAD⁺)"
+    },
+    {
+     "q": "Where does glycerol enter?",
+     "a": "Glycolysis"
+    },
+    {
+     "q": "What happens to fatty acids?",
+     "a": "β-oxidation → acetyl-CoA → Krebs cycle"
+    },
+    {
+     "q": "Size of units from β-oxidation?",
+     "a": "2-carbon (acetyl-CoA)"
+    },
+    {
+     "q": "First step for amino acids as fuel?",
+     "a": "Remove the amino group"
+    },
+    {
+     "q": "Does fermentation use the ETC?",
+     "a": "No"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 11 [7]: During prolonged fasting, the body uses stored triglycerides as an energy source. One component can enter an early stage of glucose metabolism, while the other is broken down into two-carbon units that enter a mitochondrial pathway. Identify the two components and explain how each contributes to energy production.",
+     "a": "Triglyceride = glycerol + 3 fatty acids. Glycerol → converted to a glycolysis intermediate → enters glycolysis → pyruvate → ATP. Fatty acids → β-oxidation into 2-carbon acetyl-CoA units → Krebs cycle in the mitochondrial matrix → NADH and FADH₂ → electron transport chain → lots of ATP.",
+     "pts": 7
+    },
+    {
+     "t": "short",
+     "q": "What is the purpose of fermentation, and does it produce ATP?",
+     "a": "It regenerates NAD⁺ from NADH so glycolysis can continue when O₂-dependent respiration is limited. Fermentation itself adds no ATP; the net 2 ATP per glucose come from glycolysis.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "During a sprint, muscle cells run short of oxygen. How do they keep making ATP?",
+     "a": "Lactic acid fermentation: pyruvate accepts electrons from NADH → lactate + NAD⁺. NAD⁺ allows glycolysis to continue → 2 ATP per glucose.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How can carbohydrates, fats and proteins contribute to energy production?",
+     "a": "Glucose → glycolysis; glycogen → intermediates entering glycolysis; glycerol → glycolysis, fatty acids → β-oxidation → acetyl-CoA → Krebs; amino acids → remove amino group → carbon skeletons enter as pyruvate, acetyl-CoA or Krebs intermediates.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Compare aerobic respiration, anaerobic respiration and fermentation.",
+     "a": "Aerobic: O₂ final acceptor, ETC, ≈30–32 ATP. Anaerobic respiration: other final acceptor, variable ATP. Fermentation: no ETC, regenerates NAD⁺, net 2 ATP.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Fermentation produces extra ATP.",
+     "right": "Fermentation only regenerates NAD⁺; ATP comes from glycolysis."
+    },
+    {
+     "wrong": "Fatty acids enter glycolysis.",
+     "right": "Glycerol enters glycolysis; fatty acids → β-oxidation → acetyl-CoA → Krebs."
+    },
+    {
+     "wrong": "Yeast fermentation produces lactate.",
+     "right": "Yeast → ethanol + CO₂; muscle → lactate."
+    }
+   ]
+  },
+  {
+   "id": "bio-11",
+   "unit": "u5",
+   "title": "Chromosomes, the cell cycle and mitosis",
+   "title_ru": "Хромосомы, клеточный цикл, митоз",
+   "prio": 2,
+   "min": 40,
+   "src": [
+    "Week 5–6 Chapter 6 lecture",
+    "Chapter 6 Original Images",
+    "Study guide Weeks 1–6: Ch 6 Q1–5, Q10"
+   ],
+   "learn": [
+    {
+     "h": "Genomic DNA",
+     "b": [
+      "prokaryote: one circular chromosome in nucleoid + plasmids (e.g. antibiotic resistance)",
+      "eukaryote: several linear chromosomes in nucleus with proteins",
+      "human: diploid 46 (23 pairs); gametes haploid 23"
+     ],
+     "ru": "геномная ДНК"
+    },
+    {
+     "h": "Homologs vs sister chromatids",
+     "b": [
+      "homologous chromosomes: pair, one from each parent, same genes at same loci, alleles may differ",
+      "sister chromatids: identical copies made in S phase, joined until anaphase",
+      "cohesin holds sister chromatids; condensin compacts chromosomes"
+     ],
+     "ru": "гомологи/сестринские хроматиды"
+    },
+    {
+     "h": "Cell cycle",
+     "b": [
+      "interphase: G1 (growth, normal function, makes proteins/RNA) → S (DNA replication; centrosome duplicated) → G2 (growth, prepares, checks DNA)",
+      "M phase = mitosis (nucleus) + cytokinesis (cytoplasm)",
+      "G0: not dividing (mature neurons, cardiac muscle) but metabolically active"
+     ],
+     "ru": "клеточный цикл"
+    },
+    {
+     "h": "Mitosis stages (P-P-M-A-T)",
+     "b": [
+      "prophase: chromosomes condense, nucleolus disappears, envelope starts to break, centrosomes move apart, spindle forms",
+      "prometaphase: envelope gone, microtubules attach to kinetochores",
+      "metaphase: chromosomes align at metaphase plate, kinetochores attached from opposite poles",
+      "anaphase: separase cleaves cohesin → sister chromatids to opposite poles",
+      "telophase: chromosomes decondense, spindle breaks down, nuclear envelopes and nucleoli reform"
+     ],
+     "ru": "стадии митоза"
+    },
+    {
+     "h": "Cytokinesis",
+     "b": [
+      "animal cells: actin contractile ring → cleavage furrow"
+     ],
+     "ru": "цитокинез"
+    },
+    {
+     "h": "Binary fission (prokaryotes)",
+     "b": [
+      "DNA replicates from the origin (both directions) → cell elongates, copies move apart → septum forms → 2 cells",
+      "no prophase/metaphase/anaphase/telophase"
+     ],
+     "ru": "бинарное деление"
+    }
+   ],
+   "check": [
+    {
+     "q": "Diploid vs haploid in humans?",
+     "a": "Diploid 46 (2 sets); haploid 23 (1 set)"
+    },
+    {
+     "q": "Homologs vs sister chromatids?",
+     "a": "Homologs: maternal + paternal pair; sisters: identical copies after S phase"
+    },
+    {
+     "q": "Protein holding sister chromatids together?",
+     "a": "Cohesin"
+    },
+    {
+     "q": "Enzyme that cleaves cohesin in anaphase?",
+     "a": "Separase"
+    },
+    {
+     "q": "What happens in S phase?",
+     "a": "DNA replication (and centrosome duplication)"
+    },
+    {
+     "q": "What is G0?",
+     "a": "Non-dividing state (neurons, cardiac muscle), still metabolically active"
+    },
+    {
+     "q": "Stage: microtubules attach to kinetochores, envelope gone?",
+     "a": "Prometaphase"
+    },
+    {
+     "q": "Stage: chromosomes line up at the equator?",
+     "a": "Metaphase"
+    },
+    {
+     "q": "Stage: sister chromatids move to poles?",
+     "a": "Anaphase"
+    },
+    {
+     "q": "Stage: nuclear envelopes reform?",
+     "a": "Telophase"
+    },
+    {
+     "q": "Mitosis vs cytokinesis?",
+     "a": "Mitosis divides the nucleus; cytokinesis divides the cytoplasm"
+    },
+    {
+     "q": "Animal cytokinesis structure?",
+     "a": "Actin contractile ring → cleavage furrow"
+    },
+    {
+     "q": "How do prokaryotes divide?",
+     "a": "Binary fission"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "What is the difference between homologous chromosomes and sister chromatids?",
+     "a": "Homologous chromosomes: a maternal + paternal pair carrying genes for the same traits at the same loci (alleles may differ). Sister chromatids: identical copies of one chromosome made by DNA replication, held by cohesin until anaphase.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What happens during G1, S and G2 phases?",
+     "a": "G1: cell grows, works, makes proteins/RNA needed for replication. S: DNA is replicated (2 sister chromatids per chromosome; centrosome duplicated). G2: further growth, prepares for division, checks replication is complete and DNA undamaged.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "In a stained onion/animal cell, the chromosomes are lined up in one row in the middle, with kinetochores attached to microtubules from opposite poles. Identify the stage and the next event.",
+     "a": "Metaphase (chromosomes at the metaphase plate). Next: anaphase – separase cleaves cohesin, sister chromatids separate and move to opposite poles.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "List the stages of mitosis in order and the key event in each.",
+     "a": "Prophase: condensation, spindle forms, nucleolus disappears. Prometaphase: envelope breaks down, microtubules attach to kinetochores. Metaphase: alignment at the plate. Anaphase: sister chromatids separate. Telophase: nuclear envelopes reform, chromosomes decondense.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "How does binary fission differ from mitosis?",
+     "a": "Binary fission (prokaryotes): circular DNA replicates from the origin, cell elongates, septum divides the cell; no nucleus, no spindle stages. Mitosis: eukaryotic, linear chromosomes, P-P-M-A-T stages + cytokinesis.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why do mature neurons and cardiac muscle cells rarely divide?",
+     "a": "They remain in G0 – a non-dividing state – for long periods while staying metabolically active and functional.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Mitosis vs cytokinesis: what is the result of each?",
+     "a": "Mitosis separates duplicated chromosomes into two genetically identical nuclei; cytokinesis divides the cytoplasm (actin contractile ring) → two daughter cells.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Sister chromatids are the maternal and paternal chromosomes.",
+     "right": "Those are homologous chromosomes; sister chromatids are identical copies."
+    },
+    {
+     "wrong": "DNA replication happens during prophase.",
+     "right": "DNA replication happens in S phase of interphase."
+    },
+    {
+     "wrong": "Cells in G0 are dead or inactive.",
+     "right": "G0 cells are not dividing but are metabolically active."
+    },
+    {
+     "wrong": "Bacteria divide by mitosis.",
+     "right": "Bacteria divide by binary fission."
+    }
+   ]
+  },
+  {
+   "id": "bio-12",
+   "unit": "u5",
+   "title": "Checkpoints, cyclins and Cdks",
+   "title_ru": "Чекпоинты, циклины и Cdk",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Week 5–6 Chapter 6 lecture",
+    "Study guide Weeks 1–6: Ch 6 Q6–7",
+    "Practice assessment Case 8"
+   ],
+   "learn": [
+    {
+     "h": "G1 checkpoint",
+     "b": [
+      "before DNA replication",
+      "checks cell size, nutrients, growth signals, DNA damage"
+     ],
+     "ru": "G1 чекпоинт"
+    },
+    {
+     "h": "G2 checkpoint",
+     "b": [
+      "after replication, before mitosis",
+      "checks DNA fully replicated and not damaged"
+     ],
+     "ru": "G2 чекпоинт"
+    },
+    {
+     "h": "M (spindle) checkpoint",
+     "b": [
+      "near end of metaphase",
+      "checks sister chromatids correctly attached to spindle via kinetochores"
+     ],
+     "ru": "M чекпоинт"
+    },
+    {
+     "h": "Cyclins",
+     "b": [
+      "regulatory proteins whose levels rise and fall during the cycle",
+      "groups: G1, G1/S, S, M cyclins"
+     ],
+     "ru": "циклины"
+    },
+    {
+     "h": "Cdks (cyclin-dependent kinases)",
+     "b": [
+      "enzymes present all the time but inactive alone",
+      "activated by binding the right cyclin",
+      "active cyclin–Cdk phosphorylates (adds phosphate to) target proteins → controls DNA replication, entry into mitosis"
+     ],
+     "ru": "Cdk"
+    },
+    {
+     "h": "How they work together",
+     "b": [
+      "cyclin level rises → binds Cdk → active kinase → phosphorylates targets → cell passes checkpoint",
+      "cyclin degraded → Cdk inactive"
+     ],
+     "ru": "вместе"
+    }
+   ],
+   "check": [
+    {
+     "q": "When is the G1 checkpoint and what does it check?",
+     "a": "Before S; size, nutrients, growth signals, DNA damage"
+    },
+    {
+     "q": "What does the G2 checkpoint check?",
+     "a": "Complete DNA replication, no damage"
+    },
+    {
+     "q": "What does the M checkpoint check?",
+     "a": "Correct kinetochore–spindle attachment of sister chromatids"
+    },
+    {
+     "q": "Which molecules rise and fall in concentration?",
+     "a": "Cyclins"
+    },
+    {
+     "q": "Which molecules are always present but need a partner?",
+     "a": "Cdks"
+    },
+    {
+     "q": "What does a kinase do?",
+     "a": "Adds phosphate groups to target proteins"
+    },
+    {
+     "q": "Four cyclin groups?",
+     "a": "G1, G1/S, S, M cyclins"
+    },
+    {
+     "q": "What turns Cdk off?",
+     "a": "Degradation of its cyclin"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 8 [8]: Researchers observe that the concentration of certain proteins increases and decreases at different stages of the cell cycle. Other molecules remain present but cannot perform their function until they interact with these regulatory proteins. Once activated, they add phosphate groups to specific target proteins, controlling important events during cell division. Identify the two types of molecules. Explain the function of each and how they work together.",
+     "a": "1) Cyclins – regulatory proteins whose concentration rises and falls at specific stages (G1, G1/S, S, M cyclins). 2) Cyclin-dependent kinases (Cdks) – enzymes always present but inactive alone. Together: cyclin binds Cdk → active cyclin–Cdk complex → phosphorylates target proteins → changes their activity → triggers events such as DNA replication (G1/S) and entry into mitosis (M). When the cyclin is degraded, Cdk becomes inactive, so each stage happens once and in order.",
+     "pts": 8
+    },
+    {
+     "t": "short",
+     "q": "What does each major checkpoint check?",
+     "a": "G1: cell size, nutrients, growth signals, DNA damage. G2: complete DNA replication, no damage. M (spindle): correct attachment of sister chromatids to spindle microtubules through kinetochores.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What are cyclins and cyclin-dependent kinases (Cdks)?",
+     "a": "Cyclins: regulatory proteins whose levels change during the cycle. Cdks: enzymes activated by binding cyclins; active complexes phosphorylate target proteins to coordinate cell-cycle events.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "A cell's chromosomes are aligned but one kinetochore is not attached to the spindle. Which checkpoint acts and what is the result?",
+     "a": "The M (spindle) checkpoint near the end of metaphase delays anaphase (sister chromatid separation) until all kinetochores are correctly attached → prevents aneuploidy.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why does a cell need checkpoints? What happens if damage cannot be repaired?",
+     "a": "To ensure conditions are right and DNA is intact before progressing, so errors are not passed to daughter cells. If damage is too severe → apoptosis (programmed cell death) or senescence (permanent arrest).",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Cdk concentrations rise and fall during the cell cycle.",
+     "right": "Cyclin levels change; Cdks are always present and activated by cyclins."
+    },
+    {
+     "wrong": "Cyclins add phosphate groups to target proteins.",
+     "right": "The Cdk (kinase) part of the active complex phosphorylates targets."
+    },
+    {
+     "wrong": "The G2 checkpoint checks spindle attachment.",
+     "right": "Spindle attachment = M checkpoint; G2 checks replication and damage."
+    }
+   ]
+  },
+  {
+   "id": "bio-13",
+   "unit": "u5",
+   "title": "p53, p21 and cancer",
+   "title_ru": "p53, p21 и рак",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Week 5–6 Chapter 6 lecture (6.3)",
+    "Study guide Weeks 1–6: Ch 6 Q8–9",
+    "Practice assessment Case 7"
+   ],
+   "learn": [
+    {
+     "h": "p53 → p21 pathway",
+     "b": [
+      "DNA damage activates p53 (tumor suppressor, gene TP53)",
+      "p53 promotes production of p21 (cell-cycle inhibitor)",
+      "p21 inhibits cyclin–Cdk → cell stops at G1 → S transition",
+      "p53 also activates DNA repair; if unrepairable → apoptosis"
+     ],
+     "ru": "путь p53→p21"
+    },
+    {
+     "h": "Damage sensors",
+     "b": [
+      "ATM: mainly DNA double-strand breaks",
+      "ATR: replication stress (stalled forks, single-stranded DNA)",
+      "they activate CHK1/CHK2 → delay cycle"
+     ],
+     "ru": "ATM/ATR"
+    },
+    {
+     "h": "Outcomes of damage",
+     "b": [
+      "pause + repair → continue",
+      "too severe → apoptosis (programmed death) or senescence (permanent arrest)"
+     ],
+     "ru": "исходы"
+    },
+    {
+     "h": "Cancer genes",
+     "b": [
+      "cancer = uncontrolled division, usually several accumulated mutations",
+      "proto-oncogene: normal growth gene; activating change → oncogene (excess growth signals) = 'gas pedal'",
+      "tumor suppressor (RB1, TP53): restrain cycle / keep genome stable = 'brakes'"
+     ],
+     "ru": "онкогены, супрессоры"
+    }
+   ],
+   "check": [
+    {
+     "q": "Which protein senses DNA damage and halts the cycle at G1/S?",
+     "a": "p53"
+    },
+    {
+     "q": "Which protein does p53 induce?",
+     "a": "p21"
+    },
+    {
+     "q": "What does p21 inhibit?",
+     "a": "Cyclin–Cdk complexes"
+    },
+    {
+     "q": "What does p53 do if damage cannot be repaired?",
+     "a": "Triggers apoptosis"
+    },
+    {
+     "q": "ATM responds mainly to?",
+     "a": "Double-strand breaks"
+    },
+    {
+     "q": "ATR responds mainly to?",
+     "a": "Replication stress (stalled forks)"
+    },
+    {
+     "q": "Proto-oncogene vs oncogene?",
+     "a": "Normal growth gene vs its overactive mutated form"
+    },
+    {
+     "q": "Two tumor suppressor genes from the lecture?",
+     "a": "RB1 and TP53"
+    },
+    {
+     "q": "Senescence?",
+     "a": "Permanent cell-cycle arrest"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 7 [8]: Researchers expose human cells to a substance that causes DNA damage. The cells temporarily stop progressing toward DNA replication. One protein responds to the damaged DNA and activates the production of another protein, which prevents the cell from continuing through the cycle until the damage can be addressed. Identify the two proteins and describe how they work together to regulate cell-cycle progression.",
+     "a": "p53 and p21. p53 (tumor suppressor) is activated by DNA damage and increases transcription/production of p21. p21 is a cell-cycle inhibitor that binds and inhibits cyclin–Cdk complexes → targets are not phosphorylated → cell is halted at the G1 checkpoint (G1 → S). This gives time for DNA repair (p53 also activates repair pathways). If repair succeeds the cycle resumes; if damage is too severe, p53 triggers apoptosis.",
+     "pts": 8
+    },
+    {
+     "t": "short",
+     "q": "How do p53 and p21 help protect cells from cancer?",
+     "a": "p53 senses DNA damage and induces p21; p21 inhibits cyclin–Cdk and halts the cycle so DNA is repaired before replication; if unrepairable, p53 triggers apoptosis. Damaged DNA is not passed on.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What is the difference between proto-oncogenes and tumor suppressor genes?",
+     "a": "Proto-oncogenes are normal genes promoting growth/division; mutations that increase activity turn them into oncogenes. Tumor suppressor genes (RB1, TP53) restrain division or maintain genome stability; loss of function promotes cancer.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "A tumor has a mutation that inactivates TP53. Predict two consequences.",
+     "a": "Cells with DNA damage are not arrested at G1 (no p21) and are not sent to apoptosis → damaged DNA is replicated and passed on → mutations accumulate → uncontrolled division (cancer).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Distinguish the roles of ATM and ATR.",
+     "a": "ATM responds mainly to DNA double-strand breaks; ATR responds to replication stress (stalled forks, single-stranded DNA). Both activate CHK1/CHK2 to delay the cycle for repair.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "p53 directly phosphorylates and inhibits Cdk.",
+     "right": "p53 acts through p21, which inhibits cyclin–Cdk."
+    },
+    {
+     "wrong": "p53 is an oncogene.",
+     "right": "p53 (TP53) is a tumor suppressor."
+    },
+    {
+     "wrong": "Cancer usually results from a single mutation.",
+     "right": "Cancer usually requires multiple accumulated changes."
+    }
+   ]
+  },
+  {
+   "id": "bio-14",
+   "unit": "u6",
+   "title": "Reproduction, meiosis I & II and gametogenesis",
+   "title_ru": "Размножение, мейоз I и II, гаметогенез",
+   "prio": 1,
+   "min": 40,
+   "src": [
+    "Week 7 Chapter 7 lecture",
+    "Chapter 7 Study Guide",
+    "Pre-exam case review slides 4, 6"
+   ],
+   "learn": [
+    {
+     "h": "Asexual vs sexual reproduction",
+     "b": [
+      "asexual: one parent, no gametes, near-identical offspring: binary fission (bacteria), budding (hydra), fragmentation",
+      "sexual: haploid gametes (23) fuse → diploid zygote (46) → mitosis; creates variation"
+     ],
+     "ru": "размножение"
+    },
+    {
+     "h": "Terms",
+     "b": [
+      "centromere: where sister chromatids stay associated",
+      "kinetochore: protein structure at centromere, microtubules attach",
+      "bivalent (tetrad): homolog pair in meiosis I = 4 chromatids",
+      "chiasma: visible crossover site; haploid n, diploid 2n"
+     ],
+     "ru": "термины"
+    },
+    {
+     "h": "Meiosis overview",
+     "b": [
+      "DNA replicates ONCE (S phase) → two divisions → 4 haploid, genetically different cells",
+      "meiosis I separates homologous chromosomes (reduction 2n → n)",
+      "meiosis II separates sister chromatids (like mitosis); no replication between I and II"
+     ],
+     "ru": "мейоз"
+    },
+    {
+     "h": "Meiosis I stages",
+     "b": [
+      "prophase I: condensation, synapsis, synaptonemal complex, crossing over, chiasmata",
+      "prometaphase I: envelope breaks, kinetochores attached, homologs face opposite poles",
+      "metaphase I: homolog PAIRS at the equator, random orientation",
+      "anaphase I: homologs to poles, sisters stay joined; telophase I → 2 haploid cells, chromosomes still double"
+     ],
+     "ru": "мейоз I"
+    },
+    {
+     "h": "Meiosis II & counts",
+     "b": [
+      "prophase II spindle → metaphase II chromosomes line up singly → anaphase II sister chromatids separate → telophase II → 4 cells",
+      "human: 46 → after MI 2 cells × 23 duplicated → after MII 4 cells × 23"
+     ],
+     "ru": "мейоз II"
+    },
+    {
+     "h": "Gametogenesis",
+     "b": [
+      "oogenesis: primary oocyte (2n) → MI unequal division → secondary oocyte + 1st polar body; MII completed only after fertilization → 1 egg + polar bodies",
+      "spermatogenesis: primary spermatocyte → 2 secondary spermatocytes → 4 sperm"
+     ],
+     "ru": "гаметогенез"
+    },
+    {
+     "h": "Mitosis vs meiosis",
+     "b": [
+      "mitosis: 1 division, 2 identical cells, same chromosome number; growth/repair",
+      "meiosis: 2 divisions, 4 different haploid cells; gametes",
+      "both: after replication, spindle, P-M-A-T, cytokinesis"
+     ],
+     "ru": "митоз vs мейоз"
+    }
+   ],
+   "check": [
+    {
+     "q": "Main purpose of meiosis?",
+     "a": "Produce haploid cells and genetic variation"
+    },
+    {
+     "q": "What separates in anaphase I?",
+     "a": "Homologous chromosomes"
+    },
+    {
+     "q": "What separates in anaphase II?",
+     "a": "Sister chromatids"
+    },
+    {
+     "q": "How many times does DNA replicate in meiosis?",
+     "a": "Once, in S phase before meiosis I"
+    },
+    {
+     "q": "Bivalent/tetrad = ?",
+     "a": "Pair of homologs in meiosis I with 4 chromatids"
+    },
+    {
+     "q": "Kinetochore?",
+     "a": "Protein structure at the centromere where microtubules attach"
+    },
+    {
+     "q": "Human chromosome number after meiosis I?",
+     "a": "23 per cell (each still 2 chromatids)"
+    },
+    {
+     "q": "Products of oogenesis?",
+     "a": "1 functional egg + polar bodies"
+    },
+    {
+     "q": "Products of spermatogenesis?",
+     "a": "4 sperm"
+    },
+    {
+     "q": "When does the human secondary oocyte finish meiosis II?",
+     "a": "After fertilization"
+    },
+    {
+     "q": "Three types of asexual reproduction?",
+     "a": "Binary fission, budding, fragmentation"
+    },
+    {
+     "q": "Zygote chromosome number in humans?",
+     "a": "46 (23 + 23)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Compare mitosis and meiosis (divisions, cells, chromosome number, genetic identity, purpose).",
+     "a": "Mitosis: 1 division → 2 genetically identical cells, same number (46), growth/repair. Meiosis: 2 divisions → 4 genetically different haploid cells (23), gametes for sexual reproduction. Meiosis I separates homologs; meiosis II and mitosis separate sister chromatids.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Describe what happens in prophase I, metaphase I and anaphase I.",
+     "a": "Prophase I: chromosomes condense, homologs pair (synapsis) held by the synaptonemal complex, crossing over between non-sister chromatids (chiasmata). Metaphase I: homologous pairs line up at the equator, random orientation. Anaphase I: homologs move to opposite poles; sister chromatids remain joined.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A human primary spermatocyte has 46 chromosomes. State the chromosome number (and chromatids) in each cell after meiosis I and after meiosis II.",
+     "a": "After meiosis I: 2 cells, each 23 chromosomes made of 2 sister chromatids (46 chromatids). After meiosis II: 4 cells, each 23 single chromosomes.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How does oogenesis differ from spermatogenesis?",
+     "a": "Oogenesis: unequal cytoplasmic division → 1 functional egg + polar bodies (which degenerate); meiosis II completed only after fertilization. Spermatogenesis: equal divisions → 4 sperm.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain why meiosis I is called the reduction division.",
+     "a": "Homologous chromosomes separate, so each daughter cell receives one chromosome of each pair → chromosome sets halve from 2n (46) to n (23).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Compare asexual and sexual reproduction with examples.",
+     "a": "Asexual: one parent, no gametes, offspring nearly identical (except mutations): binary fission (bacteria), budding (hydra), fragmentation. Sexual: fusion of haploid gametes (23 + 23) → diploid zygote 46; produces genetic variation.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "DNA replicates again between meiosis I and meiosis II.",
+     "right": "DNA replicates only once, before meiosis I."
+    },
+    {
+     "wrong": "Sister chromatids separate in anaphase I.",
+     "right": "Homologs separate in anaphase I; sisters in anaphase II."
+    },
+    {
+     "wrong": "Oogenesis produces four eggs.",
+     "right": "One functional egg + polar bodies."
+    },
+    {
+     "wrong": "After meiosis I, cells are diploid.",
+     "right": "After meiosis I cells are haploid (chromosomes still duplicated)."
+    }
+   ]
+  },
+  {
+   "id": "bio-15",
+   "unit": "u6",
+   "title": "Genetic variation: synaptonemal complex, crossing over, independent assortment",
+   "title_ru": "Изменчивость: синаптонемный комплекс, кроссинговер, независимое расхождение",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Chapter 7 Study Guide",
+    "Pre-exam case review slides 10–12, 15–16",
+    "Practice assessment Cases 5–6"
+   ],
+   "learn": [
+    {
+     "h": "Synapsis & synaptonemal complex",
+     "b": [
+      "prophase I: homologs pair closely = synapsis",
+      "synaptonemal complex = temporary protein structure between homologs; keeps them aligned for recombination",
+      "it does NOT exchange DNA itself; disassembles later in prophase I"
+     ],
+     "ru": "синаптонемный комплекс"
+    },
+    {
+     "h": "Crossing over",
+     "b": [
+      "prophase I; between NON-SISTER chromatids of homologs",
+      "exchange of corresponding DNA segments → recombinant chromatids (new allele combinations)",
+      "chiasmata hold homologs together until anaphase I"
+     ],
+     "ru": "кроссинговер"
+    },
+    {
+     "h": "Independent assortment",
+     "b": [
+      "metaphase I: each homologous pair orients randomly, independently of other pairs",
+      "combinations = 2ⁿ (n = number of homologous pairs = haploid number)",
+      "humans: 2²³ = 8,388,608 (≈8.4 million) before crossing over"
+     ],
+     "ru": "независимое расхождение"
+    },
+    {
+     "h": "Sources of variation",
+     "b": [
+      "crossing over (prophase I)",
+      "independent assortment (metaphase I)",
+      "random fertilization"
+     ],
+     "ru": "источники"
+    }
+   ],
+   "check": [
+    {
+     "q": "Protein structure that aligns homologs in prophase I?",
+     "a": "Synaptonemal complex"
+    },
+    {
+     "q": "Synapsis = ?",
+     "a": "Close pairing of homologous chromosomes in prophase I"
+    },
+    {
+     "q": "Crossing over occurs between which chromatids?",
+     "a": "Non-sister chromatids of homologous chromosomes"
+    },
+    {
+     "q": "Stage of crossing over?",
+     "a": "Prophase I"
+    },
+    {
+     "q": "Stage of independent assortment?",
+     "a": "Metaphase I"
+    },
+    {
+     "q": "Formula for chromosome combinations?",
+     "a": "2ⁿ, n = number of homologous pairs"
+    },
+    {
+     "q": "2ⁿ for 6 pairs?",
+     "a": "64"
+    },
+    {
+     "q": "2ⁿ for humans?",
+     "a": "2²³ = 8,388,608"
+    },
+    {
+     "q": "Chiasma = ?",
+     "a": "Visible connection at a crossover site"
+    },
+    {
+     "q": "Does the synaptonemal complex exchange DNA?",
+     "a": "No – recombination machinery does; it only holds alignment"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 5 [5]: A researcher examines cells undergoing gamete formation. At one stage, chromosomes inherited from the mother and father move close together and become precisely aligned. A protein-based structure forms between them, helping maintain their alignment and supporting the exchange of genetic material. Identify the protein structure.",
+     "a": "The synaptonemal complex. It forms during prophase I of meiosis I (synapsis) between homologous chromosomes, holds them closely aligned so crossing over between non-sister chromatids can occur; it is temporary and disassembles later, chiasmata then keep homologs together until anaphase I.",
+     "pts": 5
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 6 [5]: Two students examine the same stage of meiosis in different cells. The maternal and paternal chromosomes can face either direction when positioned at the cell's equator, giving different combinations of chromosomes in the gametes. What mechanism explains this?",
+     "a": "Independent assortment in metaphase I: each homologous pair lines up at the equator with random orientation, independent of other pairs, so each gamete gets a random mix of maternal and paternal chromosomes. Number of combinations = 2ⁿ (humans 2²³ ≈ 8.4 million) → genetically different gametes.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "PRE-EXAM practice case 3: An organism has 6 homologous chromosome pairs. Assuming independent assortment, how many different chromosome combinations can its gametes receive?",
+     "a": "Formula 2ⁿ, n = 6 pairs. 2⁶ = 2×2×2×2×2×2 = 64 combinations.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A species has 2n = 14. How many chromosome combinations are possible in its gametes by independent assortment?",
+     "a": "n = 14 ÷ 2 = 7 pairs. 2⁷ = 128 combinations. (Use pairs, not 14.)",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare crossing over and independent assortment.",
+     "a": "Crossing over: exchange of DNA segments between non-sister chromatids of homologs, prophase I → recombinant chromatids. Independent assortment: random orientation of whole homologous pairs at metaphase I → different chromosome combinations. Both increase variation.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Explain why siblings (except identical twins) are genetically different.",
+     "a": "Gametes differ due to crossing over (prophase I), independent assortment (metaphase I, 2²³ combinations) and random fertilization of any egg by any sperm.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Crossing over happens between sister chromatids.",
+     "right": "Between non-sister chromatids of homologous chromosomes."
+    },
+    {
+     "wrong": "For humans, independent assortment gives 2⁴⁶ combinations.",
+     "right": "Use pairs: 2²³."
+    },
+    {
+     "wrong": "Independent assortment happens in prophase I.",
+     "right": "Metaphase I; crossing over is in prophase I."
+    },
+    {
+     "wrong": "The synaptonemal complex cuts and exchanges DNA.",
+     "right": "It holds homologs aligned; recombination enzymes exchange DNA."
+    }
+   ]
+  },
+  {
+   "id": "bio-16",
+   "unit": "u6",
+   "title": "Nondisjunction and chromosome-number problems",
+   "title_ru": "Нерасхождение и задачи на число хромосом",
+   "prio": 1,
+   "min": 35,
+   "src": [
+    "Chapter 7 Study Guide §8",
+    "Pre-exam case review slides 5–9, 13–14, 16–17"
+   ],
+   "learn": [
+    {
+     "h": "Nondisjunction in meiosis I",
+     "b": [
+      "homologous chromosomes fail to separate",
+      "all 4 gametes abnormal: 2 × (n+1), 2 × (n−1)"
+     ],
+     "ru": "нерасхождение в МI"
+    },
+    {
+     "h": "Nondisjunction in meiosis II",
+     "b": [
+      "sister chromatids fail to separate in one cell",
+      "2 normal (n) + 1 (n+1) + 1 (n−1)"
+     ],
+     "ru": "нерасхождение в МII"
+    },
+    {
+     "h": "Ploidy",
+     "b": [
+      "haploid n (human 23); diploid 2n (46); triploid 3n (69)",
+      "euploidy = complete sets; aneuploidy = extra/missing single chromosome; polyploidy = >2 complete sets",
+      "trisomy 2n+1 (47); monosomy 2n−1 (45)"
+     ],
+     "ru": "плоидность"
+    },
+    {
+     "h": "3-step method",
+     "b": [
+      "1 find n (n = 2n ÷ 2)",
+      "2 label each gamete: n, n+1, n−1 or 2n",
+      "3 zygote = egg + sperm"
+     ],
+     "ru": "метод"
+    },
+    {
+     "h": "Karyotype notation",
+     "b": [
+      "first number = total; then sex chromosomes; +N = extra copy, −N = missing",
+      "47,XX,+18 = 47 chromosomes, female, extra chromosome 18",
+      "count first, interpret second"
+     ],
+     "ru": "запись кариотипа"
+    }
+   ],
+   "check": [
+    {
+     "q": "Nondisjunction in MI gives?",
+     "a": "2 n+1 and 2 n−1 gametes (all abnormal)"
+    },
+    {
+     "q": "Nondisjunction in MII gives?",
+     "a": "2 normal, 1 n+1, 1 n−1"
+    },
+    {
+     "q": "Gametes 12, 12, 13, 11 (n = 12) → which division?",
+     "a": "Meiosis II"
+    },
+    {
+     "q": "2n = 20, normal egg + sperm with one extra → zygote?",
+     "a": "10 + 11 = 21"
+    },
+    {
+     "q": "Human triploid number?",
+     "a": "69 (3n)"
+    },
+    {
+     "q": "Trisomy notation and human count?",
+     "a": "2n+1 = 47"
+    },
+    {
+     "q": "Monosomy notation and human count?",
+     "a": "2n−1 = 45"
+    },
+    {
+     "q": "Aneuploidy vs polyploidy?",
+     "a": "Single chromosome extra/missing vs extra complete sets"
+    },
+    {
+     "q": "Decode 47,XY,+21",
+     "a": "47 chromosomes, male, extra chromosome 21 (Down)"
+    },
+    {
+     "q": "In 2ⁿ and zygote problems, what do you write first?",
+     "a": "The haploid number n"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRE-EXAM practice case 1: A cell completes meiosis. The four gametes contain 12, 12, 13 and 11 chromosomes. The normal haploid number is 12. Which division most likely contained nondisjunction?",
+     "a": "Two gametes normal (12 = n), one n+1 (13), one n−1 (11) → pattern 2 normal + 1 n+1 + 1 n−1 → nondisjunction in meiosis II (sister chromatids failed to separate in one cell).",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "PRE-EXAM practice case 2: A species has 2n = 20. An egg is normal. A sperm contains one extra chromosome. How many chromosomes will the zygote have?",
+     "a": "n = 20 ÷ 2 = 10. Normal egg = 10. Sperm = 10 + 1 = 11. Zygote = 10 + 11 = 21 chromosomes (trisomy, 2n+1).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A species has 2n = 18. A gamete with one extra chromosome fertilizes a normal gamete. Chromosome number of the zygote?",
+     "a": "n = 9. Abnormal gamete = 10; normal = 9. Zygote = 10 + 9 = 19.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "In a species with 2n = 8, nondisjunction of one chromosome pair occurs in meiosis I. Give the chromosome numbers of the four gametes.",
+     "a": "n = 4. Meiosis I error → all four abnormal: two gametes with 5 (n+1) and two with 3 (n−1).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A human egg missing one chromosome is fertilized by a normal sperm. How many chromosomes does the zygote have and what is this called?",
+     "a": "Egg n−1 = 22, sperm n = 23 → zygote 45 = monosomy (2n−1), e.g. 45,X if the missing one is a sex chromosome (Turner).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A diploid (unreduced, 2n) human egg is fertilized by a normal sperm. Chromosome number and ploidy?",
+     "a": "Egg 2n = 46 + sperm n = 23 → 69 = triploid (3n), three complete sets.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Decode the karyotype 47,XX,+18 step by step.",
+     "a": "47 = total chromosomes (one extra); XX = female sex chromosomes; +18 = extra copy of chromosome 18 → trisomy 18 (Edwards syndrome), usually by nondisjunction.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain how nondisjunction in meiosis II produces gametes different from meiosis I nondisjunction.",
+     "a": "MI: homologs fail to separate → both MI cells abnormal → all 4 gametes abnormal (2 n+1, 2 n−1). MII: sister chromatids fail to separate in only one cell → 2 normal, 1 n+1, 1 n−1.",
+     "pts": 4
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "If two of four gametes are normal, the error happened in meiosis I.",
+     "right": "2 normal + n+1 + n−1 = meiosis II error; MI → all 4 abnormal."
+    },
+    {
+     "wrong": "For a species with 2n = 20, a gamete with one extra chromosome has 21.",
+     "right": "Gamete = n + 1 = 11; the zygote may have 21."
+    },
+    {
+     "wrong": "Triploid means an odd number of chromosomes.",
+     "right": "Triploid = three complete sets (3n)."
+    },
+    {
+     "wrong": "47 chromosomes always means Down syndrome.",
+     "right": "Read the notation: +21 Down, +18 Edwards, +13 Patau, XXY Klinefelter, XXX triple X."
+    }
+   ]
+  },
+  {
+   "id": "bio-17",
+   "unit": "u6",
+   "title": "Chromosomal disorders, structural changes, karyotype and Barr body",
+   "title_ru": "Хромосомные болезни, перестройки, кариотип, тельце Барра",
+   "prio": 2,
+   "min": 30,
+   "src": [
+    "Week 7 Chapter 7 lecture",
+    "Chapter 7 Study Guide §9–13",
+    "Pre-exam slide 9"
+   ],
+   "learn": [
+    {
+     "h": "Numerical syndromes",
+     "b": [
+      "Down: trisomy 21, 47,XX/XY,+21; mostly nondisjunction (also translocation, mosaicism); risk ↑ with maternal age",
+      "Patau: trisomy 13 (47,+13); Edwards: trisomy 18",
+      "Klinefelter 47,XXY: ↓testosterone, infertility",
+      "Turner 45,X: short stature, webbed neck, heart/hearing problems, infertility",
+      "Triple X 47,XXX: often few symptoms"
+     ],
+     "ru": "численные синдромы"
+    },
+    {
+     "h": "Cri-du-chat",
+     "b": [
+      "deletion of part of the short arm of chromosome 5 (5p−)",
+      "STRUCTURAL, not numerical; high-pitched cry in infants"
+     ],
+     "ru": "кошачий крик"
+    },
+    {
+     "h": "Structural rearrangements",
+     "b": [
+      "deletion: segment lost",
+      "duplication: segment copied (gene dosage)",
+      "inversion: segment reversed 180° (gene order changes, DNA amount same)",
+      "translocation: segment moves to NON-homologous chromosome; reciprocal or non-reciprocal; balanced (carrier often normal) vs unbalanced"
+     ],
+     "ru": "перестройки"
+    },
+    {
+     "h": "Karyotype vs karyogram",
+     "b": [
+      "karyotype: chromosome number and appearance (size, banding, centromere position)",
+      "karyogram: arranged image of stained chromosomes in homologous pairs"
+     ],
+     "ru": "кариотип"
+    },
+    {
+     "h": "X-inactivation",
+     "b": [
+      "in cells with two X, one X is largely inactivated and condensed → Barr body",
+      "some genes escape; tortoiseshell cats show patchy X activity"
+     ],
+     "ru": "тельце Барра"
+    }
+   ],
+   "check": [
+    {
+     "q": "Karyotype of Down syndrome?",
+     "a": "47,XX,+21 or 47,XY,+21"
+    },
+    {
+     "q": "Most common cause of Down syndrome?",
+     "a": "Nondisjunction in meiosis"
+    },
+    {
+     "q": "47,XXY = ?",
+     "a": "Klinefelter syndrome"
+    },
+    {
+     "q": "45,X = ?",
+     "a": "Turner syndrome"
+    },
+    {
+     "q": "47,XXX = ?",
+     "a": "Triple X syndrome"
+    },
+    {
+     "q": "Trisomy 13 = ?",
+     "a": "Patau syndrome"
+    },
+    {
+     "q": "Cri-du-chat cause?",
+     "a": "Deletion of part of short arm of chromosome 5"
+    },
+    {
+     "q": "Rearrangement that reverses a segment?",
+     "a": "Inversion"
+    },
+    {
+     "q": "Translocation?",
+     "a": "Segment moves to a non-homologous chromosome"
+    },
+    {
+     "q": "Barr body?",
+     "a": "Inactivated, condensed X chromosome"
+    },
+    {
+     "q": "Karyotype vs karyogram?",
+     "a": "Description of chromosome set vs arranged image of chromosome pairs"
+    },
+    {
+     "q": "Euploidy?",
+     "a": "Complete chromosome sets"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "A karyogram of a newborn shows three copies of chromosome 21. Identify the condition, write the karyotype, and explain a common mechanism.",
+     "a": "Down syndrome (trisomy 21), 47,XX,+21 or 47,XY,+21. Usually nondisjunction in meiosis (I: homologs fail to separate; or II: sister chromatids fail) → gamete with two chromosome 21 (n+1) + normal gamete → three copies. Risk rises with maternal age; some cases: translocation or mosaicism.",
+     "pts": 5
+    },
+    {
+     "t": "case",
+     "q": "An infant has a high-pitched cry. Chromosome analysis shows deletion of the short arm of chromosome 5. Identify the syndrome and the type of abnormality.",
+     "a": "Cri-du-chat syndrome – a structural abnormality (deletion of 5p), not a numerical one (no whole chromosome missing or extra).",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "A tall male with low testosterone and infertility has karyotype 47,XXY. Identify the condition and explain how it can arise.",
+     "a": "Klinefelter syndrome: extra X. Sex-chromosome nondisjunction in gamete formation → gamete with an extra sex chromosome (e.g. XY sperm or XX egg) + normal gamete → XXY zygote.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "A short girl with a webbed neck has karyotype 45,X. Identify the condition and its features.",
+     "a": "Turner syndrome – monosomy X (one X, no second sex chromosome), from a gamete missing a sex chromosome. Features: short stature, webbed neck, cardiac/hearing problems, infertility (vary).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare deletion, duplication, inversion and translocation.",
+     "a": "Deletion: segment lost. Duplication: segment repeated (extra copy, dosage change). Inversion: segment reversed 180°, gene order changed, amount same. Translocation: segment moved to a non-homologous chromosome (reciprocal/non-reciprocal; balanced/unbalanced).",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "What is a Barr body? Explain the tortoiseshell cat.",
+     "a": "A largely inactivated, condensed X chromosome in cells with two X. In tortoiseshell cats different X chromosomes are active in different cell patches → patches of different coat colors.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "How do aneuploidy and polyploidy differ?",
+     "a": "Aneuploidy changes the number of individual chromosomes (2n+1, 2n−1); polyploidy changes the number of complete sets (3n, 4n) – common in plants, severe in humans.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Cri-du-chat is a trisomy of chromosome 5.",
+     "right": "It is a deletion of 5p – structural."
+    },
+    {
+     "wrong": "Turner syndrome is 47,XXY.",
+     "right": "Turner = 45,X; Klinefelter = 47,XXY."
+    },
+    {
+     "wrong": "An inversion changes the amount of DNA.",
+     "right": "Inversion changes gene order, not DNA amount."
+    },
+    {
+     "wrong": "A translocation is exchange between homologous chromosomes.",
+     "right": "Translocation moves a segment to a non-homologous chromosome."
+    }
+   ]
+  },
+  {
+   "id": "bio-18",
+   "unit": "u7",
+   "title": "Mendel, genetic vocabulary, monohybrid cross and test cross",
+   "title_ru": "Мендель, термины, моногибридное и анализирующее скрещивание",
+   "prio": 2,
+   "min": 40,
+   "src": [
+    "Week 9+ Chapter 8 lecture",
+    "Chapter 8 Study Guide parts 1–2",
+    "our study guide: Mendel problems"
+   ],
+   "learn": [
+    {
+     "h": "Mendel & peas",
+     "b": [
+      "father of genetics; ~30,000 pea plants",
+      "peas: grow fast, many seeds, self-fertilize, controlled cross-pollination (anthers removed), clear contrasting traits",
+      "7 traits: seed shape/color, flower color/position, pod shape/color, stem height"
+     ],
+     "ru": "Мендель"
+    },
+    {
+     "h": "Generations",
+     "b": [
+      "P = parental; F1 = offspring of P; F2 = offspring of F1 (self-fertilized)",
+      "true-breeding = homozygous (AA or aa)",
+      "violet × white → F1 all violet → F2 705 violet : 224 white ≈ 3 : 1"
+     ],
+     "ru": "поколения"
+    },
+    {
+     "h": "Vocabulary",
+     "b": [
+      "gene; allele = version at same locus; locus = position",
+      "genotype (AA, Aa, aa) vs phenotype (observable)",
+      "homozygous (YY, yy) vs heterozygous (Yy)",
+      "dominant masks recessive in heterozygote (complete dominance)"
+     ],
+     "ru": "термины"
+    },
+    {
+     "h": "Laws",
+     "b": [
+      "dominance: heterozygote shows dominant phenotype",
+      "segregation: two alleles separate in gamete formation; each gamete gets one",
+      "independent assortment: unlinked genes sort independently (metaphase I)"
+     ],
+     "ru": "законы"
+    },
+    {
+     "h": "Monohybrid ratios",
+     "b": [
+      "YY × yy → all Yy (yellow)",
+      "Yy × Yy → genotype 1 YY : 2 Yy : 1 yy; phenotype 3 : 1",
+      "Yy × yy → 1 : 1"
+     ],
+     "ru": "соотношения"
+    },
+    {
+     "h": "Test cross",
+     "b": [
+      "unknown dominant phenotype × homozygous recessive",
+      "any recessive offspring → parent heterozygous",
+      "all dominant (large sample) → probably homozygous dominant"
+     ],
+     "ru": "анализирующее скрещивание"
+    }
+   ],
+   "check": [
+    {
+     "q": "Why were peas good for Mendel?",
+     "a": "Fast, many seeds, self-fertilize, controlled crosses, clear traits"
+    },
+    {
+     "q": "P, F1, F2?",
+     "a": "Parents; their offspring; offspring of F1"
+    },
+    {
+     "q": "True-breeding means?",
+     "a": "Homozygous, always gives same trait when self-fertilized"
+    },
+    {
+     "q": "Allele?",
+     "a": "Alternative version of a gene at the same locus"
+    },
+    {
+     "q": "Genotype vs phenotype?",
+     "a": "Allele combination vs observable trait"
+    },
+    {
+     "q": "Law of segregation?",
+     "a": "Two alleles separate; each gamete gets one"
+    },
+    {
+     "q": "Yy × Yy genotype ratio?",
+     "a": "1 YY : 2 Yy : 1 yy"
+    },
+    {
+     "q": "Yy × Yy phenotype ratio?",
+     "a": "3 yellow : 1 green"
+    },
+    {
+     "q": "Purpose of a test cross?",
+     "a": "Reveal whether a dominant-phenotype individual carries a recessive allele"
+    },
+    {
+     "q": "What does one recessive offspring in a test cross prove?",
+     "a": "The dominant parent is heterozygous"
+    },
+    {
+     "q": "Mendel's F2 flower numbers?",
+     "a": "705 violet : 224 white ≈ 3 : 1"
+    },
+    {
+     "q": "Does dominant mean more common?",
+     "a": "No – only that it determines the heterozygote phenotype"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "In pea plants, purple flowers (P) are dominant to white (p). A purple plant of unknown genotype is crossed with a white plant; offspring: 52 purple and 48 white. (a) Name the cross. (b) Give the genotype of the purple parent. (c) Which law explains the ratio?",
+     "a": "(a) Test cross (unknown dominant × homozygous recessive pp). (b) Pp – white offspring appeared, so it carries p; 52 : 48 ≈ 1 : 1 (if PP, all would be purple). (c) Law of segregation: P and p separate into gametes in equal proportions.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Two heterozygous yellow-seeded plants (Yy × Yy) produce 400 seeds. Give the genotypic and phenotypic ratios and the expected number of green seeds.",
+     "a": "Gametes Y, y from each. Genotypes 1 YY : 2 Yy : 1 yy; phenotypes 3 yellow : 1 green. Green (yy) = ¼ × 400 = 100 seeds (yellow 300).",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "In Mendel's flower-color experiment, why did white disappear in F1 and reappear in F2?",
+     "a": "F1 plants were heterozygous (Vv) and showed the dominant violet phenotype but still carried the recessive allele. In F2 (Vv × Vv) ¼ inherited two recessive alleles (vv) → white (705 : 224 ≈ 3 : 1). Factors do not blend.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "A true-breeding yellow plant (YY) is crossed with a green plant (yy). Give F1 genotypes and phenotypes.",
+     "a": "YY gives only Y gametes, yy only y → all F1 are Yy, yellow seeds.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "What is a test cross, and how can it reveal an unknown genotype?",
+     "a": "Cross the dominant-phenotype individual with a homozygous recessive. Any recessive offspring → unknown parent is heterozygous. All dominant (many offspring) → probably homozygous dominant.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain the difference between genotype and phenotype with an example; define homozygous and heterozygous.",
+     "a": "Genotype = alleles (Yy); phenotype = observable trait (yellow seeds). Homozygous = two identical alleles (YY or yy); heterozygous = two different alleles (Yy).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why were pea plants a useful model for Mendel's experiments?",
+     "a": "They grow quickly, produce many seeds, can self-fertilize, allow controlled cross-pollination (anthers removed), and have easily observed contrasting traits.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A test cross uses a homozygous dominant partner.",
+     "right": "A test cross uses a homozygous recessive partner."
+    },
+    {
+     "wrong": "Yy × Yy gives a 1 : 2 : 1 phenotypic ratio with complete dominance.",
+     "right": "Phenotype 3 : 1; genotype 1 : 2 : 1."
+    },
+    {
+     "wrong": "A 3 : 1 ratio guarantees 3 of every 4 children show the dominant trait.",
+     "right": "Ratios are probabilities across many offspring."
+    },
+    {
+     "wrong": "The recessive allele disappears in F1.",
+     "right": "It is hidden in heterozygotes and reappears in F2."
+    }
+   ]
+  },
+  {
+   "id": "bio-19",
+   "unit": "u7",
+   "title": "Dihybrid crosses and independent assortment",
+   "title_ru": "Дигибридное скрещивание",
+   "prio": 2,
+   "min": 30,
+   "src": [
+    "Chapter 8 lecture",
+    "Chapter 8 Study Guide parts 1–2",
+    "our case bank Case 2"
+   ],
+   "learn": [
+    {
+     "h": "Gametes of AaBb",
+     "b": [
+      "AB, Ab, aB, ab – 25% each (if unlinked)",
+      "YYRR × yyrr → F1 all YyRr"
+     ],
+     "ru": "гаметы"
+    },
+    {
+     "h": "YyRr × YyRr",
+     "b": [
+      "9 both dominant : 3 dominant/recessive : 3 recessive/dominant : 1 both recessive",
+      "needs complete dominance + independent assortment (not for linked genes)"
+     ],
+     "ru": "9:3:3:1"
+    },
+    {
+     "h": "Product rule",
+     "b": [
+      "probability of two independent events = multiply",
+      "yyrr = ¼ × ¼ = 1/16; Y_R_ = ¾ × ¾ = 9/16"
+     ],
+     "ru": "правило умножения"
+    },
+    {
+     "h": "Dihybrid test cross",
+     "b": [
+      "AaBb × aabb → 1 : 1 : 1 : 1 (unlinked)",
+      "big deviation (two big + two small classes) → linkage"
+     ],
+     "ru": "анализирующее"
+    }
+   ],
+   "check": [
+    {
+     "q": "Gametes of AaBb?",
+     "a": "AB, Ab, aB, ab (¼ each)"
+    },
+    {
+     "q": "YYRR × yyrr F1?",
+     "a": "All YyRr"
+    },
+    {
+     "q": "YyRr × YyRr phenotypic ratio?",
+     "a": "9 : 3 : 3 : 1"
+    },
+    {
+     "q": "Probability of yyrr from YyRr × YyRr?",
+     "a": "1/16"
+    },
+    {
+     "q": "AaBb × aabb ratio (unlinked)?",
+     "a": "1 : 1 : 1 : 1"
+    },
+    {
+     "q": "Dihybrid cross = ?",
+     "a": "Cross following two characteristics at once"
+    },
+    {
+     "q": "Metaphase I event explaining independent assortment?",
+     "a": "Homologous pairs orient randomly/independently"
+    },
+    {
+     "q": "When does 9:3:3:1 NOT apply?",
+     "a": "When genes are linked"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Yellow (Y) is dominant to green (y) and round (R) to wrinkled (r). Two YyRr plants are crossed and give 160 offspring. (a) List gametes. (b) Expected phenotypic ratio. (c) Number of green wrinkled offspring.",
+     "a": "(a) YR, Yr, yR, yr (¼ each). (b) 9 yellow-round : 3 yellow-wrinkled : 3 green-round : 1 green-wrinkled. (c) yyrr = ¼ × ¼ = 1/16 → 160 × 1/16 = 10. (Others: 90 : 30 : 30 : 10.)",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "An individual has genotype AaBb. If the genes assort independently, list the gametes and the proportion of each.",
+     "a": "AB, Ab, aB, ab – each 25%.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "AaBb × aabb, 400 offspring, genes unlinked. Expected phenotype classes and numbers?",
+     "a": "AaBb gives AB, Ab, aB, ab (¼ each); aabb gives ab. Offspring AaBb : Aabb : aaBb : aabb = 1 : 1 : 1 : 1 → 100 each.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "From AaBb × AaBb, what is the probability of an offspring that is aa and shows the dominant B phenotype?",
+     "a": "P(aa) = ¼; P(B_) = ¾ → ¼ × ¾ = 3/16.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Explain the cellular basis of the law of independent assortment.",
+     "a": "At metaphase I, homologous pairs for different chromosomes orient randomly and independently, so alleles of genes on different chromosomes enter gametes in all combinations (AB, Ab, aB, ab equally).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Why does a 9 : 3 : 3 : 1 ratio require independent assortment?",
+     "a": "It assumes all four gamete types are equally frequent; linked genes produce mostly parental gametes, so the ratio is not obtained.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "AaBb makes only two kinds of gametes, AB and ab.",
+     "right": "If unlinked: four kinds, AB, Ab, aB, ab equally."
+    },
+    {
+     "wrong": "9 : 3 : 3 : 1 always applies to two genes.",
+     "right": "Only for unlinked genes with complete dominance."
+    },
+    {
+     "wrong": "Probabilities of independent events are added.",
+     "right": "Multiply them (product rule)."
+    }
+   ]
+  },
+  {
+   "id": "bio-20",
+   "unit": "u7",
+   "title": "Incomplete dominance, codominance, ABO, epistasis, polygenic traits",
+   "title_ru": "Неполное доминирование, кодоминирование, ABO, эпистаз",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Chapter 8 lecture",
+    "Chapter 8 Study Guide parts 1–2 (§6, 9, 10)"
+   ],
+   "learn": [
+    {
+     "h": "Incomplete dominance",
+     "b": [
+      "heterozygote intermediate: CᴿCᴿ red × CᵂCᵂ white → CᴿCᵂ pink",
+      "pink × pink → 1 red : 2 pink : 1 white (genotype ratio = phenotype ratio)"
+     ],
+     "ru": "неполное доминирование"
+    },
+    {
+     "h": "Codominance & multiple alleles",
+     "b": [
+      "codominance: both alleles fully expressed (IᴬIᴮ → AB, both antigens)",
+      "ABO has 3 alleles Iᴬ, Iᴮ, i (person carries 2)",
+      "IᴬIᴬ/Iᴬi = A; IᴮIᴮ/Iᴮi = B; IᴬIᴮ = AB; ii = O"
+     ],
+     "ru": "кодоминирование, ABO"
+    },
+    {
+     "h": "Epistasis (mouse coat)",
+     "b": [
+      "one gene masks another",
+      "A gene: pigment type (AA/Aa brown, aa black)",
+      "C gene: pigment production (CC/Cc pigment; cc albino regardless of A)",
+      "C = epistatic, A = hypostatic; recessive epistasis"
+     ],
+     "ru": "эпистаз"
+    },
+    {
+     "h": "Polygenic inheritance",
+     "b": [
+      "many genes → one trait → continuous range",
+      "human height, eye color; online eye-color calculators = rough estimates only"
+     ],
+     "ru": "полигенное"
+    }
+   ],
+   "check": [
+    {
+     "q": "Red × white → pink: pattern?",
+     "a": "Incomplete dominance"
+    },
+    {
+     "q": "Pink × pink phenotype ratio?",
+     "a": "1 red : 2 pink : 1 white"
+    },
+    {
+     "q": "Codominance example?",
+     "a": "Blood type AB (IᴬIᴮ)"
+    },
+    {
+     "q": "Incomplete dominance vs codominance?",
+     "a": "Intermediate phenotype vs both alleles fully expressed"
+    },
+    {
+     "q": "ABO alleles?",
+     "a": "Iᴬ, Iᴮ, i"
+    },
+    {
+     "q": "Blood type of Iᴮi?",
+     "a": "B"
+    },
+    {
+     "q": "Blood type of ii?",
+     "a": "O"
+    },
+    {
+     "q": "Define epistasis.",
+     "a": "One gene masks or modifies another gene's expression"
+    },
+    {
+     "q": "Mouse aaCC color?",
+     "a": "Black"
+    },
+    {
+     "q": "Mouse AAcc color?",
+     "a": "Albino"
+    },
+    {
+     "q": "Epistatic gene in mouse example?",
+     "a": "C (A is hypostatic)"
+    },
+    {
+     "q": "Two polygenic traits?",
+     "a": "Height and eye color"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "A red-flowered plant (CᴿCᴿ) is crossed with a white one (CᵂCᵂ); all F1 are pink. Two F1 plants are crossed and give 200 offspring. Name the pattern and give expected numbers.",
+     "a": "Incomplete dominance (heterozygote intermediate). CᴿCᵂ × CᴿCᵂ → 1 CᴿCᴿ : 2 CᴿCᵂ : 1 CᵂCᵂ = 50 red : 100 pink : 50 white.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Explain how the ABO blood group system demonstrates codominance and multiple alleles.",
+     "a": "Three alleles in the population (Iᴬ, Iᴮ, i) = multiple alleles. Iᴬ and Iᴮ are both expressed in IᴬIᴮ (both A and B antigens → type AB) = codominance; both dominant over i.",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "A mother with blood group A and a father with group B have a child with group O. Give the parents' genotypes and the probability of each blood group in their children.",
+     "a": "Child ii → each parent carries i: mother Iᴬi, father Iᴮi. Iᴬi × Iᴮi → IᴬIᴮ (AB) ¼, Iᴬi (A) ¼, Iᴮi (B) ¼, ii (O) ¼.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "In the mouse coat-color example, why is a mouse with cc albino regardless of its A genotype? Which locus is epistatic?",
+     "a": "The C gene is needed for pigment production; cc makes no pigment, so the A gene (pigment type) cannot act → albino. C is epistatic (masks), A is hypostatic (masked); recessive epistasis.",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "Predict coat colors: (a) AaCC (b) aaCc (c) Aacc.",
+     "a": "(a) brown (A_ with pigment). (b) black (aa with pigment). (c) albino (cc blocks pigment).",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Extension: AaCc × AaCc mice. Using the coat-color rules, give the expected phenotypic ratio.",
+     "a": "A_C_ = ¾ × ¾ = 9/16 brown; aaC_ = ¼ × ¾ = 3/16 black; __cc = ¼ = 4/16 albino → 9 brown : 3 black : 4 albino.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "What is polygenic inheritance? Why is human eye color complex?",
+     "a": "Several genes contribute to one trait, giving continuous variation (height, eye color). Eye color: many genes affect pigment production, distribution and appearance – not one dominant/recessive gene.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "AB blood type is an example of incomplete dominance.",
+     "right": "AB = codominance (both antigens fully expressed)."
+    },
+    {
+     "wrong": "A person can carry three ABO alleles.",
+     "right": "A diploid person carries two; three exist in the population."
+    },
+    {
+     "wrong": "In the mouse example, the A gene is epistatic.",
+     "right": "C is epistatic (cc masks A); A is hypostatic."
+    },
+    {
+     "wrong": "Incomplete dominance gives a 3 : 1 ratio in F2.",
+     "right": "It gives 1 : 2 : 1 for both genotype and phenotype."
+    }
+   ]
+  },
+  {
+   "id": "bio-21",
+   "unit": "u7",
+   "title": "Sex-linked inheritance and pedigrees",
+   "title_ru": "Наследование, сцепленное с полом, и родословные",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Chapter 8 lecture",
+    "Chapter 8 Study Guide parts 1–2 (§7)",
+    "our case bank: sex-linked, pedigree"
+   ],
+   "learn": [
+    {
+     "h": "Sex chromosomes",
+     "b": [
+      "autosomes vs sex chromosomes (X, Y)",
+      "sex-linked = gene on a sex chromosome; X-linked = on X"
+     ],
+     "ru": "половые хромосомы"
+    },
+    {
+     "h": "Hemizygosity",
+     "b": [
+      "XY male has one copy of most X-linked genes (Y lacks matching allele)",
+      "one recessive allele → expressed in males; females need two"
+     ],
+     "ru": "гемизиготность"
+    },
+    {
+     "h": "Fruit fly eye color",
+     "b": [
+      "Xᵂ red, Xʷ white",
+      "XʷXʷ female × XᵂY male → daughters XᵂXʷ red (carriers), sons XʷY white"
+     ],
+     "ru": "дрозофила"
+    },
+    {
+     "h": "Carrier mother × normal father",
+     "b": [
+      "each son 50% affected",
+      "each daughter 50% carrier, 0% affected",
+      "homozygous recessive mother → all sons affected"
+     ],
+     "ru": "мать-носительница"
+    },
+    {
+     "h": "Examples",
+     "b": [
+      "red–green color vision deficiency (X-linked recessive); test plate = screening, not diagnosis",
+      "also hemophilia A, Duchenne muscular dystrophy"
+     ],
+     "ru": "примеры"
+    },
+    {
+     "h": "Pedigree rules",
+     "b": [
+      "unaffected parents with affected child → recessive",
+      "affected daughter with unaffected father → autosomal recessive (not X-linked)",
+      "mostly males affected via carrier mothers → X-linked recessive",
+      "unaffected sibling of AR child (Aa × Aa) is a carrier with probability 2/3"
+     ],
+     "ru": "родословные"
+    }
+   ],
+   "check": [
+    {
+     "q": "X-linked means?",
+     "a": "Gene located on the X chromosome"
+    },
+    {
+     "q": "Hemizygosity?",
+     "a": "Having only one copy of a gene (X-linked genes in males)"
+    },
+    {
+     "q": "Why are X-linked recessive traits more common in males?",
+     "a": "One X; no matching allele on Y to mask"
+    },
+    {
+     "q": "XʷXʷ × XᵂY: daughters?",
+     "a": "XᵂXʷ, red-eyed carriers"
+    },
+    {
+     "q": "XʷXʷ × XᵂY: sons?",
+     "a": "XʷY, white-eyed"
+    },
+    {
+     "q": "Carrier mother × normal father: sons affected?",
+     "a": "50%"
+    },
+    {
+     "q": "Carrier mother × normal father: daughters carriers?",
+     "a": "50% (0% affected)"
+    },
+    {
+     "q": "From whom does a son get his X?",
+     "a": "Mother"
+    },
+    {
+     "q": "Unaffected sibling carrier probability in AR family?",
+     "a": "2/3"
+    },
+    {
+     "q": "Two parents unaffected, child affected: dominant or recessive?",
+     "a": "Recessive"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "A woman with normal vision whose father was color-blind marries a man with normal vision (X-linked recessive). (a) Woman's genotype? (b) Probability a son is color-blind? (c) Probability a daughter is color-blind / a carrier?",
+     "a": "(a) XᴺXⁿ – carrier (got Xⁿ from her father). (b) XᴺXⁿ × XᴺY: sons get mother's X → ½ (50%) color-blind. (c) Daughters get father's Xᴺ → 0% color-blind, ½ carriers.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "A white-eyed female fruit fly (XʷXʷ) is crossed with a red-eyed male (XᵂY). Give genotypes and eye colors of daughters and sons.",
+     "a": "Daughters: Xᵂ from father + Xʷ from mother = XᵂXʷ, red eyes (carriers). Sons: Y from father + Xʷ = XʷY, white eyes.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What is hemizygosity, and why is it relevant to X-linked recessive traits in males?",
+     "a": "Having only one copy of a gene. XY males have one X and the Y usually lacks the corresponding allele, so a single recessive X allele is expressed.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A man with hemophilia A (XʰY) and a non-carrier woman (XᴴXᴴ) have children. Predict the outcome.",
+     "a": "All daughters XᴴXʰ – carriers, unaffected. All sons XᴴY – unaffected (sons get Y from father, X from mother).",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "Two unaffected parents have an affected daughter; the trait appears equally in males and females. Determine the mode of inheritance, parental genotypes, the risk for the next child, and the probability an unaffected sibling is a carrier.",
+     "a": "Autosomal recessive (unaffected parents → affected child; affected daughter with unaffected father excludes X-linked recessive). Parents Aa × Aa. Next child affected: ¼. Unaffected sibling (AA or Aa; 1 : 2) carrier = 2/3. Example: cystic fibrosis.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Why is the color-vision test plate not a genetic diagnosis?",
+     "a": "It only screens color perception (phenotype); it does not identify the allele or genotype.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A son can inherit an X-linked allele from his father.",
+     "right": "Sons get Y from father, X from mother."
+    },
+    {
+     "wrong": "A carrier mother and normal father: 50% of all children are affected.",
+     "right": "50% of sons affected; daughters 0% affected (50% carriers)."
+    },
+    {
+     "wrong": "The unaffected sibling of an AR-affected child is a carrier with probability 1/2.",
+     "right": "2/3 – AA is excluded only from the 3 unaffected outcomes."
+    }
+   ]
+  },
+  {
+   "id": "bio-22",
+   "unit": "u8",
+   "title": "Linked genes, crossing over and recombination frequency",
+   "title_ru": "Сцепленные гены и частота рекомбинации",
+   "prio": 1,
+   "min": 55,
+   "src": [
+    "Chapter 8 lecture (linked genes)",
+    "Chapter 8 Study Guide part 1 §8, Q11–14; part 2 §4, §7",
+    "Practice assessment Case 3",
+    "our study guide: linkage problem types"
+   ],
+   "learn": [
+    {
+     "h": "Linked genes",
+     "b": [
+      "genes close together on the same chromosome, tend to be inherited together",
+      "do not follow independent assortment; closer genes → less crossing over between them",
+      "complete linkage → only parental gametes"
+     ],
+     "ru": "сцепленные гены"
+    },
+    {
+     "h": "Parental vs recombinant",
+     "b": [
+      "parental gametes: original allele combinations (most frequent)",
+      "recombinant: new combinations made by crossing over in prophase I (least frequent)",
+      "AB/ab (cis): parental AB, ab; recombinant Ab, aB",
+      "Ab/aB (trans): parental Ab, aB; recombinant AB, ab"
+     ],
+     "ru": "родительские/рекомбинантные"
+    },
+    {
+     "h": "Formulas",
+     "b": [
+      "RF (%) = recombinant ÷ total × 100",
+      "recombinant number = total × RF (decimal)",
+      "parental number = total − recombinant; % parental = 100 − RF",
+      "each type = group ÷ 2 (only if equal distribution stated)"
+     ],
+     "ru": "формулы"
+    },
+    {
+     "h": "Ratio & scaling",
+     "b": [
+      "parental : recombinant → simplify (divide by greatest common factor), e.g. 420 : 180 = 7 : 3",
+      "new sample: same RF × new total (200 × 0.30 = 60)"
+     ],
+     "ru": "отношение"
+    },
+    {
+     "h": "Map distance",
+     "b": [
+      "1% recombination = 1 map unit = 1 cM",
+      "RF ≤ 50% (50% looks like unlinked)",
+      "test cross: two largest classes = parental, two smallest = recombinant",
+      "3 genes: largest distance = outer genes (A–B 8 + B–C 5 = A–C 13 → A–B–C)"
+     ],
+     "ru": "карта"
+    }
+   ],
+   "check": [
+    {
+     "q": "Linked genes?",
+     "a": "Close together on the same chromosome, inherited together"
+    },
+    {
+     "q": "AB/ab: parental gametes?",
+     "a": "AB and ab"
+    },
+    {
+     "q": "AB/ab: recombinant gametes?",
+     "a": "Ab and aB"
+    },
+    {
+     "q": "Ab/aB: recombinant gametes?",
+     "a": "AB and ab"
+    },
+    {
+     "q": "RF formula?",
+     "a": "Recombinant ÷ total × 100"
+    },
+    {
+     "q": "When does crossing over occur?",
+     "a": "Prophase I, between non-sister chromatids"
+    },
+    {
+     "q": "Which classes are most frequent?",
+     "a": "Parental"
+    },
+    {
+     "q": "300 gametes, 20% recombinant → recombinant / parental?",
+     "a": "60 / 240"
+    },
+    {
+     "q": "Closer genes → more or less recombination?",
+     "a": "Less"
+    },
+    {
+     "q": "1% recombination = ?",
+     "a": "1 map unit (1 cM)"
+    },
+    {
+     "q": "Maximum RF?",
+     "a": "50%"
+    },
+    {
+     "q": "When do you divide groups by 2?",
+     "a": "Only when equal distribution is stated/assumed"
+    },
+    {
+     "q": "420 : 180 simplified?",
+     "a": "7 : 3"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 3a [4]: Genes A and B are on the same chromosome. An organism is heterozygous for both genes with arrangement AB/ab. 600 gametes are collected; 180 are recombinant. Identify the two parental and two recombinant gamete types.",
+     "a": "Parental (original combinations): AB and ab. Recombinant (produced by crossing over): Ab and aB.",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3b [2]: Calculate the total number of parental gametes.",
+     "a": "Parental = total − recombinant = 600 − 180 = 420.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3c [2]: Calculate the percentage of recombinant gametes.",
+     "a": "RF = 180 ÷ 600 × 100 = 30% (= 30 map units).",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3d [2]: Calculate the percentage of parental gametes.",
+     "a": "420 ÷ 600 × 100 = 70% (or 100 − 30 = 70%).",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3e [4]: Determine the number of each of the four gamete types (equal distribution within groups).",
+     "a": "Parental 420 ÷ 2: AB = 210, ab = 210. Recombinant 180 ÷ 2: Ab = 90, aB = 90. Check: 210 + 210 + 90 + 90 = 600.",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3f [2]: Express the ratio of parental to recombinant gametes in simplest form.",
+     "a": "420 : 180 → divide by 60 → 7 : 3.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3g [2]: If another 200 gametes are collected under the same conditions, calculate the expected number of recombinant gametes.",
+     "a": "RF stays 30% → 200 × 0.30 = 60 recombinant (140 parental).",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "PRACTICE Case 3h [2]: If the total increases to 1,000 gametes with unchanged recombination frequency, calculate expected parental and recombinant gametes.",
+     "a": "Recombinant = 1000 × 0.30 = 300; parental = 1000 − 300 = 700.",
+     "pts": 2
+    },
+    {
+     "t": "calc",
+     "q": "STUDY GUIDE Q13–14: 300 gametes, 20% recombinant (AB/ab). Calculate recombinant and parental totals, then the number of AB, ab, Ab, aB (equal distribution).",
+     "a": "Recombinant = 300 × 0.20 = 60; parental = 300 − 60 = 240. AB = 120, ab = 120 (240 ÷ 2); Ab = 30, aB = 30 (60 ÷ 2).",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "An organism Ab/aB (trans) produces 400 gametes, 60 recombinant. Identify parental and recombinant types, calculate RF, number of each type and P : R ratio.",
+     "a": "Parental: Ab, aB; recombinant: AB, ab. RF = 60 ÷ 400 × 100 = 15%. Parental = 340 → Ab 170, aB 170; recombinant AB 30, ab 30. P : R = 340 : 60 = 17 : 3.",
+     "pts": 6
+    },
+    {
+     "t": "calc",
+     "q": "Test cross of a Drosophila heterozygote: 965 grey-normal, 944 black-vestigial, 206 grey-vestigial, 185 black-normal. Find the recombinant classes, RF and map distance.",
+     "a": "Total = 2300. Largest classes (grey-normal, black-vestigial) = parental; smallest (grey-vestigial 206, black-normal 185) = recombinant. RF = (206 + 185) ÷ 2300 × 100 = 391 ÷ 2300 × 100 = 17% → 17 map units (cM).",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Genes A–B are 8 cM apart, B–C 5 cM, A–C 13 cM. Determine gene order.",
+     "a": "Largest distance (13) = outer genes A and C; 8 + 5 = 13 → order A–B–C (B in the middle).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain why genes close together on the same chromosome may not follow independent assortment, and why recombinants still appear.",
+     "a": "They are physically linked, so alleles on one chromosome are usually inherited together (parental combinations more common). Crossing over between non-sister chromatids in prophase I can separate them, producing fewer recombinant gametes; closer genes → fewer crossovers.",
+     "pts": 4
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "For Ab/aB, the parental gametes are AB and ab.",
+     "right": "Trans: parental Ab and aB; recombinant AB and ab – check the arrangement."
+    },
+    {
+     "wrong": "RF = recombinant ÷ parental × 100.",
+     "right": "RF = recombinant ÷ TOTAL × 100."
+    },
+    {
+     "wrong": "Each recombinant type = total recombinant (no division).",
+     "right": "Divide by 2 for each type when equal distribution is stated."
+    },
+    {
+     "wrong": "If total gametes change, RF changes.",
+     "right": "RF stays the same; only numbers scale."
+    },
+    {
+     "wrong": "Answering a ratio as 420 : 180.",
+     "right": "Simplify: 7 : 3."
+    }
+   ]
+  },
+  {
+   "id": "bio-23",
+   "unit": "u9",
+   "title": "DNA as genetic material, DNA structure and packaging",
+   "title_ru": "ДНК как генетический материал, строение, упаковка",
+   "prio": 2,
+   "min": 40,
+   "src": [
+    "Ch 9 slides 1–14",
+    "Chapter 9 Study Guide (slides 1–40) Part 1, Q1–16"
+   ],
+   "learn": [
+    {
+     "h": "Historical experiments",
+     "b": [
+      "Miescher: phosphorus-rich 'nuclein' from WBC nuclei",
+      "Griffith (S. pneumoniae): S pathogenic, R not; heat-killed S + live R → mice die, live S recovered → transformation",
+      "Avery–MacLeod–McCarty: only destroying DNA stopped transformation → DNA is the transforming material",
+      "Hershey–Chase (phages): ³²P labels DNA (entered bacteria), ³⁵S labels protein (stayed outside)",
+      "Watson, Crick, Wilkins: double helix; Franklin: X-ray diffraction evidence"
+     ],
+     "ru": "эксперименты"
+    },
+    {
+     "h": "Nucleotide",
+     "b": [
+      "phosphate + deoxyribose (5C, carbons 1′–5′) + nitrogenous base",
+      "purines (2 rings): A, G; pyrimidines (1 ring): C, T",
+      "5′ phosphate joins 3′-OH of next → 5′–3′ phosphodiester bond → sugar-phosphate backbone with 5′ and 3′ ends"
+     ],
+     "ru": "нуклеотид"
+    },
+    {
+     "h": "Base pairing",
+     "b": [
+      "A–T: 2 H-bonds; G–C: 3 H-bonds",
+      "purine always pairs with pyrimidine → constant helix width",
+      "strands complementary and antiparallel: A–T–G–C → T–A–C–G",
+      "Chargaff: A = T, G = C"
+     ],
+     "ru": "комплементарность"
+    },
+    {
+     "h": "Packaging",
+     "b": [
+      "prokaryote: circular chromosome in nucleoid; supercoiling + DNA-binding proteins (E. coli genome ~1.6 mm)",
+      "eukaryote: DNA (−, phosphates) wraps positively charged histones → nucleosome (basic unit) → chromatin → condensed chromosomes in division"
+     ],
+     "ru": "упаковка"
+    },
+    {
+     "h": "Hetero- vs euchromatin",
+     "b": [
+      "heterochromatin: tightly packed, genes usually inactive; centromeres and telomeres",
+      "euchromatin: loose, accessible, genes more likely expressed"
+     ],
+     "ru": "гетеро-/эухроматин"
+    }
+   ],
+   "check": [
+    {
+     "q": "What did Miescher isolate?",
+     "a": "Nuclein (phosphorus-rich, from WBC nuclei)"
+    },
+    {
+     "q": "Griffith: heat-killed S + live R → ?",
+     "a": "Mice died; live S recovered (transformation)"
+    },
+    {
+     "q": "Avery–MacLeod–McCarty showed?",
+     "a": "DNA is the transforming material"
+    },
+    {
+     "q": "Hershey–Chase: why ³²P?",
+     "a": "Labels DNA (phosphorus in backbone)"
+    },
+    {
+     "q": "Hershey–Chase: why ³⁵S?",
+     "a": "Labels protein"
+    },
+    {
+     "q": "Three parts of a nucleotide?",
+     "a": "Phosphate, deoxyribose, nitrogenous base"
+    },
+    {
+     "q": "Purines? Pyrimidines?",
+     "a": "A, G (2 rings); C, T (1 ring)"
+    },
+    {
+     "q": "H-bonds A–T / G–C?",
+     "a": "2 / 3"
+    },
+    {
+     "q": "Complement of A–T–G–C?",
+     "a": "T–A–C–G"
+    },
+    {
+     "q": "Bond in DNA backbone?",
+     "a": "5′–3′ phosphodiester bond"
+    },
+    {
+     "q": "Why do histones bind DNA?",
+     "a": "Positive histones attract negative DNA phosphates"
+    },
+    {
+     "q": "Nucleosome?",
+     "a": "DNA wrapped around a histone complex – basic unit of chromatin"
+    },
+    {
+     "q": "Heterochromatin vs euchromatin?",
+     "a": "Tight, inactive vs loose, accessible/active"
+    },
+    {
+     "q": "Who provided X-ray diffraction evidence?",
+     "a": "Rosalind Franklin"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "Griffith injected mice with: (1) live S, (2) live R, (3) heat-killed S, (4) heat-killed S + live R. Give the outcomes and the conclusion.",
+     "a": "(1) mice die; (2) survive; (3) survive; (4) die, and live S bacteria are recovered. Conclusion: a heritable substance from dead S cells transformed R cells into pathogenic S (transformation).",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "What did the Avery, MacLeod and McCarty experiment show?",
+     "a": "Removing proteins or RNA did not stop transformation; destroying DNA stopped it → DNA is the transforming (genetic) material.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "In the Hershey–Chase experiment, why were ³²P and ³⁵S used and what was found?",
+     "a": "³²P labels DNA, ³⁵S labels protein. Most ³²P entered bacterial cells while most ³⁵S stayed outside → DNA, not protein, is the genetic material of phage.",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "A DNA sample contains 30% adenine. Calculate % T, G and C.",
+     "a": "Chargaff: A = T = 30%. A + T = 60% → G + C = 40% → G = 20%, C = 20%.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "A DNA sample contains 18% guanine. Calculate the other bases.",
+     "a": "C = 18%. G + C = 36% → A + T = 64% → A = 32%, T = 32%.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe the structure of DNA.",
+     "a": "Double helix of two antiparallel strands (5′→3′ next to 3′→5′); sugar-phosphate backbone joined by phosphodiester bonds outside; bases inside: A–T (2 H-bonds), G–C (3 H-bonds); purine pairs with pyrimidine → constant width.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "How is DNA packaged in eukaryotic cells, and how does packaging affect gene expression?",
+     "a": "Negatively charged DNA wraps around positively charged histones → nucleosomes → chromatin → condensed chromosomes during division. Heterochromatin (tight) is less accessible and genes are often inactive; euchromatin (loose) is accessible and genes are more likely expressed.",
+     "pts": 4
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Purines are C and T.",
+     "right": "Purines (2 rings) are A and G; pyrimidines are C and T."
+    },
+    {
+     "wrong": "G–C pairs have 2 hydrogen bonds.",
+     "right": "G–C 3, A–T 2."
+    },
+    {
+     "wrong": "Hershey and Chase labelled DNA with ³⁵S.",
+     "right": "³²P labels DNA; ³⁵S labels protein."
+    },
+    {
+     "wrong": "Heterochromatin genes are actively transcribed.",
+     "right": "Heterochromatin is tightly packed and generally inactive."
+    }
+   ]
+  },
+  {
+   "id": "bio-24",
+   "unit": "u9",
+   "title": "Models of replication and the Meselson–Stahl experiment",
+   "title_ru": "Модели репликации и опыт Мезельсона–Сталя",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "Ch 9 slides 15–22",
+    "Chapter 9 Study Guide §9–10, Q17–21",
+    "Practice assessment Case 2"
+   ],
+   "learn": [
+    {
+     "h": "Three models",
+     "b": [
+      "conservative: parental strands stay together; whole new helix",
+      "semi-conservative: each new DNA = 1 parental + 1 new strand",
+      "dispersive: old and new segments mixed in both strands"
+     ],
+     "ru": "три модели"
+    },
+    {
+     "h": "Method",
+     "b": [
+      "E. coli grown in heavy ¹⁵N → moved to light ¹⁴N",
+      "density-gradient centrifugation: heavy DNA = lower band, light = higher, hybrid = intermediate"
+     ],
+     "ru": "метод"
+    },
+    {
+     "h": "Results",
+     "b": [
+      "gen 0: one heavy band",
+      "gen 1: one intermediate band → rules out conservative",
+      "gen 2: intermediate + light (1 : 1) → rules out dispersive → semi-conservative"
+     ],
+     "ru": "результаты"
+    },
+    {
+     "h": "Predicting later generations",
+     "b": [
+      "hybrid molecules stay 2 per original molecule: hybrid fraction = 2 ÷ 2ⁿ",
+      "gen 3: 25% intermediate, 75% light"
+     ],
+     "ru": "прогноз"
+    }
+   ],
+   "check": [
+    {
+     "q": "Semi-conservative model?",
+     "a": "Each new helix = one old strand + one new strand"
+    },
+    {
+     "q": "Isotope used to label parental DNA?",
+     "a": "Heavy nitrogen ¹⁵N"
+    },
+    {
+     "q": "Technique to separate DNA by density?",
+     "a": "Density-gradient centrifugation"
+    },
+    {
+     "q": "Gen 1 result?",
+     "a": "One intermediate band"
+    },
+    {
+     "q": "Gen 1 rules out which model?",
+     "a": "Conservative"
+    },
+    {
+     "q": "Gen 2 result?",
+     "a": "One intermediate + one light band"
+    },
+    {
+     "q": "Gen 2 rules out which model?",
+     "a": "Dispersive"
+    },
+    {
+     "q": "Gen 3 proportions?",
+     "a": "25% intermediate, 75% light"
+    },
+    {
+     "q": "Prediction of conservative model at gen 1?",
+     "a": "Two bands: heavy + light"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 2 [5]: Bacteria are grown in medium containing heavy nitrogen (¹⁵N), then transferred to lighter nitrogen (¹⁴N). After one generation, all DNA molecules have intermediate density. After the second generation, there are two bands: one intermediate and one light. Identify the model of DNA replication supported.",
+     "a": "Semi-conservative replication: each parental strand serves as a template, so every new DNA molecule = one old (¹⁵N) strand + one new (¹⁴N) strand. Gen 1: all hybrid (intermediate) → rules out conservative (which would give heavy + light bands). Gen 2: hybrid + light (1 : 1) → rules out dispersive (which would give a single band moving gradually toward light).",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Describe the three proposed models of DNA replication.",
+     "a": "Conservative: parental double helix stays intact, new helix entirely new. Semi-conservative: each daughter helix has one parental and one new strand. Dispersive: each strand is a mixture of old and new segments.",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "Predict the band pattern after three generations in ¹⁴N.",
+     "a": "1 heavy molecule → 8 molecules after 3 generations; 2 are hybrid (¹⁵N/¹⁴N), 6 light → 25% intermediate, 75% light (two bands: intermediate and light).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What did the intermediate band after the first generation indicate?",
+     "a": "Hybrid DNA containing one heavy parental strand and one newly made light strand.",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Why can the conservative model be excluded after one generation?",
+     "a": "It predicts two bands (heavy and light) in generation 1, but only one intermediate band was observed.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Gen 1 intermediate band alone proves the semi-conservative model.",
+     "right": "Gen 1 excludes conservative; gen 2 (hybrid + light) excludes dispersive."
+    },
+    {
+     "wrong": "Heavy DNA forms the highest band.",
+     "right": "Heavy DNA forms the lowest band in density-gradient centrifugation."
+    },
+    {
+     "wrong": "After gen 2 there is still a heavy band.",
+     "right": "No heavy band after gen 1; gen 2 = intermediate + light."
+    }
+   ]
+  },
+  {
+   "id": "bio-25",
+   "unit": "u9",
+   "title": "DNA replication fork in prokaryotes: enzymes, leading and lagging strands",
+   "title_ru": "Репликационная вилка у прокариот",
+   "prio": 1,
+   "min": 50,
+   "src": [
+    "Ch 9 slides 23–32",
+    "Chapter 9 Study Guide §11–14, Q22–32",
+    "Practice assessment Case 1 (18 marks)"
+   ],
+   "learn": [
+    {
+     "h": "Start",
+     "b": [
+      "origin of replication: specific sequence, often A–T rich (2 H-bonds → easier to open); initiator proteins bind",
+      "bacteria: 1 origin, bidirectional → Y-shaped replication forks"
+     ],
+     "ru": "начало"
+    },
+    {
+     "h": "Helicase",
+     "b": [
+      "unwinds the double helix by breaking H-bonds between bases → forms the fork"
+     ],
+     "ru": "геликаза"
+    },
+    {
+     "h": "SSB proteins",
+     "b": [
+      "bind separated single strands, prevent re-pairing, keep templates open"
+     ],
+     "ru": "SSB"
+    },
+    {
+     "h": "Topoisomerase",
+     "b": [
+      "relieves twisting strain/overwinding ahead of the fork: cuts, relieves, reseals DNA"
+     ],
+     "ru": "топоизомераза"
+    },
+    {
+     "h": "Primase & primer",
+     "b": [
+      "primase makes short RNA primer → provides free 3′-OH",
+      "DNA polymerase cannot start a new strand; it only adds to an existing 3′-OH"
+     ],
+     "ru": "праймаза"
+    },
+    {
+     "h": "DNA polymerases (prokaryote)",
+     "b": [
+      "pol III: main enzyme, adds DNA nucleotides 5′→3′",
+      "pol I: removes RNA primers, replaces with DNA (+ repair)",
+      "pol II: repair; sliding clamp holds polymerase on DNA"
+     ],
+     "ru": "ДНК-полимеразы"
+    },
+    {
+     "h": "Leading vs lagging",
+     "b": [
+      "synthesis only 5′→3′ (nucleotides added to 3′-OH); strands antiparallel",
+      "leading: continuous, toward the fork, one primer",
+      "lagging: discontinuous, away from fork, Okazaki fragments, each with a primer"
+     ],
+     "ru": "лидирующая/отстающая"
+    },
+    {
+     "h": "Ligase & order",
+     "b": [
+      "ligase seals gaps between fragments by forming phosphodiester bonds (3′-OH to 5′ phosphate)",
+      "order: helicase → SSB (topoisomerase ahead) → primase → pol III → pol I → ligase"
+     ],
+     "ru": "лигаза"
+    }
+   ],
+   "check": [
+    {
+     "q": "Helicase?",
+     "a": "Unwinds DNA, breaks H-bonds between bases"
+    },
+    {
+     "q": "SSB proteins?",
+     "a": "Keep separated strands from re-pairing"
+    },
+    {
+     "q": "Topoisomerase?",
+     "a": "Relieves overwinding ahead of the fork"
+    },
+    {
+     "q": "Primase?",
+     "a": "Makes RNA primer with free 3′-OH"
+    },
+    {
+     "q": "Main replicating enzyme in bacteria?",
+     "a": "DNA polymerase III"
+    },
+    {
+     "q": "DNA polymerase I?",
+     "a": "Removes RNA primers, replaces them with DNA"
+    },
+    {
+     "q": "DNA ligase?",
+     "a": "Seals gaps, forms phosphodiester bonds"
+    },
+    {
+     "q": "Sliding clamp?",
+     "a": "Ring holding DNA polymerase on DNA"
+    },
+    {
+     "q": "Direction of synthesis?",
+     "a": "5′ → 3′"
+    },
+    {
+     "q": "Okazaki fragments are on?",
+     "a": "Lagging strand"
+    },
+    {
+     "q": "Leading strand made how?",
+     "a": "Continuously toward the fork"
+    },
+    {
+     "q": "Why are origins A–T rich?",
+     "a": "A–T has 2 H-bonds, easier to separate"
+    },
+    {
+     "q": "Y-shaped structure?",
+     "a": "Replication fork"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1a [2]: A student observes a replication fork. What is the role of helicase during DNA replication?",
+     "a": "Helicase unwinds the double helix by breaking the hydrogen bonds between complementary bases, separating the two parental strands at the replication fork so each can act as a template.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1b [2]: Why are single-strand binding proteins necessary after the DNA strands separate?",
+     "a": "They bind the exposed single strands and prevent them from re-pairing (reforming the helix), keeping the templates open and stable for primase and DNA polymerase.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1c [2]: What is the function of primase, and why does DNA polymerase require an RNA primer?",
+     "a": "Primase synthesizes a short RNA primer. DNA polymerase cannot start a new strand by itself – it can only add nucleotides to an existing free 3′-OH group, which the primer provides.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1d [2]: Explain the difference between the leading and lagging strand.",
+     "a": "Leading strand: synthesized continuously toward the replication fork (one primer). Lagging strand: synthesized discontinuously, away from the fork, in short Okazaki fragments, each needing its own primer.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1e [2]: Why can DNA polymerase synthesize DNA only in the 5′ to 3′ direction?",
+     "a": "DNA polymerase can only add new nucleotides to the free 3′-OH end of the growing strand (forming a phosphodiester bond with the incoming nucleotide's 5′ phosphate), so the chain grows 5′→3′; because strands are antiparallel, one new strand must be made in pieces.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1f [2]: What are Okazaki fragments, and on which strand are they produced?",
+     "a": "Short DNA segments (each starting with an RNA primer) made discontinuously on the lagging strand; later joined into one continuous strand.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1g [2]: Explain the roles of DNA polymerase I and DNA ligase in completing the lagging strand in prokaryotes.",
+     "a": "DNA polymerase I removes the RNA primers and replaces them with DNA nucleotides. DNA ligase then seals the remaining nicks between Okazaki fragments by forming phosphodiester bonds → one continuous strand.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1h [2]: What is the function of topoisomerase during DNA replication?",
+     "a": "As helicase unwinds DNA, the DNA ahead of the fork becomes overwound. Topoisomerase temporarily cuts DNA, relieves the twisting strain and reseals it, so the fork can keep moving.",
+     "pts": 2
+    },
+    {
+     "t": "case",
+     "q": "PRACTICE Case 1i [2]: A student claims that DNA polymerase can begin synthesizing a new DNA strand without a primer. Explain why this is incorrect.",
+     "a": "Incorrect: DNA polymerase can only extend an existing strand by adding nucleotides to a free 3′-OH group; it cannot start a chain de novo. Primase must first make an RNA primer that provides the 3′-OH (later replaced by DNA by pol I and sealed by ligase).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Put the following in the order they act at a replication fork: ligase, primase, helicase, DNA polymerase I, DNA polymerase III, SSB.",
+     "a": "Helicase → SSB → primase → DNA polymerase III → DNA polymerase I → ligase (topoisomerase works ahead of the fork throughout).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Compare the functions of DNA polymerase and DNA ligase.",
+     "a": "DNA polymerase adds nucleotides to build new DNA (5′→3′, needs 3′-OH). DNA ligase does not add nucleotides; it seals breaks between fragments by forming phosphodiester bonds.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Topoisomerase unwinds the DNA helix.",
+     "right": "Helicase unwinds; topoisomerase relieves overwinding ahead of the fork."
+    },
+    {
+     "wrong": "Okazaki fragments are made on the leading strand.",
+     "right": "Okazaki fragments are on the lagging strand."
+    },
+    {
+     "wrong": "DNA ligase removes RNA primers.",
+     "right": "DNA pol I removes/replaces primers; ligase seals gaps."
+    },
+    {
+     "wrong": "DNA polymerase adds nucleotides to the 5′ end.",
+     "right": "Nucleotides are added to the free 3′-OH end; synthesis 5′→3′."
+    },
+    {
+     "wrong": "The lagging strand is made toward the fork.",
+     "right": "Lagging strand is made away from the fork; leading strand toward it."
+    }
+   ]
+  },
+  {
+   "id": "bio-26",
+   "unit": "u9",
+   "title": "Eukaryotic replication, telomeres and telomerase",
+   "title_ru": "Репликация у эукариот, теломеры, теломераза",
+   "prio": 2,
+   "min": 30,
+   "src": [
+    "Ch 9 slides 33–41",
+    "Chapter 9 Study Guide §15–18, Q33–44"
+   ],
+   "learn": [
+    {
+     "h": "Eukaryotic replication",
+     "b": [
+      "linear chromosomes, large genome → many origins (humans ~100,000) → replication bubbles in S phase",
+      "rate ~100 nt/s (eukaryote) vs ~1,000 nt/s (prokaryote)"
+     ],
+     "ru": "эукариоты"
+    },
+    {
+     "h": "Eukaryotic polymerases",
+     "b": [
+      "α: with primase, starts synthesis (primer)",
+      "β: repair; γ: mitochondrial DNA",
+      "δ: lagging strand; ε: leading strand",
+      "PCNA = sliding clamp; RNase H removes RNA primers"
+     ],
+     "ru": "полимеразы"
+    },
+    {
+     "h": "Prokaryote vs eukaryote table",
+     "b": [
+      "origins: single vs multiple",
+      "primer removal: DNA pol I vs RNase H",
+      "clamp: sliding clamp vs PCNA",
+      "telomerase: absent vs present"
+     ],
+     "ru": "сравнение"
+    },
+    {
+     "h": "End-replication problem",
+     "b": [
+      "last RNA primer on lagging strand removed → no upstream 3′-OH → end cannot be filled → chromosome shortens each division"
+     ],
+     "ru": "проблема концов"
+    },
+    {
+     "h": "Telomeres",
+     "b": [
+      "repetitive non-coding DNA + proteins at chromosome ends; human repeat 5′-TTAGGG-3′",
+      "protect ends, act as buffer"
+     ],
+     "ru": "теломеры"
+    },
+    {
+     "h": "Telomerase",
+     "b": [
+      "carries its own RNA template → adds repeats = RNA-dependent DNA polymerase (reverse transcriptase)",
+      "active: germ cells, adult stem cells, many cancer cells; little in somatic cells",
+      "short telomeres → senescence or death (aging); inhibiting telomerase = possible cancer therapy",
+      "Elizabeth Blackburn, Nobel Prize 2009"
+     ],
+     "ru": "теломераза"
+    }
+   ],
+   "check": [
+    {
+     "q": "Why many origins in eukaryotes?",
+     "a": "Large genome – copied in time during S phase"
+    },
+    {
+     "q": "Replication rate eukaryote vs prokaryote?",
+     "a": "~100 vs ~1,000 nucleotides/s"
+    },
+    {
+     "q": "Polymerase for mitochondrial DNA?",
+     "a": "Pol γ"
+    },
+    {
+     "q": "Polymerase mainly for repair?",
+     "a": "Pol β"
+    },
+    {
+     "q": "Leading vs lagging strand polymerase in eukaryotes?",
+     "a": "Pol ε leading, pol δ lagging"
+    },
+    {
+     "q": "Polymerase working with primase?",
+     "a": "Pol α"
+    },
+    {
+     "q": "PCNA?",
+     "a": "Eukaryotic sliding clamp"
+    },
+    {
+     "q": "Removes RNA primers in eukaryotes?",
+     "a": "RNase H"
+    },
+    {
+     "q": "Human telomere repeat?",
+     "a": "TTAGGG"
+    },
+    {
+     "q": "Why do chromosome ends shorten?",
+     "a": "Final primer removed – no 3′-OH to fill the end of lagging strand"
+    },
+    {
+     "q": "Telomerase is which kind of enzyme?",
+     "a": "RNA-dependent DNA polymerase (reverse transcriptase)"
+    },
+    {
+     "q": "Cells with active telomerase?",
+     "a": "Germ cells, adult stem cells, many cancer cells"
+    },
+    {
+     "q": "Critically short telomeres lead to?",
+     "a": "Senescence or cell death"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Why do chromosome ends become shorter after repeated replication in many somatic cells?",
+     "a": "On the lagging strand, after the final RNA primer is removed there is no upstream 3′-OH, so DNA polymerase cannot fill the very end; somatic cells have little telomerase, so telomeres shorten each division.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "What are telomeres and telomerase? How does telomerase work?",
+     "a": "Telomeres: repetitive non-coding DNA (TTAGGG in humans) + proteins capping chromosome ends, protecting genes as buffers. Telomerase: enzyme carrying its own RNA template; it adds repeats to chromosome ends – an RNA-dependent DNA polymerase (reverse transcriptase).",
+     "pts": 4
+    },
+    {
+     "t": "case",
+     "q": "Cancer cells keep dividing indefinitely, while normal fibroblasts stop after many divisions. Explain using telomeres.",
+     "a": "Fibroblasts lack telomerase → telomeres shorten each division → critically short → senescence/death. Many cancer cells reactivate telomerase → maintain telomeres → continue dividing. Telomerase inhibitors are a possible cancer therapy.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Give three differences between prokaryotic and eukaryotic DNA replication.",
+     "a": "Origins: single vs many. Speed: ~1,000 vs ~100 nt/s. Primer removal: DNA pol I vs RNase H. Clamp: sliding clamp vs PCNA. Polymerases: pol III vs pol δ/ε. Telomerase: absent vs present (any three).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Name the functions of eukaryotic DNA polymerases α, β, γ, δ and ε.",
+     "a": "α: with primase, starts new strands; β: DNA repair; γ: replicates mitochondrial DNA; δ: most of the lagging strand; ε: most of the leading strand.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Give one possible benefit and one risk of telomerase reactivation.",
+     "a": "Benefit: maintaining telomeres may support tissue function and reduce age-related damage (shown in mice). Risk: it can help cancer cells continue dividing.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Telomeres encode important proteins.",
+     "right": "Telomeres are non-coding repeats that protect chromosome ends."
+    },
+    {
+     "wrong": "Telomerase is very active in most adult somatic cells.",
+     "right": "Telomerase is active in germ, stem and many cancer cells; low in somatic cells."
+    },
+    {
+     "wrong": "Eukaryotic chromosomes have a single origin of replication.",
+     "right": "Many origins; bacteria have one."
+    },
+    {
+     "wrong": "Telomerase uses a DNA template.",
+     "right": "Telomerase uses its own RNA template."
+    }
+   ]
+  },
+  {
+   "id": "bio-27",
+   "unit": "u9",
+   "title": "DNA repair and mutations",
+   "title_ru": "Репарация ДНК и мутации",
+   "prio": 2,
+   "min": 30,
+   "src": [
+    "Ch 9 slides 42–47",
+    "Bio Ch 9 lecture (DNA repair)"
+   ],
+   "learn": [
+    {
+     "h": "Proofreading",
+     "b": [
+      "during replication DNA polymerase removes a wrong nucleotide with 3′→5′ exonuclease activity, then continues"
+     ],
+     "ru": "корректура"
+    },
+    {
+     "h": "Mismatch repair",
+     "b": [
+      "after replication; corrects errors that escaped proofreading",
+      "E. coli: parental strand is methylated (adenine) → new strand identified; wrong base removed from NEW strand, replaced using parental template"
+     ],
+     "ru": "репарация ошибок спаривания"
+    },
+    {
+     "h": "Nucleotide excision repair",
+     "b": [
+      "removes bulky damage distorting the helix, e.g. UV thymine dimers",
+      "cut on both sides → remove segment → fill gap using undamaged strand → ligase seals"
+     ],
+     "ru": "эксцизионная репарация"
+    },
+    {
+     "h": "Point mutations (substitution)",
+     "b": [
+      "silent: same amino acid",
+      "missense: different amino acid (sickle cell: GAG → GUG, Glu → Val)",
+      "nonsense: creates stop codon → premature termination"
+     ],
+     "ru": "точечные мутации"
+    },
+    {
+     "h": "Frameshift",
+     "b": [
+      "insertion or deletion not a multiple of 3 → reading frame shifts → many amino acids changed, early stop",
+      "indels of 3, 6… nucleotides add/remove amino acids without frameshift"
+     ],
+     "ru": "сдвиг рамки"
+    }
+   ],
+   "check": [
+    {
+     "q": "Proofreading is done by?",
+     "a": "DNA polymerase (3′→5′ exonuclease)"
+    },
+    {
+     "q": "How does mismatch repair recognize the new strand in E. coli?",
+     "a": "Parental strand is methylated; new strand is not yet"
+    },
+    {
+     "q": "Repair for UV thymine dimers?",
+     "a": "Nucleotide excision repair"
+    },
+    {
+     "q": "Silent mutation?",
+     "a": "Codon changes but amino acid stays the same"
+    },
+    {
+     "q": "Missense mutation?",
+     "a": "One amino acid replaced"
+    },
+    {
+     "q": "Nonsense mutation?",
+     "a": "Codon becomes a stop codon"
+    },
+    {
+     "q": "Frameshift caused by?",
+     "a": "Insertion/deletion not a multiple of three"
+    },
+    {
+     "q": "Deletion of 3 nucleotides causes frameshift?",
+     "a": "No – removes one amino acid"
+    },
+    {
+     "q": "Single-base substitution = ?",
+     "a": "Point mutation"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe how DNA polymerase proofreading and mismatch repair correct replication errors.",
+     "a": "Proofreading: during synthesis, DNA polymerase detects a mismatched nucleotide and removes it with 3′→5′ exonuclease activity, then continues. Mismatch repair: after replication, proteins find the mismatch, identify the new strand (in E. coli the parental strand is methylated), remove a section of the new strand and resynthesize it using the parental template.",
+     "pts": 4
+    },
+    {
+     "t": "case",
+     "q": "A farmer with heavy sun exposure develops skin lesions. UV light causes thymine dimers. Which repair system removes them and how?",
+     "a": "Nucleotide excision repair: proteins recognize the helix distortion, cut the damaged strand on both sides, remove the short segment, DNA polymerase fills the gap using the undamaged strand, ligase seals the nick.",
+     "pts": 4
+    },
+    {
+     "t": "calc",
+     "q": "mRNA 5′-AUG UAC GGU-3′ (Met–Tyr–Gly). Classify: (a) GGU → GGC; (b) UAC → UAG; (c) GGU → AGU.",
+     "a": "(a) GGC still Gly → silent. (b) UAG = stop → nonsense (premature termination). (c) AGU = Ser → missense.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain why insertion of one nucleotide is usually more harmful than substitution of one nucleotide.",
+     "a": "One-base insertion shifts the reading frame (frameshift) → all downstream codons change → many wrong amino acids and often an early stop codon. A substitution changes at most one codon (silent, missense or nonsense).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Sickle cell disease: what type of mutation is it?",
+     "a": "A point (single-base substitution) missense mutation in HBB: codon GAG → GUG, glutamate → valine in β-globin.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Deleting 3 nucleotides causes a frameshift.",
+     "right": "Multiples of 3 do not shift the frame (one amino acid lost)."
+    },
+    {
+     "wrong": "A silent mutation changes the amino acid.",
+     "right": "Silent = same amino acid; missense = different."
+    },
+    {
+     "wrong": "Mismatch repair removes the base from the parental strand.",
+     "right": "It removes the wrong base from the new (unmethylated) strand."
+    }
+   ]
+  },
+  {
+   "id": "bio-28",
+   "unit": "u10",
+   "title": "Transcription and eukaryotic RNA processing",
+   "title_ru": "Транскрипция и процессинг РНК",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Ch 9 slides 48–61",
+    "Bio Ch 9 lecture 9.3"
+   ],
+   "learn": [
+    {
+     "h": "Where",
+     "b": [
+      "prokaryotes: cytoplasm (DNA in nucleoid); eukaryotes: nucleus",
+      "RNA polymerase unwinds DNA locally → transcription bubble"
+     ],
+     "ru": "где"
+    },
+    {
+     "h": "Template vs coding strand",
+     "b": [
+      "RNA polymerase reads template strand 3′→5′, builds RNA 5′→3′",
+      "template strand = complementary to mRNA",
+      "coding strand = same sequence as mRNA but T instead of U"
+     ],
+     "ru": "матричная/кодирующая цепь"
+    },
+    {
+     "h": "Initiation (bacteria)",
+     "b": [
+      "RNA polymerase binds the promoter",
+      "−10 sequence TATAAT, −35 sequence TTGACA, recognized by sigma (σ) factor"
+     ],
+     "ru": "инициация"
+    },
+    {
+     "h": "Elongation & termination",
+     "b": [
+      "elongation: RNA grows 5′→3′",
+      "Rho-dependent: Rho protein binds rut site on RNA, catches paused polymerase, releases RNA",
+      "Rho-independent: GC-rich hairpin makes polymerase pause, weak U–A region releases RNA"
+     ],
+     "ru": "элонгация, терминация"
+    },
+    {
+     "h": "Coupling",
+     "b": [
+      "prokaryotes: translation starts while mRNA is still being made (no nucleus)",
+      "eukaryotes: not coupled – mRNA processed and exported through nuclear pores"
+     ],
+     "ru": "сопряжение"
+    },
+    {
+     "h": "Eukaryotic processing",
+     "b": [
+      "5′ cap: 7-methylguanosine → protects from degradation, export, ribosome recognition",
+      "3′ poly-A tail: cut after AAUAAA, poly-A polymerase adds ~200 A → protection, export",
+      "splicing: spliceosome (proteins + snRNAs) removes introns, joins exons; alternative splicing → different proteins"
+     ],
+     "ru": "процессинг"
+    }
+   ],
+   "check": [
+    {
+     "q": "Where does transcription occur in eukaryotes?",
+     "a": "Nucleus"
+    },
+    {
+     "q": "Direction of RNA synthesis?",
+     "a": "5′ → 3′"
+    },
+    {
+     "q": "Strand complementary to mRNA?",
+     "a": "Template strand"
+    },
+    {
+     "q": "Strand with the same sequence as mRNA (T for U)?",
+     "a": "Coding strand"
+    },
+    {
+     "q": "Where does RNA polymerase bind to start?",
+     "a": "Promoter"
+    },
+    {
+     "q": "Bacterial promoter sequences?",
+     "a": "−10 TATAAT and −35 TTGACA"
+    },
+    {
+     "q": "Factor recognizing bacterial promoters?",
+     "a": "Sigma (σ) factor"
+    },
+    {
+     "q": "Two types of bacterial termination?",
+     "a": "Rho-dependent and Rho-independent (hairpin)"
+    },
+    {
+     "q": "5′ cap is?",
+     "a": "7-methylguanosine"
+    },
+    {
+     "q": "Poly-A tail length and enzyme?",
+     "a": "~200 A, poly-A polymerase"
+    },
+    {
+     "q": "What is removed in splicing?",
+     "a": "Introns (exons joined)"
+    },
+    {
+     "q": "Splicing machine?",
+     "a": "Spliceosome (proteins + snRNAs)"
+    },
+    {
+     "q": "Why can bacteria translate during transcription?",
+     "a": "No nuclear membrane separating them"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "DNA template strand: 3′-TAC GGA TTC ATT-5′. Write the mRNA (5′→3′) and the coding strand.",
+     "a": "mRNA: 5′-AUG CCU AAG UAA-3′ (complementary to template, U instead of T). Coding strand: 5′-ATG CCT AAG TAA-3′ (same as mRNA with T).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Describe the three stages of transcription in bacteria.",
+     "a": "Initiation: RNA polymerase with σ factor binds the promoter (−10 TATAAT, −35 TTGACA) and opens DNA. Elongation: RNA made 5′→3′ complementary to the template. Termination: Rho-dependent (Rho protein releases RNA) or Rho-independent (GC hairpin + U-rich region).",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "List the three modifications of eukaryotic pre-mRNA and the function of each.",
+     "a": "5′ cap (7-methylguanosine): protects from degradation, helps export and ribosome binding. 3′ poly-A tail (~200 A): protects, helps export/translation. Splicing by spliceosomes: removes introns, joins exons → continuous coding sequence.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Why are transcription and translation coupled in prokaryotes but not in eukaryotes?",
+     "a": "Prokaryotes have no nucleus: ribosomes can translate mRNA as it is made. In eukaryotes transcription is in the nucleus; pre-mRNA must be processed and exported before translation in the cytoplasm.",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Distinguish the template and coding strands.",
+     "a": "Template strand is read by RNA polymerase (3′→5′) and is complementary to mRNA. Coding strand has the same sequence as mRNA except T instead of U.",
+     "pts": 2
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The mRNA has the same sequence as the template strand.",
+     "right": "mRNA matches the coding strand (U for T); it is complementary to the template."
+    },
+    {
+     "wrong": "Splicing removes exons.",
+     "right": "Splicing removes introns and joins exons."
+    },
+    {
+     "wrong": "Eukaryotic transcription occurs in the cytoplasm.",
+     "right": "In the nucleus; translation is in the cytoplasm."
+    }
+   ]
+  },
+  {
+   "id": "bio-29",
+   "unit": "u10",
+   "title": "Translation and the genetic code",
+   "title_ru": "Трансляция и генетический код",
+   "prio": 2,
+   "min": 35,
+   "src": [
+    "Ch 9 slides 62–75",
+    "Bio Ch 9 lecture 9.4"
+   ],
+   "learn": [
+    {
+     "h": "Components",
+     "b": [
+      "mRNA template, ribosomes, tRNAs, enzymes/factors",
+      "ribosomes: prokaryote 70S (30S + 50S); mammal 80S (40S + 60S); small subunit binds mRNA, large binds tRNAs",
+      "ribosomes in cytoplasm (and on RER in eukaryotes)"
+     ],
+     "ru": "компоненты"
+    },
+    {
+     "h": "Codons & tRNA",
+     "b": [
+      "codon = 3 mRNA nucleotides; anticodon = 3 tRNA nucleotides, pairs with codon",
+      "aminoacyl-tRNA synthetase attaches correct amino acid (tRNA charging, uses ATP)",
+      "64 codons: 61 amino acids, 3 stops (UAA, UAG, UGA); AUG = start (Met); code redundant"
+     ],
+     "ru": "кодоны"
+    },
+    {
+     "h": "Initiation",
+     "b": [
+      "small subunit + mRNA + initiation factors (IF-1,2,3) + initiator tRNA (fMet in bacteria) at AUG",
+      "bacterial Shine-Dalgarno sequence (AGGAGG) pairs with rRNA = ribosome binding site",
+      "large subunit joins; initiator tRNA in P site"
+     ],
+     "ru": "инициация"
+    },
+    {
+     "h": "Elongation",
+     "b": [
+      "A site: incoming aminoacyl-tRNA; P site: tRNA with growing chain; E site: exit",
+      "peptidyl transferase (rRNA = ribozyme in 50S) makes peptide bond; ribosome moves one codon",
+      "tetracycline blocks A site; chloramphenicol blocks peptidyl transfer"
+     ],
+     "ru": "элонгация"
+    },
+    {
+     "h": "Termination",
+     "b": [
+      "stop codon in A site → release factors (no tRNA) release polypeptide"
+     ],
+     "ru": "терминация"
+    }
+   ],
+   "check": [
+    {
+     "q": "Codon vs anticodon?",
+     "a": "3 nt on mRNA vs complementary 3 nt on tRNA"
+    },
+    {
+     "q": "Start codon?",
+     "a": "AUG (methionine)"
+    },
+    {
+     "q": "Stop codons?",
+     "a": "UAA, UAG, UGA"
+    },
+    {
+     "q": "Number of codons?",
+     "a": "64"
+    },
+    {
+     "q": "Enzyme attaching amino acid to tRNA?",
+     "a": "Aminoacyl-tRNA synthetase"
+    },
+    {
+     "q": "Bacterial vs mammalian ribosome?",
+     "a": "70S (30S+50S) vs 80S (40S+60S)"
+    },
+    {
+     "q": "Shine-Dalgarno sequence?",
+     "a": "AGGAGG – bacterial ribosome binding site on mRNA"
+    },
+    {
+     "q": "A, P, E sites?",
+     "a": "Aminoacyl entry, peptidyl (growing chain), exit"
+    },
+    {
+     "q": "Enzyme making peptide bonds?",
+     "a": "Peptidyl transferase – rRNA ribozyme in large subunit"
+    },
+    {
+     "q": "Tetracycline acts how?",
+     "a": "Blocks the A site"
+    },
+    {
+     "q": "Chloramphenicol acts how?",
+     "a": "Blocks peptidyl transfer"
+    },
+    {
+     "q": "What recognizes stop codons?",
+     "a": "Release factors"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Translate mRNA 5′-AUG UUU GGC UGA-3′ (AUG Met, UUU Phe, GGC Gly, UGA stop).",
+     "a": "Met–Phe–Gly, then stop at UGA (3 amino acids).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "Describe the roles of the A, P and E sites during elongation.",
+     "a": "A site accepts the incoming charged aminoacyl-tRNA matching the codon; P site holds the tRNA with the growing polypeptide; peptidyl transferase transfers the chain to the A-site amino acid; ribosome moves one codon; empty tRNA leaves from the E site.",
+     "pts": 4
+    },
+    {
+     "t": "case",
+     "q": "Tetracycline and chloramphenicol treat bacterial infections. How do they act, and why do they mostly spare human cells?",
+     "a": "Tetracycline blocks the A site so aminoacyl-tRNA cannot enter; chloramphenicol blocks peptidyl transfer (peptide bond formation). They target bacterial 70S ribosomes, which differ from human 80S ribosomes.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "Describe initiation of translation in bacteria.",
+     "a": "30S subunit binds mRNA at the Shine-Dalgarno sequence with IF-1, IF-2, IF-3; initiator tRNA (fMet) pairs with AUG; 50S joins → complex with initiator tRNA in the P site.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "How does a tRNA ensure the right amino acid is added?",
+     "a": "Aminoacyl-tRNA synthetase attaches the correct amino acid (charging, ATP); the tRNA anticodon pairs with the complementary mRNA codon.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Stop codons are read by special tRNAs.",
+     "right": "Release factors recognize stop codons; no tRNA matches them."
+    },
+    {
+     "wrong": "The incoming tRNA enters the P site.",
+     "right": "Incoming aminoacyl-tRNA enters the A site."
+    },
+    {
+     "wrong": "Peptide bonds are formed by a protein enzyme.",
+     "right": "Peptidyl transferase is rRNA – a ribozyme."
+    }
+   ]
+  },
+  {
+   "id": "bio-30",
+   "unit": "u10",
+   "title": "Regulation of gene expression (lac operon, epigenetics)",
+   "title_ru": "Регуляция экспрессии генов",
+   "prio": 3,
+   "min": 25,
+   "src": [
+    "Ch 9 slides 76–91",
+    "Bio Ch 9 lecture 9.5"
+   ],
+   "learn": [
+    {
+     "h": "Levels",
+     "b": [
+      "prokaryotes: mainly transcription",
+      "eukaryotes: epigenetic, transcriptional, post-transcriptional, translational, post-translational"
+     ],
+     "ru": "уровни"
+    },
+    {
+     "h": "Operon & lac operon",
+     "b": [
+      "operon = several adjacent genes under one promoter → one mRNA",
+      "repressor binds operator → blocks transcription; activator binds near promoter → increases",
+      "lactose → allolactose binds repressor → released; low glucose → cAMP–CAP activates"
+     ],
+     "ru": "lac-оперон"
+    },
+    {
+     "h": "lac table",
+     "b": [
+      "glucose +, lactose − → none",
+      "glucose +, lactose + → low",
+      "glucose −, lactose − → none",
+      "glucose −, lactose + → strong"
+     ],
+     "ru": "таблица"
+    },
+    {
+     "h": "Epigenetics",
+     "b": [
+      "changes access without changing DNA sequence",
+      "DNA/histone methylation → tight packing → genes off",
+      "histone acetylation → loose packing → genes on (open chromatin)"
+     ],
+     "ru": "эпигенетика"
+    },
+    {
+     "h": "Other eukaryotic control",
+     "b": [
+      "enhancers + transcription factors boost transcription",
+      "post-transcriptional: splicing, UTR-binding proteins → RNA stability",
+      "translation: eIF-2 (GTP-bound active; phosphorylation inhibits)",
+      "post-translational: ubiquitin tag → proteasome degradation"
+     ],
+     "ru": "другие уровни"
+    }
+   ],
+   "check": [
+    {
+     "q": "Operon?",
+     "a": "Adjacent genes sharing one promoter, transcribed together"
+    },
+    {
+     "q": "Repressor binds?",
+     "a": "Operator"
+    },
+    {
+     "q": "lac operon when lactose absent?",
+     "a": "Repressor on operator → no transcription"
+    },
+    {
+     "q": "Strong lac transcription when?",
+     "a": "Lactose present, glucose absent/low"
+    },
+    {
+     "q": "Glucose + lactose both present?",
+     "a": "Low transcription"
+    },
+    {
+     "q": "Histone acetylation effect?",
+     "a": "Loosens chromatin → transcription on"
+    },
+    {
+     "q": "DNA methylation effect?",
+     "a": "Tight packing → genes silenced"
+    },
+    {
+     "q": "Enhancers?",
+     "a": "DNA regions that increase transcription via transcription factors"
+    },
+    {
+     "q": "Ubiquitin does?",
+     "a": "Tags proteins for proteasome degradation"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "E. coli is grown with lactose and no glucose. Predict lac operon activity and explain.",
+     "a": "Strong transcription: allolactose binds the repressor so it leaves the operator; low glucose → high cAMP → CAP–cAMP activator helps RNA polymerase bind.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "What happens to the lac operon when lactose is absent?",
+     "a": "The repressor binds the operator and blocks RNA polymerase → no transcription of lactose-using enzymes (negative regulation).",
+     "pts": 2
+    },
+    {
+     "t": "short",
+     "q": "How do histone acetylation and DNA methylation affect gene expression?",
+     "a": "Acetylation loosens nucleosome packing → open chromatin → transcription factors and RNA polymerase can bind → genes active. Methylation → tight packing → genes silenced. DNA sequence unchanged (epigenetic).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Name the five levels of eukaryotic gene regulation with one example each.",
+     "a": "Epigenetic (histone acetylation/methylation), transcriptional (enhancers, transcription factors), post-transcriptional (alternative splicing, UTR proteins), translational (eIF-2 phosphorylation), post-translational (ubiquitin → proteasome).",
+     "pts": 5
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "The lac repressor binds the promoter.",
+     "right": "Repressor binds the operator; activators bind near the promoter."
+    },
+    {
+     "wrong": "With glucose and lactose both present, the lac operon is strongly transcribed.",
+     "right": "Only low-level transcription when glucose is present."
+    },
+    {
+     "wrong": "Epigenetic changes alter the DNA sequence.",
+     "right": "They change accessibility, not sequence."
+    }
+   ]
+  },
+  {
+   "id": "bio-31",
+   "unit": "u11",
+   "title": "Lab skills: Gram stain, culture, pH, osmosis",
+   "title_ru": "Лабораторные навыки",
+   "prio": 3,
+   "min": 25,
+   "src": [
+    "Biology lab sessions (our study guide: Labs)"
+   ],
+   "learn": [
+    {
+     "h": "Gram stain",
+     "b": [
+      "crystal violet → iodine (mordant) → decolorizer (critical) → safranin",
+      "Gram+ purple (thick peptidoglycan); Gram− pink (thin wall + outer membrane)"
+     ],
+     "ru": "окраска по Граму"
+    },
+    {
+     "h": "Morphology",
+     "b": [
+      "cocci = spheres, bacilli = rods",
+      "staphylo- clusters, strepto- chains, diplo- pairs"
+     ],
+     "ru": "морфология"
+    },
+    {
+     "h": "Culture & sterility",
+     "b": [
+      "label plate bottom; sterile loop; incubate upside down",
+      "autoclave = pressurized steam, kills spores"
+     ],
+     "ru": "посев"
+    },
+    {
+     "h": "pH meter",
+     "b": [
+      "calibrate with buffers 4, 7, 10; rinse with distilled water",
+      "ABG normal: pH 7.35–7.45, PaCO₂ 35–45 mmHg, HCO₃⁻ 22–26 mmol/L"
+     ],
+     "ru": "pH-метр"
+    },
+    {
+     "h": "Potato osmosis",
+     "b": [
+      "hypertonic → loses mass; hypotonic → gains mass; isotonic point = no change"
+     ],
+     "ru": "осмос картофеля"
+    }
+   ],
+   "check": [
+    {
+     "q": "Gram stain order?",
+     "a": "Crystal violet → iodine → decolorizer → safranin"
+    },
+    {
+     "q": "Gram-positive color and why?",
+     "a": "Purple; thick peptidoglycan"
+    },
+    {
+     "q": "Gram-negative color?",
+     "a": "Pink"
+    },
+    {
+     "q": "Critical Gram step?",
+     "a": "Decolorization"
+    },
+    {
+     "q": "Bacilli?",
+     "a": "Rod-shaped bacteria"
+    },
+    {
+     "q": "Streptococci arrangement?",
+     "a": "Chains"
+    },
+    {
+     "q": "Autoclave works by?",
+     "a": "Pressurized steam (kills spores)"
+    },
+    {
+     "q": "pH meter calibration buffers?",
+     "a": "pH 4, 7, 10"
+    },
+    {
+     "q": "Potato in hypertonic solution?",
+     "a": "Loses mass"
+    }
+   ],
+   "exam": [
+    {
+     "t": "case",
+     "q": "A known Gram-negative control appears purple after staining. Give the most likely error.",
+     "a": "Insufficient decolorization (or too thick smear): the crystal violet–iodine complex was not removed, so cells stay purple instead of taking up safranin (pink).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Explain why Gram-positive and Gram-negative bacteria stain differently.",
+     "a": "Gram+ have a thick peptidoglycan wall that retains crystal violet–iodine → purple. Gram− have a thin wall + outer membrane; decolorizer removes the dye → counterstained pink by safranin.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "Potato strips lose mass in 0.6 M sucrose and gain mass in 0.1 M. Explain.",
+     "a": "0.6 M is hypertonic → water leaves cells by osmosis → mass loss. 0.1 M is hypotonic → water enters → mass gain. The isotonic concentration lies between, where mass doesn't change.",
+     "pts": 3
+    },
+    {
+     "t": "case",
+     "q": "ABG: pH 7.28, PaCO₂ 60 mmHg, HCO₃⁻ 26 mmol/L. Interpret.",
+     "a": "pH < 7.35 → acidemia; high PaCO₂ → respiratory acidosis (CO₂ retention, e.g. COPD); HCO₃⁻ normal → not yet compensated.",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Gram-negative bacteria stain purple.",
+     "right": "Gram-negative → pink; Gram-positive → purple."
+    },
+    {
+     "wrong": "Petri plates are labelled on the lid.",
+     "right": "Label the bottom (lids get swapped)."
+    }
+   ]
+  }
+ ]
+}

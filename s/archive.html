@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Архив — Plastic Path</title><link rel="stylesheet" href="../theme.css"><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.55 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.tw,main{max-width:760px;margin:0 auto}.trow{display:flex;align-items:center;gap:10px}
+.back{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font:700 17px/1.25 Unbounded,Manrope,sans-serif;margin:0}.sub{color:var(--muted);font-size:12.5px;font-weight:700}
+main{padding:14px 16px 60px}
+.note{background:var(--acc-soft);border-radius:16px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.grp{font:800 12px Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 4px 8px}
+.it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.it:active{transform:scale(.99)}.it .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--acc-soft);color:var(--accent);flex:none}
+.it .tx{flex:1;min-width:0}.it b{display:block;font-weight:800;line-height:1.3}.it small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.it .go{color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:13px;text-decoration:none;color:inherit}.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style></head><body>
+<div class="top"><div class="tw"><div class="trow"><button class="back" id="back" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="ttl">Архив</h1><div class="sub">материалы первого семестра · ничего не удалено</div></div></div><div class="tabs" id="tabs"></div></div></div>
+<main id="app"></main>
+<script>
+const A={
+ anat:{n:'Анатомия',g:[['Приложения',[
+   ['anat.html','Анатомия — финал','Конспект, вопросы, случаи, карточки (обновлено 18.11)','book'],
+   ['../m/index.html','Все мышцы','120 мышц: конечности, туловище, шея, голова — учить, SAQ, карточки, тест, нервы','dumbbell'],
+   ['voice.html','Голосовой тренажёр мышц','V — назвать мышцу голосом, Enter — показать O/I/A, R — случайная','chat'],
+   ['drill.html','Зубрёжка к финалу','37 мышц по правилу 2/1/2 + рисунки связок и костей с закрытыми подписями','cards'],
+   ['fx.html','Мышцы финала (файл профессора)','37 мышц + 3 рисунка на подпись, режим теста','dumbbell'],
+   ['clin.html','Клиника к финалу анатомии','32 состояния (кости + мышцы) для письменных ответов + 50 тестовых вопросов','heart']]],
+  ['Файлы',[['files/anat-blank.pdf','Кости без подписей (PDF)','49 рисунков для самопроверки','file'],['files/anat-answers.pdf','Кости — ответы (PDF)','та же нумерация, что и в «без подписей»','file']]],
+  ['Внешние ссылки (откроются отдельно)',[['https://claude.ai/artifact/TXTFBFeXM5WXSBFwVe8BTn','Анатомия — артефакт Claude','исходная версия конспекта','ext'],['https://claude.ai/artifact/5krhnTVboB7jMYUaYrEcrk','Мышцы — артефакт Claude','исходное приложение «Мышцы»','ext'],
+   ['https://claude.ai/artifact/5vmaMNbNmC1EHHKzu8Z9Te','Экзаменатор голосом (мышцы)','','ext'],['https://claude.ai/artifact/1fwQmfDXYNwfKhaCoFH4Xb','Клиника: нижняя конечность','','ext'],['https://claude.ai/artifact/9Z5KcPnzCU23suppr5LTax','Мышцы для срисовки','','ext']]]]},
+ bio:{n:'Биология',g:[['Приложения',[
+   ['bio.html','Биология — финал','Medical Biology & Genetics: конспект, вопросы, карточки (обновлено 18.11)','book'],
+   ['bioq.html','Вопросы к assessment (Ch 8–9)','98 вопросов с ответами из study guides профессора, «знаю / не знаю»','cards'],
+   ['biocase.html','13 кейсов как на assessment','ситуация + 5–6 вопросов, Ch 8–9 и микроскоп','walk']]],
+  ['Файлы',[['files/bio-ch8-sg1.pdf','Study guide Ch 8, часть 1 (PDF)','','file'],['files/bio-ch8-sg2.pdf','Study guide Ch 8, часть 2 (PDF)','','file'],['files/bio-ch9-sg.pdf','Study guide Ch 9 (PDF)','','file'],['files/bio-ch9-slides.pdf','Слайды Ch 9 (PDF)','','file']]],
+  ['Внешние ссылки (откроются отдельно)',[['https://claude.ai/artifact/NMTtbW9hQiDovSw6MfpcFL','Биология — артефакт Claude','исходная версия','ext']]]]},
+ chem:{n:'Химия',g:[['Приложения',[
+   ['chem.html','Химия — финал','Medical Chemistry: конспект, вопросы, задачи (обновлено 24.11)','book'],
+   ['chemhw.html','Домашка Transition elements','30 вопросов с ответами','drop']]],
+  ['Файлы',[['files/chem-transition-ws.pdf','Transition elements — worksheet (PDF)','','file']]],
+  ['Внешние ссылки (откроются отдельно)',[['https://claude.ai/artifact/AEoN97NuHmfkcwW9igjGbc','Химия — артефакт Claude','исходная версия','ext']]]]},
+ latin:{n:'Латынь',g:[['Приложения',[
+   ['latin.html','Латынь — финал','Термины, грамматика, рецепты (обновлено 18.11)','book'],
+   ['latnb.html','Тетрадь по латыни','суффиксы, корни, 200 готовых терминов, 19 рецептов, поиск','cards']]],
+  ['Внешние ссылки (откроются отдельно)',[['https://claude.ai/artifact/FMyuHTmPLoJmeYD2P47y8P','Латынь — артефакт Claude','исходная версия','ext']]]]},
+ phys:{n:'Биофизика',g:[['Приложения',[
+   ['phys.html','Биофизика — финал','Medical Biophysics: конспект, формулы, задачи (обновлено 18.11)','book'],
+   ['physnb.html','Тетрадь по биофизике','формулы Ch. 1–13 с единицами, ЭКГ, решённые примеры','cards'],
+   ['quiz.html','Квизы: что сдать','биофизика + AI/биостат: ссылки на формы и статус «решено / сдано»','star']]],
+  ['Внешние ссылки (откроются отдельно)',[['https://claude.ai/artifact/RZH66oCdh1yfeck2atUBqJ','Биофизика — артефакт Claude','исходная версия','ext']]]]},
+ ai:{n:'ИИ и биостатистика',g:[['Приложения',[
+   ['ai.html','AI и биостатистика — финал','AI in Medicine + Biostat (обновлено 18.11)','book'],
+   ['ainb.html','Тетрадь по биостатистике','все формулы, 2×2, Kaplan–Meier, метрики, решённые примеры','cards'],
+   ['quiz.html','Квизы: что сдать','биофизика + AI/биостат','star']]],
+  ['Внешние ссылки (откроются отдельно)',[['https://claude.ai/artifact/STPQUe1qh3TWgAjqfFMaDM','AI и биостатистика — артефакт Claude','исходная версия','ext']]]]}};
+const COMMON=[['https://claude.ai/artifact/A8sxZs7Mr2hk8qawv5oULJ','Final prep — все материалы и темы','общий обзор финалов первого семестра','ext']];
+const I={book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',dumbbell:'M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12',chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',cards:'M3 8h13v13H3zM8 3h13v13',heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z',
+ walk:'M13 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM10 22l2-7 3 3v4M7 13l3-5 4 1 3 3M10 8l-1 5',drop:'M12 2.5s7 7.5 7 12.5a7 7 0 0 1-14 0c0-5 7-12.5 7-12.5z',star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',file:'M14 3H6v18h12V7zM14 3v4h4',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',go:'M9 5l7 7-7 7'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${I[n]||I.book}"/></svg>`,esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=(()=>{try{return window.parent!==window&&window.parent.PP_BRIDGE||null}catch(e){return null}})();
+let k=new URLSearchParams(location.search).get('s');if(!A[k])k='anat';
+function draw(){const a=A[k];document.title='Архив · '+a.n;document.getElementById('ttl').textContent='Архив · '+a.n;
+ document.getElementById('tabs').innerHTML=Object.keys(A).map(x=>`<a href="?s=${x}" class="${x===k?'on':''}">${esc(A[x].n)}</a>`).join('');
+ const row=([h,t,d,icn])=>{const ext=/^https?:/.test(h);return`<a class="it" href="${esc(h)}"${ext?' target="_blank" rel="noopener"':''}><span class="ic">${ic(icn)}</span><span class="tx"><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:''}</span><span class="go">${ic(ext?'ext':'go')}</span></a>`};
+ document.getElementById('app').innerHTML=`<div class="note">Это архив первого семестра. Материалы и ваш прогресс в них сохранены — открывайте, если нужно что-то повторить. Новая подготовка — в «Учёба» → курсы.</div>`
+  +a.g.map(([g,L])=>`<div class="grp">${esc(g)}</div>`+L.map(row).join('')).join('')+`<div class="grp">Общее</div>`+COMMON.map(row).join('')}
+document.getElementById('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();k=new URL(a.href).searchParams.get('s');history.replaceState(null,'','?s='+k);draw();scrollTo(0,0)});
+document.getElementById('back').onclick=()=>{if(P&&P.go)P.go('study');else history.back()};
+try{const t=window.parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+draw();
+</script></body></html>
