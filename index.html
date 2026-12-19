@@ -1365,7 +1365,9 @@ $('helpb').onclick=()=>{$('help').hidden=false;$('help').scrollTop=0};$('helpx')
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('help').hidden)$('help').hidden=true});
 /* ---------- pet ---------- */
 const PSTG=[0,3,10,25,45,66];
-const PETS={neuro:{name:'Нейрончик',st:['Яйцо','Нейробласт','Юный нейрон','Нейрон','Нейросеть','Гений'],d:'Растёт вместе с вашим мозгом. Нейропластичность в чистом виде.'},
+const PETS={wolf:{name:'Волк',st:['Яйцо','Щенок','Волчонок','Волк','Вожак стаи','Легенда'],d:'Воля одиночки и дисциплина стаи. Становится сильнее каждый раз, когда ты не сдаёшься.'},
+ lion:{name:'Лев',st:['Яйцо','Львёнок','Молодой лев','Лев','Царь','Стоик'],d:'Спокойная сила. Не рычит без причины — просто делает своё дело каждый день.'},
+ neuro:{name:'Нейрончик',st:['Яйцо','Нейробласт','Юный нейрон','Нейрон','Нейросеть','Гений'],d:'Растёт вместе с вашим мозгом. Нейропластичность в чистом виде.'},
  irbis:{name:'Ирбис',st:['Яйцо','Котёнок','Юный барс','Ирбис','Барс Памира','Легенда гор'],d:'Снежный барс гор Средней Азии. Сила и выносливость.'},
  drake:{name:'Дракон',st:['Яйцо','Дракоша','Юный дракон','Дракон','Огненный дракон','Древний дракон'],d:'Для геймера: растёт и учится дышать огнём.'}};
 const goodDays=()=>Object.keys(S.log).filter(d=>d>=(S.petFrom||'0')&&good(d)).length;
@@ -1387,7 +1389,7 @@ function blush(cx,cy,gap,m){const c=m==='sick'?'#b9e4cc':'#ff9f93';return`<ellip
 function extras(cx,cy,m){if(m==='sleep')return`<g class="zz"><text x="${cx+30}" y="${cy-26}" font-size="15" font-weight="800" fill="#7a8f84" font-family="Manrope">z</text><text x="${cx+40}" y="${cy-38}" font-size="11" font-weight="800" fill="#7a8f84" font-family="Manrope">z</text></g>`;
   if(m==='sick')return`<g transform="rotate(-20 ${cx+22} ${cy-28})"><rect x="${cx+10}" y="${cy-32}" width="24" height="8" rx="3" fill="#fff" stroke="#e7b9b2"/><path d="M${cx+22} ${cy-31} v6M${cx+19} ${cy-28} h6" stroke="#e5533a" stroke-width="1.6"/></g><g transform="rotate(25 ${cx-30} ${cy+18})"><rect x="${cx-34}" y="${cy+4}" width="4.5" height="22" rx="2.2" fill="#fff" stroke="#9aa"/><circle cx="${cx-31.7}" cy="${cy+26}" r="3.6" fill="#e5533a"/></g>`;
   if(m==='happy')return`<g class="spark"><path d="M${cx-44} ${cy-30} l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd166"/><path d="M${cx+44} ${cy-14} l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#ffd166"/></g>`;return''}
-const EGGC={neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
+const EGGC={wolf:['#d9d4c8','#6d6252'],lion:['#e8d9b8','#a07a3c'],neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
 function drawPet(t,s,m,uid=''){const id='p'+uid+t+s,k=(.66+s*.07).toFixed(2);let b='',bg='';
   const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.09)"/>`;
   if(s===0){const [c1,c2]=EGGC[t],cr=Math.min(goodDays(),2);
@@ -1430,7 +1432,7 @@ function drawPet(t,s,m,uid=''){const id='p'+uid+t+s,k=(.66+s*.07).toFixed(2);let
   return`<svg viewBox="0 0 160 160" aria-hidden="true">${bg}${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`}
 const SAY={happy:['Ура, мы растём!','Вот это день, сэр!','Ещё немного — и эволюция!','Синапсы крепнут!'],ok:['Начнём с одного квеста?','Я верю в вас, сэр.','Один шаг — и мне уже лучше.','Включим режим потока?'],
  sleep:['Ещё пять минуточек…','Доброе утро… первый квест — подъём!'],sad:['Мне грустно… давайте хоть один квест?','Ещё не поздно спасти день!'],sick:['Я заболел… идеальный день меня вылечит.','Нужно лекарство: выполненный план.']};
-let pickT='neuro',petSay=null;
+let pickT='wolf',petSay=null;
 function renderPet(){const el=$('pet');if(!S.pet){el.dataset.k='';el.className='card petc choose';
   el.innerHTML=`<b style="font-size:17px">Выберите питомца</b><div class="muted">Он растёт от хороших дней и эволюционирует 5 раз до 66-го дня. Не умирает и не убегает: при провалах просто болеет, идеальный день его лечит.</div>
   <div class="pick">${Object.entries(PETS).map(([k,v])=>`<button class="pk${pickT===k?' on':''}" data-pt="${k}">${drawPet(k,2,'happy','pk')}<b>${v.name}</b><small>${esc(v.d)}</small></button>`).join('')}</div>
@@ -1652,6 +1654,43 @@ function pills(){const w=document.getElementById('pills5w');if(!w||typeof course
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b&&typeof openCourse==='function')openCourse(b.dataset.pk)});
 if(typeof renderToday==='function'){const _rt=renderToday;renderToday=function(){const r=_rt.apply(this,arguments);try{pills()}catch(e){}return r}}
 setTimeout(pills,1200);setTimeout(pills,3500);
+})();
+</script><script>
+(function(){
+if(typeof drawPet!=='function')return;const _dp=drawPet;
+function eyesF(m,y){if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const dim=(m==='sick'||m==='sad');const c=dim?'#8a7a5a':'#f0c36d';
+ return `<g class="blink"><path d="M56 ${y-2} L74 ${y-6} L72 ${y+3} Z" fill="${c}"/><path d="M104 ${y-2} L86 ${y-6} L88 ${y+3} Z" fill="${c}"/><circle cx="68" cy="${y-2}" r="1.8" fill="#14161c"/><circle cx="92" cy="${y-2}" r="1.8" fill="#14161c"/>${dim?'':`<path d="M54 ${y-9} L76 ${y-11}M106 ${y-9} L84 ${y-11}" stroke="#1a1d24" stroke-width="3.2" stroke-linecap="round"/>`}</g>`}
+function laurelCrown(cy){let p='';for(let i=0;i<6;i++)for(const sd of[-1,1]){const x=80+sd*(8+i*6.5),y=cy+i*2.2;p+=`<ellipse cx="${x}" cy="${y}" rx="6" ry="2.6" fill="#d8b46a" transform="rotate(${sd*(18+i*6)} ${x} ${y})"/>`}return p}
+function wolf(s,m,id){const fur=['','#8d8f98','#7b7e88','#6b6e79','#5c5f6a','#4e515c'][s],light=['','#c9cbd2','#b9bcc5','#aeb1bb','#a3a6b1','#c8c2b4'][s];
+ const ear=8+s*2.2,jaw=s>=3?6:0;
+ let h=`<defs><radialGradient id="${id}w" cx=".4" cy=".3"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${fur}"/></radialGradient></defs>`;
+ if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
+ h+=`<path d="M46 ${70-ear} L62 66 L54 92 Z" fill="${fur}"/><path d="M114 ${70-ear} L98 66 L106 92 Z" fill="${fur}"/>
+ <path d="M50 ${72-ear+6} L60 70 L56 86 Z" fill="#2a2d35"/><path d="M110 ${72-ear+6} L100 70 L104 86 Z" fill="#2a2d35"/>
+ <path d="M80 60 C104 60 118 80 116 100 C114 118 100 ${128+jaw} 80 ${140+jaw} C60 ${128+jaw} 46 118 44 100 C42 80 56 60 80 60Z" fill="url(#${id}w)"/>
+ <path d="M80 98 C92 100 98 112 92 ${124+jaw} L80 ${134+jaw} L68 ${124+jaw} C62 112 68 100 80 98Z" fill="${light}" opacity=".9"/>
+ <path d="M74 112 L86 112 L80 119 Z" fill="#14161c"/>`;
+ h+=eyesF(m,96);
+ if(m!=='sleep'&&s>=3)h+=`<path d="M70 ${126+jaw} q10 5 20 0" stroke="#14161c" stroke-width="2.2" fill="none"/><path d="M72 ${126+jaw} l2 5 l2 -4M86 ${126+jaw} l2 4 l2 -5" fill="#f4f1ea"/>`;
+ if(s>=4)h+=`<path d="M96 80 L104 98" stroke="#c9767a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M58 ${138+jaw} Q80 ${150+jaw} 102 ${138+jaw}" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(s>=5)h+=laurelCrown(56);
+ return h}
+function lion(s,m,id){const mane=['','#c9a46a','#b98d4e','#a87838','#94652c','#7f5424'][s],face=['','#e8cf9c','#e0c189','#d8b67c','#cfa96e','#d6b680'][s];
+ const R=s>=2?26+s*6:0;let h='';
+ if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
+ if(R){let sp='';const n=18;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=80+Math.cos(a)*(R+6),y=100+Math.sin(a)*(R+6);sp+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)} L${(80+Math.cos(a+Math.PI/n)*(R-4)).toFixed(1)} ${(100+Math.sin(a+Math.PI/n)*(R-4)).toFixed(1)} `}h+=`<path d="${sp}Z" fill="${mane}"/><circle cx="80" cy="100" r="${R}" fill="${mane}"/>`}
+ h+=`<circle cx="62" cy="76" r="7" fill="${face}"/><circle cx="98" cy="76" r="7" fill="${face}"/><path d="M80 70 C100 70 110 86 108 102 C106 120 94 132 80 134 C66 132 54 120 52 102 C50 86 60 70 80 70Z" fill="${face}"/>
+ <path d="M80 104 C90 104 96 114 92 122 L80 128 L68 122 C64 114 70 104 80 104Z" fill="#f3e4c4"/><path d="M74 112 L86 112 L80 118 Z" fill="#3a2a1a"/>`;
+ h+=eyesF(m,98).replace(/#f0c36d/g,'#c9942e');
+ if(s>=4)h+=`<path d="M60 136 Q80 146 100 136" stroke="#6b5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ if(s>=5)h+=laurelCrown(62);
+ return h}
+drawPet=function(t,s,m,uid=''){if((t!=='wolf'&&t!=='lion')||s===0)return _dp(t,s,m,uid);
+ const id='p'+uid+t+s,k=(.70+s*.06).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
+ const b=t==='wolf'?wolf(s,m,id):lion(s,m,id);
+ return`<svg viewBox="0 0 160 160" aria-hidden="true">${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`};
+try{if(typeof renderToday==='function')renderToday()}catch(e){}
 })();
 </script></body>
 </html>
