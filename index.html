@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plastic Path">
-<meta name="theme-color" content="#06100c" data-old="#0f4a33">
+<meta name="theme-color" content="#0a0806" data-old="#0f4a33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -466,20 +466,20 @@ details.fold[open]>summary::after{transform:rotate(225deg)}details.fold>*:not(su
  .course{flex-direction:column;align-items:flex-start}.course .cgo{align-self:stretch;justify-content:center}.fpill{bottom:24px}}
 @media(min-width:1000px) and (hover:hover) and (pointer:fine){.sheet{left:250px}.fpill{left:calc(50% + 125px)}.bar .hello{visibility:visible}}
 
-/* ===== Skin «Emerald Night» (Dec 19) — dark green glass + mint neon, warm-paper light theme ===== */
+/* ===== Skin «Ember Gold» (Dec 19) — black + gold + fire glow (Sam I Am mood), warm-paper light theme ===== */
 :root:root:not([data-theme=light]){color-scheme:dark;
- --bg:#06100c;--card:rgb(14 30 23/.72);--ink:#e9f2ec;--mute:#8fa59a;--line:rgb(180 255 220/.09);
- --g:#3cf0a0;--g2:rgb(60 240 160/.14);--coral:#ff8a5c;
+ --bg:#0a0806;--card:rgb(26 21 15/.78);--ink:#f3ece1;--mute:#a39784;--line:rgb(255 220 160/.09);
+ --g:#e8b04a;--g2:rgb(232 176 74/.15);--coral:#ff7a2f;
  --sh:0 1px 0 rgb(255 255 255/.05) inset,0 20px 44px rgb(0 0 0/.5);
- --nav:rgb(10 24 18/.66);
+ --nav:rgb(18 14 10/.68);
  --anat:#f9a8d4;--bio:#4ade80;--chem:#38bdf8;--latin:#fb923c;--phys:#c084fc;--ai:#22d3ee;--eng:#fbbf24;
- --ok:#3cf0a0;--warn2:#fbbf24;--bad2:#ff8a8a;--grey:rgb(255 255 255/.10);
- --ph-work1:#062a1d;--ph-work2:#0f7a52;--ph-brk1:#2a1606;--ph-brk2:#c2590f;--ph-lb1:#1c0f33;--ph-lb2:#7c3aed;--ph-ink:#f1fff7;--ph-acc:#9dffd0}
+ --ok:#4ade80;--warn2:#fbbf24;--bad2:#ff8a8a;--grey:rgb(255 255 255/.10);
+ --ph-work1:#1a0f05;--ph-work2:#9a5a12;--ph-brk1:#06201a;--ph-brk2:#11806a;--ph-lb1:#200a05;--ph-lb2:#b8401a;--ph-ink:#fff6e6;--ph-acc:#ffd27a}
 :root:root:not([data-theme=light]) body{background:var(--bg)}
 :root:root:not([data-theme=light]) body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
- background:radial-gradient(45vmax 35vmax at 20% 0%,rgb(30 140 95/.38),transparent 62%),
-            radial-gradient(35vmax 30vmax at 95% 25%,rgb(20 90 70/.30),transparent 60%),
-            radial-gradient(40vmax 40vmax at 40% 105%,rgb(60 240 160/.10),transparent 60%);
+ background:radial-gradient(45vmax 35vmax at 20% 0%,rgb(255 150 40/.26),transparent 62%),
+            radial-gradient(35vmax 30vmax at 95% 25%,rgb(200 70 20/.20),transparent 60%),
+            radial-gradient(40vmax 40vmax at 40% 105%,rgb(232 176 74/.12),transparent 60%);
  animation:aurora 26s ease-in-out infinite alternate}
 /* light = warm paper */
 :root[data-theme=light]{--bg:#f8f7f4;--card:#ffffff;--ink:#1c1c1e;--mute:#6e6e73;--line:#e6e4dd;--g:#0f9d6b;--g2:#e3f5ec;--nav:rgb(255 255 255/.8)}
@@ -487,15 +487,15 @@ details.fold[open]>summary::after{transform:rotate(225deg)}details.fold>*:not(su
 /* glass only on chrome (nav/header/sheets); content cards matte for reading */
 :root:root:not([data-theme=light]) .nav,:root:root:not([data-theme=light]) .sheet,:root:root:not([data-theme=light]) header{backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
 :root:root:not([data-theme=light]) .card{border:1px solid var(--line);box-shadow:var(--sh)}
-:root:root:not([data-theme=light]) .cta{background:linear-gradient(120deg,#0f7a52,#22c58a 50%,#3cf0a0);background-size:200% 200%;animation:shine 9s ease infinite;color:#03140c;box-shadow:0 10px 34px rgb(60 240 160/.30)}
-:root:root:not([data-theme=light]) .btn.pri,:root:root:not([data-theme=light]) button.pri{box-shadow:0 8px 24px rgb(60 240 160/.22)}
+:root:root:not([data-theme=light]) .cta{background:linear-gradient(120deg,#b8401a,#e88a2a 45%,#f5c96a);background-size:200% 200%;animation:shine 9s ease infinite;color:#1a0c02;box-shadow:0 10px 34px rgb(255 140 40/.32)}
+:root:root:not([data-theme=light]) .btn.pri,:root:root:not([data-theme=light]) button.pri{box-shadow:0 8px 24px rgb(232 176 74/.25)}
 @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .view.on>*{animation:rise .45s var(--ease) both}
 .view.on>*:nth-child(2){animation-delay:.05s}.view.on>*:nth-child(3){animation-delay:.1s}.view.on>*:nth-child(4){animation-delay:.15s}.view.on>*:nth-child(5){animation-delay:.2s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 button,.card{transition:transform .2s var(--spring),background-color .2s,box-shadow .2s}
 button:active{transform:scale(.97)}
-@media (hover:hover){.card:hover{box-shadow:0 0 0 1px rgb(60 240 160/.18),var(--sh)}}
+@media (hover:hover){.card:hover{box-shadow:0 0 0 1px rgb(232 176 74/.22),var(--sh)}}
 /* tablet & laptop: bento layout */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
