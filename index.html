@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plastic Path</title>
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png?v=114">
+<link rel="apple-touch-icon" href="icon.png?v=114">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -550,6 +550,17 @@ html{scroll-behavior:smooth}
 .pbody{transform-origin:50% 90%;animation:petBreathe 4.2s ease-in-out infinite}
 @keyframes petBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025) translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.card{border-radius:24px}button,.tgo,.chip,.btn{border-radius:999px}.tck{border-radius:50%}
+.view{transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+.view.on{animation:viewIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.992);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.view.on>*{animation:riseSoft .6s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*:nth-child(2){animation-delay:.06s}.view.on>*:nth-child(3){animation-delay:.12s}.view.on>*:nth-child(4){animation-delay:.18s}.view.on>*:nth-child(5){animation-delay:.24s}
+@keyframes riseSoft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.nav [aria-current=true] svg{animation:navPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navPop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+#cta,.cta2{background-image:linear-gradient(90deg,rgb(18 21 29/.92),rgb(18 21 29/.55)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=700");background-size:cover;background-position:center 30%}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1063,7 +1074,7 @@ function renderTodayPlan(){const el=$('tplan');const ds=p2Dates();
    <div class="pring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="${R}" class="b"/><circle cx="24" cy="24" r="${R}" class="f" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><b>${Math.round(pc*100)}%</b></div></div>
    <div class="tlist">${L.map(t=>taskRow(t,d)).join('')}</div><button class="lnk" data-act="plan">Весь план ${ic('redo','width:16px;height:16px')}</button>`}
 const hm=m=>m>=60?Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''):m+' мин';
-function renderPetMini(){const el=$('petmini');if(!S.pet){el.innerHTML=`<button class="pmrow" data-act="me"><span class="pmpet">${drawPet('neuro',0,'ok','mini')}</span><span><b>Выберите питомца</b><small class="muted">Он растёт от хороших дней</small></span></button>`;return}
+function renderPetMini(){const el=$('petmini');if(!S.pet){el.innerHTML=`<button class="pmrow" data-act="me"><span class="pmpet">${drawPet('wolf',0,'ok','mini')}</span><span><b>Выберите питомца</b><small class="muted">Он растёт от хороших дней</small></span></button>`;return}
   const st=petStage(),m=petMood(),P=PETS[S.pet.type],say=SAY[m][new Date().getDate()%SAY[m].length];
   el.innerHTML=`<button class="pmrow" data-act="me"><span class="pmpet">${drawPet(S.pet.type,st,m,'mini')}</span><span><b>${esc(S.pet.name)}</b><small class="muted">${esc(P.st[st])} · ${esc(say)}</small></span></button>`}
 function renderAvatar(){const a=$('meav');if(!a)return;const lv=Math.floor(xpAll()/150)+1;const k=[S.pet&&S.pet.type,S.pet&&petStage(),lv].join('|');if(a.dataset.k===k)return;a.dataset.k=k;
@@ -1403,7 +1414,59 @@ function extras(cx,cy,m){if(m==='sleep')return`<g class="zz"><text x="${cx+30}" 
   if(m==='happy')return`<g class="spark"><path d="M${cx-44} ${cy-30} l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd166"/><path d="M${cx+44} ${cy-14} l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#ffd166"/></g>`;return''}
 try{if(S.pet&&!PETS[S.pet.type]){S.pet.type='wolf';save()}}catch(e){}
 const EGGC={wolf:['#d9d4c8','#6d6252'],lion:['#e8d9b8','#a07a3c'],eagle:['#efe6d6','#7a5a3a'],bear:['#dccbb4','#6a4b33'],neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
-function drawPet(t,s,m,uid=''){const id='p'+uid+t+s,k=(.66+s*.07).toFixed(2);let b='',bg='';
+
+function eyesF(m,y){if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const dim=(m==='sick'||m==='sad');const c=dim?'#8a7a5a':'#f0c36d';
+ return `<g class="blink"><path d="M56 ${y-2} L74 ${y-6} L72 ${y+3} Z" fill="${c}"/><path d="M104 ${y-2} L86 ${y-6} L88 ${y+3} Z" fill="${c}"/><circle cx="68" cy="${y-2}" r="1.8" fill="#14161c"/><circle cx="92" cy="${y-2}" r="1.8" fill="#14161c"/>${dim?'':`<path d="M54 ${y-9} L76 ${y-11}M106 ${y-9} L84 ${y-11}" stroke="#1a1d24" stroke-width="3.2" stroke-linecap="round"/>`}</g>`}
+function laurelCrown(cy){let p='';const R=38,c=cy+40;for(let i=0;i<6;i++)for(const sd of[-1,1]){const a=(-90+sd*(12+i*15))*Math.PI/180,x=80+R*Math.cos(a),y=c+R*Math.sin(a),rot=a*180/Math.PI+90+sd*35;p+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="2.8" fill="#d8b46a" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return p}
+function wolf(s,m,id){const fur=['','#8d8f98','#7b7e88','#6b6e79','#5c5f6a','#4e515c'][s],light=['','#c9cbd2','#b9bcc5','#aeb1bb','#a3a6b1','#c8c2b4'][s];
+ const ear=8+s*2.2,jaw=s>=3?6:0;
+ let h=`<defs><radialGradient id="${id}w" cx=".4" cy=".3"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${fur}"/></radialGradient></defs>`;
+ if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
+ h+=`<path d="M46 ${70-ear} L62 66 L54 92 Z" fill="${fur}"/><path d="M114 ${70-ear} L98 66 L106 92 Z" fill="${fur}"/>
+ <path d="M50 ${72-ear+6} L60 70 L56 86 Z" fill="#2a2d35"/><path d="M110 ${72-ear+6} L100 70 L104 86 Z" fill="#2a2d35"/>
+ <path d="M80 60 C104 60 118 80 116 100 C114 118 100 ${128+jaw} 80 ${140+jaw} C60 ${128+jaw} 46 118 44 100 C42 80 56 60 80 60Z" fill="url(#${id}w)"/>
+ <path d="M80 98 C92 100 98 112 92 ${124+jaw} L80 ${134+jaw} L68 ${124+jaw} C62 112 68 100 80 98Z" fill="${light}" opacity=".9"/>
+ <path d="M74 112 L86 112 L80 119 Z" fill="#14161c"/>`;
+ h+=eyesF(m,96);
+ if(m!=='sleep'&&s>=3)h+=`<path d="M70 ${126+jaw} q10 5 20 0" stroke="#14161c" stroke-width="2.2" fill="none"/><path d="M72 ${126+jaw} l2 5 l2 -4M86 ${126+jaw} l2 4 l2 -5" fill="#f4f1ea"/>`;
+ if(s>=4)h+=`<path d="M96 80 L104 98" stroke="#c9767a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M58 ${138+jaw} Q80 ${150+jaw} 102 ${138+jaw}" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(s>=5)h+=laurelCrown(56);
+ return h}
+function lion(s,m,id){const mane=['','#c9a46a','#b98d4e','#a87838','#94652c','#7f5424'][s],face=['','#e8cf9c','#e0c189','#d8b67c','#cfa96e','#d6b680'][s];
+ const R=s>=2?26+s*6:0;let h='';
+ if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
+ if(R){let sp='';const n=18;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=80+Math.cos(a)*(R+6),y=100+Math.sin(a)*(R+6);sp+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)} L${(80+Math.cos(a+Math.PI/n)*(R-4)).toFixed(1)} ${(100+Math.sin(a+Math.PI/n)*(R-4)).toFixed(1)} `}h+=`<path d="${sp}Z" fill="${mane}"/><circle cx="80" cy="100" r="${R}" fill="${mane}"/>`}
+ h+=`<circle cx="62" cy="76" r="7" fill="${face}"/><circle cx="98" cy="76" r="7" fill="${face}"/><path d="M80 70 C100 70 110 86 108 102 C106 120 94 132 80 134 C66 132 54 120 52 102 C50 86 60 70 80 70Z" fill="${face}"/>
+ <path d="M80 104 C90 104 96 114 92 122 L80 128 L68 122 C64 114 70 104 80 104Z" fill="#f3e4c4"/><path d="M74 112 L86 112 L80 118 Z" fill="#3a2a1a"/>`;
+ h+=eyesF(m,98).replace(/#f0c36d/g,'#c9942e');
+ if(s>=4)h+=`<path d="M60 136 Q80 146 100 136" stroke="#6b5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ if(s>=5)h+=laurelCrown(62);
+ return h}
+function eagle(s,m,id){const br=['','#9a8a74','#7a5f45','#5e4632','#4f3a29','#3f2e20'][s],hd=s>=3?'#f1ede4':['','#c9bfae','#b3a58f'][s];let h='';
+ if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
+ if(s>=2)h+=`<path d="M44 118 Q80 158 116 118 L120 146 Q80 160 40 146Z" fill="${br}"/>`;
+ h+=`<path d="M58 ${70-s*2} L66 64 L62 76Z M102 ${70-s*2} L94 64 L98 76Z" fill="${hd}"/><path d="M80 60 C104 60 116 80 114 100 C112 118 100 130 80 134 C60 130 48 118 46 100 C44 80 56 60 80 60Z" fill="${hd}"/>`;
+ if(s<3)h+=`<path d="M56 84 q6-6 12 0M92 84 q6-6 12 0" stroke="${br}" stroke-width="3" fill="none" opacity=".5"/>`;
+ h+=`<path d="M68 104 Q80 98 92 104 Q91 118 82 132 Q79 134 78 130 Q70 118 68 104Z" fill="#e3ac3f"/><path d="M80 100 L80 126" stroke="#b07f22" stroke-width="1.6"/>`;
+ h+=eyesF(m,94).replace(/#f0c36d/g,'#e8b23a');
+ if(s>=4)h+=`<path d="M56 138 Q80 150 104 138" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(s>=5)h+=laurelCrown(56);return h}
+function bear(s,m,id){const fur=['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a3424'][s],mz=['','#d8bfa0','#ccb090','#c2a582','#b89a76','#c6aa86'][s];let h='';
+ if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
+ const er=9+s;h+=`<circle cx="54" cy="70" r="${er}" fill="${fur}"/><circle cx="106" cy="70" r="${er}" fill="${fur}"/><circle cx="54" cy="70" r="${er*.5}" fill="#2a1f17"/><circle cx="106" cy="70" r="${er*.5}" fill="#2a1f17"/>
+ <path d="M80 62 C108 62 122 84 120 104 C118 126 102 140 80 140 C58 140 42 126 40 104 C38 84 52 62 80 62Z" fill="${fur}"/>
+ <ellipse cx="80" cy="119" rx="19" ry="15" fill="${mz}"/><ellipse cx="80" cy="111" rx="7.5" ry="5" fill="#14161c"/><path d="M80 116 L80 122 M72 126 Q80 130 88 126" stroke="#14161c" stroke-width="2" fill="none"/>`;
+ h+=eyesF(m,96).replace(/#f0c36d/g,'#d9a441');
+ if(m!=='sleep'&&s>=3)h+=`<path d="M74 126 l2 5 l2-4 M84 126 l2 4 l2-5" fill="#f4f1ea"/>`;
+ if(s>=4)h+=`<path d="M100 84 L108 100 M104 82 L112 98 M108 80 L116 96" stroke="#c9767a" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
+ if(s>=5)h+=laurelCrown(58);return h}
+function drawPet2(t,s,m,uid=''){
+ const id='p'+uid+t+s,k=(.70+s*.06).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
+ const b=t==='wolf'?wolf(s,m,id):t==='lion'?lion(s,m,id):t==='eagle'?eagle(s,m,id):bear(s,m,id);
+ return`<svg viewBox="0 0 160 160" aria-hidden="true">${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`}
+
+function drawPet(t,s,m,uid=''){if(['wolf','lion','eagle','bear'].includes(t)&&s>0)return drawPet2(t,s,m,uid);const id='p'+uid+t+s,k=(.66+s*.07).toFixed(2);let b='',bg='';
   const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.09)"/>`;
   if(s===0){const [c1,c2]=EGGC[t],cr=Math.min(goodDays(),2);
     b=`<g class="egg"><defs><radialGradient id="${id}e" cx=".35" cy=".28"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs>
@@ -1667,61 +1730,6 @@ function pills(){const w=document.getElementById('pills5w');if(!w||typeof course
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b&&typeof openCourse==='function')openCourse(b.dataset.pk)});
 if(typeof renderToday==='function'){const _rt=renderToday;renderToday=function(){const r=_rt.apply(this,arguments);try{pills()}catch(e){}return r}}
 setTimeout(pills,1200);setTimeout(pills,3500);
-})();
-</script><script>
-(function(){
-if(typeof drawPet!=='function')return;const _dp=drawPet;
-function eyesF(m,y){if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
- const dim=(m==='sick'||m==='sad');const c=dim?'#8a7a5a':'#f0c36d';
- return `<g class="blink"><path d="M56 ${y-2} L74 ${y-6} L72 ${y+3} Z" fill="${c}"/><path d="M104 ${y-2} L86 ${y-6} L88 ${y+3} Z" fill="${c}"/><circle cx="68" cy="${y-2}" r="1.8" fill="#14161c"/><circle cx="92" cy="${y-2}" r="1.8" fill="#14161c"/>${dim?'':`<path d="M54 ${y-9} L76 ${y-11}M106 ${y-9} L84 ${y-11}" stroke="#1a1d24" stroke-width="3.2" stroke-linecap="round"/>`}</g>`}
-function laurelCrown(cy){let p='';const R=38,c=cy+40;for(let i=0;i<6;i++)for(const sd of[-1,1]){const a=(-90+sd*(12+i*15))*Math.PI/180,x=80+R*Math.cos(a),y=c+R*Math.sin(a),rot=a*180/Math.PI+90+sd*35;p+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="2.8" fill="#d8b46a" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return p}
-function wolf(s,m,id){const fur=['','#8d8f98','#7b7e88','#6b6e79','#5c5f6a','#4e515c'][s],light=['','#c9cbd2','#b9bcc5','#aeb1bb','#a3a6b1','#c8c2b4'][s];
- const ear=8+s*2.2,jaw=s>=3?6:0;
- let h=`<defs><radialGradient id="${id}w" cx=".4" cy=".3"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${fur}"/></radialGradient></defs>`;
- if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
- h+=`<path d="M46 ${70-ear} L62 66 L54 92 Z" fill="${fur}"/><path d="M114 ${70-ear} L98 66 L106 92 Z" fill="${fur}"/>
- <path d="M50 ${72-ear+6} L60 70 L56 86 Z" fill="#2a2d35"/><path d="M110 ${72-ear+6} L100 70 L104 86 Z" fill="#2a2d35"/>
- <path d="M80 60 C104 60 118 80 116 100 C114 118 100 ${128+jaw} 80 ${140+jaw} C60 ${128+jaw} 46 118 44 100 C42 80 56 60 80 60Z" fill="url(#${id}w)"/>
- <path d="M80 98 C92 100 98 112 92 ${124+jaw} L80 ${134+jaw} L68 ${124+jaw} C62 112 68 100 80 98Z" fill="${light}" opacity=".9"/>
- <path d="M74 112 L86 112 L80 119 Z" fill="#14161c"/>`;
- h+=eyesF(m,96);
- if(m!=='sleep'&&s>=3)h+=`<path d="M70 ${126+jaw} q10 5 20 0" stroke="#14161c" stroke-width="2.2" fill="none"/><path d="M72 ${126+jaw} l2 5 l2 -4M86 ${126+jaw} l2 4 l2 -5" fill="#f4f1ea"/>`;
- if(s>=4)h+=`<path d="M96 80 L104 98" stroke="#c9767a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M58 ${138+jaw} Q80 ${150+jaw} 102 ${138+jaw}" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
- if(s>=5)h+=laurelCrown(56);
- return h}
-function lion(s,m,id){const mane=['','#c9a46a','#b98d4e','#a87838','#94652c','#7f5424'][s],face=['','#e8cf9c','#e0c189','#d8b67c','#cfa96e','#d6b680'][s];
- const R=s>=2?26+s*6:0;let h='';
- if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
- if(R){let sp='';const n=18;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=80+Math.cos(a)*(R+6),y=100+Math.sin(a)*(R+6);sp+=`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)} L${(80+Math.cos(a+Math.PI/n)*(R-4)).toFixed(1)} ${(100+Math.sin(a+Math.PI/n)*(R-4)).toFixed(1)} `}h+=`<path d="${sp}Z" fill="${mane}"/><circle cx="80" cy="100" r="${R}" fill="${mane}"/>`}
- h+=`<circle cx="62" cy="76" r="7" fill="${face}"/><circle cx="98" cy="76" r="7" fill="${face}"/><path d="M80 70 C100 70 110 86 108 102 C106 120 94 132 80 134 C66 132 54 120 52 102 C50 86 60 70 80 70Z" fill="${face}"/>
- <path d="M80 104 C90 104 96 114 92 122 L80 128 L68 122 C64 114 70 104 80 104Z" fill="#f3e4c4"/><path d="M74 112 L86 112 L80 118 Z" fill="#3a2a1a"/>`;
- h+=eyesF(m,98).replace(/#f0c36d/g,'#c9942e');
- if(s>=4)h+=`<path d="M60 136 Q80 146 100 136" stroke="#6b5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
- if(s>=5)h+=laurelCrown(62);
- return h}
-function eagle(s,m,id){const br=['','#9a8a74','#7a5f45','#5e4632','#4f3a29','#3f2e20'][s],hd=s>=3?'#f1ede4':['','#c9bfae','#b3a58f'][s];let h='';
- if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
- if(s>=2)h+=`<path d="M44 118 Q80 158 116 118 L120 146 Q80 160 40 146Z" fill="${br}"/>`;
- h+=`<path d="M58 ${70-s*2} L66 64 L62 76Z M102 ${70-s*2} L94 64 L98 76Z" fill="${hd}"/><path d="M80 60 C104 60 116 80 114 100 C112 118 100 130 80 134 C60 130 48 118 46 100 C44 80 56 60 80 60Z" fill="${hd}"/>`;
- if(s<3)h+=`<path d="M56 84 q6-6 12 0M92 84 q6-6 12 0" stroke="${br}" stroke-width="3" fill="none" opacity=".5"/>`;
- h+=`<path d="M68 104 Q80 98 92 104 Q91 118 82 132 Q79 134 78 130 Q70 118 68 104Z" fill="#e3ac3f"/><path d="M80 100 L80 126" stroke="#b07f22" stroke-width="1.6"/>`;
- h+=eyesF(m,94).replace(/#f0c36d/g,'#e8b23a');
- if(s>=4)h+=`<path d="M56 138 Q80 150 104 138" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
- if(s>=5)h+=laurelCrown(56);return h}
-function bear(s,m,id){const fur=['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a3424'][s],mz=['','#d8bfa0','#ccb090','#c2a582','#b89a76','#c6aa86'][s];let h='';
- if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
- const er=9+s;h+=`<circle cx="54" cy="70" r="${er}" fill="${fur}"/><circle cx="106" cy="70" r="${er}" fill="${fur}"/><circle cx="54" cy="70" r="${er*.5}" fill="#2a1f17"/><circle cx="106" cy="70" r="${er*.5}" fill="#2a1f17"/>
- <path d="M80 62 C108 62 122 84 120 104 C118 126 102 140 80 140 C58 140 42 126 40 104 C38 84 52 62 80 62Z" fill="${fur}"/>
- <ellipse cx="80" cy="119" rx="19" ry="15" fill="${mz}"/><ellipse cx="80" cy="111" rx="7.5" ry="5" fill="#14161c"/><path d="M80 116 L80 122 M72 126 Q80 130 88 126" stroke="#14161c" stroke-width="2" fill="none"/>`;
- h+=eyesF(m,96).replace(/#f0c36d/g,'#d9a441');
- if(m!=='sleep'&&s>=3)h+=`<path d="M74 126 l2 5 l2-4 M84 126 l2 4 l2-5" fill="#f4f1ea"/>`;
- if(s>=4)h+=`<path d="M100 84 L108 100 M104 82 L112 98 M108 80 L116 96" stroke="#c9767a" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
- if(s>=5)h+=laurelCrown(58);return h}
-drawPet=function(t,s,m,uid=''){if(!['wolf','lion','eagle','bear'].includes(t)||s===0)return _dp(t,s,m,uid);
- const id='p'+uid+t+s,k=(.70+s*.06).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
- const b=t==='wolf'?wolf(s,m,id):t==='lion'?lion(s,m,id):t==='eagle'?eagle(s,m,id):bear(s,m,id);
- return`<svg viewBox="0 0 160 160" aria-hidden="true">${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`};
-try{if(typeof renderToday==='function')renderToday()}catch(e){}
 })();
 </script></body>
 </html>
