@@ -1667,7 +1667,7 @@ if(typeof drawPet!=='function')return;const _dp=drawPet;
 function eyesF(m,y){if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
  const dim=(m==='sick'||m==='sad');const c=dim?'#8a7a5a':'#f0c36d';
  return `<g class="blink"><path d="M56 ${y-2} L74 ${y-6} L72 ${y+3} Z" fill="${c}"/><path d="M104 ${y-2} L86 ${y-6} L88 ${y+3} Z" fill="${c}"/><circle cx="68" cy="${y-2}" r="1.8" fill="#14161c"/><circle cx="92" cy="${y-2}" r="1.8" fill="#14161c"/>${dim?'':`<path d="M54 ${y-9} L76 ${y-11}M106 ${y-9} L84 ${y-11}" stroke="#1a1d24" stroke-width="3.2" stroke-linecap="round"/>`}</g>`}
-function laurelCrown(cy){let p='';for(let i=0;i<6;i++)for(const sd of[-1,1]){const x=80+sd*(8+i*6.5),y=cy+i*2.2;p+=`<ellipse cx="${x}" cy="${y}" rx="6" ry="2.6" fill="#d8b46a" transform="rotate(${sd*(18+i*6)} ${x} ${y})"/>`}return p}
+function laurelCrown(cy){let p='';const R=38,c=cy+40;for(let i=0;i<6;i++)for(const sd of[-1,1]){const a=(-90+sd*(12+i*15))*Math.PI/180,x=80+R*Math.cos(a),y=c+R*Math.sin(a),rot=a*180/Math.PI+90+sd*35;p+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="2.8" fill="#d8b46a" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return p}
 function wolf(s,m,id){const fur=['','#8d8f98','#7b7e88','#6b6e79','#5c5f6a','#4e515c'][s],light=['','#c9cbd2','#b9bcc5','#aeb1bb','#a3a6b1','#c8c2b4'][s];
  const ear=8+s*2.2,jaw=s>=3?6:0;
  let h=`<defs><radialGradient id="${id}w" cx=".4" cy=".3"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${fur}"/></radialGradient></defs>`;
