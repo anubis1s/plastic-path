@@ -29,10 +29,10 @@ button:active{transform:scale(.97)}
 
 /* ===== Skin «Graphite Calm» for study pages ===== */
 :root:root:root:not([data-theme=light]){
- --bg:#14171c;--surface:#1c2027;--card:#1c2027;--ink:#e6e8eb;--muted:#9aa3af;--line:#2a2f38;
- --accent:#8b9cff;--accent-ink:#11142a;--acc:#8b9cff;--acc-soft:rgb(139 156 255/.14);
- --good:#6fd6a5;--good-soft:rgb(111 214 165/.12);--bad:#f08a8a;--bad-soft:rgb(240 138 138/.12);--warn:#f2c46d;--warn-soft:rgb(242 196 109/.12);
- --bone:#f2c46d;--new:#7cc4f2;color-scheme:dark;--g:#8b9cff;--g2:rgb(139 156 255/.14);--mute:#9aa3af}
+ --bg:#12151d;--surface:#1a1f2b;--card:#1a1f2b;--ink:#ece6d8;--muted:#a59d8e;--line:#2b3140;
+ --accent:#c8a46a;--accent-ink:#1a1408;--acc:#c8a46a;--acc-soft:rgb(200 164 106/.14);
+ --good:#8fb59a;--good-soft:rgb(143 181 154/.14);--bad:#c97b7f;--bad-soft:rgb(201 123 127/.14);--warn:#d4b06a;--warn-soft:rgb(212 176 106/.14);
+ --bone:#d4b06a;--new:#7fa6c9;color-scheme:dark;--g:#c8a46a;--g2:rgb(200 164 106/.14);--mute:#a59d8e}
 :root:root:root:not([data-theme=light]) body{background:var(--bg)}
-:root:root:root[data-theme=light]{--bg:#f8f7f4;--surface:#fff;--card:#fff;--ink:#1d242a;--muted:#5b6573;--line:#e7e9ee;--accent:#4a5bd9;--acc-soft:#eceffd}
-::selection{background:#8b9cff;color:#11142a}
+:root:root:root[data-theme=light]{--bg:#f4efe4;--surface:#fbf8f1;--card:#fbf8f1;--ink:#2a241c;--muted:#6f6556;--line:#e3dac8;--accent:#8a6a35;--acc-soft:#efe5d2}
+::selection{background:#c8a46a;color:#1a1408}
