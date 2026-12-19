@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plastic Path</title>
-<link rel="icon" type="image/png" href="icon.png?v=114">
-<link rel="apple-touch-icon" href="icon.png?v=114">
+<link rel="icon" type="image/png" href="icon.png?v=115">
+<link rel="apple-touch-icon" href="icon.png?v=115">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -531,8 +531,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .pl5.top .tube{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 10px 26px color-mix(in srgb,var(--c) 25%,transparent)}
 
 /* public-domain art: C. D. Friedrich (Wikimedia Commons) */
-.stoic{background:linear-gradient(90deg,var(--card) 38%,rgb(26 31 43/.72) 70%,rgb(26 31 43/.35)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Monkbythesea.jpg?width=1000") right center/cover no-repeat,var(--card)!important}
-.sov{background:linear-gradient(180deg,rgb(18 21 29/.25),rgb(18 21 29/.78) 55%,#12151d),url("https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=900") center 30%/cover no-repeat,#12151d!important}
+.stoic{background:linear-gradient(90deg,var(--card) 38%,rgb(26 31 43/.72) 70%,rgb(26 31 43/.35)),url("sea.jpg") right center/cover no-repeat,var(--card)!important}
+.sov{background:linear-gradient(180deg,rgb(18 21 29/.25),rgb(18 21 29/.78) 55%,#12151d),url("fog.jpg") center 30%/cover no-repeat,#12151d!important}
 .sov .cred{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));font-size:10.5px;color:rgb(236 230 216/.45);letter-spacing:.04em}
 .sov q{text-shadow:0 2px 18px rgb(0 0 0/.6)}
 
@@ -560,7 +560,7 @@ html{scroll-behavior:smooth}
 @keyframes riseSoft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .nav [aria-current=true] svg{animation:navPop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes navPop{0%{transform:scale(.8)}100%{transform:scale(1)}}
-#cta,.cta2{background-image:linear-gradient(90deg,rgb(18 21 29/.92),rgb(18 21 29/.55)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=700");background-size:cover;background-position:center 30%}
+#cta,.cta2{background-image:linear-gradient(90deg,rgb(18 21 29/.92),rgb(18 21 29/.55)),url("fog.jpg");background-size:cover;background-position:center 30%}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1415,7 +1415,7 @@ function extras(cx,cy,m){if(m==='sleep')return`<g class="zz"><text x="${cx+30}" 
 try{if(S.pet&&!PETS[S.pet.type]){S.pet.type='wolf';save()}}catch(e){}
 const EGGC={wolf:['#d9d4c8','#6d6252'],lion:['#e8d9b8','#a07a3c'],eagle:['#efe6d6','#7a5a3a'],bear:['#dccbb4','#6a4b33'],neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
 
-function eyesF(m,y){if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+let PETS_S=3;function eyesF(m,y){const PS=PETS_S;if(PS<=2&&m!=='sleep')return`<g class="blink"><circle cx="66" cy="${y}" r="7" fill="#14161c"/><circle cx="94" cy="${y}" r="7" fill="#14161c"/><circle cx="68.5" cy="${y-2.5}" r="2.6" fill="#fff"/><circle cx="96.5" cy="${y-2.5}" r="2.6" fill="#fff"/><ellipse cx="58" cy="${y+10}" rx="6" ry="3" fill="#e8a0a0" opacity=".45"/><ellipse cx="102" cy="${y+10}" rx="6" ry="3" fill="#e8a0a0" opacity=".45"/></g>`;if(PS===3&&m!=='sleep')return`<g class="blink"><ellipse cx="66" cy="${y}" rx="6" ry="4.5" fill="#f0c36d"/><ellipse cx="94" cy="${y}" rx="6" ry="4.5" fill="#f0c36d"/><circle cx="66" cy="${y}" r="2.4" fill="#14161c"/><circle cx="94" cy="${y}" r="2.4" fill="#14161c"/></g>`;if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
  const dim=(m==='sick'||m==='sad');const c=dim?'#8a7a5a':'#f0c36d';
  return `<g class="blink"><path d="M56 ${y-2} L74 ${y-6} L72 ${y+3} Z" fill="${c}"/><path d="M104 ${y-2} L86 ${y-6} L88 ${y+3} Z" fill="${c}"/><circle cx="68" cy="${y-2}" r="1.8" fill="#14161c"/><circle cx="92" cy="${y-2}" r="1.8" fill="#14161c"/>${dim?'':`<path d="M54 ${y-9} L76 ${y-11}M106 ${y-9} L84 ${y-11}" stroke="#1a1d24" stroke-width="3.2" stroke-linecap="round"/>`}</g>`}
 function laurelCrown(cy){let p='';const R=38,c=cy+40;for(let i=0;i<6;i++)for(const sd of[-1,1]){const a=(-90+sd*(12+i*15))*Math.PI/180,x=80+R*Math.cos(a),y=c+R*Math.sin(a),rot=a*180/Math.PI+90+sd*35;p+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="2.8" fill="#d8b46a" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return p}
@@ -1461,8 +1461,8 @@ function bear(s,m,id){const fur=['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a
  if(m!=='sleep'&&s>=3)h+=`<path d="M74 126 l2 5 l2-4 M84 126 l2 4 l2-5" fill="#f4f1ea"/>`;
  if(s>=4)h+=`<path d="M100 84 L108 100 M104 82 L112 98 M108 80 L116 96" stroke="#c9767a" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
  if(s>=5)h+=laurelCrown(58);return h}
-function drawPet2(t,s,m,uid=''){
- const id='p'+uid+t+s,k=(.70+s*.06).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
+function drawPet2(t,s,m,uid=''){PETS_S=s;
+ const id='p'+uid+t+s,k=(.48+s*.115).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
  const b=t==='wolf'?wolf(s,m,id):t==='lion'?lion(s,m,id):t==='eagle'?eagle(s,m,id):bear(s,m,id);
  return`<svg viewBox="0 0 160 160" aria-hidden="true">${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`}
 
@@ -1715,7 +1715,7 @@ let idx=Math.floor((Date.now()/864e5))%Q.length;
 function draw(f){const e=document.getElementById('stoic');if(!e)return;const[t,a]=Q[idx];e.innerHTML=laurel()+`<q>${t}</q><small>${a}</small>`;if(f){e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip')}}
 document.addEventListener('click',ev=>{if(ev.target.closest('#stoic')){idx=(idx+1)%Q.length;draw(1)}});
 const ov=document.createElement('div');ov.className='sov';document.body.appendChild(ov);
-function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('class="lau"','')+`<div><q>${t}</q><small>${a}</small></div><div class="cred">К. Д. Фридрих · «Странник над морем тумана», 1818</div>`;ov.classList.add('on');clearTimeout(show._t);show._t=setTimeout(()=>ov.classList.remove('on'),2200)}
+function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('class="lau"','')+`<div><q>${t}</q><small>${a}</small></div><div class="cred">По мотивам К. Д. Фридриха · «Странник над морем тумана»</div>`;ov.classList.add('on');clearTimeout(show._t);show._t=setTimeout(()=>ov.classList.remove('on'),2200)}
 ov.addEventListener('click',()=>ov.classList.remove('on'));
 document.addEventListener('click',ev=>{if(ev.target.closest('#cta,.fplay,#fplay,[data-act="focus"]'))show()},true);
 if(document.readyState!=='loading')draw();else document.addEventListener('DOMContentLoaded',()=>draw());
