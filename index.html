@@ -541,6 +541,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .gauge .gv{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:800 18px/1 Manrope,sans-serif}
 .gauge .gl{position:absolute;left:0;right:0;bottom:-12px;text-align:center;font-size:10.5px;color:var(--mute);font-weight:700}
 .gauge .arc{transition:stroke-dashoffset 1.1s var(--ease)}
+:root{--fit:#d4876a}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1103,7 +1104,7 @@ function autoPrep(d){const p=prepDay(d),h=S.habits.find(h=>h.auto==='prep');if(!
   else if(p.k<p.n&&has)l.splice(l.indexOf(h.id),1);if(!l.length)delete S.log[d]}
 /* ---------- new plan (s/learn/plan.json) + course index (s/learn/<k>.json) ---------- */
 const NK=['bio','chem','phys','anat','eng'];
-const NS={bio:'Биология',chem:'Химия',phys:'Биофизика',anat:'Анатомия',eng:'Английский'};
+const NS={fit:'Тренировка',bio:'Биология',chem:'Химия',phys:'Биофизика',anat:'Анатомия',eng:'Английский'};
 const NSE={bio:'Medical Biology & Genetics',chem:'Medical Chemistry',phys:'Medical Biophysics',anat:'Human Anatomy',eng:'English'};
 const NICON={bio:'walk',chem:'drop',phys:'bolt',anat:'heart',eng:'chat'};
 const STEPN={learn:'Учить',check:'Проверить',exam:'Экзамен',all:'Вся тема',traps:'Ловушки',errors:'Ошибки',mock:'Пробник',review:'Повтор'};
@@ -1372,7 +1373,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('help').hidden)$('help').
 /* ---------- pet ---------- */
 const PSTG=[0,3,10,25,45,66];
 const PETS={wolf:{name:'Волк',st:['Яйцо','Щенок','Волчонок','Волк','Вожак стаи','Легенда'],d:'Воля одиночки и дисциплина стаи. Становится сильнее каждый раз, когда ты не сдаёшься.'},
- lion:{name:'Лев',st:['Яйцо','Львёнок','Молодой лев','Лев','Царь','Стоик'],d:'Спокойная сила. Не рычит без причины — просто делает своё дело каждый день.'},
+ lion:{name:'Лев',st:['Яйцо','Львёнок','Молодой лев','Лев','Царь','Стоик'],d:'Спокойная сила. Не рычит без причины — просто делает своё дело каждый день.'},eagle:{name:'Орёл',st:['Яйцо','Птенец','Орлёнок','Орёл','Аквила','Император'],d:'Орёл легионов. Смотрит сверху и видит цель — ни шагу мимо.'},bear:{name:'Медведь',st:['Яйцо','Медвежонок','Пестун','Медведь','Гризли','Титан'],d:'Сила, которая копится молча. Каждый день — ещё один слой мощи.'},
  neuro:{name:'Нейрончик',st:['Яйцо','Нейробласт','Юный нейрон','Нейрон','Нейросеть','Гений'],d:'Растёт вместе с вашим мозгом. Нейропластичность в чистом виде.'},
  irbis:{name:'Ирбис',st:['Яйцо','Котёнок','Юный барс','Ирбис','Барс Памира','Легенда гор'],d:'Снежный барс гор Средней Азии. Сила и выносливость.'},
  drake:{name:'Дракон',st:['Яйцо','Дракоша','Юный дракон','Дракон','Огненный дракон','Древний дракон'],d:'Для геймера: растёт и учится дышать огнём.'}};
@@ -1395,7 +1396,7 @@ function blush(cx,cy,gap,m){const c=m==='sick'?'#b9e4cc':'#ff9f93';return`<ellip
 function extras(cx,cy,m){if(m==='sleep')return`<g class="zz"><text x="${cx+30}" y="${cy-26}" font-size="15" font-weight="800" fill="#7a8f84" font-family="Manrope">z</text><text x="${cx+40}" y="${cy-38}" font-size="11" font-weight="800" fill="#7a8f84" font-family="Manrope">z</text></g>`;
   if(m==='sick')return`<g transform="rotate(-20 ${cx+22} ${cy-28})"><rect x="${cx+10}" y="${cy-32}" width="24" height="8" rx="3" fill="#fff" stroke="#e7b9b2"/><path d="M${cx+22} ${cy-31} v6M${cx+19} ${cy-28} h6" stroke="#e5533a" stroke-width="1.6"/></g><g transform="rotate(25 ${cx-30} ${cy+18})"><rect x="${cx-34}" y="${cy+4}" width="4.5" height="22" rx="2.2" fill="#fff" stroke="#9aa"/><circle cx="${cx-31.7}" cy="${cy+26}" r="3.6" fill="#e5533a"/></g>`;
   if(m==='happy')return`<g class="spark"><path d="M${cx-44} ${cy-30} l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd166"/><path d="M${cx+44} ${cy-14} l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#ffd166"/></g>`;return''}
-const EGGC={wolf:['#d9d4c8','#6d6252'],lion:['#e8d9b8','#a07a3c'],neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
+const EGGC={wolf:['#d9d4c8','#6d6252'],lion:['#e8d9b8','#a07a3c'],eagle:['#efe6d6','#7a5a3a'],bear:['#dccbb4','#6a4b33'],neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
 function drawPet(t,s,m,uid=''){const id='p'+uid+t+s,k=(.66+s*.07).toFixed(2);let b='',bg='';
   const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.09)"/>`;
   if(s===0){const [c1,c2]=EGGC[t],cr=Math.min(goodDays(),2);
@@ -1692,9 +1693,27 @@ function lion(s,m,id){const mane=['','#c9a46a','#b98d4e','#a87838','#94652c','#7
  if(s>=4)h+=`<path d="M60 136 Q80 146 100 136" stroke="#6b5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
  if(s>=5)h+=laurelCrown(62);
  return h}
-drawPet=function(t,s,m,uid=''){if((t!=='wolf'&&t!=='lion')||s===0)return _dp(t,s,m,uid);
+function eagle(s,m,id){const br=['','#9a8a74','#7a5f45','#5e4632','#4f3a29','#3f2e20'][s],hd=s>=3?'#f1ede4':['','#c9bfae','#b3a58f'][s];let h='';
+ if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
+ if(s>=2)h+=`<path d="M44 118 Q80 158 116 118 L120 146 Q80 160 40 146Z" fill="${br}"/>`;
+ h+=`<path d="M58 ${70-s*2} L66 64 L62 76Z M102 ${70-s*2} L94 64 L98 76Z" fill="${hd}"/><path d="M80 60 C104 60 116 80 114 100 C112 118 100 130 80 134 C60 130 48 118 46 100 C44 80 56 60 80 60Z" fill="${hd}"/>`;
+ if(s<3)h+=`<path d="M56 84 q6-6 12 0M92 84 q6-6 12 0" stroke="${br}" stroke-width="3" fill="none" opacity=".5"/>`;
+ h+=`<path d="M68 104 Q80 98 92 104 Q91 118 82 132 Q79 134 78 130 Q70 118 68 104Z" fill="#e3ac3f"/><path d="M80 100 L80 126" stroke="#b07f22" stroke-width="1.6"/>`;
+ h+=eyesF(m,94).replace(/#f0c36d/g,'#e8b23a');
+ if(s>=4)h+=`<path d="M56 138 Q80 150 104 138" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ if(s>=5)h+=laurelCrown(56);return h}
+function bear(s,m,id){const fur=['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a3424'][s],mz=['','#d8bfa0','#ccb090','#c2a582','#b89a76','#c6aa86'][s];let h='';
+ if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
+ const er=9+s;h+=`<circle cx="54" cy="70" r="${er}" fill="${fur}"/><circle cx="106" cy="70" r="${er}" fill="${fur}"/><circle cx="54" cy="70" r="${er*.5}" fill="#2a1f17"/><circle cx="106" cy="70" r="${er*.5}" fill="#2a1f17"/>
+ <path d="M80 62 C108 62 122 84 120 104 C118 126 102 140 80 140 C58 140 42 126 40 104 C38 84 52 62 80 62Z" fill="${fur}"/>
+ <ellipse cx="80" cy="119" rx="19" ry="15" fill="${mz}"/><ellipse cx="80" cy="111" rx="7.5" ry="5" fill="#14161c"/><path d="M80 116 L80 122 M72 126 Q80 130 88 126" stroke="#14161c" stroke-width="2" fill="none"/>`;
+ h+=eyesF(m,96).replace(/#f0c36d/g,'#d9a441');
+ if(m!=='sleep'&&s>=3)h+=`<path d="M74 126 l2 5 l2-4 M84 126 l2 4 l2-5" fill="#f4f1ea"/>`;
+ if(s>=4)h+=`<path d="M100 84 L108 100 M104 82 L112 98 M108 80 L116 96" stroke="#c9767a" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
+ if(s>=5)h+=laurelCrown(58);return h}
+drawPet=function(t,s,m,uid=''){if(!['wolf','lion','eagle','bear'].includes(t)||s===0)return _dp(t,s,m,uid);
  const id='p'+uid+t+s,k=(.70+s*.06).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
- const b=t==='wolf'?wolf(s,m,id):lion(s,m,id);
+ const b=t==='wolf'?wolf(s,m,id):t==='lion'?lion(s,m,id):t==='eagle'?eagle(s,m,id):bear(s,m,id);
  return`<svg viewBox="0 0 160 160" aria-hidden="true">${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`};
 try{if(typeof renderToday==='function')renderToday()}catch(e){}
 })();
