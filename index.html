@@ -567,6 +567,16 @@ html{scroll-behavior:smooth}
 #cta,.cta2{background:linear-gradient(90deg,rgb(18 21 29/.88),rgb(18 21 29/.35)),url("fog.jpg") center 35%/cover!important;color:var(--ink)!important}
 .stoic{background:linear-gradient(90deg,rgb(18 21 29/.92) 30%,rgb(18 21 29/.25)),url("sea.jpg") center 60%/cover!important}
 #tplan{background:linear-gradient(180deg,rgb(26 31 43/.94),rgb(26 31 43/.86)),url("fog.jpg") center 70%/cover!important}
+
+#hero5{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:18px}
+#hero5 .hg{position:relative;width:150px;height:96px}#hero5 .hg svg{width:100%;height:100%}
+#hero5 .hg path{fill:none;stroke-linecap:round}#hero5 .hg .arc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+#hero5 .hv{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:800 26px/1 Manrope,sans-serif}
+#hero5 .hl{position:absolute;left:0;right:0;bottom:-12px;text-align:center;font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#hero5 .ht{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hero5 .t5{background:rgb(255 255 255/.035);border:1px solid var(--line);border-radius:18px;padding:10px 12px;min-width:0}
+#hero5 .t5 b{display:block;font:800 18px/1.1 Manrope,sans-serif}#hero5 .t5 span{display:block;line-height:1.25;margin-top:3px;font-size:11.5px;color:var(--mute);font-weight:700}
+@media (min-width:900px){#hero5{grid-template-columns:200px 1fr}#hero5 .hg{width:200px;height:124px}#hero5 .ht{grid-template-columns:repeat(4,1fr)}#hero5 .t5 b{font-size:22px}}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1739,6 +1749,19 @@ function pills(){const w=document.getElementById('pills5w');if(!w||typeof course
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b&&typeof openCourse==='function')openCourse(b.dataset.pk)});
 if(typeof renderToday==='function'){const _rt=renderToday;renderToday=function(){const r=_rt.apply(this,arguments);try{pills()}catch(e){}return r}}
 setTimeout(pills,1200);setTimeout(pills,3500);
+})();
+</script><script>
+(function(){if(typeof renderToday!=='function')return;
+function hero(){try{const D0=new Date(),td=D0.getFullYear()+'-'+String(D0.getMonth()+1).padStart(2,'0')+'-'+String(D0.getDate()).padStart(2,'0');const st=document.getElementById('stoic');if(!st)return;let h=document.getElementById('hero5');
+ if(!h){h=document.createElement('div');h.className='card';h.id='hero5';st.parentNode.insertBefore(h,st)}
+ let k=0,n=0;try{const p=p2Day(td);k=p.k;n=p.n}catch(e){}
+ let hk=0,hn=0;try{hk=done(td).length;hn=act(td).length}catch(e){}
+ const K=k+hk,N=n+hn,f=N?K/N:0,L=Math.PI*40;
+ let fm=0;try{fm=fmin(td)}catch(e){}let xp=0;try{xp=xpAll()}catch(e){}let er=0;try{const P=JSON.parse(localStorage.getItem('pp-learn')||'{}');er=(P.err||[]).filter(x=>!x.fixed).length}catch(e){}
+ h.innerHTML=`<div class="hg"><svg viewBox="0 0 100 62"><path d="M10 54 A40 40 0 0 1 90 54" stroke="var(--line)" stroke-width="9"/><path class="arc" d="M10 54 A40 40 0 0 1 90 54" stroke="var(--g)" stroke-width="9" stroke-dasharray="${L}" stroke-dashoffset="${L}"/></svg><div class="hv">${Math.round(f*100)}%</div><div class="hl">день</div></div>
+ <div class="ht"><div class="t5"><b>${k}/${n}</b><span>задачи плана</span></div>${hn?`<div class="t5"><b>${hk}/${hn}</b><span>привычки</span></div>`:`<div class="t5"><b>${xp}</b><span>опыт XP</span></div>`}<div class="t5"><b>${fm} мин</b><span>фокус сегодня</span></div><div class="t5"><b>${er}</b><span>ошибок к разбору</span></div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=h.querySelector('.arc');if(a)a.style.strokeDashoffset=L*(1-f)}))}catch(e){}}
+const _r=renderToday;renderToday=function(){const r=_r.apply(this,arguments);hero();return r};setTimeout(hero,900);setTimeout(hero,3000);
 })();
 </script></body>
 </html>
