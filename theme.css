@@ -27,12 +27,12 @@ button:active{transform:scale(.97)}
 ::selection{background:#bfe9d2;color:#0c1712}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ===== Skin «Ember Gold» for study pages ===== */
+/* ===== Skin «Graphite Calm» for study pages ===== */
 :root:root:root:not([data-theme=light]){
- --bg:#0a0806;--surface:#18130d;--card:#18130d;--ink:#f3ece1;--muted:#a39784;--line:rgb(255 220 160/.10);
- --accent:#e8b04a;--accent-ink:#1a0c02;--acc:#e8b04a;--acc-soft:rgb(232 176 74/.14);
- --good:#4ade80;--good-soft:rgb(74 222 128/.13);--bad:#ff8a8a;--bad-soft:rgb(255 138 138/.13);--warn:#fbbf24;--warn-soft:rgb(251 191 36/.13);
- --bone:#fbbf24;--new:#38bdf8;color-scheme:dark;--g:#e8b04a;--g2:rgb(232 176 74/.14);--mute:#a39784}
-:root:root:root:not([data-theme=light]) body{background:radial-gradient(60vmax 45vmax at 15% -10%,rgb(255 150 40/.20),transparent 60%),radial-gradient(45vmax 40vmax at 110% 10%,rgb(200 70 20/.16),transparent 60%),var(--bg);background-attachment:fixed}
-:root:root:root[data-theme=light]{--bg:#f8f7f4;--surface:#fff;--card:#fff;--ink:#1c1c1e;--muted:#6e6e73;--line:#e6e4dd;--accent:#0f9d6b;--acc-soft:#e3f5ec}
-::selection{background:#e8b04a;color:#1a0c02}
+ --bg:#14171c;--surface:#1c2027;--card:#1c2027;--ink:#e6e8eb;--muted:#9aa3af;--line:#2a2f38;
+ --accent:#6fd6a5;--accent-ink:#0d1a14;--acc:#6fd6a5;--acc-soft:rgb(111 214 165/.12);
+ --good:#6fd6a5;--good-soft:rgb(111 214 165/.12);--bad:#f08a8a;--bad-soft:rgb(240 138 138/.12);--warn:#f2c46d;--warn-soft:rgb(242 196 109/.12);
+ --bone:#f2c46d;--new:#7cc4f2;color-scheme:dark;--g:#6fd6a5;--g2:rgb(111 214 165/.12);--mute:#9aa3af}
+:root:root:root:not([data-theme=light]) body{background:var(--bg)}
+:root:root:root[data-theme=light]{--bg:#f8f7f4;--surface:#fff;--card:#fff;--ink:#1d242a;--muted:#5b6573;--line:#e7e9ee;--accent:#2e8b66;--acc-soft:#e5f3ec}
+::selection{background:#6fd6a5;color:#0d1a14}
