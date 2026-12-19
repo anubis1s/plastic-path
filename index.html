@@ -529,6 +529,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .pl5 .tube b{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:12px;font-weight:800;color:var(--ink)}
 .pl5 small{font-size:11.5px;font-weight:700;color:var(--mute);writing-mode:horizontal-tb}
 .pl5.top .tube{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 10px 26px color-mix(in srgb,var(--c) 25%,transparent)}
+
+/* public-domain art: C. D. Friedrich (Wikimedia Commons) */
+.stoic{background:linear-gradient(90deg,var(--card) 38%,rgb(26 31 43/.72) 70%,rgb(26 31 43/.35)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Monkbythesea.jpg?width=1000") right center/cover no-repeat,var(--card)!important}
+.sov{background:linear-gradient(180deg,rgb(18 21 29/.25),rgb(18 21 29/.78) 55%,#12151d),url("https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=900") center 30%/cover no-repeat,#12151d!important}
+.sov .cred{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));font-size:10.5px;color:rgb(236 230 216/.45);letter-spacing:.04em}
+.sov q{text-shadow:0 2px 18px rgb(0 0 0/.6)}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1631,7 +1637,7 @@ let idx=Math.floor((Date.now()/864e5))%Q.length;
 function draw(f){const e=document.getElementById('stoic');if(!e)return;const[t,a]=Q[idx];e.innerHTML=laurel()+`<q>${t}</q><small>${a}</small>`;if(f){e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip')}}
 document.addEventListener('click',ev=>{if(ev.target.closest('#stoic')){idx=(idx+1)%Q.length;draw(1)}});
 const ov=document.createElement('div');ov.className='sov';document.body.appendChild(ov);
-function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('class="lau"','')+`<div><q>${t}</q><small>${a}</small></div>`;ov.classList.add('on');clearTimeout(show._t);show._t=setTimeout(()=>ov.classList.remove('on'),1700)}
+function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('class="lau"','')+`<div><q>${t}</q><small>${a}</small></div><div class="cred">К. Д. Фридрих · «Странник над морем тумана», 1818</div>`;ov.classList.add('on');clearTimeout(show._t);show._t=setTimeout(()=>ov.classList.remove('on'),2200)}
 ov.addEventListener('click',()=>ov.classList.remove('on'));
 document.addEventListener('click',ev=>{if(ev.target.closest('#cta,.fplay,#fplay,[data-act="focus"]'))show()},true);
 if(document.readyState!=='loading')draw();else document.addEventListener('DOMContentLoaded',()=>draw());
