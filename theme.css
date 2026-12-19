@@ -27,12 +27,12 @@ button:active{transform:scale(.97)}
 ::selection{background:#bfe9d2;color:#0c1712}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ===== Skin «Aurora Night» for study pages ===== */
+/* ===== Skin «Emerald Night» for study pages ===== */
 :root:root:root:not([data-theme=light]){
- --bg:#08090e;--surface:#12141c;--card:#12141c;--ink:#f2f3f8;--muted:#8d93a7;--line:rgb(255 255 255/.09);
- --accent:#8b7bff;--accent-ink:#ffffff;--acc:#8b7bff;--acc-soft:rgb(139 123 255/.16);
- --good:#34d399;--good-soft:rgb(52 211 153/.14);--bad:#ff7a90;--bad-soft:rgb(255 122 144/.14);--warn:#fbbf24;--warn-soft:rgb(251 191 36/.14);
- --bone:#fbbf24;--new:#60a5fa;color-scheme:dark;
- --g:#8b7bff;--g2:rgb(139 123 255/.16);--mute:#8d93a7}
-:root:root:root:not([data-theme=light]) body{background:radial-gradient(60vmax 50vmax at 10% -10%,rgb(124 108 255/.16),transparent 60%),radial-gradient(50vmax 40vmax at 110% 10%,rgb(34 211 238/.08),transparent 60%),var(--bg);background-attachment:fixed}
-::selection{background:#8b7bff;color:#fff}
+ --bg:#06100c;--surface:#0e1e17;--card:#0e1e17;--ink:#e9f2ec;--muted:#8fa59a;--line:rgb(180 255 220/.10);
+ --accent:#3cf0a0;--accent-ink:#03140c;--acc:#3cf0a0;--acc-soft:rgb(60 240 160/.13);
+ --good:#3cf0a0;--good-soft:rgb(60 240 160/.13);--bad:#ff8a8a;--bad-soft:rgb(255 138 138/.13);--warn:#fbbf24;--warn-soft:rgb(251 191 36/.13);
+ --bone:#fbbf24;--new:#38bdf8;color-scheme:dark;--g:#3cf0a0;--g2:rgb(60 240 160/.13);--mute:#8fa59a}
+:root:root:root:not([data-theme=light]) body{background:radial-gradient(60vmax 45vmax at 15% -10%,rgb(30 140 95/.30),transparent 60%),radial-gradient(45vmax 40vmax at 110% 10%,rgb(20 90 70/.22),transparent 60%),var(--bg);background-attachment:fixed}
+:root:root:root[data-theme=light]{--bg:#f8f7f4;--surface:#fff;--card:#fff;--ink:#1c1c1e;--muted:#6e6e73;--line:#e6e4dd;--accent:#0f9d6b;--acc-soft:#e3f5ec}
+::selection{background:#3cf0a0;color:#03140c}
