@@ -1,4 +1,4 @@
-const C='pp-v109';
+const C='pp-v110';
 const SHELL=['./','index.html','theme.css','icon.png','apple-touch-icon.png','manifest.webmanifest','s/learn.html','s/archive.html','s/learn/plan.json','s/anat.html','s/bio.html','s/chem.html','s/latin.html','s/phys.html','s/ai.html','m/index.html','m/motion.js','s/latnb.html','s/ainb.html','s/physnb.html','s/clin.html','s/fx.html','s/voice.html','s/bioq.html','s/chemhw.html','s/quiz.html','s/biocase.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
