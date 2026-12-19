@@ -519,6 +519,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
 .sov q{display:block;max-width:520px;margin:18px auto 6px;font-size:26px;line-height:1.25;quotes:"«" "»";animation:qin .7s .15s var(--ease) both}
 .sov small{color:#9aa3af;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 @keyframes lspin{from{opacity:0;transform:scale(.85) rotate(-12deg)}to{opacity:1;transform:none}}
+
+/* course pills (ref 3) */
+.pills5{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;padding:16px!important}
+.pills5 .ph{font-weight:800;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;width:100%}
+.pl5{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+.pl5 .tube{position:relative;width:100%;max-width:58px;height:120px;border-radius:999px;background:var(--grey);overflow:hidden;border:1px solid var(--line)}
+.pl5 .tube i{position:absolute;left:0;right:0;bottom:0;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff 15%),var(--c));transition:height 1s var(--ease);min-height:14%}
+.pl5 .tube b{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:12px;font-weight:800;color:var(--ink)}
+.pl5 small{font-size:11.5px;font-weight:700;color:var(--mute);writing-mode:horizontal-tb}
+.pl5.top .tube{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 10px 26px color-mix(in srgb,var(--c) 25%,transparent)}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -545,6 +555,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;o
   <section class="view" id="v-today">
     <div class="chiprow" id="tchips"></div>
     <div class="card stoic" id="stoic" title="Нажмите — следующая мысль"></div>
+    <div class="card" id="pills5w" style="padding:14px 16px 16px"></div>
     <div id="ban"></div><div id="feedc"></div>
     <div class="tgrid">
       <div class="tmain">
@@ -1624,6 +1635,17 @@ function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('cl
 ov.addEventListener('click',()=>ov.classList.remove('on'));
 document.addEventListener('click',ev=>{if(ev.target.closest('#cta,.fplay,#fplay,[data-act="focus"]'))show()},true);
 if(document.readyState!=='loading')draw();else document.addEventListener('DOMContentLoaded',()=>draw());
+})();
+</script><script>
+(function(){
+const NM={bio:'Био',chem:'Хим',phys:'Физ',anat:'Анат',eng:'Англ'};
+function pills(){const w=document.getElementById('pills5w');if(!w||typeof courseProg!=='function')return;
+ const ks=['bio','chem','phys','anat','eng'];const ps=ks.map(k=>{try{return courseProg(k).p||0}catch(e){return 0}});const mx=Math.max(...ps);
+ const tot=ps.reduce((a,b)=>a+b,0)/ks.length;
+ w.innerHTML=`<div class="pills5" style="padding:0!important;flex-wrap:wrap"><div class="ph"><span>Курсы</span><span style="color:var(--mute);font-weight:700">всего ${Math.round(tot*100)}%</span></div>${ks.map((k,i)=>`<button class="pl5 ${ps[i]===mx&&mx>0?'top':''}" data-pk="${k}" style="--c:var(--${k})"><span class="tube"><i style="height:${Math.max(0,ps[i]*100)}%"></i><b>${Math.round(ps[i]*100)}%</b></span><small>${NM[k]}</small></button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b&&typeof openCourse==='function')openCourse(b.dataset.pk)});
+if(typeof renderToday==='function'){const _rt=renderToday;renderToday=function(){const r=_rt.apply(this,arguments);try{pills()}catch(e){}return r}}
+setTimeout(pills,1200);setTimeout(pills,3500);
 })();
 </script></body>
 </html>
