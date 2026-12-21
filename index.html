@@ -663,8 +663,8 @@ button:active{transition-duration:.1s}
 #bgart{position:fixed;top:0;left:0;right:0;height:min(46vh,400px);z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
 #bgart i{position:absolute;inset:-14px;opacity:0;transition:opacity .9s ease;background-size:cover;will-change:transform;animation:bgdrift 48s ease-in-out infinite alternate}
 @keyframes bgdrift{from{transform:scale(1.02) translateX(-.6%)}to{transform:scale(1.07) translateX(.8%)}}
-#bgart [data-b=today]{background-image:url(bg/today.jpg);background-size:auto 640px!important;background-position:57% 88%}#bgart [data-b=plan]{background-image:url(bg/plan.jpg);background-position:62% 42%}
-#bgart [data-b=study]{background-image:url(bg/study.jpg);background-position:62% 78%}#bgart [data-b=focus]{background-image:url(bg/focus.jpg);background-position:46% 30%}
+#bgart [data-b=today]{background-image:url(bg/art-today.jpg);background-size:auto 640px!important;background-position:57% 88%}#bgart [data-b=plan]{background-image:url(bg/art-plan.jpg);background-position:62% 42%}
+#bgart [data-b=study]{background-image:url(bg/art-study.jpg);background-position:62% 78%}#bgart [data-b=focus]{background-image:url(bg/art-focus.jpg);background-position:46% 30%}
 body:not([data-v]) #bgart [data-b=today],body[data-v=today] #bgart [data-b=today],body[data-v=plan] #bgart [data-b=plan],body[data-v=study] #bgart [data-b=study],body[data-v=focus] #bgart [data-b=focus]{opacity:1}
 #bgart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(14 17 25/.5),rgb(14 17 25/.1) 34%,rgb(14 17 25/.1) 60%,rgb(18 21 29/.55)),linear-gradient(90deg,rgb(14 17 25/.6),transparent 66%)}
 #fnow>*:empty{display:none!important}@media(max-width:899px){#v-study .sec.first span{display:none}#stoic.stoic{min-height:132px}}
@@ -677,7 +677,7 @@ header.bar,header.bar .hello small,header.bar .sync{color:#ece6d8!important;text
 #stoic.stoic{background:none!important;border:0;box-shadow:none;padding:10px 0 14px!important;min-height:112px;max-width:min(66%,560px);color:#fbf5e6;text-shadow:0 1px 14px rgb(10 12 18/.85),0 0 2px rgb(10 12 18/.6);justify-content:center}
 #stoic.stoic::before,#stoic .lau{display:none}#stoic q{font-size:22px;line-height:1.28}#stoic small{color:#f0d9ab;margin-top:8px}
 #next5{background:var(--card)!important;color:var(--ink)}#next5 .m,#next5 .rv5{color:var(--mute)}#next5 .rv5 button{background:none;border-color:var(--line);color:var(--ink)}
-.sov{background:linear-gradient(180deg,rgb(14 17 25/.35),rgb(14 17 25/.6) 55%,rgb(14 17 25/.9)),url("bg/today.jpg") 66% 40%/cover no-repeat,#12151d!important}
+.sov{background:linear-gradient(180deg,rgb(14 17 25/.35),rgb(14 17 25/.6) 55%,rgb(14 17 25/.9)),url("bg/art-today.jpg") 66% 40%/cover no-repeat,#12151d!important}
 #v-plan.on,#v-study.on,#v-focus.on{padding-top:clamp(84px,13vh,150px)}
 #v-study .sec.first h2,#v-study .sec.first span{color:#fbf5e6;text-shadow:0 1px 10px rgb(10 12 18/.8)}
 :root:root:not([data-theme=light]) .fsetup{background:rgb(22 26 37/.72)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -691,6 +691,17 @@ button:active{transform:scale(.965);transition-duration:.12s!important}
 @keyframes v7in{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}@keyframes v7back{from{opacity:0;transform:translate3d(-18px,0,0)}to{opacity:1;transform:none}}
 .viewer:not([hidden]){animation:v7up .42s var(--soft) both!important}@keyframes v7up{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
 @media(min-width:900px){#bgart{height:min(58vh,520px)}#bgart [data-b=today]{background-size:cover!important;background-position:50% 96%}#stoic q{font-size:30px}#stoic.stoic{min-height:150px}}
+
+/* ===== v128: museum paintings (public domain): Friedrich, Bierstadt, Raphael ===== */
+#bgart{height:min(52vh,440px)}
+#bgart [data-b=today]{background-size:max(150vw,620px) auto!important;background-position:0 43%!important}
+#bgart [data-b=plan]{background-size:auto 112%!important;background-position:66% 20%!important}
+#bgart [data-b=study]{background-size:auto 200%!important;background-position:50% 82%!important;filter:brightness(.8)}
+#bgart [data-b=focus]{background-size:auto 150%!important;background-position:46% 66%!important;filter:brightness(1.12)}
+#bgart::after{background:linear-gradient(180deg,rgb(14 17 25/.6),rgb(14 17 25/.12) 36%,rgb(14 17 25/.05) 62%,rgb(18 21 29/.5)),linear-gradient(90deg,rgb(14 17 25/.66),rgb(14 17 25/.1) 60%,transparent)}
+#stoic.stoic{max-width:min(60%,400px)}
+.sov{background:linear-gradient(180deg,rgb(14 17 25/.4),rgb(14 17 25/.55) 55%,rgb(14 17 25/.9)),url("bg/art-today.jpg") 50% 35%/cover no-repeat,#12151d!important}
+@media(min-width:900px){#bgart{left:250px;height:min(62vh,560px)}#bgart [data-b=today]{background-size:104% auto!important;background-position:50% 40%!important}#bgart [data-b=plan],#bgart [data-b=study],#bgart [data-b=focus]{background-size:cover!important}#bgart [data-b=plan]{background-position:50% 22%!important}#bgart [data-b=study]{background-size:132% auto!important;background-position:50% 95%!important}#bgart [data-b=focus]{background-position:50% 98%!important}#stoic.stoic{min-height:190px}}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1862,7 +1873,7 @@ let idx=Math.floor((Date.now()/864e5))%Q.length;
 function draw(f){const e=document.getElementById('stoic');if(!e)return;const[t,a]=Q[idx];e.innerHTML=laurel()+`<q>${t}</q><small>${a}</small>`;if(f){e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip')}}
 document.addEventListener('click',ev=>{if(ev.target.closest('#stoic')){idx=(idx+1)%Q.length;draw(1)}});
 const ov=document.createElement('div');ov.className='sov';document.body.appendChild(ov);
-function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('class="lau"','')+`<div><q>${t}</q><small>${a}</small></div><div class="cred">По мотивам К. Д. Фридриха · «Странник над морем тумана»</div>`;ov.classList.add('on');clearTimeout(show._t);show._t=setTimeout(()=>ov.classList.remove('on'),2200)}
+function show(){const[t,a]=Q[(idx+3)%Q.length];ov.innerHTML=laurel().replace('class="lau"','')+`<div><q>${t}</q><small>${a}</small></div><div class="cred">К. Д. Фридрих · «Странник над морем тумана», около 1818</div>`;ov.classList.add('on');clearTimeout(show._t);show._t=setTimeout(()=>ov.classList.remove('on'),2200)}
 ov.addEventListener('click',()=>ov.classList.remove('on'));
 document.addEventListener('click',ev=>{if(ev.target.closest('#cta,.fplay,#fplay,[data-act="focus"]'))show()},true);
 if(document.readyState!=='loading')draw();else document.addEventListener('DOMContentLoaded',()=>draw());
