@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тренировка дома — Plastic Path</title><link rel="stylesheet" href="../theme.css"><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.5 Manrope,system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:root{--fit:#d4876a;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.6,.5,1)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.tw,main{max-width:760px;margin:0 auto}
+.trow{display:flex;align-items:center;gap:10px}
+.back{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.back svg,.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font:700 17px/1.25 Unbounded,Manrope,sans-serif;margin:0;flex:1;min-width:0}
+.sub{color:var(--muted);font-size:12.5px;font-weight:700}
+main{padding:14px 16px 140px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:10px;position:relative}
+.seg button{flex:1;padding:9px 6px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--muted);position:relative;z-index:1;transition:color .3s}
+.seg button.on{color:var(--accent-ink)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--accent);transition:transform .45s var(--spring)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:12px;animation:rise .55s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;position:relative;overflow:hidden;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 94%,transparent) 35%,color-mix(in srgb,var(--surface) 55%,transparent)),url("../fog.jpg") center 40%/cover}
+.ring{position:relative;width:118px;height:118px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}.ring .b{stroke:var(--line)}.ring .f{stroke:var(--fit);transition:stroke-dashoffset .9s var(--ease);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--fit) 55%,transparent))}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font:800 26px/1 Manrope,sans-serif;display:block}.ring .v small{font-size:11px;color:var(--muted);font-weight:700}
+.hero h2{font:700 18px/1.25 Unbounded,Manrope,sans-serif;margin:0 0 4px}
+.hero p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800;transition:transform .25s var(--spring),box-shadow .3s;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn:active{transform:scale(.95)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.clock{font:800 15px/1 Manrope,sans-serif;color:var(--fit);margin-left:8px}
+.ex{position:relative;transition:border-color .35s,transform .3s var(--ease)}
+.ex.done{border-color:color-mix(in srgb,var(--good) 55%,transparent)}
+.ex.cur{border-color:color-mix(in srgb,var(--fit) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--fit) 14%,transparent)}
+.eh{display:flex;align-items:flex-start;gap:12px}
+.num{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;background:color-mix(in srgb,var(--fit) 16%,transparent);color:var(--fit);transition:all .4s var(--spring)}
+.ex.done .num{background:var(--good);color:var(--bg)}
+.et{flex:1;min-width:0}.et b{display:block;font-size:16px;line-height:1.3}
+.mus{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:var(--muted);background:color-mix(in srgb,var(--ink) 6%,transparent);padding:3px 9px;border-radius:999px}
+.tg{color:var(--muted);transition:transform .35s var(--ease)}.ex.open .tg{transform:rotate(180deg)}
+.tech{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.ex.open .tech{grid-template-rows:1fr}
+.tech>div{overflow:hidden}.tech ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px}.tech li{margin:3px 0}
+.sets{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.step{display:flex;align-items:center;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid var(--line);border-radius:999px}
+.step button{width:36px;height:36px;border-radius:50%;font-size:20px;font-weight:700;color:var(--muted)}
+.step button:active{transform:scale(.85)}
+.step span{min-width:56px;text-align:center;font-weight:800;font-size:15px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:42px;height:42px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--fit) 55%,transparent);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted);transition:all .35s var(--spring)}
+.dot.on{border:2px solid var(--fit);background:var(--fit);color:var(--bg);transform:scale(1.04)}
+.dot.nx{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fit) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+.last{font-size:12px;color:var(--muted);margin-top:8px;font-weight:700}.last em{font-style:normal;color:var(--ink)}
+.one{margin-top:12px}
+.rest{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.rest .in{pointer-events:auto;width:min(520px,100%);margin:0 10px 12px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;padding:16px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 20px 50px rgb(0 0 0/.45);transform:translateY(130%);transition:transform .55s var(--spring)}
+.rest.on .in{transform:none}
+.rr{width:74px;height:74px;position:relative;flex:none}.rr svg{width:100%;height:100%;transform:rotate(-90deg)}.rr circle{fill:none;stroke-width:7;stroke-linecap:round}
+.rr .b{stroke:var(--line)}.rr .f{stroke:var(--accent);transition:stroke-dashoffset 1s linear}
+.rr b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px/1 Manrope,sans-serif}
+.rest .tx{flex:1;min-width:0}.rest .tx b{display:block}.rest .tx small{color:var(--muted);font-size:12.5px}
+.rest .bt{display:flex;flex-direction:column;gap:6px}.rest .bt button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-weight:800;font-size:12.5px}
+.fin{text-align:center;padding:26px 18px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),var(--surface)}
+.fin .big{font-size:46px;animation:pop .7s var(--spring)}@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.fin h2{font:700 20px/1.3 Unbounded,Manrope,sans-serif;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stats div{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:16px;padding:10px}.stats b{display:block;font-size:19px}.stats small{color:var(--muted);font-size:11.5px;font-weight:700}
+.hist{display:flex;flex-direction:column;gap:8px}.hrow{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:13.5px}
+.hrow span{color:var(--muted);font-weight:700}
+.week{display:flex;gap:6px;margin-top:8px}.week i{flex:1;height:8px;border-radius:999px;background:var(--line);transition:background .4s}.week i.on{background:var(--fit)}
+.rule h3{margin:0 0 6px;font-size:16px}.rule ul{margin:0;padding-left:20px;color:var(--muted)}.rule li{margin:4px 0}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.conf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="top"><div class="tw"><div class="trow"><button class="back" id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="flex:1;min-width:0"><h1 id="ttl">Тренировка дома</h1><div class="sub" id="tsub"></div></div></div>
+<div class="seg" id="seg"><i id="segk"></i><button data-w="fit-a">A · толкай</button><button data-w="fit-b">B · тяни</button><button data-w="rules">Правила</button></div></div></div>
+<main id="main"></main>
+<div class="rest" id="rest"><div class="in"><div class="rr"><svg viewBox="0 0 80 80"><circle class="b" cx="40" cy="40" r="34"/><circle class="f" id="rf" cx="40" cy="40" r="34"/></svg><b id="rv">60</b></div>
+<div class="tx"><b>Отдых</b><small id="rnext">Дыши медленно. Следующий подход скоро.</small></div>
+<div class="bt"><button id="radd">+15 с</button><button id="rskip">Дальше</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=window.parent&&window.parent!==window&&window.parent.PP_BRIDGE;
+const Q=new URLSearchParams(location.search);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TD=iso(new Date());
+let C=null,W=Q.get('t')||null,F={log:{},v:1};
+try{const l=JSON.parse(localStorage.getItem('pp-fit')||'null');if(l)F=l}catch(e){}
+try{if(P){const r=P.get('fit');if(r&&(r._u||0)>(F._u||0))F=r}}catch(e){}
+F.log=F.log||{};
+function save(){F._u=Date.now();try{localStorage.setItem('pp-fit',JSON.stringify(F))}catch(e){}if(P){try{P.save('fit',F)}catch(e){}}}
+if(P)$('back').style.display='none';else $('back').onclick=()=>history.back();
+/* which workout is next: alternate A/B by history */
+function nextW(){const ds=Object.keys(F.log).filter(d=>F.log[d].fin).sort();if(!ds.length)return'fit-a';return F.log[ds[ds.length-1]].w==='fit-a'?'fit-b':'fit-a'}
+/* parse an exercise heading into a plan */
+function parse(L,i,n){const h=L.h,b=(L.b||[]).join(' ');
+ if(i===0||i===n-1)return{single:true};
+ const m=h.match(/(\d+)\s*[×x]\s*([\d–\-]+)\s*(сек)?/)||b.match(/(\d+)\s*[×x]\s*([\d–\-]+)\s*(сек)?/);
+ const mm=h.match(/(\d+)\s*подход/);
+ const sets=m?+m[1]:mm?+mm[1]:3;
+ const sec=!!(m&&m[3])||/сек/.test(h);
+ let lo=10,hi=12;if(m){const r=m[2].split(/[–\-]/).map(Number);lo=r[0]||10;hi=r[1]||lo}
+ if(!m&&/отказ/.test(b)){lo=8;hi=20}
+ const side=/на ногу|на руку/.test(h);
+ return{sets,sec,lo,hi,side,name:h.split('—')[0].trim(),target:(h.split('—')[1]||'').trim()}}
+function lastFor(w,i){const ds=Object.keys(F.log).filter(d=>d<TD&&F.log[d].w===w&&F.log[d].ex&&F.log[d].ex[i]).sort();if(!ds.length)return null;return F.log[ds[ds.length-1]].ex[i]}
+let D=null,openI=-1,clockT=null;
+function ensureDay(){if(!F.log[TD]||F.log[TD].w!==W){if(F.log[TD]&&F.log[TD].fin&&F.log[TD].w!==W){F.log[TD+'#'+W]=F.log[TD+'#'+W]||{w:W,ex:{},val:{},t0:null,fin:false};D=F.log[TD+'#'+W];return}F.log[TD]={w:W,ex:{},val:{},t0:null,fin:false}}D=F.log[TD]}
+function setW(w){W=w;const ix=['fit-a','fit-b','rules'].indexOf(w);$('segk').style.transform=`translateX(${ix*100}%)`;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));render()}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{vib(8);setW(b.dataset.w)});
+function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
+let AC=null;function tone(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function topic(){return C.topics.find(t=>t.id===W)}
+function totals(){const T=topic(),n=T.learn.length;let tot=0,dn=0;T.learn.forEach((L,i)=>{const p=parse(L,i,n);if(p.single){tot++;if(D.ex[i])dn++}else{tot+=p.sets;dn+=(D.ex[i]||[]).length}});return{tot,dn}}
+function fmtT(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function weekBar(){const now=new Date(),dw=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-dw);const ds=[];for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);ds.push(iso(x))}
+ const done=ds.filter(d=>Object.keys(F.log).some(k=>k.slice(0,10)===d&&F.log[k].fin)).length;return{done,html:ds.map(d=>`<i class="${Object.keys(F.log).some(k=>k.slice(0,10)===d&&F.log[k].fin)?'on':''}" title="${d}"></i>`).join('')}}
+function render(){clearInterval(clockT);const M=$('main');
+ if(!C){M.innerHTML='<div class="card">Загрузка…</div>';return}
+ if(W==='rules'){const R=C.topics.find(t=>t.id==='fit-rules');$('ttl').textContent='Правила прогресса';$('tsub').textContent='как расти без зала';
+  M.innerHTML=R.learn.map((L,i)=>`<div class="card rule" style="animation-delay:${i*.06}s"><h3>${esc(L.h)}</h3><ul>${L.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')+histHTML();return}
+ ensureDay();const T=topic(),n=T.learn.length,{tot,dn}=totals(),f=tot?dn/tot:0,R=50,Cc=2*Math.PI*R,wb=weekBar();
+ $('ttl').textContent=T.title_ru;$('tsub').textContent=(W===nextW()&&!D.fin?'сегодня по очереди · ':'')+'~'+T.min+' мин · неделя: '+wb.done+' из 3';
+ let h='';
+ if(D.fin){const sec=D.t1&&D.t0?(D.t1-D.t0)/1000:0,reps=Object.values(D.ex).flat().filter(x=>typeof x==='number').reduce((a,b)=>a+b,0);
+  h+=`<div class="card fin"><div class="big">🏛️</div><h2>Тренировка завершена</h2><div class="muted" style="color:var(--muted)">Дисциплина — это выбор, который ты сделал снова.</div>
+  <div class="stats"><div><b>${fmtT(sec)}</b><small>время</small></div><div><b>${dn}</b><small>подходов</small></div><div><b>${reps}</b><small>повторов / сек</small></div></div>
+  <div class="week" style="margin-top:14px">${wb.html}</div></div>`}
+ else h+=`<div class="card hero"><div class="ring"><svg viewBox="0 0 120 120"><circle class="b" cx="60" cy="60" r="${R}"/><circle class="f" cx="60" cy="60" r="${R}" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc*(1-f)}"/></svg><div class="v"><div><b>${Math.round(f*100)}%</b><small>${dn} из ${tot}</small></div></div></div>
+  <div><h2>${esc(T.title_ru.replace('Тренировка ',''))}</h2><p>${esc(C.exam&&C.exam.format?(C.exam.format[W==='fit-a'?0:1].split(':')[1]||'').trim():'')}</p>
+  ${D.t0?`<span class="btn ghost" style="pointer-events:none">⏱<span class="clock" id="clk">${fmtT((Date.now()-D.t0)/1000)}</span></span>`:`<button class="btn" id="go">▶ Начать</button>`}
+  <div class="week">${wb.html}</div></div></div>`;
+ let cur=-1;T.learn.forEach((L,i)=>{const p=parse(L,i,n);const d=p.single?!!D.ex[i]:(D.ex[i]||[]).length>=p.sets;if(cur<0&&!d)cur=i});
+ T.learn.forEach((L,i)=>{const p=parse(L,i,n),done=p.single?!!D.ex[i]:(D.ex[i]||[]).length>=p.sets,isOpen=openI===i;
+  h+=`<div class="card ex${done?' done':''}${i===cur&&D.t0&&!D.fin?' cur':''}${isOpen?' open':''}" data-i="${i}" style="animation-delay:${.04*i}s">
+   <div class="eh" data-tog="${i}"><span class="num">${done?'✓':i+1}</span><div class="et"><b>${esc(p.single?L.h:p.name)}</b>${p.target?`<span class="sub">${esc(p.target)}${p.side?' · каждая сторона':''}</span><br>`:''}${L.ru?`<span class="mus">${esc(L.ru)}</span>`:''}</div>
+   <svg class="ic tg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+   <div class="tech"><div><ul>${L.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+  if(p.single)h+=`<div class="one"><button class="btn${done?' ghost':''}" data-single="${i}">${done?'Сделано ✓':'Готово'}</button></div>`;
+  else{const got=D.ex[i]||[],last=lastFor(W,i),def=(D.val&&D.val[i])||(last&&last.length?Math.max(...last):(p.sec?p.lo:p.lo));
+   if(!D.val)D.val={};if(D.val[i]==null)D.val[i]=def;
+   h+=`<div class="sets"><div class="step"><button data-m="${i}">−</button><span id="sv${i}">${D.val[i]}${p.sec?' с':''}</span><button data-p="${i}">+</button></div>
+    <div class="dots">${Array.from({length:p.sets},(_,k)=>`<button class="dot${k<got.length?' on':''}${k===got.length&&i===cur&&!D.fin?' nx':''}" data-set="${i}" data-k="${k}">${k<got.length?got[k]:k+1}</button>`).join('')}</div></div>
+    <div class="last">${last?`в прошлый раз: <em>${last.join(' · ')}</em>${p.sec?' сек':''}`:`цель: ${p.lo}${p.hi!==p.lo?'–'+p.hi:''}${p.sec?' сек':' повторов'} — подбери число и нажимай кружки`}</div>`}
+  h+=`</div>`});
+ h+=histHTML();M.innerHTML=h;bind();
+ if(D.t0&&!D.fin)clockT=setInterval(()=>{const c=$('clk');if(c)c.textContent=fmtT((Date.now()-D.t0)/1000)},1000)}
+function histHTML(){const ks=Object.keys(F.log).filter(k=>F.log[k].fin).sort().reverse().slice(0,8);if(!ks.length)return'';
+ return`<div class="card"><b>История</b><div class="hist" style="margin-top:10px">${ks.map(k=>{const L=F.log[k],r=Object.values(L.ex).flat().filter(x=>typeof x==='number').reduce((a,b)=>a+b,0);const dt=new Date(k.slice(0,10)+'T12:00');
+  return`<div class="hrow"><b>${dt.toLocaleDateString('ru-RU',{day:'numeric',month:'short',weekday:'short'})} · ${L.w==='fit-a'?'A':'B'}</b><span>${L.t1&&L.t0?fmtT((L.t1-L.t0)/1000)+' · ':''}${r} повт.</span></div>`}).join('')}</div></div>`}
+function start(){if(!D.t0){D.t0=Date.now();save()}}
+function bind(){const g=$('go');if(g)g.onclick=()=>{vib(15);tone(660,.15);start();render()};
+ document.querySelectorAll('[data-tog]').forEach(e=>e.onclick=()=>{const i=+e.dataset.tog;openI=openI===i?-1:i;e.parentNode.classList.toggle('open',openI===i);document.querySelectorAll('.ex').forEach(x=>{if(+x.dataset.i!==openI)x.classList.remove('open')})});
+ document.querySelectorAll('[data-single]').forEach(b=>b.onclick=()=>{const i=+b.dataset.single;start();D.ex[i]=D.ex[i]?0:1;vib(10);tone(D.ex[i]?880:440,.1);check();save();render()});
+ const T=topic(),n=T.learn.length;
+ document.querySelectorAll('[data-m],[data-p]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.m||b.dataset.p),p=parse(T.learn[i],i,n),st=p.sec?5:1;D.val[i]=Math.max(st,(D.val[i]||p.lo)+(b.dataset.m?-st:st));$('sv'+i).textContent=D.val[i]+(p.sec?' с':'');vib(5);save()});
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const i=+b.dataset.set,k=+b.dataset.k,p=parse(T.learn[i],i,n);start();const a=D.ex[i]=D.ex[i]||[];
+  if(k<a.length){a.splice(k,1);vib(6);save();render();return}
+  a.push(D.val[i]);vib(14);tone(880,.12);save();const fin=check();render();
+  const more=a.length<p.sets||T.learn.slice(i+1,n-1).length;if(!fin&&more)rest(i===1?90:60,a.length<p.sets?`${p.name}: подход ${a.length+1} из ${p.sets}`:'Дальше: '+(parse(T.learn[i+1],i+1,n).name||T.learn[i+1].h))})}
+function check(){const{tot,dn}=totals();if(dn>=tot&&!D.fin){D.fin=true;D.t1=Date.now();save();restStop();setTimeout(()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}confetti();tone(523,.12);setTimeout(()=>tone(659,.12),130);setTimeout(()=>tone(784,.22),260);vib([20,40,20])},200);try{P&&P.done&&P.done()}catch(e){}return true}return false}
+let rT=null,rEnd=0,rLen=60;
+function rest(sec,txt){restStop();rLen=sec;rEnd=Date.now()+sec*1000;$('rnext').textContent=txt||'';$('rest').classList.add('on');const c=2*Math.PI*34,f=$('rf');f.style.strokeDasharray=c;
+ const tick=()=>{const left=(rEnd-Date.now())/1000;$('rv').textContent=Math.max(0,Math.ceil(left));f.style.strokeDashoffset=c*(1-Math.max(0,left)/rLen);if(left<=0){restStop();vib([30,60,30]);tone(988,.25)}};tick();rT=setInterval(tick,250)}
+function restStop(){clearInterval(rT);$('rest').classList.remove('on')}
+$('radd').onclick=()=>{rEnd+=15000;rLen+=15;vib(5)};$('rskip').onclick=()=>{restStop();vib(5)};
+function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#c8a46a','#d4876a','#8fb59a','#ece6d8','#a493c4'];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.5+'s';e.style.animationDuration=1.4+Math.random()*1.2+'s';c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}
+fetch('learn/fit.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{C=j;setW(W&&['fit-a','fit-b','rules'].includes(W)?W:nextW())}).catch(()=>{$('main').innerHTML='<div class="card">Не удалось загрузить тренировки. Проверь интернет.</div>'});
+</script></body></html>

@@ -1156,10 +1156,10 @@ function autoPrep(d){const p=prepDay(d),h=S.habits.find(h=>h.auto==='prep');if(!
   if(p.k===p.n&&!has){l.push(h.id);if(!S.start)S.start=d;setTimeout(()=>{toast('План подготовки на день выполнен!');confetti();chime()},300)}
   else if(p.k<p.n&&has)l.splice(l.indexOf(h.id),1);if(!l.length)delete S.log[d]}
 /* ---------- new plan (s/learn/plan.json) + course index (s/learn/<k>.json) ---------- */
-const NK=['bio','chem','phys','anat','eng'];
+const NK=['bio','chem','phys','anat','eng','fit'];
 const NS={fit:'Тренировка',bio:'Биология',chem:'Химия',phys:'Биофизика',anat:'Анатомия',eng:'Английский'};
-const NSE={bio:'Medical Biology & Genetics',chem:'Medical Chemistry',phys:'Medical Biophysics',anat:'Human Anatomy',eng:'English'};
-const NICON={bio:'walk',chem:'drop',phys:'bolt',anat:'heart',eng:'chat'};
+const NSE={fit:'Home training · A/B',bio:'Medical Biology & Genetics',chem:'Medical Chemistry',phys:'Medical Biophysics',anat:'Human Anatomy',eng:'English'};
+const NICON={fit:'dumbbell',bio:'walk',chem:'drop',phys:'bolt',anat:'heart',eng:'chat'};
 const STEPN={learn:'Учить',check:'Проверить',exam:'Экзамен',all:'Вся тема',traps:'Ловушки',errors:'Ошибки',mock:'Пробник',review:'Повтор'};
 const P2F='2026-12-19';
 let P2=null;try{P2=JSON.parse(localStorage.getItem('pp-plan2')||'null')}catch(e){}
@@ -1188,7 +1188,7 @@ function p2Day(d){const L=p2Tasks(d);let k=0,min=0,left=0;L.forEach(t=>{const m=
 function p2Dates(){const ks=Object.keys(p2Days()).sort();if(!ks.length)return[];let a=P2&&P2.from&&P2.from<ks[0]?P2.from:ks[0];const b=ks[ks.length-1],out=[];for(let d=a,g=0;d<=b&&g<200;d=addD(d,1),g++)out.push(d);return out}
 function p2Default(){const ds=p2Dates();if(!ds.length)return today;return ds.includes(today)?today:today<ds[0]?ds[0]:ds[ds.length-1]}
 let p2Sel=null;
-function learnUrl(t){const b='s/learn.html?s='+encodeURIComponent(t.k);
+function learnUrl(t){if(t.k==='fit')return's/workout.html'+(t.topic?'?t='+encodeURIComponent(t.topic):'');const b='s/learn.html?s='+encodeURIComponent(t.k);
   if(t.step==='traps'||t.step==='errors')return b+'&tab='+t.step;if(t.topic&&['learn','check','exam'].includes(t.step))return b+'&t='+encodeURIComponent(t.topic)+'&step='+t.step;
   if(t.topic)return b+'&t='+encodeURIComponent(t.topic);return b}
 function taskRow(t,d){const au=taskAuto(t),dn=au===true||!!(S.plan2Done||{})[t.id];
@@ -1356,7 +1356,8 @@ const SUBS={anat:{name:'Анатомия',sub:'Конспект, вопросы,
  physnb:{name:'Тетрадь по биофизике',sub:'Можно на экзамене: формулы Ch. 1–13 с единицами, ЭКГ, решённые примеры',src:'s/physnb.html',key:'physnb',c:'var(--phys)',icon:'cards',ex:'2026-12-21'},
  chem:{name:'Химия',sub:'Medical Chemistry',src:'s/chem.html',key:'chem-final-v2',c:'var(--chem)',icon:'drop',ex:'2026-12-22'},
  bio:{name:'Биология',sub:'Medical Biology & Genetics',src:'s/bio.html',key:'bio-final-v2',c:'var(--bio)',icon:'walk',ex:'2026-12-23'},
- learn:{name:'Курсы подготовки',sub:'новые курсы',src:'s/learn.html',key:'learn',c:'var(--g)',icon:'book',ex:'2027-01-18',hidden:1}};
+ learn:{name:'Курсы подготовки',sub:'новые курсы',src:'s/learn.html',key:'learn',c:'var(--g)',icon:'book',ex:'2027-01-18',hidden:1},
+ fit:{name:'Тренировка дома',sub:'A/B, подходы, отдых',src:'s/workout.html',key:'fit',c:'var(--fit)',icon:'dumbbell',ex:'2027-12-31',hidden:1}};
 const SUBP={drill:'anat',biocase:'bio',quiz:'phys',chemhw:'chem',bioq:'bio',voice:'anat',fxm:'anat',musc:'anat',clinnb:'anat',ainb:'ai',latnb:'latin',physnb:'phys'};const kidsOf=k=>Object.keys(SUBS).filter(x=>SUBP[x]===k);
 const EXTRA=[['Экзаменатор голосом (мышцы)','https://claude.ai/artifact/5vmaMNbNmC1EHHKzu8Z9Te'],['Клиника: нижняя конечность','https://claude.ai/artifact/1fwQmfDXYNwfKhaCoFH4Xb'],['Final prep — все материалы и темы','https://claude.ai/artifact/A8sxZs7Mr2hk8qawv5oULJ'],['Мышцы для срисовки','https://claude.ai/artifact/9Z5KcPnzCU23suppr5LTax']];
 const APPS={};let appCol=null;const appW={};
@@ -1367,7 +1368,8 @@ async function appPush(k){if(GH_MODE){if(ref&&remoteOK){clearTimeout(wt);wt=setT
 window.PP_BRIDGE={get:k=>APPS[k]?clone(APPS[k]):null,
   save(k,v){APPS[k]=Object.assign(clone(v),{_u:Date.now()});try{localStorage.setItem('pp-app-'+k,JSON.stringify(APPS[k]))}catch(e){}
     const w=appW[k]=appW[k]||{};clearTimeout(w.t);w.t=setTimeout(()=>appPush(k),900);$('vsync').textContent='сохранено';renderStudyQuiet();if(k==='learn'){clearTimeout(lpT);lpT=setTimeout(()=>autoPlan(today),1200)}},
-  go(v){closeViewer(true);go(v,true)}};
+  go(v){closeViewer(true);go(v,true)},
+  done(){try{if(vTask&&vTask.id&&!(S.plan2Done||{})[vTask.id]){const d=/^fit-\d{4}-\d\d-\d\d$/.test(vTask.id)?vTask.id.slice(4):today;tickTask(vTask.id,d,$('vtitle'))}}catch(e){}}};
 async function loadApps(db,uid){appCol=db.collection('data/users/'+uid);
   await Promise.all(Object.values(SUBS).map(async s=>{try{const sn=await appCol.doc('app-'+s.key).get();const r=sn.exists&&sn.data()&&sn.data().v;
     const l=APPS[s.key];if(r&&(!l||(r._u||0)>(l._u||0))){APPS[s.key]=clone(r);try{localStorage.setItem('pp-app-'+s.key,JSON.stringify(r))}catch(e){}}
@@ -1378,18 +1380,22 @@ function subProg(k){const s=SUBS[k],a=APPS[s.key];if(k==='voice')return{t:'го�
   return{t:`дней: ${d} · вопросов: ${q} · карточек: ${c}`,p:Math.min(1,(d+q/4+c/8)/40)}}
 const ARCH=[['anat','Анатомия','heart',['anat','musc','voice','drill','fxm','clinnb'],5],['bio','Биология','walk',['bio','bioq','biocase'],4],['chem','Химия','drop',['chem','chemhw'],1],
  ['latin','Латынь','chat',['latin','latnb'],0],['phys','Биофизика','bolt',['phys','physnb','quiz'],0],['ai','ИИ и биостатистика','star',['ai','ainb','quiz'],0]];
-const CNOTE={bio:'приоритет',chem:'приоритет',phys:'приоритет',anat:'возможен ретейк · база для Anatomy 2',eng:'каждый день понемногу'};
-function examLine(k){if(k==='anat'||k==='eng')return CNOTE[k];const d=(S.exams2||{})[k];if(d){const n=diff(today,d);return n>=0?'экзамен через '+dW(n):'экзамен прошёл'}return'экзамен после 17 января'}
+const CNOTE={fit:'Пн · Ср · Пт · 25 мин',bio:'приоритет',chem:'приоритет',phys:'приоритет',anat:'возможен ретейк · база для Anatomy 2',eng:'каждый день понемногу'};
+function examLine(k){if(k==='anat'||k==='eng'||k==='fit')return CNOTE[k];const d=(S.exams2||{})[k];if(d){const n=diff(today,d);return n>=0?'экзамен через '+dW(n):'экзамен прошёл'}return'экзамен после 17 января'}
+function fitLog(){const a=APPS.fit;return(a&&a.log)||{}}
+function plur(n,a,b,c){const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)}
+function fitWeek(){const L=fitLog(),t=new Date(today+'T12:00'),dw=(t.getDay()+6)%7;return Object.keys(L).filter(k=>{if(!L[k].fin)return false;const n=diff(k.slice(0,10),today);return n>=0&&n<=dw}).length}
+function fitMeta(){const L=fitLog(),n=Object.keys(L).filter(k=>L[k].fin).length,w=fitWeek();return n?`эта неделя: ${w} из 3 · всего ${plur(n,'тренировка','тренировки','тренировок')}`:'первая тренировка — в понедельник'}
 function renderStudy(){const L=LP();
-  $('courses').innerHTML=NK.map((k,i)=>{const cp=courseProg(k,L),R=26,C=2*Math.PI*R,pc=cp.p,er=(L.err||[]).filter(e=>e.s===k&&!e.fixed).length;
+  $('courses').innerHTML=NK.map((k,i)=>{const cp=courseProg(k,L),R=26,C=2*Math.PI*R,pc=k==='fit'?Math.min(1,fitWeek()/3):cp.p,er=(L.err||[]).filter(e=>e.s===k&&!e.fixed).length;
     return`<button class="course" style="--c:var(--${k});animation-delay:${i*.04}s" data-course="${k}"><span class="cring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" class="b"/><circle cx="32" cy="32" r="${R}" class="f" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><span>${ic(NICON[k])}</span></span>
-     <span class="cbody"><span class="cwhen${['bio','chem','phys'].includes(k)?' hot':''}">${esc(examLine(k))}</span><b>${esc(NS[k])}</b><small>${esc((CI[k]&&CI[k].en)||NSE[k])}</small>
-     <span class="cmeta">${cp.ok?`${Math.round(pc*100)}% · ${cp.done} из ${cp.n} тем${er?' · ошибок: '+er:''}`:'курс готовится'}</span></span>
+     <span class="cbody"><span class="cwhen${['bio','chem','phys'].includes(k)?' hot':''}">${esc(examLine(k))}</span><b>${esc(k==='fit'?'Тренировка дома':NS[k])}</b><small>${esc(k==='fit'?'A «толкай» и B «тяни» по очереди':(CI[k]&&CI[k].en)||NSE[k])}</small>
+     <span class="cmeta">${k==='fit'?fitMeta():cp.ok?`${Math.round(pc*100)}% · ${cp.done} из ${cp.n} тем${er?' · ошибок: '+er:''}`:'курс готовится'}</span></span>
      <span class="cgo">${pc>0?'Продолжить':'Начать'}${ic('play','width:16px;height:16px')}</span></button>`}).join('');
   $('agrid').innerHTML=ARCH.map(([k,n,icn,items,x])=>`<button class="acard" style="--c:var(--${k})" data-arch="${k}"><span class="tile">${ic(icn)}</span><span><b>${esc(n)}</b><small>${items.length+x} материалов</small></span>${ic('redo','width:18px;height:18px;opacity:.5')}</button>`).join('')}
 let studyDirty=false,lpT=null;
 function renderStudyQuiet(){studyDirty=true;renderSide()}
-function renderSide(){const L=LP();$('sidesub').innerHTML=NK.map(k=>{const cp=courseProg(k,L);return`<button data-course="${k}" style="--c:var(--${k})"><span class="sd"></span>${esc(NS[k])}<em>${cp.ok?Math.round(cp.p*100)+'%':''}</em></button>`}).join('')+`<button data-arch-open="1" style="--c:var(--mute)"><span class="sd"></span>Архив</button>`;
+function renderSide(){const L=LP();$('sidesub').innerHTML=NK.map(k=>{const cp=courseProg(k,L);return`<button data-course="${k}" style="--c:var(--${k})"><span class="sd"></span>${esc(NS[k])}<em>${k==='fit'?(Object.keys(fitLog()).filter(x=>fitLog()[x].fin).length||''):cp.ok?Math.round(cp.p*100)+'%':''}</em></button>`}).join('')+`<button data-arch-open="1" style="--c:var(--mute)"><span class="sd"></span>Архив</button>`;
   $('sidefoot').textContent=xpAll()+' XP · ур. '+(Math.floor(xpAll()/150)+1)}
 let vSub=null,vTask=null;
 async function openPage(src,title,c,task){vTask=task||null;const v=$('viewer');
@@ -1397,7 +1403,7 @@ async function openPage(src,title,c,task){vTask=task||null;const v=$('viewer');
   v.hidden=false;v.style.animation='none';void v.offsetWidth;v.style.animation='';document.body.style.overflow='hidden';
   await bridgeReady;const f=$('vframe');f.onload=()=>{$('vload').style.opacity=0;try{const t=document.documentElement.dataset.theme;if(t)f.contentDocument.documentElement.dataset.theme=t}catch(e){}};f.src=src;fzPill()}
 function openSubject(k,hash){const s=SUBS[k];if(!s)return;vSub=k;openPage(s.src+(hash?'#'+hash:''),s.name,s.c,null);if(!S.subOpen)S.subOpen={};S.subOpen[k]=today}
-function openCourse(k){openPage('s/learn.html?s='+k,NS[k],'var(--'+k+')',{id:'free-'+k,k,title:'свободная учёба',topic:null,step:null})}
+function openCourse(k){if(k==='fit')return openPage('s/workout.html','Тренировка дома','var(--fit)',null);openPage('s/learn.html?s='+k,NS[k],'var(--'+k+')',{id:'free-'+k,k,title:'свободная учёба',topic:null,step:null})}
 function openArchive(k){const a=ARCH.find(x=>x[0]===k);openPage('s/archive.html?s='+k,'Архив · '+(a?a[1]:''),'var(--'+k+')',null)}
 function closeViewer(silent){if($('viewer').hidden)return;$('viewer').hidden=true;$('vframe').src='about:blank';vSub=null;vTask=null;document.body.style.overflow='';
   autoPlan(today);if(!silent)renderAll();fzPill();fzShow()}
