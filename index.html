@@ -595,6 +595,11 @@ html{scroll-behavior:smooth}
 .chip,[class*=chip]{transition:transform .25s ease,box-shadow .25s ease}
 #hgreet{background:linear-gradient(90deg,var(--ink),#d8c39a,var(--ink));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:greetShine 9s linear infinite}
 @keyframes greetShine{to{background-position:-200% 0}}
+
+.course{background:linear-gradient(90deg,var(--card) 34%,color-mix(in srgb,var(--card) 25%,transparent) 100%),var(--cov,none) 85% 50%/auto 135% no-repeat,var(--card)!important}
+.course::before,.course::after{opacity:.35}
+.course:hover{background-position:0 0,82% 50%,0 0!important}
+.course{transition:transform .3s var(--spring),background-position 1.2s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -1388,7 +1393,7 @@ function fitWeek(){const L=fitLog(),t=new Date(today+'T12:00'),dw=(t.getDay()+6)
 function fitMeta(){const L=fitLog(),n=Object.keys(L).filter(k=>L[k].fin).length,w=fitWeek();return n?`эта неделя: ${w} из 3 · всего ${plur(n,'тренировка','тренировки','тренировок')}`:'первая тренировка — в понедельник'}
 function renderStudy(){const L=LP();
   $('courses').innerHTML=NK.map((k,i)=>{const cp=courseProg(k,L),R=26,C=2*Math.PI*R,pc=k==='fit'?Math.min(1,fitWeek()/3):cp.p,er=(L.err||[]).filter(e=>e.s===k&&!e.fixed).length;
-    return`<button class="course" style="--c:var(--${k});animation-delay:${i*.04}s" data-course="${k}"><span class="cring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" class="b"/><circle cx="32" cy="32" r="${R}" class="f" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><span>${ic(NICON[k])}</span></span>
+    return`<button class="course" style="--c:var(--${k});--cov:url(covers/${k}.jpg);animation-delay:${i*.04}s" data-course="${k}"><span class="cring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" class="b"/><circle cx="32" cy="32" r="${R}" class="f" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><span>${ic(NICON[k])}</span></span>
      <span class="cbody"><span class="cwhen${['bio','chem','phys'].includes(k)?' hot':''}">${esc(examLine(k))}</span><b>${esc(k==='fit'?'Тренировка дома':NS[k])}</b><small>${esc(k==='fit'?'A «толкай» и B «тяни» по очереди':(CI[k]&&CI[k].en)||NSE[k])}</small>
      <span class="cmeta">${k==='fit'?fitMeta():cp.ok?`${Math.round(pc*100)}% · ${cp.done} из ${cp.n} тем${er?' · ошибок: '+er:''}`:'курс готовится'}</span></span>
      <span class="cgo">${pc>0?'Продолжить':'Начать'}${ic('play','width:16px;height:16px')}</span></button>`}).join('');
