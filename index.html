@@ -706,17 +706,59 @@ button:active{transform:scale(.965);transition-duration:.12s!important}
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.view.on>*{animation:none!important}}
+
+/* ===== v129: glass sidebar with a liquid tab, dock zoom, blur-in content ===== */
+:root{--sw:250px;--liq:#c8a46a}body.mini{--sw:88px}
+#sidebg{display:none}
+@media(min-width:900px) and (max-width:999px){#bgart{left:0}}
+@media(min-width:1000px){
+#sidebg{display:block;position:fixed;left:0;top:0;bottom:0;width:var(--sw);z-index:19;overflow:hidden;transition:width .46s var(--soft);background:radial-gradient(120% 42% at 20% 0,rgb(110 130 190/.42),transparent 70%),linear-gradient(180deg,#232a3f,#171b27 46%,#10131b);box-shadow:inset 1px 1px 0 rgb(255 255 255/.1),10px 0 40px rgb(0 0 0/.3)}
+:root[data-theme=light] #sidebg{background:radial-gradient(120% 42% at 20% 0,rgb(200 164 106/.3),transparent 70%),linear-gradient(180deg,#fbf6ea,#efe7d6)}
+#sidebg .rail{position:absolute;right:0;top:0;bottom:0;width:7px;background:var(--liq)}
+#sidebg .liq{position:absolute;left:12px;right:0;top:0;height:46px;border-radius:23px 0 0 23px;background:var(--liq);opacity:0}
+#sidebg .liq::before,#sidebg .liq::after{content:"";position:absolute;right:7px;width:18px;height:18px}
+#sidebg .liq::before{top:-18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--liq) 18px)}#sidebg .liq::after{bottom:-18px;background:radial-gradient(circle at 0 100%,transparent 17.5px,var(--liq) 18px)}
+#side.side{width:var(--sw);background:none!important;box-shadow:none;border:0;overflow-x:hidden;scrollbar-width:none;transition:width .46s var(--soft);padding:22px 20px 18px 12px}
+#side::-webkit-scrollbar{display:none}
+#side>button,#side #sidesub button{position:relative;flex:none;min-height:44px;border-radius:22px;padding:0 14px;white-space:nowrap;border:1px solid transparent;transform:none}
+#side>[data-v],#side .sideme{background:linear-gradient(180deg,rgb(255 255 255/.075),rgb(255 255 255/.025))!important;border-color:rgb(255 255 255/.06)!important}
+:root[data-theme=light] #side>[data-v],:root[data-theme=light] #side .sideme{background:rgb(255 255 255/.5)!important}
+#side>button:hover,#side #sidesub button:hover{background:rgb(255 255 255/.11)!important}
+#side>[data-v].on{background:none!important;border-color:transparent!important;box-shadow:none!important;color:#1a1408!important}
+#side #sidesub button{min-height:38px}#side .sd{flex:none;transition:transform .2s var(--soft)}#side .i{transition:transform .2s var(--soft)}
+#side .lb,#side em,#side h1,#side h4,#side .foot{transition:opacity .26s ease,transform .36s var(--soft)}
+#sidetog{margin-left:auto;width:34px!important;height:34px;min-height:0!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;background:rgb(255 255 255/.07)!important;border:1px solid rgb(255 255 255/.08)!important;color:var(--mute);flex:none}#sidetog svg{width:17px;height:17px;transition:transform .46s var(--soft)}
+.app{margin-left:var(--sw)!important;transition:margin-left .46s var(--soft)}
+#bgart{left:var(--sw)!important;transition:left .46s var(--soft)}
+body.mini #side .lb,body.mini #side em,body.mini #side h1,body.mini #side h4,body.mini #side .foot{opacity:0;transform:translateX(-8px);pointer-events:none}
+body.mini #side .logo{flex-direction:column;padding:0 0 10px;gap:10px}body.mini #side h1{position:absolute}body.mini #sidetog{margin:0}body.mini #sidetog svg{transform:rotate(180deg)}
+body.mini #side .foot{display:none}body.mini #side h4{height:1px;margin:12px 14px;background:rgb(255 255 255/.12);opacity:1;overflow:hidden;color:transparent}
+body.mini #side .sideme{margin-top:auto}
+body.deep #sidebg{opacity:.12;transition:opacity .8s}
+}
+@media(min-width:1500px){.app{margin-left:calc(var(--sw) + (100vw - var(--sw) - 1120px)/2)!important}}
+#side .sideme{font-size:14px!important;padding:0 12px!important;gap:10px!important}:root:root #nav.nav button{background:none!important;box-shadow:none!important}
+/* phone bar: same bronze drop */
+#nav .knob{background:linear-gradient(180deg,rgb(214 178 118/.34),rgb(200 164 106/.18))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.16)}
+#nav button .i{transition:transform .36s var(--soft)}#nav button.on .i{transform:translateY(-2px) scale(1.08)}
+/* content appears out of a soft blur, one card after another */
+.view.fwd.on>*,.view.back.on>*,.view.fwd.on .tgrid .card,.view.back.on .tgrid .card,.view.fwd.on .course,.view.back.on .course{animation:b9in .52s var(--soft) both!important}
+@keyframes b9in{from{opacity:0;transform:translate3d(0,16px,0) scale(.985);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
+.view.on.fwd,.view.on.back{animation:none!important}
+.view.on.fwd>*:nth-child(2),.view.on.back>*:nth-child(2),.view.on .course:nth-child(2){animation-delay:.05s!important}.view.on.fwd>*:nth-child(3),.view.on.back>*:nth-child(3),.view.on .course:nth-child(3){animation-delay:.1s!important}.view.on.fwd>*:nth-child(4),.view.on.back>*:nth-child(4),.view.on .course:nth-child(4){animation-delay:.15s!important}.view.on.fwd>*:nth-child(n+5),.view.on.back>*:nth-child(n+5),.view.on .course:nth-child(5){animation-delay:.2s!important}.view.on .course:nth-child(6){animation-delay:.25s!important}
+.view.on .tgrid .tside .card{animation-delay:.24s!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet"></head>
 <body>
+<div id="sidebg" aria-hidden="true"><b class="rail"></b><b class="liq"></b></div>
 <aside class="side" id="side">
-  <div class="logo"><div class="mark"><img src="icon.png?v=123" alt="" class="brandimg"></div><h1 style="font-size:18px">Plastic Path</h1></div>
-  <button data-v="today"><svg class="i ni ni-today" viewBox="0 0 24 24"><g class="sun"><path class="du" d="M7 17a5 5 0 0 1 10 0z"/><path d="M7 17a5 5 0 0 1 10 0M12 7.5v2M6 10.2l1.3 1.3M18 10.2l-1.3 1.3"/></g><path d="M3 17h18M7 20.5h10"/></svg>Сегодня</button>
-  <button data-v="plan"><svg class="i ni ni-plan" viewBox="0 0 24 24"><circle cx="5" cy="20" r="1.6"/><path d="M5 20c3-.5 3.5-3.5 6.5-4.3S16 13 14.5 10" stroke-dasharray="2.2 2.6"/><g class="flag"><path class="du" d="M14.5 10V3l5.5 2.6L14.5 8z"/><path d="M14.5 10V3l5.5 2.6L14.5 8"/></g></svg>План</button>
-  <button data-v="study"><svg class="i ni ni-study" viewBox="0 0 24 24"><path class="du" d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z"/><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5zM12 6.5v13"/><path class="pg" d="M12 6.5c1.6-1.1 3.8-1.5 6-1.4v12"/></svg>Учёба</button>
-  <button data-v="focus"><svg class="i ni ni-focus" viewBox="0 0 24 24"><g class="hg"><path class="du" d="M8.6 19.5c.9-1.6 2.1-2.4 3.4-2.4s2.5.8 3.4 2.4z"/><path class="du sand" d="M9 5.5h6c-.7 1.7-1.8 2.8-3 3.4-1.2-.6-2.3-1.7-3-3.4z"/><path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 4.5 6 4.5 9.5s-4.5 4.5-4.5 9.5M16.5 2.5c0 5-4.5 6-4.5 9.5s4.5 4.5 4.5 9.5"/></g></svg>Фокус</button>
+  <div class="logo"><div class="mark"><img src="icon.png?v=123" alt="" class="brandimg"></div><h1 style="font-size:18px">Plastic Path</h1><button id="sidetog" type="button" aria-label="Свернуть меню" title="Свернуть меню"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+  <button data-v="today"><svg class="i ni ni-today" viewBox="0 0 24 24"><g class="sun"><path class="du" d="M7 17a5 5 0 0 1 10 0z"/><path d="M7 17a5 5 0 0 1 10 0M12 7.5v2M6 10.2l1.3 1.3M18 10.2l-1.3 1.3"/></g><path d="M3 17h18M7 20.5h10"/></svg><span class="lb">Сегодня</span></button>
+  <button data-v="plan"><svg class="i ni ni-plan" viewBox="0 0 24 24"><circle cx="5" cy="20" r="1.6"/><path d="M5 20c3-.5 3.5-3.5 6.5-4.3S16 13 14.5 10" stroke-dasharray="2.2 2.6"/><g class="flag"><path class="du" d="M14.5 10V3l5.5 2.6L14.5 8z"/><path d="M14.5 10V3l5.5 2.6L14.5 8"/></g></svg><span class="lb">План</span></button>
+  <button data-v="study"><svg class="i ni ni-study" viewBox="0 0 24 24"><path class="du" d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z"/><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5zM12 6.5v13"/><path class="pg" d="M12 6.5c1.6-1.1 3.8-1.5 6-1.4v12"/></svg><span class="lb">Учёба</span></button>
+  <button data-v="focus"><svg class="i ni ni-focus" viewBox="0 0 24 24"><g class="hg"><path class="du" d="M8.6 19.5c.9-1.6 2.1-2.4 3.4-2.4s2.5.8 3.4 2.4z"/><path class="du sand" d="M9 5.5h6c-.7 1.7-1.8 2.8-3 3.4-1.2-.6-2.3-1.7-3-3.4z"/><path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 4.5 6 4.5 9.5s-4.5 4.5-4.5 9.5M16.5 2.5c0 5-4.5 6-4.5 9.5s4.5 4.5 4.5 9.5"/></g></svg><span class="lb">Фокус</span></button>
   <h4>Курсы</h4><div id="sidesub"></div>
-  <button id="sideme" class="sideme"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Профиль и настройки</button>
+  <button id="sideme" class="sideme"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span class="lb">Профиль и настройки</span></button>
   <div class="foot" id="sidefoot"></div>
 </aside>
 <div id="bgart" aria-hidden="true"><i data-b="today"></i><i data-b="plan"></i><i data-b="study"></i><i data-b="focus"></i></div>
@@ -1518,7 +1560,7 @@ function renderStudy(){const L=LP();
   $('agrid').innerHTML=ARCH.map(([k,n,icn,items,x])=>`<button class="acard" style="--c:var(--${k})" data-arch="${k}"><span class="tile">${ic(icn)}</span><span><b>${esc(n)}</b><small>${items.length+x} материалов</small></span>${ic('redo','width:18px;height:18px;opacity:.5')}</button>`).join('')}
 let studyDirty=false,lpT=null;
 function renderStudyQuiet(){studyDirty=true;renderSide()}
-function renderSide(){const L=LP();$('sidesub').innerHTML=NK.map(k=>{const cp=courseProg(k,L);return`<button data-course="${k}" style="--c:var(--${k})"><span class="sd"></span>${esc(NS[k])}<em>${k==='fit'?(Object.keys(fitLog()).filter(x=>fitLog()[x].fin).length||''):cp.ok?Math.round(cp.p*100)+'%':''}</em></button>`}).join('')+`<button data-arch-open="1" style="--c:var(--mute)"><span class="sd"></span>Архив</button>`;
+function renderSide(){const L=LP();$('sidesub').innerHTML=NK.map(k=>{const cp=courseProg(k,L);return`<button data-course="${k}" style="--c:var(--${k})"><span class="sd"></span><span class="lb">${esc(NS[k])}</span><em>${k==='fit'?(Object.keys(fitLog()).filter(x=>fitLog()[x].fin).length||''):cp.ok?Math.round(cp.p*100)+'%':''}</em></button>`}).join('')+`<button data-arch-open="1" style="--c:var(--mute)"><span class="sd"></span><span class="lb">Архив</span></button>`;
   $('sidefoot').textContent=xpAll()+' XP · ур. '+(Math.floor(xpAll()/150)+1)}
 let vSub=null,vTask=null;
 async function openPage(src,title,c,task){vTask=task||null;const v=$('viewer');
@@ -1908,5 +1950,21 @@ document.getElementById('pet').addEventListener('click',e=>{if(!e.target.closest
 </script><script>
 (function(){const b=document.getElementById('bgart');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=Math.min(scrollY,600);b.style.transform='translate3d(0,'+(-y*.45).toFixed(1)+'px,0)';b.style.opacity=Math.max(0,1-y/520).toFixed(2)})},{passive:true})})();
 document.getElementById('stoic').addEventListener('keydown',e=>{if(e.key==='Enter')e.currentTarget.click()});
+</script><script>
+(function(){const B=document.body,side=document.getElementById('side'),liq=document.querySelector('#sidebg .liq'),nav=document.getElementById('nav'),knob=document.getElementById('navk'),tog=document.getElementById('sidetog'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=null,ni=-1,la=null;
+try{if(localStorage.getItem('pp-side')==='mini')B.classList.add('mini')}catch(e){}
+const label=()=>{const m=B.classList.contains('mini'),t=m?'Развернуть меню':'Свернуть меню';tog.title=t;tog.setAttribute('aria-label',t);side.querySelectorAll('button').forEach(b=>{const l=b.querySelector('.lb');if(l)m?b.title=l.textContent:b.removeAttribute('title')})};
+function place(anim){const b=side.querySelector('[data-v].on');if(!b||!b.offsetParent)return;const q=b.getBoundingClientRect(),n={y:q.top,h:q.height},o=cur;cur=n;liq.style.opacity=1;liq.style.top=n.y+'px';liq.style.height=n.h+'px';
+ if(anim&&o&&Math.abs(o.y-n.y)>2&&!calm){if(la)la.cancel();const t=Math.min(o.y,n.y),h=Math.max(o.y+o.h,n.y+n.h)-t;la=liq.animate([{top:o.y+'px',height:o.h+'px',easing:'cubic-bezier(.4,0,.6,1)'},{top:t+'px',height:h+'px',offset:.4,easing:'cubic-bezier(.2,.8,.24,1)'},{top:n.y+'px',height:n.h+'px'}],{duration:480})}}
+function drop(){const i=[...nav.querySelectorAll('button')].findIndex(b=>b.classList.contains('on'));if(i<0)return;if(ni>=0&&ni!==i&&!calm)knob.animate([{transform:`translateX(${ni*100}%)`,easing:'cubic-bezier(.4,0,.6,1)'},{transform:`translateX(${(ni+i)*50}%) scale(${1+Math.abs(i-ni)*.55},.86)`,offset:.42,easing:'cubic-bezier(.2,.8,.24,1)'},{transform:`translateX(${i*100}%)`}],{duration:460});ni=i}
+function count(){if(calm)return;const v=document.querySelector('.view.on');if(!v)return;v.querySelectorAll('.hv,#hero5 .t5 b,.pring b,.tube b').forEach(e=>{const m=e.textContent.match(/^(\D*)(\d+)([\s\S]*)$/);if(!m||!+m[2]||e.children.length)return;const full=e.textContent,to=+m[2],t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/750),z=1-Math.pow(1-k,3);if(!e.isConnected)return;e.textContent=k<1?m[1]+Math.round(to*Math.max(0,z))+m[3]:full;if(k<1)requestAnimationFrame(f)})(t0)})}
+new MutationObserver(()=>{place(true);drop();setTimeout(count,90)}).observe(B,{attributes:true,attributeFilter:['data-v']});
+side.addEventListener('scroll',()=>place(false),{passive:true});new ResizeObserver(()=>place(false)).observe(side);addEventListener('resize',()=>place(false));
+new MutationObserver(()=>{label();place(false)}).observe(document.getElementById('sidesub'),{childList:true});
+tog.addEventListener('click',e=>{e.stopPropagation();const m=B.classList.toggle('mini');try{localStorage.setItem('pp-side',m?'mini':'')}catch(x){}label();zoom(null);const t0=performance.now();(function f(){place(false);if(performance.now()-t0<560)requestAnimationFrame(f)})()});
+function zoom(y){side.querySelectorAll('button:not(#sidetog)').forEach(b=>{const k=b.querySelector('.i,.sd');if(!k)return;if(y===null||calm||!B.classList.contains('mini')){k.style.transform='';return}const q=b.getBoundingClientRect(),d=(y-q.top-q.height/2)/52;k.style.transform='scale('+(1+.55*Math.exp(-d*d)).toFixed(3)+')'})}
+let zf=0;side.addEventListener('pointermove',e=>{if(zf||e.pointerType==='touch')return;const y=e.clientY;zf=requestAnimationFrame(()=>{zf=0;zoom(y)})});side.addEventListener('pointerleave',()=>zoom(null));
+label();setTimeout(()=>{place(false);drop();count()},60);setTimeout(()=>{place(false);count()},1000);document.fonts&&document.fonts.ready.then(()=>place(false))})();
 </script></body>
 </html>
