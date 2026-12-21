@@ -600,6 +600,23 @@ html{scroll-behavior:smooth}
 .course::before,.course::after{opacity:.35}
 .course:hover{background-position:0 0,82% 50%,0 0!important}
 .course{transition:transform .3s var(--spring),background-position 1.2s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+
+/* new icon set: duotone + motion on active */
+.ni .du{fill:currentColor;stroke:none;opacity:0;transition:opacity .45s ease}
+[aria-current=true] .ni .du,[aria-current=page] .ni .du{opacity:.3}
+.ni *{transform-box:fill-box;transform-origin:center}
+[aria-current=true] .ni-today .sun,[aria-current=page] .ni-today .sun{animation:sunRise .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes sunRise{from{transform:translateY(4px);opacity:.2}to{transform:none;opacity:1}}
+[aria-current=true] .ni-plan .flag,[aria-current=page] .ni-plan .flag{animation:flagWave 1.4s ease-in-out}
+@keyframes flagWave{0%,100%{transform:skewY(0)}30%{transform:skewY(-8deg)}60%{transform:skewY(5deg)}}
+.ni-plan path[stroke-dasharray]{transition:stroke-dashoffset 1s ease}[aria-current=true] .ni-plan path[stroke-dasharray],[aria-current=page] .ni-plan path[stroke-dasharray]{animation:march 1.6s linear}
+@keyframes march{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}
+.ni-study .pg{opacity:0;transform-origin:left center}[aria-current=true] .ni-study .pg,[aria-current=page] .ni-study .pg{animation:pageFlip .8s ease-out}
+@keyframes pageFlip{0%{opacity:.9;transform:scaleX(1)}100%{opacity:0;transform:scaleX(-1)}}
+[aria-current=true] .ni-focus .hg,[aria-current=page] .ni-focus .hg{animation:hgFlip .9s cubic-bezier(.4,1.4,.5,1)}
+@keyframes hgFlip{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
+.nav [aria-current=true] svg{animation:none}
+#hero5 .t5{position:relative}#hero5 .t5 b{white-space:nowrap;padding-right:20px}#hero5 .t5 .tic{position:absolute;top:10px;right:10px;width:17px;height:17px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -609,10 +626,10 @@ html{scroll-behavior:smooth}
 <body>
 <aside class="side" id="side">
   <div class="logo"><div class="mark"><img src="icon.png?v=116" alt="" class="brandimg"></div><h1 style="font-size:18px">Plastic Path</h1></div>
-  <button data-v="today"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</button>
-  <button data-v="plan"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>План</button>
-  <button data-v="study"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Учёба</button>
-  <button data-v="focus"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/></svg>Фокус</button>
+  <button data-v="today"><svg class="i ni ni-today" viewBox="0 0 24 24"><g class="sun"><path class="du" d="M7 17a5 5 0 0 1 10 0z"/><path d="M7 17a5 5 0 0 1 10 0M12 7.5v2M6 10.2l1.3 1.3M18 10.2l-1.3 1.3"/></g><path d="M3 17h18M7 20.5h10"/></svg>Сегодня</button>
+  <button data-v="plan"><svg class="i ni ni-plan" viewBox="0 0 24 24"><circle cx="5" cy="20" r="1.6"/><path d="M5 20c3-.5 3.5-3.5 6.5-4.3S16 13 14.5 10" stroke-dasharray="2.2 2.6"/><g class="flag"><path class="du" d="M14.5 10V3l5.5 2.6L14.5 8z"/><path d="M14.5 10V3l5.5 2.6L14.5 8"/></g></svg>План</button>
+  <button data-v="study"><svg class="i ni ni-study" viewBox="0 0 24 24"><path class="du" d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z"/><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5zM12 6.5v13"/><path class="pg" d="M12 6.5c1.6-1.1 3.8-1.5 6-1.4v12"/></svg>Учёба</button>
+  <button data-v="focus"><svg class="i ni ni-focus" viewBox="0 0 24 24"><g class="hg"><path class="du" d="M8.6 19.5c.9-1.6 2.1-2.4 3.4-2.4s2.5.8 3.4 2.4z"/><path class="du sand" d="M9 5.5h6c-.7 1.7-1.8 2.8-3 3.4-1.2-.6-2.3-1.7-3-3.4z"/><path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 4.5 6 4.5 9.5s-4.5 4.5-4.5 9.5M16.5 2.5c0 5-4.5 6-4.5 9.5s4.5 4.5 4.5 9.5"/></g></svg>Фокус</button>
   <h4>Курсы</h4><div id="sidesub"></div>
   <button id="sideme" class="sideme"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Профиль и настройки</button>
   <div class="foot" id="sidefoot"></div>
@@ -750,10 +767,10 @@ html{scroll-behavior:smooth}
 </div></div>
 
 <nav class="nav" id="nav"><span class="knob" id="navk"></span>
-  <button data-v="today"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</button>
-  <button data-v="plan"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>План</button>
-  <button data-v="study"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Учёба</button>
-  <button data-v="focus"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/></svg>Фокус</button>
+  <button data-v="today"><svg class="i ni ni-today" viewBox="0 0 24 24"><g class="sun"><path class="du" d="M7 17a5 5 0 0 1 10 0z"/><path d="M7 17a5 5 0 0 1 10 0M12 7.5v2M6 10.2l1.3 1.3M18 10.2l-1.3 1.3"/></g><path d="M3 17h18M7 20.5h10"/></svg>Сегодня</button>
+  <button data-v="plan"><svg class="i ni ni-plan" viewBox="0 0 24 24"><circle cx="5" cy="20" r="1.6"/><path d="M5 20c3-.5 3.5-3.5 6.5-4.3S16 13 14.5 10" stroke-dasharray="2.2 2.6"/><g class="flag"><path class="du" d="M14.5 10V3l5.5 2.6L14.5 8z"/><path d="M14.5 10V3l5.5 2.6L14.5 8"/></g></svg>План</button>
+  <button data-v="study"><svg class="i ni ni-study" viewBox="0 0 24 24"><path class="du" d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z"/><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5zM12 6.5v13"/><path class="pg" d="M12 6.5c1.6-1.1 3.8-1.5 6-1.4v12"/></svg>Учёба</button>
+  <button data-v="focus"><svg class="i ni ni-focus" viewBox="0 0 24 24"><g class="hg"><path class="du" d="M8.6 19.5c.9-1.6 2.1-2.4 3.4-2.4s2.5.8 3.4 2.4z"/><path class="du sand" d="M9 5.5h6c-.7 1.7-1.8 2.8-3 3.4-1.2-.6-2.3-1.7-3-3.4z"/><path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 4.5 6 4.5 9.5s-4.5 4.5-4.5 9.5M16.5 2.5c0 5-4.5 6-4.5 9.5s4.5 4.5 4.5 9.5"/></g></svg>Фокус</button>
 </nav>
 <button class="fpill" id="fpill" hidden></button>
 <div class="viewer" id="viewer" hidden><div class="vbar"><button class="ib" id="vback" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="dotc" id="vdot"></span><b id="vtitle"></b><span class="sync" id="vsync"></span><button class="vfoc" id="vfoc"></button></div><div class="vload" id="vload">Открываю…</div><iframe id="vframe" title="Учебный материал" allow="microphone; autoplay; fullscreen"></iframe></div>
@@ -1788,7 +1805,7 @@ function hero(){try{const D0=new Date(),td=D0.getFullYear()+'-'+String(D0.getMon
  const K=k+hk,N=n+hn,f=N?K/N:0,L=Math.PI*40;
  let fm=0;try{fm=fmin(td)}catch(e){}let xp=0;try{xp=xpAll()}catch(e){}let er=0;try{const P=JSON.parse(localStorage.getItem('pp-learn')||'{}');er=(P.err||[]).filter(x=>!x.fixed).length}catch(e){}
  h.innerHTML=`<div class="hg"><svg viewBox="0 0 100 62"><path d="M10 54 A40 40 0 0 1 90 54" stroke="var(--line)" stroke-width="9"/><path class="arc" d="M10 54 A40 40 0 0 1 90 54" stroke="var(--g)" stroke-width="9" stroke-dasharray="${L}" stroke-dashoffset="${L}"/></svg><div class="hv">${Math.round(f*100)}%</div><div class="hl">день</div></div>
- <div class="ht"><div class="t5"><b>${k}/${n}</b><span>задачи плана</span></div>${hn?`<div class="t5"><b>${hk}/${hn}</b><span>привычки</span></div>`:`<div class="t5"><b>${xp}</b><span>опыт XP</span></div>`}<div class="t5"><b>${fm} мин</b><span>фокус сегодня</span></div><div class="t5"><b>${er}</b><span>ошибок к разбору</span></div></div>`;
+ <div class="ht"><div class="t5"><svg class="tic" width="17" height="17" viewBox="0 0 24 24"><circle cx="5" cy="20" r="1.6"/><path d="M5 20c3-.5 3.5-3.5 6.5-4.3S16 13 14.5 10" stroke-dasharray="2.2 2.6"/><path d="M14.5 10V3l5.5 2.6L14.5 8"/></svg><b>${k}/${n}</b><span>задачи плана</span></div>${hn?`<div class="t5"><svg class="tic" width="17" height="17" viewBox="0 0 24 24"><path d="M12 21V9M12 21c-4-1-7-4-7.5-9M12 21c4-1 7-4 7.5-9M7 13c-1.6-.4-2.6-1.6-3-3.2 1.6.1 2.7 1 3 3.2zM17 13c1.6-.4 2.6-1.6 3-3.2-1.6.1-2.7 1-3 3.2zM9 9c-1.4-.8-2-2.2-1.8-3.8C8.6 6 9.2 7.4 9 9zM15 9c1.4-.8 2-2.2 1.8-3.8C15.4 6 14.8 7.4 15 9z"/></svg><b>${hk}/${hn}</b><span>привычки</span></div>`:`<div class="t5"><svg class="tic" width="17" height="17" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>${xp}</b><span>опыт XP</span></div>`}<div class="t5"><svg class="tic" width="17" height="17" viewBox="0 0 24 24"><path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 4.5 6 4.5 9.5s-4.5 4.5-4.5 9.5M16.5 2.5c0 5-4.5 6-4.5 9.5s4.5 4.5 4.5 9.5"/></svg><b>${fm} мин</b><span>фокус сегодня</span></div><div class="t5"><svg class="tic" width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><b>${er}</b><span>ошибок к разбору</span></div></div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=h.querySelector('.arc');if(a)a.style.strokeDashoffset=L*(1-f)}))}catch(e){}}
 const _r=renderToday;renderToday=function(){const r=_r.apply(this,arguments);hero();return r};setTimeout(hero,900);setTimeout(hero,3000);
 })();
