@@ -120,6 +120,14 @@ textarea{min-height:150px;font-size:1em;line-height:1.6;border-radius:18px;paddi
 details.how{margin-top:10px}details.how summary{cursor:pointer;color:var(--muted);font-weight:800;font-size:13.5px;padding:6px 0}
 .keys{display:none}@media(hover:hover) and (min-width:900px){.keys{display:block;text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}.keys kbd{border:1px solid var(--line);border-radius:6px;padding:2px 7px;font:700 12px Manrope,sans-serif}.topic:hover{border-color:var(--accent)}}
 @media(min-width:900px){.tw,main{max-width:860px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.duo textarea{margin:8px 0}}
+
+/* v130 course colour */
+:root:root:root:root[data-k=bio]:not([data-theme=light]){--accent:#93c572;--acc:#93c572;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#93c572 15%,transparent)}:root:root:root:root[data-k=bio][data-theme=light]{--accent:#4f8a2c;--acc:#4f8a2c;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#4f8a2c 14%,transparent)}
+:root:root:root:root[data-k=chem]:not([data-theme=light]){--accent:#5cabe8;--acc:#5cabe8;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#5cabe8 15%,transparent)}:root:root:root:root[data-k=chem][data-theme=light]{--accent:#1f73b4;--acc:#1f73b4;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#1f73b4 14%,transparent)}
+:root:root:root:root[data-k=phys]:not([data-theme=light]){--accent:#a88ff0;--acc:#a88ff0;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#a88ff0 15%,transparent)}:root:root:root:root[data-k=phys][data-theme=light]{--accent:#6b4fc4;--acc:#6b4fc4;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#6b4fc4 14%,transparent)}
+:root:root:root:root[data-k=anat]:not([data-theme=light]){--accent:#ec7f96;--acc:#ec7f96;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#ec7f96 15%,transparent)}:root:root:root:root[data-k=anat][data-theme=light]{--accent:#c03a58;--acc:#c03a58;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#c03a58 14%,transparent)}
+:root:root:root:root[data-k=eng]:not([data-theme=light]){--accent:#46c6b4;--acc:#46c6b4;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#46c6b4 15%,transparent)}:root:root:root:root[data-k=eng][data-theme=light]{--accent:#128272;--acc:#128272;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#128272 14%,transparent)}
+:root:root:root:root[data-k=fit]:not([data-theme=light]){--accent:#f09a56;--acc:#f09a56;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#f09a56 15%,transparent)}:root:root:root:root[data-k=fit][data-theme=light]{--accent:#b85f1c;--acc:#b85f1c;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#b85f1c 14%,transparent)}
 </style></head><body>
 <div class="top"><div class="tw"><div class="trow"><button class="back" id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1;min-width:0"><h1 id="ttl">Учёба</h1><div class="sub" id="tsub"></div></div><button class="tool" id="fsz" aria-label="Размер текста">Aa</button></div><div id="tnav"></div></div></div>
 <main id="app"><div class="empty">Загружаю…</div></main>
@@ -129,7 +137,7 @@ details.how{margin-top:10px}details.how summary{cursor:pointer;color:var(--muted
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SUBJ={bio:'Биология',chem:'Химия',phys:'Биофизика',anat:'Анатомия',eng:'Английский'};
 const P=window.parent&&window.parent!==window&&window.parent.PP_BRIDGE;
-const Q=new URLSearchParams(location.search);let S=Q.get('s')||'bio';if(['bio','chem','phys','anat','eng','fit'].includes(S))document.documentElement.style.setProperty('--cov','url(../covers/'+S+'.jpg)');
+const Q=new URLSearchParams(location.search);let S=Q.get('s')||'bio';if(['bio','chem','phys','anat','eng','fit'].includes(S))document.documentElement.dataset.k=S,document.documentElement.style.setProperty('--cov','url(../covers/'+S+'.jpg)');
 let C=null,view='home',tab=(new URLSearchParams(location.search)).get('tab')||'topics',T=null,step='learn',flt='all',fcI=0,fcQ=[],exI=0,showAns=false,mcSel=null,trapHide=true;
 /* ---------- progress: {t:{id:{l:{i:1},c:{q:1|0},e:{q:'ok'|'mid'|'bad'},last}}, err:[], trap:{}} ---------- */
 let K={t:{},err:[],trap:{}};
