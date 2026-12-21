@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plastic Path</title>
-<link rel="icon" type="image/png" href="icon.png?v=116">
-<link rel="apple-touch-icon" href="icon.png?v=116">
+<link rel="icon" type="image/png" href="icon.png?v=123">
+<link rel="apple-touch-icon" href="icon.png?v=123">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -454,7 +454,7 @@ details.fold[open]>summary::after{transform:rotate(225deg)}details.fold>*:not(su
 .shbar::before{content:"";position:absolute;left:50%;top:2px;width:40px;height:5px;border-radius:3px;background:var(--line);transform:translateX(-50%)}
 @keyframes sheetUp{from{transform:translateY(60px);opacity:0}}
 .mehero .mh1{display:flex;align-items:baseline;gap:10px}.mehero .mh1 b{font:700 24px Unbounded,sans-serif}.mehero .mh1 span{color:var(--mute);font-weight:700}
-.xp2{height:8px;border-radius:6px;background:var(--g2);overflow:hidden;margin:10px 0 6px}.xp2 i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--coral));border-radius:6px}
+.xp2{height:8px;border-radius:6px;background:var(--g2);overflow:hidden;margin:10px 0 6px}.xp2 i{display:block;height:100%;background:linear-gradient(90deg,#8a6a35,#c8a46a,#e8cf9a);box-shadow:0 0 10px rgb(200 164 106/.45);border-radius:6px}
 .mepills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mepills span{display:inline-flex;align-items:center;gap:5px;background:var(--g2);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700}.mepills .i{width:15px;height:15px}.mepills svg[viewBox]{fill:none}
 .fzset{display:flex;align-items:center;gap:12px}.fzset>span:nth-child(2){flex:1}.fzset b{display:block}.fzset small{display:block;font-size:13px}
 .setrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.setrow .btn{flex:1 1 140px}
@@ -617,6 +617,10 @@ html{scroll-behavior:smooth}
 @keyframes hgFlip{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
 .nav [aria-current=true] svg{animation:none}
 #hero5 .t5{position:relative}#hero5 .t5 b{white-space:nowrap;padding-right:20px}#hero5 .t5 .tic{position:absolute;top:10px;right:10px;width:17px;height:17px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+
+.pick{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(min-width:700px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.pk svg{height:120px!important}
+.pick button{transition:transform .3s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s}.pick button:hover{transform:translateY(-3px)}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -625,7 +629,7 @@ html{scroll-behavior:smooth}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet"></head>
 <body>
 <aside class="side" id="side">
-  <div class="logo"><div class="mark"><img src="icon.png?v=116" alt="" class="brandimg"></div><h1 style="font-size:18px">Plastic Path</h1></div>
+  <div class="logo"><div class="mark"><img src="icon.png?v=123" alt="" class="brandimg"></div><h1 style="font-size:18px">Plastic Path</h1></div>
   <button data-v="today"><svg class="i ni ni-today" viewBox="0 0 24 24"><g class="sun"><path class="du" d="M7 17a5 5 0 0 1 10 0z"/><path d="M7 17a5 5 0 0 1 10 0M12 7.5v2M6 10.2l1.3 1.3M18 10.2l-1.3 1.3"/></g><path d="M3 17h18M7 20.5h10"/></svg>Сегодня</button>
   <button data-v="plan"><svg class="i ni ni-plan" viewBox="0 0 24 24"><circle cx="5" cy="20" r="1.6"/><path d="M5 20c3-.5 3.5-3.5 6.5-4.3S16 13 14.5 10" stroke-dasharray="2.2 2.6"/><g class="flag"><path class="du" d="M14.5 10V3l5.5 2.6L14.5 8z"/><path d="M14.5 10V3l5.5 2.6L14.5 8"/></g></svg>План</button>
   <button data-v="study"><svg class="i ni ni-study" viewBox="0 0 24 24"><path class="du" d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5z"/><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5c-3.5-.4-6.5 0-8.5 1.5zM12 6.5v13"/><path class="pg" d="M12 6.5c1.6-1.1 3.8-1.5 6-1.4v12"/></svg>Учёба</button>
@@ -955,6 +959,8 @@ function migrate(s){s=Object.assign(clone(DEF),s);
   if(s.v<4){if(!s.plan.add.some(a=>a.id==='n25a'))s.plan.add.push(clone(DEF.plan.add[0]));s.daySched=Object.assign({'2026-11-25':{0:'Анатомия (вместо латыни)'}},s.daySched||{});s.v=4}
   if(s.v<5){s.plan.add=(s.plan.add||[]).filter(a=>!a.date||a.date>='2026-12-06');const ds={};Object.keys(s.daySched||{}).forEach(k=>{if(k>='2026-12-06')ds[k]=s.daySched[k]});s.daySched=ds;s.v=5}
   if(s.v<6){if(s.pause===undefined||s.pause===DEF.pause)s.pause={from:'2026-12-19',until:null};s.plan2Done=s.plan2Done||{};s.exams2=s.exams2||{};const h=s.habits.find(h=>h.auto==='prep');if(h&&/финал/i.test(h.name))h.name='План дня на 100%';s.v=6}
+  if(s.v<7){if(s.pet&&!['wolf','lion','eagle','bear'].includes(s.pet.type)){s.pet=null;s.petStage=0}s.theme='dark';s.updated=Date.now();s.v=7}
+  if(s.pet&&!['wolf','lion','eagle','bear'].includes(s.pet.type)){s.pet=null;s.petStage=0}
   return s}
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -963,7 +969,7 @@ const fmt=(s,o={day:'numeric',month:'long'})=>new Date(s+'T12:00').toLocaleDateS
 const pl=(n,a)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a[0]:m>=2&&m<=4&&(h<10||h>=20)?a[1]:a[2])};
 const dW=n=>pl(n,['день','дня','дней']);
 let S=clone(DEF);
-try{const L=JSON.parse(localStorage.getItem('pp-state')||'null');if(L&&L.habits)S=migrate(L)}catch(e){}
+try{const L=JSON.parse(localStorage.getItem('pp-state')||'null');if(L&&L.habits){const v0=L.v;S=migrate(L);if(v0!==S.v)localStorage.setItem('pp-state',JSON.stringify(S))}}catch(e){}
 buildPlan();
 let today=iso(new Date()),sel=today,editing=false,planDay=new Date().getDay(),pSel=PDAYS[today]?today:(PDATES.find(d=>d>=today)||PDATES[PDATES.length-1]),pane='days';
 const start=()=>S.start||today;
@@ -1023,7 +1029,7 @@ async function ghPutState(){const mk=()=>({message:'sync '+new Date().toISOStrin
 async function ghFeed(){try{const f=await ghGet('feed.json');if(f.data&&JSON.stringify(f.data)!==JSON.stringify(FEED))feedApply(f.data)}catch(e){}}
 async function initGh(){ghErr=null;if(!ghTok()){setSync('local');bridgeResolve();renderGh();return}
   try{setSync('save');const g=await ghGet('state.json');ghSha=g.sha;ref='gh';
-    if(g.data&&g.data.s){const R=migrate(g.data.s);let first=false;try{first=!localStorage.getItem('pp-gh-joined')}catch(x){}S=migrate(mergeState(S,R));if(first){if(R.pet)S.pet=clone(R.pet);if(R.start)S.start=R.start;if(R.habits)S.habits=clone(R.habits);if(R.theme)S.theme=R.theme}mergeApps(g.data.apps);buildPlan();local();daily();renderAll()}
+    if(g.data&&g.data.s){const R=migrate(g.data.s);let first=false;try{first=!localStorage.getItem('pp-gh-joined')}catch(x){}S=migrate(mergeState(S,R));if(first){if(R.pet&&['wolf','lion','eagle','bear'].includes(R.pet.type))S.pet=clone(R.pet);if(R.start)S.start=R.start;if(R.habits)S.habits=clone(R.habits);if(R.theme)S.theme=R.theme}mergeApps(g.data.apps);buildPlan();local();daily();renderAll()}
     remoteOK=true;try{localStorage.setItem('pp-gh-joined','1')}catch(x){}bridgeResolve();renderStudyQuiet();await push();ghFeed();if(!window._ghF)window._ghF=setInterval(ghFeed,300000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&remoteOK)ghFeed()})}
   catch(e){ghErr=e&&e.code;setSync('local');bridgeResolve()}renderGh()}
@@ -1130,7 +1136,7 @@ function renderTodayPlan(){const el=$('tplan');const ds=p2Dates();
    <div class="pring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="${R}" class="b"/><circle cx="24" cy="24" r="${R}" class="f" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><b>${Math.round(pc*100)}%</b></div></div>
    <div class="tlist">${L.map(t=>taskRow(t,d)).join('')}</div><button class="lnk" data-act="plan">Весь план ${ic('redo','width:16px;height:16px')}</button>`}
 const hm=m=>m>=60?Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''):m+' мин';
-function renderPetMini(){const el=$('petmini');if(!S.pet){el.innerHTML=`<button class="pmrow" data-act="me"><span class="pmpet">${drawPet('wolf',0,'ok','mini')}</span><span><b>Выберите питомца</b><small class="muted">Он растёт от хороших дней</small></span></button>`;return}
+function renderPetMini(){const el=$('petmini');if(S.pet&&!PETS[S.pet.type]){S.pet=null;S.petStage=0}if(!S.pet){el.innerHTML=`<button class="pmrow" data-act="me"><span class="pmpet">${drawPet('wolf',0,'ok','mini')}</span><span><b>Выберите питомца</b><small class="muted">Он растёт от хороших дней</small></span></button>`;return}
   const st=petStage(),m=petMood(),P=PETS[S.pet.type],say=SAY[m][new Date().getDate()%SAY[m].length];
   el.innerHTML=`<button class="pmrow" data-act="me"><span class="pmpet">${drawPet(S.pet.type,st,m,'mini')}</span><span><b>${esc(S.pet.name)}</b><small class="muted">${esc(P.st[st])} · ${esc(say)}</small></span></button>`}
 function renderAvatar(){const a=$('meav');if(!a)return;const lv=Math.floor(xpAll()/150)+1;const k=[S.pet&&S.pet.type,S.pet&&petStage(),lv].join('|');if(a.dataset.k===k)return;a.dataset.k=k;
@@ -1474,7 +1480,6 @@ function blush(cx,cy,gap,m){const c=m==='sick'?'#b9e4cc':'#ff9f93';return`<ellip
 function extras(cx,cy,m){if(m==='sleep')return`<g class="zz"><text x="${cx+30}" y="${cy-26}" font-size="15" font-weight="800" fill="#7a8f84" font-family="Manrope">z</text><text x="${cx+40}" y="${cy-38}" font-size="11" font-weight="800" fill="#7a8f84" font-family="Manrope">z</text></g>`;
   if(m==='sick')return`<g transform="rotate(-20 ${cx+22} ${cy-28})"><rect x="${cx+10}" y="${cy-32}" width="24" height="8" rx="3" fill="#fff" stroke="#e7b9b2"/><path d="M${cx+22} ${cy-31} v6M${cx+19} ${cy-28} h6" stroke="#e5533a" stroke-width="1.6"/></g><g transform="rotate(25 ${cx-30} ${cy+18})"><rect x="${cx-34}" y="${cy+4}" width="4.5" height="22" rx="2.2" fill="#fff" stroke="#9aa"/><circle cx="${cx-31.7}" cy="${cy+26}" r="3.6" fill="#e5533a"/></g>`;
   if(m==='happy')return`<g class="spark"><path d="M${cx-44} ${cy-30} l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffd166"/><path d="M${cx+44} ${cy-14} l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#ffd166"/></g>`;return''}
-try{if(S.pet&&!PETS[S.pet.type]){S.pet.type='wolf';save()}}catch(e){}
 const EGGC={wolf:['#d9d4c8','#6d6252'],lion:['#e8d9b8','#a07a3c'],eagle:['#efe6d6','#7a5a3a'],bear:['#dccbb4','#6a4b33'],neuro:['#e3f7ea','#5cc48d'],irbis:['#f1f4f6','#9aa6ae'],drake:['#dff5ee','#2fa58f']};
 
 let PETS_S=3;function eyesF(m,y){const PS=PETS_S;if(PS<=2&&m!=='sleep')return`<g class="blink"><circle cx="66" cy="${y}" r="7" fill="#14161c"/><circle cx="94" cy="${y}" r="7" fill="#14161c"/><circle cx="68.5" cy="${y-2.5}" r="2.6" fill="#fff"/><circle cx="96.5" cy="${y-2.5}" r="2.6" fill="#fff"/><ellipse cx="58" cy="${y+10}" rx="6" ry="3" fill="#e8a0a0" opacity=".45"/><ellipse cx="102" cy="${y+10}" rx="6" ry="3" fill="#e8a0a0" opacity=".45"/></g>`;if(PS===3&&m!=='sleep')return`<g class="blink"><ellipse cx="66" cy="${y}" rx="6" ry="4.5" fill="#f0c36d"/><ellipse cx="94" cy="${y}" rx="6" ry="4.5" fill="#f0c36d"/><circle cx="66" cy="${y}" r="2.4" fill="#14161c"/><circle cx="94" cy="${y}" r="2.4" fill="#14161c"/></g>`;if(m==='sleep')return`<path d="M58 ${y} q8 5 16 0M86 ${y} q8 5 16 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/>`;
@@ -1574,9 +1579,9 @@ function drawPet(t,s,m,uid=''){if(['wolf','lion','eagle','bear'].includes(t)&&s>
 const SAY={happy:['Ура, мы растём!','Вот это день, сэр!','Ещё немного — и эволюция!','Синапсы крепнут!'],ok:['Начнём с одного квеста?','Я верю в вас, сэр.','Один шаг — и мне уже лучше.','Включим режим потока?'],
  sleep:['Ещё пять минуточек…','Доброе утро… первый квест — подъём!'],sad:['Мне грустно… давайте хоть один квест?','Ещё не поздно спасти день!'],sick:['Я заболел… идеальный день меня вылечит.','Нужно лекарство: выполненный план.']};
 let pickT='wolf',petSay=null;
-function renderPet(){const el=$('pet');if(!S.pet){el.dataset.k='';el.className='card petc choose';
+function renderPet(){const el=$('pet');if(S.pet&&!PETS[S.pet.type]){S.pet=null;S.petStage=0}if(!S.pet){el.dataset.k='';el.className='card petc choose';
   el.innerHTML=`<b style="font-size:17px">Выберите питомца</b><div class="muted">Он растёт от хороших дней и эволюционирует 5 раз до 66-го дня. Не умирает и не убегает: при провалах просто болеет, идеальный день его лечит.</div>
-  <div class="pick">${Object.entries(PETS).map(([k,v])=>`<button class="pk${pickT===k?' on':''}" data-pt="${k}">${drawPet(k,2,'happy','pk')}<b>${v.name}</b><small>${esc(v.d)}</small></button>`).join('')}</div>
+  <div class="pick">${Object.entries(PETS).map(([k,v])=>`<button class="pk${pickT===k?' on':''}" data-pt="${k}">${drawPet(k,3,'happy','pk')}<b>${v.name}</b><small>${esc(v.d)}</small></button>`).join('')}</div>
   <div class="row2" style="display:flex;gap:8px;flex-wrap:wrap"><input id="petn" placeholder="Имя питомца" maxlength="20" value="${esc(PETS[pickT].name)}" style="flex:1 1 160px" aria-label="Имя питомца"><button class="btn pri" id="petok">Взять питомца</button></div>`;return}
   const st=petStage(),m=petMood(),P=PETS[S.pet.type],g=goodDays(),nx=PSTG[st+1];
   if((S.petStage||0)<st){const was=S.petStage||0;S.petStage=st;local();if(was>0||st>0)setTimeout(()=>{modal('star','Эволюция!',`${S.pet.name}: ${P.st[was]} → ${P.st[st]}. Так держать, сэр!`);chime();confetti(50)},800)}
