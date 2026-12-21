@@ -621,6 +621,25 @@ html{scroll-behavior:smooth}
 .pick{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(min-width:700px){.pick{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .pk svg{height:120px!important}
 .pick button{transition:transform .3s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s}.pick button:hover{transform:translateY(-3px)}
+
+/* ===== v125: one main action, calm motion ===== */
+#cta,.cta2,.stoic,#tplan{animation:none!important;background-size:cover!important}
+#tplan{background:var(--card)!important}
+#cta::after,.cta2::after,.stoic svg,#hgreet{animation:none!important}.stoic svg{filter:none}
+.view.on{animation:v5in .28s cubic-bezier(.16,1,.3,1) both!important}@keyframes v5in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view.on>*{animation-duration:.32s!important}.view.on>*:nth-child(n){animation-delay:0s!important}
+button:active{transition-duration:.1s}
+@media (hover:hover){.card:hover{transform:none;box-shadow:var(--sh)}}
+#next5{padding:20px;overflow:hidden;background:linear-gradient(100deg,rgb(18 21 29/.95) 25%,rgb(18 21 29/.5)),url("fog.jpg") center 45%/cover;border-color:rgb(200 164 106/.35);color:#ece6d8}
+#next5[hidden]{display:none}
+#next5 .k{font-size:12.5px;font-weight:800;color:#c8a46a}#next5 h2{font:800 21px/1.3 Manrope,sans-serif;margin:6px 0 4px;letter-spacing:0;max-width:26em}
+#next5 .m{color:#b9b1a2;font-size:14px;font-weight:600}
+#next5 .go5{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:0;border-radius:99px;background:#c8a46a;color:#1a1408;font:800 16px Manrope,sans-serif;cursor:pointer}
+#next5 .rv5{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:700;color:#b9b1a2}#next5 .rv5 button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid rgb(236 230 216/.22);background:rgb(18 21 29/.55);color:#ece6d8;font:700 13.5px Manrope,sans-serif;cursor:pointer}
+#v-today.has5 #cta{display:none}
+#hero5 .t5 b{padding-right:22px;font-size:17px}
+#fnow{max-width:170px;margin:0 auto;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:899px){#v-today.on{display:flex;flex-direction:column}#v-today .tgrid{order:1}#v-today #hero5{order:2}#v-today #stoic{order:3}#v-today #pills5w{order:4}#hero5{grid-template-columns:120px 1fr}#hero5 .hg{width:120px;height:78px}#hero5 .t5{padding:10px}}
 /* tablet & laptop: bento */
 @media (min-width:900px){.wide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}#sgrid,.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 @media (min-width:1280px){#sgrid,.sgrid{grid-template-columns:repeat(3,1fr)}}
@@ -646,9 +665,9 @@ html{scroll-behavior:smooth}
 
   <section class="view" id="v-today">
     <div class="chiprow" id="tchips"></div>
-    <div class="card stoic" id="stoic" title="Нажмите — следующая мысль"></div>
-    <div class="card" id="pills5w" style="padding:14px 16px 16px"></div>
-    <div id="ban"></div><div id="feedc"></div>
+    <div id="ban"></div>
+    <div class="card" id="next5" hidden></div>
+    <div id="feedc"></div>
     <div class="tgrid">
       <div class="tmain">
         <div class="card plan-today" id="tplan"></div>
@@ -661,6 +680,8 @@ html{scroll-behavior:smooth}
         <details class="card fold"><summary>Дневник дня <span>+5 XP</span></summary><div class="ci" id="checkin"></div></details>
       </div>
     </div>
+    <div class="card stoic" id="stoic" title="Нажмите — следующая мысль"></div>
+    <div class="card" id="pills5w" style="padding:14px 16px 16px"></div>
   </section>
 
   <section class="view" id="v-plan">
@@ -1124,7 +1145,14 @@ function renderToday(){
   const AN=act(sel).length,n=done(sel).length;$('qsub').textContent=n+' из '+AN;
 }
 function nextTask(){for(const d of [today,addD(today,1)]){const L=p2Tasks(d);const t=L.find(t=>!tDone(t));if(t&&(d===today||!p2Tasks(today).length))return{t,d}}return null}
-function renderTodayPlan(){const el=$('tplan');const ds=p2Dates();
+function dueBy(){const out={},now=Date.now(),L=LP();for(const id in (L.t||{})){const p=L.t[id],k=id.split('-')[0];if(!NS[k])continue;for(const i in (p.c||{})){const o=(p.r||{})[i];if(o?o.due<=now:(p.last||0)<now-864e5)out[k]=(out[k]||0)+1}}return out}
+function renderNext(){const el=$('next5');if(!el)return;const L=P2?p2Tasks(today):[],t=L.find(x=>!tDone(x)),D=dueBy(),dk=Object.keys(D),started=L.some(tDone);
+  const show=!!t||dk.length>0;el.hidden=!show;$('v-today').classList.toggle('has5',!!t);if(!show)return;
+  el.innerHTML=(t?`<div class="k">${started?'Дальше по плану':'Начните с этого'}</div><h2>${esc(t.title)}</h2><div class="m">${esc(NS[t.k]||'Учёба')} · ${t.min||25} мин</div><button class="go5" id="go5">${ic('play','width:18px;height:18px')}${started?'Продолжить':'Начать'}</button>`:`<div class="k">План на сегодня закрыт</div><h2>Освежите выученное</h2>`)
+   +(dk.length?`<div class="rv5"><span>Повторить:</span>${dk.map(k=>`<button data-rv="${k}">${esc(NS[k])} · ${D[k]}</button>`).join('')}</div>`:'');
+  if(t)$('go5').onclick=()=>openTask(t);
+  el.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>openPage('s/learn.html?s='+b.dataset.rv+'&review=1',NS[b.dataset.rv]+' · Повторение','var(--'+b.dataset.rv+')',null))}
+function renderTodayPlan(){try{renderNext()}catch(e){console.error('next5',e)}const el=$('tplan');const ds=p2Dates();
   let d=today,head='План на сегодня',sub='';
   if(!P2){el.innerHTML=`<div class="ph"><div><h2>План на сегодня</h2><span class="muted">Загружаю план…</span></div></div>`;return}
   if(ds.length&&today<ds[0]){d=ds[0];head=diff(today,d)===1?'Старт подготовки — завтра':'Старт подготовки — '+fmt(d);sub='Вот что будет в первый день. Можно начать уже сегодня.'}
@@ -1804,7 +1832,7 @@ setTimeout(pills,1200);setTimeout(pills,3500);
 </script><script>
 (function(){if(typeof renderToday!=='function')return;
 function hero(){try{const D0=new Date(),td=D0.getFullYear()+'-'+String(D0.getMonth()+1).padStart(2,'0')+'-'+String(D0.getDate()).padStart(2,'0');const st=document.getElementById('stoic');if(!st)return;let h=document.getElementById('hero5');
- if(!h){h=document.createElement('div');h.className='card';h.id='hero5';st.parentNode.insertBefore(h,st)}
+ if(!h){h=document.createElement('div');h.className='card';h.id='hero5';const g5=document.querySelector('#v-today .tgrid');g5.parentNode.insertBefore(h,g5)}
  let k=0,n=0;try{const p=p2Day(td);k=p.k;n=p.n}catch(e){}
  let hk=0,hn=0;try{hk=done(td).length;hn=act(td).length}catch(e){}
  const K=k+hk,N=n+hn,f=N?K/N:0,L=Math.PI*40;
