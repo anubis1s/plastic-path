@@ -1493,7 +1493,7 @@ function wolf(s,m,id){const fur=['','#8d8f98','#7b7e88','#6b6e79','#5c5f6a','#4e
  h+=eyesF(m,96);
  if(m!=='sleep'&&s>=3)h+=`<path d="M70 ${126+jaw} q10 5 20 0" stroke="#14161c" stroke-width="2.2" fill="none"/><path d="M72 ${126+jaw} l2 5 l2 -4M86 ${126+jaw} l2 4 l2 -5" fill="#f4f1ea"/>`;
  if(s>=4)h+=`<path d="M96 80 L104 98" stroke="#c9767a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><path d="M58 ${138+jaw} Q80 ${150+jaw} 102 ${138+jaw}" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
- if(s>=5)h+=laurelCrown(56);
+ if(s>=5)h+=laurelCrown(36);
  return h}
 function lion(s,m,id){const mane=['','#c9a46a','#b98d4e','#a87838','#94652c','#7f5424'][s],face=['','#e8cf9c','#e0c189','#d8b67c','#cfa96e','#d6b680'][s];
  const R=s>=2?26+s*6:0;let h='';
@@ -1503,7 +1503,7 @@ function lion(s,m,id){const mane=['','#c9a46a','#b98d4e','#a87838','#94652c','#7
  <path d="M80 104 C90 104 96 114 92 122 L80 128 L68 122 C64 114 70 104 80 104Z" fill="#f3e4c4"/><path d="M74 112 L86 112 L80 118 Z" fill="#3a2a1a"/>`;
  h+=eyesF(m,98).replace(/#f0c36d/g,'#c9942e');
  if(s>=4)h+=`<path d="M60 136 Q80 146 100 136" stroke="#6b5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
- if(s>=5)h+=laurelCrown(62);
+ if(s>=5)h+=laurelCrown(36);
  return h}
 function eagle(s,m,id){const br=['','#9a8a74','#7a5f45','#5e4632','#4f3a29','#3f2e20'][s],hd=s>=3?'#f1ede4':['','#c9bfae','#b3a58f'][s];let h='';
  if(s>=5)h+=`<circle cx="80" cy="96" r="66" fill="#d8b46a" opacity=".10"/>`;
@@ -1513,7 +1513,7 @@ function eagle(s,m,id){const br=['','#9a8a74','#7a5f45','#5e4632','#4f3a29','#3f
  h+=`<path d="M68 104 Q80 98 92 104 Q91 118 82 132 Q79 134 78 130 Q70 118 68 104Z" fill="#e3ac3f"/><path d="M80 100 L80 126" stroke="#b07f22" stroke-width="1.6"/>`;
  h+=eyesF(m,94).replace(/#f0c36d/g,'#e8b23a');
  if(s>=4)h+=`<path d="M56 138 Q80 150 104 138" stroke="#b08a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
- if(s>=5)h+=laurelCrown(56);return h}
+ if(s>=5)h+=laurelCrown(36);return h}
 function bear(s,m,id){const fur=['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a3424'][s],mz=['','#d8bfa0','#ccb090','#c2a582','#b89a76','#c6aa86'][s];let h='';
  if(s>=5)h+=`<circle cx="80" cy="98" r="68" fill="#d8b46a" opacity=".10"/>`;
  const er=9+s;h+=`<circle cx="54" cy="70" r="${er}" fill="${fur}"/><circle cx="106" cy="70" r="${er}" fill="${fur}"/><circle cx="54" cy="70" r="${er*.5}" fill="#2a1f17"/><circle cx="106" cy="70" r="${er*.5}" fill="#2a1f17"/>
@@ -1522,13 +1522,13 @@ function bear(s,m,id){const fur=['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a
  h+=eyesF(m,96).replace(/#f0c36d/g,'#d9a441');
  if(m!=='sleep'&&s>=3)h+=`<path d="M74 126 l2 5 l2-4 M84 126 l2 4 l2-5" fill="#f4f1ea"/>`;
  if(s>=4)h+=`<path d="M100 84 L108 100 M104 82 L112 98 M108 80 L116 96" stroke="#c9767a" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
- if(s>=5)h+=laurelCrown(58);return h}
+ if(s>=5)h+=laurelCrown(36);return h}
 function drawPet2(t,s,m,uid=''){PETS_S=s;
  const id='p'+uid+t+s,k=(.48+s*.115).toFixed(2);const shadow=`<ellipse cx="80" cy="148" rx="${26+s*5}" ry="6" fill="rgb(0 0 0/.18)"/>`;
  const hb=t==='wolf'?wolf(s,m,id):t==='lion'?lion(s,m,id):t==='eagle'?eagle(s,m,id):bear(s,m,id);
  const BC={wolf:['','#8d8f98','#7b7e88','#6b6e79','#5c5f6a','#4e515c'],lion:['','#e0c48e','#d8b67c','#cfa96e','#c69d62','#c9a46a'],eagle:['','#9a8a74','#7a5f45','#5e4632','#4f3a29','#3f2e20'],bear:['','#9a7a5c','#85664a','#6f523a','#5c432f','#4a3424']}[t][s];
  const tail=t==='wolf'?`<path d="M112 134 Q140 120 136 96 Q128 116 108 124Z" fill="${BC}"/>`:t==='lion'?`<path d="M110 136 Q138 134 140 112" stroke="${BC}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="140" cy="110" r="6" fill="#94652c"/>`:t==='eagle'?`<path d="M50 112 Q22 124 26 146 Q44 138 56 128Z M110 112 Q138 124 134 146 Q116 138 104 128Z" fill="${BC}"/>`:'';
- const b=`${tail}<ellipse cx="80" cy="128" rx="32" ry="24" fill="${BC}"/><ellipse cx="80" cy="132" rx="17" ry="15" fill="#fff" opacity=".12"/>${t==='eagle'?`<path d="M68 148 l-4 6 M72 148 l0 7 M88 148 l0 7 M92 148 l4 6" stroke="#e3ac3f" stroke-width="3" stroke-linecap="round"/>`:`<ellipse cx="65" cy="148" rx="10" ry="7" fill="${BC}"/><ellipse cx="95" cy="148" rx="10" ry="7" fill="${BC}"/><path d="M61 150v-3M65 151v-3M69 150v-3M91 150v-3M95 151v-3M99 150v-3" stroke="#000" stroke-opacity=".25" stroke-width="1.4" stroke-linecap="round"/>`}<g transform="translate(80 58) scale(.8) translate(-80 -96)">${hb}</g>`;
+ const b=`${tail}<ellipse cx="80" cy="127" rx="33" ry="25" fill="${BC}"/><ellipse cx="80" cy="108" rx="20" ry="10" fill="${BC}"/><ellipse cx="80" cy="132" rx="17" ry="15" fill="#fff" opacity=".12"/>${t==='eagle'?`<path d="M68 148 l-4 6 M72 148 l0 7 M88 148 l0 7 M92 148 l4 6" stroke="#e3ac3f" stroke-width="3" stroke-linecap="round"/>`:`<ellipse cx="65" cy="148" rx="10" ry="7" fill="${BC}"/><ellipse cx="95" cy="148" rx="10" ry="7" fill="${BC}"/><path d="M61 150v-3M65 151v-3M69 150v-3M91 150v-3M95 151v-3M99 150v-3" stroke="#000" stroke-opacity=".25" stroke-width="1.4" stroke-linecap="round"/>`}<g transform="translate(80 70) scale(.8) translate(-80 -96)">${hb}</g>`;
  return`<svg viewBox="0 0 160 160" aria-hidden="true">${shadow}<g class="pbody"><g transform="translate(80 148) scale(${k}) translate(-80 -148)">${b}</g></g></svg>`}
 
 function drawPet(t,s,m,uid=''){if(['wolf','lion','eagle','bear'].includes(t)&&s>0)return drawPet2(t,s,m,uid);const id='p'+uid+t+s,k=(.66+s*.07).toFixed(2);let b='',bg='';
