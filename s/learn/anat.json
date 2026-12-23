@@ -4,7 +4,7 @@
  "name_ru": "Анатомия",
  "exam": {
   "when": "ретейк — если назначат (дата TBA); Anatomy 2 — весенний семестр",
-  "need": "≈65–70/100 на финале, чтобы итог был 70+",
+  "need": "цель пересдачи — 100. За мышцу: минимум 2 origin, 1 insertion, 2 action",
   "allowed": "ничего",
   "format": [
    "20 вопросов × 5 баллов",
@@ -63,7 +63,22 @@
       "A: protracts scapula (pulls it forward, holds it on the chest wall); rotates scapula upward (arm abduction above 90°)",
       "N: long thoracic nerve (C5–C7)"
      ],
-     "ru": "передняя зубчатая"
+     "ru": "передняя зубчатая",
+     "img": "img/fx/p30.jpg",
+     "key": {
+      "o": [
+       "Ribs 1–8 (outer surfaces)",
+       "Intercostal fascia"
+      ],
+      "i": [
+       "Medial border of scapula (anterior surface)"
+      ],
+      "a": [
+       "Protracts scapula",
+       "Rotates scapula upward"
+      ],
+      "t": "«Боксёр»: толкает лопатку вперёд. Паралич → winged scapula."
+     }
     },
     {
      "h": "M. latissimus dorsi",
@@ -73,7 +88,22 @@
       "A: adducts arm; extends arm; medially (internally) rotates arm; assists respiration",
       "N: thoracodorsal nerve (C6–C8)"
      ],
-     "ru": "широчайшая мышца спины"
+     "ru": "широчайшая мышца спины",
+     "img": "img/fx/p31.jpg",
+     "key": {
+      "o": [
+       "Spinous processes T7–T12",
+       "Iliac crest"
+      ],
+      "i": [
+       "Intertubercular groove of humerus"
+      ],
+      "a": [
+       "Adducts arm",
+       "Extends + medially rotates arm"
+      ],
+      "t": "Mnemonic: «Lady between two majors»."
+     }
     },
     {
      "h": "M. trapezius",
@@ -83,7 +113,22 @@
       "A: elevates scapula (upper fibres); retracts scapula (middle) and depresses it (lower); rotates scapula upward (arm abduction above 90°)",
       "N: accessory nerve (CN XI)"
      ],
-     "ru": "трапециевидная"
+     "ru": "трапециевидная",
+     "img": "img/fx/p32.jpg",
+     "key": {
+      "o": [
+       "Occipital bone (superior nuchal line)",
+       "Spinous processes C7–T12"
+      ],
+      "i": [
+       "Clavicle, acromion, spine of scapula"
+      ],
+      "a": [
+       "Elevates + retracts scapula",
+       "Rotates scapula upward"
+      ],
+      "t": "Затылок–C7–T12 → ключица–акромион–ость (как у дельтовидной, только наоборот)."
+     }
     },
     {
      "h": "M. levator scapulae",
@@ -93,7 +138,22 @@
       "A: elevates scapula; lateral flexion of the neck (rotates scapula downward)",
       "N: dorsal scapular nerve (C5) + C3–C4"
      ],
-     "ru": "мышца, поднимающая лопатку"
+     "ru": "мышца, поднимающая лопатку",
+     "img": "img/fx/p33.jpg",
+     "key": {
+      "o": [
+       "Transverse processes C1–C4",
+       "Posterior tubercles of cervical vertebrae"
+      ],
+      "i": [
+       "Medial border of scapula (superior part)"
+      ],
+      "a": [
+       "Elevates scapula",
+       "Lateral flexion of neck"
+      ],
+      "t": "Название = функция: levator = поднимает."
+     }
     },
     {
      "h": "M. supraspinatus",
@@ -103,7 +163,22 @@
       "A: abducts arm 0–15° (starts abduction); stabilizes humeral head in the glenoid cavity (rotator cuff)",
       "N: suprascapular nerve (C5–C6)"
      ],
-     "ru": "надостная"
+     "ru": "надостная",
+     "img": "img/fx/p34.jpg",
+     "key": {
+      "o": [
+       "Supraspinous fossa of scapula",
+       "Supraspinous fascia"
+      ],
+      "i": [
+       "Greater tubercle (superior facet)"
+      ],
+      "a": [
+       "Abduction of arm (0–15°)",
+       "Stabilizes humeral head"
+      ],
+      "t": "Rotator cuff (SITS). Начинает отведение."
+     }
     },
     {
      "h": "M. infraspinatus",
@@ -113,7 +188,22 @@
       "A: external (lateral) rotation of arm; stabilizes humeral head in the glenoid cavity (rotator cuff)",
       "N: suprascapular nerve (C5–C6)"
      ],
-     "ru": "подостная"
+     "ru": "подостная",
+     "img": "img/fx/p35.jpg",
+     "key": {
+      "o": [
+       "Infraspinous fossa of scapula",
+       "Infraspinous fascia"
+      ],
+      "i": [
+       "Greater tubercle (middle facet)"
+      ],
+      "a": [
+       "External rotation of arm",
+       "Stabilizes humeral head"
+      ],
+      "t": "Rotator cuff (SITS)."
+     }
     },
     {
      "h": "M. teres major",
@@ -123,7 +213,22 @@
       "A: adducts arm; extends arm; medially (internally) rotates arm",
       "N: lower subscapular nerve (C5–C6)"
      ],
-     "ru": "большая круглая"
+     "ru": "большая круглая",
+     "img": "img/fx/p36.jpg",
+     "key": {
+      "o": [
+       "Inferior angle of scapula",
+       "Lower lateral border of scapula"
+      ],
+      "i": [
+       "Medial lip of intertubercular groove"
+      ],
+      "a": [
+       "Extends arm",
+       "Adducts + medially rotates arm"
+      ],
+      "t": "НЕ входит в rotator cuff (в отличие от teres minor)."
+     }
     }
    ],
    "check": [
@@ -210,6 +315,41 @@
     {
      "q": "Which muscle? A: adducts arm · I: medial lip of the intertubercular sulcus (crest of lesser tubercle)",
      "a": "M. teres major"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. serratus anterior\nO: Ribs 1–8 (outer surfaces); Intercostal fascia\nI: Medial border of scapula (anterior surface)\nA: Protracts scapula; Rotates scapula upward",
+     "img": "img/fx/p30.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. latissimus dorsi\nO: Spinous processes T7–T12; Iliac crest\nI: Intertubercular groove of humerus\nA: Adducts arm; Extends + medially rotates arm",
+     "img": "img/fx/p31.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. trapezius\nO: Occipital bone (superior nuchal line); Spinous processes C7–T12\nI: Clavicle, acromion, spine of scapula\nA: Elevates + retracts scapula; Rotates scapula upward",
+     "img": "img/fx/p32.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. levator scapulae\nO: Transverse processes C1–C4; Posterior tubercles of cervical vertebrae\nI: Medial border of scapula (superior part)\nA: Elevates scapula; Lateral flexion of neck",
+     "img": "img/fx/p33.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. supraspinatus\nO: Supraspinous fossa of scapula; Supraspinous fascia\nI: Greater tubercle (superior facet)\nA: Abduction of arm (0–15°); Stabilizes humeral head",
+     "img": "img/fx/p34.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. infraspinatus\nO: Infraspinous fossa of scapula; Infraspinous fascia\nI: Greater tubercle (middle facet)\nA: External rotation of arm; Stabilizes humeral head",
+     "img": "img/fx/p35.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. teres major\nO: Inferior angle of scapula; Lower lateral border of scapula\nI: Medial lip of intertubercular groove\nA: Extends arm; Adducts + medially rotates arm",
+     "img": "img/fx/p36.jpg"
     }
    ],
    "exam": [
@@ -347,7 +487,22 @@
       "A: extends forearm at the elbow; long head: extends and adducts arm at the shoulder",
       "N: radial nerve (C6–C8)"
      ],
-     "ru": "трёхглавая мышца плеча"
+     "ru": "трёхглавая мышца плеча",
+     "img": "img/fx/p37.jpg",
+     "key": {
+      "o": [
+       "Infraglenoid tubercle (long head)",
+       "Posterior humerus (lateral + medial heads)"
+      ],
+      "i": [
+       "Olecranon of ulna"
+      ],
+      "a": [
+       "Extends forearm",
+       "Extends + adducts arm (long head)"
+      ],
+      "t": "Длинная головка — от лопатки, поэтому действует и на плечо."
+     }
     },
     {
      "h": "M. flexor carpi ulnaris",
@@ -357,7 +512,22 @@
       "A: flexes wrist; adducts wrist (ulnar deviation)",
       "N: ulnar nerve"
      ],
-     "ru": "локтевой сгибатель запястья"
+     "ru": "локтевой сгибатель запястья",
+     "img": "img/fx/p38.jpg",
+     "key": {
+      "o": [
+       "Medial epicondyle of humerus",
+       "Olecranon + posterior border of ulna"
+      ],
+      "i": [
+       "Pisiform, hook of hamate, base of 5th metacarpal"
+      ],
+      "a": [
+       "Wrist flexion",
+       "Wrist adduction"
+      ],
+      "t": "Flexor → медиальный надмыщелок; ulnaris → к 5-му пальцу."
+     }
     },
     {
      "h": "M. flexor pollicis longus",
@@ -367,7 +537,22 @@
       "A: flexes thumb at the interphalangeal (IP) joint; flexes thumb at the MCP joint (helps wrist flexion)",
       "N: anterior interosseous nerve (branch of median)"
      ],
-     "ru": "длинный сгибатель большого пальца кисти"
+     "ru": "длинный сгибатель большого пальца кисти",
+     "img": "img/fx/p39.jpg",
+     "key": {
+      "o": [
+       "Anterior surface of radius",
+       "Interosseous membrane"
+      ],
+      "i": [
+       "Base of distal phalanx of thumb"
+      ],
+      "a": [
+       "Flexes thumb (IP joint)",
+       "Flexes thumb (MCP joint)"
+      ],
+      "t": "pollex = большой палец."
+     }
     },
     {
      "h": "M. extensor carpi ulnaris",
@@ -377,7 +562,22 @@
       "A: extends wrist; adducts wrist (ulnar deviation)",
       "N: posterior interosseous nerve (deep branch of radial)"
      ],
-     "ru": "локтевой разгибатель запястья"
+     "ru": "локтевой разгибатель запястья",
+     "img": "img/fx/p40.jpg",
+     "key": {
+      "o": [
+       "Lateral epicondyle of humerus",
+       "Posterior border of ulna"
+      ],
+      "i": [
+       "Base of 5th metacarpal"
+      ],
+      "a": [
+       "Wrist extension",
+       "Wrist adduction"
+      ],
+      "t": "Extensor → латеральный надмыщелок."
+     }
     },
     {
      "h": "M. extensor carpi radialis brevis",
@@ -387,7 +587,22 @@
       "A: extends wrist; abducts wrist (radial deviation)",
       "N: deep branch of radial nerve"
      ],
-     "ru": "короткий лучевой разгибатель запястья"
+     "ru": "короткий лучевой разгибатель запястья",
+     "img": "img/fx/p41.jpg",
+     "key": {
+      "o": [
+       "Lateral epicondyle of humerus",
+       "Common extensor tendon"
+      ],
+      "i": [
+       "Base of 3rd metacarpal"
+      ],
+      "a": [
+       "Wrist extension",
+       "Wrist abduction"
+      ],
+      "t": "brevis → III пястная; longus → II пястная."
+     }
     }
    ],
    "check": [
@@ -450,6 +665,31 @@
     {
      "q": "Which muscle? A: extends wrist · I: dorsal base of 3rd metacarpal",
      "a": "M. extensor carpi radialis brevis"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. triceps brachii\nO: Infraglenoid tubercle (long head); Posterior humerus (lateral + medial heads)\nI: Olecranon of ulna\nA: Extends forearm; Extends + adducts arm (long head)",
+     "img": "img/fx/p37.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. flexor carpi ulnaris\nO: Medial epicondyle of humerus; Olecranon + posterior border of ulna\nI: Pisiform, hook of hamate, base of 5th metacarpal\nA: Wrist flexion; Wrist adduction",
+     "img": "img/fx/p38.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. flexor pollicis longus\nO: Anterior surface of radius; Interosseous membrane\nI: Base of distal phalanx of thumb\nA: Flexes thumb (IP joint); Flexes thumb (MCP joint)",
+     "img": "img/fx/p39.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. extensor carpi ulnaris\nO: Lateral epicondyle of humerus; Posterior border of ulna\nI: Base of 5th metacarpal\nA: Wrist extension; Wrist adduction",
+     "img": "img/fx/p40.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. extensor carpi radialis brevis\nO: Lateral epicondyle of humerus; Common extensor tendon\nI: Base of 3rd metacarpal\nA: Wrist extension; Wrist abduction",
+     "img": "img/fx/p41.jpg"
     }
    ],
    "exam": [
@@ -575,7 +815,22 @@
       "A: flexes, abducts and laterally rotates thigh; flexes knee (and medially rotates leg)",
       "N: femoral nerve (L2–L3)"
      ],
-     "ru": "портняжная"
+     "ru": "портняжная",
+     "img": "img/fx/p42.jpg",
+     "key": {
+      "o": [
+       "ASIS",
+       "Notch below ASIS"
+      ],
+      "i": [
+       "Medial proximal tibia (pes anserinus)"
+      ],
+      "a": [
+       "Flexes + abducts + laterally rotates thigh",
+       "Flexes knee"
+      ],
+      "t": "Поза портного (нога на ногу). Самая длинная мышца тела."
+     }
     },
     {
      "h": "M. adductor brevis",
@@ -585,7 +840,22 @@
       "A: adducts thigh; flexes thigh (and laterally rotates it); stabilizes pelvis",
       "N: obturator nerve (L2–L4)"
      ],
-     "ru": "короткая приводящая"
+     "ru": "короткая приводящая",
+     "img": "img/fx/p44.jpg",
+     "key": {
+      "o": [
+       "Body of pubis",
+       "Inferior pubic ramus"
+      ],
+      "i": [
+       "Linea aspera (medial lip, upper part)"
+      ],
+      "a": [
+       "Thigh adduction",
+       "Thigh flexion"
+      ],
+      "t": "Все приводящие — от лобковой кости к linea aspera."
+     }
     },
     {
      "h": "M. tibialis anterior",
@@ -595,7 +865,22 @@
       "A: dorsiflexes foot (ankle joint); inverts foot (subtalar joint)",
       "N: deep fibular nerve (L4–L5)"
      ],
-     "ru": "передняя большеберцовая"
+     "ru": "передняя большеберцовая",
+     "img": "img/fx/p45.jpg",
+     "key": {
+      "o": [
+       "Lateral surface of tibia",
+       "Interosseous membrane"
+      ],
+      "i": [
+       "Medial cuneiform, base of 1st metatarsal"
+      ],
+      "a": [
+       "Dorsiflexion of foot",
+       "Inversion of foot"
+      ],
+      "t": "Паралич → foot drop (свисающая стопа)."
+     }
     },
     {
      "h": "M. extensor hallucis longus",
@@ -605,7 +890,22 @@
       "A: extends great toe; dorsiflexes foot",
       "N: deep fibular nerve (L5–S1)"
      ],
-     "ru": "длинный разгибатель большого пальца стопы"
+     "ru": "длинный разгибатель большого пальца стопы",
+     "img": "img/fx/p46.jpg",
+     "key": {
+      "o": [
+       "Middle third of medial surface of fibula",
+       "Interosseous membrane"
+      ],
+      "i": [
+       "Base of distal phalanx of great toe"
+      ],
+      "a": [
+       "Extension of great toe",
+       "Dorsiflexion of foot"
+      ],
+      "t": "hallux = большой палец стопы."
+     }
     },
     {
      "h": "M. tibialis posterior",
@@ -615,7 +915,22 @@
       "A: plantarflexes foot; inverts foot; supports medial longitudinal arch",
       "N: tibial nerve (L4–L5)"
      ],
-     "ru": "задняя большеберцовая"
+     "ru": "задняя большеберцовая",
+     "img": "img/fx/p43.jpg",
+     "key": {
+      "o": [
+       "Posterior surface of tibia + fibula",
+       "Interosseous membrane"
+      ],
+      "i": [
+       "Navicular tuberosity, cuneiforms, cuboid, bases of metatarsals 2–4"
+      ],
+      "a": [
+       "Plantar flexion",
+       "Inversion of foot"
+      ],
+      "t": "Сзади → plantarflexion; к медиальному краю → inversion."
+     }
     }
    ],
    "check": [
@@ -678,6 +993,31 @@
     {
      "q": "Which muscle? A: plantarflexes foot · I: tuberosity of navicular",
      "a": "M. tibialis posterior"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. sartorius\nO: ASIS; Notch below ASIS\nI: Medial proximal tibia (pes anserinus)\nA: Flexes + abducts + laterally rotates thigh; Flexes knee",
+     "img": "img/fx/p42.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. adductor brevis\nO: Body of pubis; Inferior pubic ramus\nI: Linea aspera (medial lip, upper part)\nA: Thigh adduction; Thigh flexion",
+     "img": "img/fx/p44.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. tibialis anterior\nO: Lateral surface of tibia; Interosseous membrane\nI: Medial cuneiform, base of 1st metatarsal\nA: Dorsiflexion of foot; Inversion of foot",
+     "img": "img/fx/p45.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. extensor hallucis longus\nO: Middle third of medial surface of fibula; Interosseous membrane\nI: Base of distal phalanx of great toe\nA: Extension of great toe; Dorsiflexion of foot",
+     "img": "img/fx/p46.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. tibialis posterior\nO: Posterior surface of tibia + fibula; Interosseous membrane\nI: Navicular tuberosity, cuneiforms, cuboid, bases of metatarsals 2–4\nA: Plantar flexion; Inversion of foot",
+     "img": "img/fx/p43.jpg"
     }
    ],
    "exam": [
@@ -799,7 +1139,22 @@
       "A: elevate ribs; inspiration (increase thoracic volume)",
       "N: intercostal nerves (T1–T11)"
      ],
-     "ru": "наружные межрёберные"
+     "ru": "наружные межрёберные",
+     "img": "img/fx/p51.jpg",
+     "key": {
+      "o": [
+       "Lower border of rib above",
+       "Intercostal spaces 1–11"
+      ],
+      "i": [
+       "Upper border of rib below"
+      ],
+      "a": [
+       "Elevate ribs",
+       "Inspiration"
+      ],
+      "t": "Волокна «руки в карманы» (вниз и вперёд). Внутренние — выдох."
+     }
     },
     {
      "h": "M. obliquus internus abdominis",
@@ -809,7 +1164,22 @@
       "A: compresses abdominal contents; both sides flex trunk; one side: lateral flexion and rotation (opposite shoulder moves forward)",
       "N: thoracoabdominal nn. (T7–T11), subcostal, iliohypogastric, ilioinguinal"
      ],
-     "ru": "внутренняя косая мышца живота"
+     "ru": "внутренняя косая мышца живота",
+     "img": "img/fx/p52.jpg",
+     "key": {
+      "o": [
+       "Iliac crest + inguinal ligament",
+       "Thoracolumbar fascia"
+      ],
+      "i": [
+       "Cartilages of ribs 10–12, linea alba, pubic crest"
+      ],
+      "a": [
+       "Compresses abdomen",
+       "Flexes + rotates trunk"
+      ],
+      "t": "Волокна перпендикулярны наружной косой."
+     }
     },
     {
      "h": "M. rectus abdominis",
@@ -819,7 +1189,22 @@
       "A: flexes trunk (vertebral column); tenses anterior abdominal wall; depresses ribs",
       "N: thoracoabdominal nerves (T7–T11)"
      ],
-     "ru": "прямая мышца живота"
+     "ru": "прямая мышца живота",
+     "img": "img/fx/p53.jpg",
+     "key": {
+      "o": [
+       "Pubic crest",
+       "Pubic symphysis"
+      ],
+      "i": [
+       "Costal cartilages 5–7, xiphoid process"
+      ],
+      "a": [
+       "Flexes trunk",
+       "Depresses ribs"
+      ],
+      "t": "«Кубики»: сухожильные перемычки."
+     }
     },
     {
      "h": "M. quadratus lumborum",
@@ -829,7 +1214,22 @@
       "A: lateral flexion of lumbar spine (trunk); fixes 12th rib in inspiration; both sides extend lumbar spine",
       "N: anterior rami T12–L4"
      ],
-     "ru": "квадратная мышца поясницы"
+     "ru": "квадратная мышца поясницы",
+     "img": "img/fx/p54.jpg",
+     "key": {
+      "o": [
+       "Iliac crest",
+       "Transverse processes L3–L5 (iliolumbar ligament)"
+      ],
+      "i": [
+       "Rib 12, transverse processes L1–L3"
+      ],
+      "a": [
+       "Lateral flexion of trunk",
+       "Fixes rib 12 in inspiration"
+      ],
+      "t": "Задняя стенка живота."
+     }
     },
     {
      "h": "Mm. serrati posteriores superior et inferior",
@@ -839,7 +1239,22 @@
       "A: superior elevates ribs (inspiration); inferior pulls ribs down and out (counteracts diaphragm)",
       "N: superior: intercostal nn. 2–5; inferior: anterior rami T9–T12"
      ],
-     "ru": "задняя верхняя и нижняя зубчатые"
+     "ru": "задняя верхняя и нижняя зубчатые",
+     "img": "img/fx/p55.jpg",
+     "key": {
+      "o": [
+       "Superior: spinous processes C7–T3",
+       "Inferior: spinous processes T11–L2"
+      ],
+      "i": [
+       "Superior: ribs 2–5; inferior: ribs 9–12"
+      ],
+      "a": [
+       "Superior elevates ribs",
+       "Inferior depresses ribs"
+      ],
+      "t": "На картинке: 1 — верхняя, 2 — нижняя."
+     }
     },
     {
      "h": "Mm. splenius capitis et cervicis",
@@ -849,7 +1264,22 @@
       "A: both sides: extend head and neck; one side: bend and rotate head to the same side",
       "N: posterior rami of cervical nerves"
      ],
-     "ru": "ременные мышцы головы и шеи"
+     "ru": "ременные мышцы головы и шеи",
+     "img": "img/fx/p56.jpg",
+     "key": {
+      "o": [
+       "Nuchal ligament",
+       "Spinous processes C7–T6"
+      ],
+      "i": [
+       "Capitis — mastoid process; cervicis — transverse processes C1–C3"
+      ],
+      "a": [
+       "Extends head + neck",
+       "Bends head to same side"
+      ],
+      "t": "На картинке: 1 — capitis, 2 — cervicis."
+     }
     },
     {
      "h": "M. erector spinae",
@@ -859,7 +1289,22 @@
       "A: both sides: extend vertebral column and head; one side: lateral flexion of vertebral column",
       "N: posterior rami of spinal nerves"
      ],
-     "ru": "мышца, выпрямляющая позвоночник"
+     "ru": "мышца, выпрямляющая позвоночник",
+     "img": "img/fx/p57.jpg",
+     "key": {
+      "o": [
+       "Iliac crest + sacrum",
+       "Lumbar spinous processes"
+      ],
+      "i": [
+       "Ribs, transverse processes, mastoid process"
+      ],
+      "a": [
+       "Extends vertebral column + head",
+       "Lateral flexion (one side)"
+      ],
+      "t": "3 колонны снаружи внутрь: Iliocostalis, Longissimus, Spinalis — «I Love Spine»."
+     }
     }
    ],
    "check": [
@@ -946,6 +1391,41 @@
     {
      "q": "Which muscle? A: both sides: extend vertebral column and head · I: angles of ribs and transverse processes (iliocostalis, longissimus)",
      "a": "M. erector spinae"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "Mm. intercostales externi\nO: Lower border of rib above; Intercostal spaces 1–11\nI: Upper border of rib below\nA: Elevate ribs; Inspiration",
+     "img": "img/fx/p51.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. obliquus internus abdominis\nO: Iliac crest + inguinal ligament; Thoracolumbar fascia\nI: Cartilages of ribs 10–12, linea alba, pubic crest\nA: Compresses abdomen; Flexes + rotates trunk",
+     "img": "img/fx/p52.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. rectus abdominis\nO: Pubic crest; Pubic symphysis\nI: Costal cartilages 5–7, xiphoid process\nA: Flexes trunk; Depresses ribs",
+     "img": "img/fx/p53.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. quadratus lumborum\nO: Iliac crest; Transverse processes L3–L5 (iliolumbar ligament)\nI: Rib 12, transverse processes L1–L3\nA: Lateral flexion of trunk; Fixes rib 12 in inspiration",
+     "img": "img/fx/p54.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "Mm. serrati posteriores superior et inferior\nO: Superior: spinous processes C7–T3; Inferior: spinous processes T11–L2\nI: Superior: ribs 2–5; inferior: ribs 9–12\nA: Superior elevates ribs; Inferior depresses ribs",
+     "img": "img/fx/p55.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "Mm. splenius capitis et cervicis\nO: Nuchal ligament; Spinous processes C7–T6\nI: Capitis — mastoid process; cervicis — transverse processes C1–C3\nA: Extends head + neck; Bends head to same side",
+     "img": "img/fx/p56.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. erector spinae\nO: Iliac crest + sacrum; Lumbar spinous processes\nI: Ribs, transverse processes, mastoid process\nA: Extends vertebral column + head; Lateral flexion (one side)",
+     "img": "img/fx/p57.jpg"
     }
    ],
    "exam": [
@@ -1095,7 +1575,22 @@
       "A: draws lower lip and corner of mouth down (surprise, horror); tenses and wrinkles skin of the neck",
       "N: cervical branch of facial nerve (CN VII)"
      ],
-     "ru": "подкожная мышца шеи"
+     "ru": "подкожная мышца шеи",
+     "img": "img/fx/p58.jpg",
+     "key": {
+      "o": [
+       "Fascia over pectoralis major",
+       "Fascia over deltoid"
+      ],
+      "i": [
+       "Mandible, skin of lower face"
+      ],
+      "a": [
+       "Depresses lower lip + corner of mouth",
+       "Tenses skin of neck"
+      ],
+      "t": "Лежит прямо под кожей. Выражение ужаса."
+     }
     },
     {
      "h": "M. sternocleidomastoideus",
@@ -1105,7 +1600,22 @@
       "A: one side: tilts head to same side and turns face to the opposite side (upward); both sides: flex the neck",
       "N: accessory nerve (CN XI)"
      ],
-     "ru": "грудино-ключично-сосцевидная"
+     "ru": "грудино-ключично-сосцевидная",
+     "img": "img/fx/p59.jpg",
+     "key": {
+      "o": [
+       "Manubrium of sternum (sternal head)",
+       "Medial third of clavicle (clavicular head)"
+      ],
+      "i": [
+       "Mastoid process, superior nuchal line"
+      ],
+      "a": [
+       "Flexes neck (both sides)",
+       "Tilts head + turns face to opposite side (one side)"
+      ],
+      "t": "Название = точки крепления: sterno-cleido-mastoid."
+     }
     },
     {
      "h": "M. digastricus",
@@ -1115,7 +1625,22 @@
       "A: elevates hyoid; depresses mandible (opens mouth, with lateral pterygoid)",
       "N: posterior belly: facial (CN VII); anterior belly: nerve to mylohyoid (CN V3)"
      ],
-     "ru": "двубрюшная"
+     "ru": "двубрюшная",
+     "img": "img/fx/p60.jpg",
+     "key": {
+      "o": [
+       "Mastoid notch (posterior belly)",
+       "Digastric fossa of mandible (anterior belly)"
+      ],
+      "i": [
+       "Hyoid bone (via intermediate tendon)"
+      ],
+      "a": [
+       "Elevates hyoid",
+       "Depresses mandible (opens mouth)"
+      ],
+      "t": "Два брюшка + промежуточное сухожилие."
+     }
     },
     {
      "h": "M. stylohyoideus",
@@ -1125,7 +1650,22 @@
       "A: elevates hyoid; retracts hyoid (lengthens floor of mouth)",
       "N: facial nerve (CN VII)"
      ],
-     "ru": "шилоподъязычная"
+     "ru": "шилоподъязычная",
+     "img": "img/fx/p61.jpg",
+     "key": {
+      "o": [
+       "Styloid process (posterior surface)",
+       "Near base of styloid process"
+      ],
+      "i": [
+       "Body of hyoid"
+      ],
+      "a": [
+       "Elevates hyoid",
+       "Retracts hyoid"
+      ],
+      "t": "stylo → hyoid. Прободается сухожилием digastric."
+     }
     },
     {
      "h": "M. omohyoideus",
@@ -1135,7 +1675,22 @@
       "A: depresses hyoid (after elevation); retracts and steadies hyoid",
       "N: ansa cervicalis (C1–C3)"
      ],
-     "ru": "лопаточно-подъязычная"
+     "ru": "лопаточно-подъязычная",
+     "img": "img/fx/p62.jpg",
+     "key": {
+      "o": [
+       "Superior border of scapula",
+       "Near suprascapular notch"
+      ],
+      "i": [
+       "Inferior border of hyoid"
+      ],
+      "a": [
+       "Depresses hyoid",
+       "Steadies + retracts hyoid"
+      ],
+      "t": "omos = плечо (лопатка). Два брюшка."
+     }
     },
     {
      "h": "Mm. scaleni",
@@ -1145,7 +1700,22 @@
       "A: elevate ribs 1–2 (accessory inspiration); flex neck forward and laterally; rotate it to the opposite side",
       "N: anterior rami of cervical nerves (C3–C8)"
      ],
-     "ru": "лестничные мышцы"
+     "ru": "лестничные мышцы",
+     "img": "img/fx/p63.jpg",
+     "key": {
+      "o": [
+       "Transverse processes C2–C7 (anterior tubercles C3–C6)",
+       "Posterior tubercles C2–C7"
+      ],
+      "i": [
+       "Rib 1 (anterior + middle), rib 2 (posterior)"
+      ],
+      "a": [
+       "Elevate ribs 1–2",
+       "Flex neck laterally"
+      ],
+      "t": "Между передней и средней проходят плечевое сплетение и подключичная артерия."
+     }
     },
     {
      "h": "M. thyrohyoideus",
@@ -1155,7 +1725,22 @@
       "A: depresses hyoid; elevates larynx (thyroid cartilage) when hyoid is fixed",
       "N: C1 fibres via hypoglossal nerve"
      ],
-     "ru": "щитоподъязычная"
+     "ru": "щитоподъязычная",
+     "img": "img/fx/p64.jpg",
+     "key": {
+      "o": [
+       "Oblique line of thyroid cartilage",
+       "Lamina of thyroid cartilage"
+      ],
+      "i": [
+       "Hyoid bone"
+      ],
+      "a": [
+       "Depresses hyoid",
+       "Elevates larynx"
+      ],
+      "t": "thyro → hyoid."
+     }
     },
     {
      "h": "M. sternothyroideus",
@@ -1165,7 +1750,22 @@
       "A: depresses larynx after swallowing; pulls thyroid cartilage down (helps depress hyoid)",
       "N: ansa cervicalis (C1–C3)"
      ],
-     "ru": "грудино-щитовидная"
+     "ru": "грудино-щитовидная",
+     "img": "img/fx/p65.jpg",
+     "key": {
+      "o": [
+       "Posterior surface of manubrium",
+       "First costal cartilage"
+      ],
+      "i": [
+       "Thyroid cartilage (oblique line)"
+      ],
+      "a": [
+       "Depresses larynx",
+       "Depresses thyroid cartilage after swallowing"
+      ],
+      "t": "sterno → thyroid."
+     }
     }
    ],
    "check": [
@@ -1264,6 +1864,46 @@
     {
      "q": "Which muscle? A: depresses larynx after swallowing · I: oblique line of thyroid cartilage",
      "a": "M. sternothyroideus"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "Platysma\nO: Fascia over pectoralis major; Fascia over deltoid\nI: Mandible, skin of lower face\nA: Depresses lower lip + corner of mouth; Tenses skin of neck",
+     "img": "img/fx/p58.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. sternocleidomastoideus\nO: Manubrium of sternum (sternal head); Medial third of clavicle (clavicular head)\nI: Mastoid process, superior nuchal line\nA: Flexes neck (both sides); Tilts head + turns face to opposite side (one side)",
+     "img": "img/fx/p59.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. digastricus\nO: Mastoid notch (posterior belly); Digastric fossa of mandible (anterior belly)\nI: Hyoid bone (via intermediate tendon)\nA: Elevates hyoid; Depresses mandible (opens mouth)",
+     "img": "img/fx/p60.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. stylohyoideus\nO: Styloid process (posterior surface); Near base of styloid process\nI: Body of hyoid\nA: Elevates hyoid; Retracts hyoid",
+     "img": "img/fx/p61.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. omohyoideus\nO: Superior border of scapula; Near suprascapular notch\nI: Inferior border of hyoid\nA: Depresses hyoid; Steadies + retracts hyoid",
+     "img": "img/fx/p62.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "Mm. scaleni\nO: Transverse processes C2–C7 (anterior tubercles C3–C6); Posterior tubercles C2–C7\nI: Rib 1 (anterior + middle), rib 2 (posterior)\nA: Elevate ribs 1–2; Flex neck laterally",
+     "img": "img/fx/p63.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. thyrohyoideus\nO: Oblique line of thyroid cartilage; Lamina of thyroid cartilage\nI: Hyoid bone\nA: Depresses hyoid; Elevates larynx",
+     "img": "img/fx/p64.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. sternothyroideus\nO: Posterior surface of manubrium; First costal cartilage\nI: Thyroid cartilage (oblique line)\nA: Depresses larynx; Depresses thyroid cartilage after swallowing",
+     "img": "img/fx/p65.jpg"
     }
    ],
    "exam": [
@@ -1413,7 +2053,22 @@
       "A: elevates mandible (closes jaw); clenches teeth (strongest chewing muscle)",
       "N: masseteric nerve (CN V3)"
      ],
-     "ru": "жевательная мышца"
+     "ru": "жевательная мышца",
+     "img": "img/fx/p66.jpg",
+     "key": {
+      "o": [
+       "Inferior border of zygomatic arch",
+       "Medial surface of zygomatic arch"
+      ],
+      "i": [
+       "Lateral surface of ramus + coronoid process of mandible"
+      ],
+      "a": [
+       "Elevates mandible (closes jaw)",
+       "Clenches teeth"
+      ],
+      "t": "Самая сильная жевательная."
+     }
     },
     {
      "h": "M. buccinator",
@@ -1423,7 +2078,22 @@
       "A: presses cheek against molar teeth (helps chewing); expels air from mouth (blowing, trumpet)",
       "N: buccal branches of facial nerve (CN VII)"
      ],
-     "ru": "щёчная"
+     "ru": "щёчная",
+     "img": "img/fx/p67.jpg",
+     "key": {
+      "o": [
+       "Alveolar processes of maxilla + mandible",
+       "Pterygomandibular raphe"
+      ],
+      "i": [
+       "Angle of mouth"
+      ],
+      "a": [
+       "Presses cheek against teeth (chewing)",
+       "Expels air (blowing)"
+      ],
+      "t": "«Трубач»."
+     }
     },
     {
      "h": "M. genioglossus",
@@ -1433,7 +2103,22 @@
       "A: protrudes tongue (posterior fibres); depresses tongue (central fibres)",
       "N: hypoglossal nerve (CN XII)"
      ],
-     "ru": "подбородочно-язычная"
+     "ru": "подбородочно-язычная",
+     "img": "img/fx/p68.jpg",
+     "key": {
+      "o": [
+       "Mental spine of mandible",
+       "Superior genial tubercle"
+      ],
+      "i": [
+       "Dorsum of tongue, body of hyoid"
+      ],
+      "a": [
+       "Protrudes tongue",
+       "Depresses tongue"
+      ],
+      "t": "Высовывает язык."
+     }
     },
     {
      "h": "M. hyoglossus",
@@ -1443,7 +2128,22 @@
       "A: depresses tongue (pulls it into floor of mouth); retracts tongue",
       "N: hypoglossal nerve (CN XII)"
      ],
-     "ru": "подъязычно-язычная"
+     "ru": "подъязычно-язычная",
+     "img": "img/fx/p69.jpg",
+     "key": {
+      "o": [
+       "Body of hyoid",
+       "Greater horn of hyoid"
+      ],
+      "i": [
+       "Side of tongue"
+      ],
+      "a": [
+       "Depresses tongue",
+       "Retracts tongue"
+      ],
+      "t": "hyo → glossus: тянет язык вниз к подъязычной."
+     }
     },
     {
      "h": "M. styloglossus",
@@ -1453,7 +2153,22 @@
       "A: retracts tongue; elevates (draws up) tongue during swallowing",
       "N: hypoglossal nerve (CN XII)"
      ],
-     "ru": "шилоязычная"
+     "ru": "шилоязычная",
+     "img": "img/fx/p70.jpg",
+     "key": {
+      "o": [
+       "Styloid process",
+       "Stylohyoid ligament"
+      ],
+      "i": [
+       "Side of tongue"
+      ],
+      "a": [
+       "Retracts tongue",
+       "Elevates tongue (swallowing)"
+      ],
+      "t": "stylo → glossus: тянет язык вверх и назад."
+     }
     }
    ],
    "check": [
@@ -1516,6 +2231,31 @@
     {
      "q": "Which muscle? A: retracts tongue · I: lateral side of tongue (interdigitates with hyoglossus)",
      "a": "M. styloglossus"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. masseter\nO: Inferior border of zygomatic arch; Medial surface of zygomatic arch\nI: Lateral surface of ramus + coronoid process of mandible\nA: Elevates mandible (closes jaw); Clenches teeth",
+     "img": "img/fx/p66.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. buccinator\nO: Alveolar processes of maxilla + mandible; Pterygomandibular raphe\nI: Angle of mouth\nA: Presses cheek against teeth (chewing); Expels air (blowing)",
+     "img": "img/fx/p67.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. genioglossus\nO: Mental spine of mandible; Superior genial tubercle\nI: Dorsum of tongue, body of hyoid\nA: Protrudes tongue; Depresses tongue",
+     "img": "img/fx/p68.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. hyoglossus\nO: Body of hyoid; Greater horn of hyoid\nI: Side of tongue\nA: Depresses tongue; Retracts tongue",
+     "img": "img/fx/p69.jpg"
+    },
+    {
+     "q": "Какая это мышца? Назовите Origin, Insertion и Action.",
+     "a": "M. styloglossus\nO: Styloid process; Stylohyoid ligament\nI: Side of tongue\nA: Retracts tongue; Elevates tongue (swallowing)",
+     "img": "img/fx/p70.jpg"
     }
    ],
    "exam": [
@@ -1769,6 +2509,42 @@
     {
      "q": "Joint 'yes' / joint 'no'?",
      "a": "atlanto-occipital / atlantoaxial"
+    },
+    {
+     "q": "Типичный позвонок: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B40.jpg",
+     "aimg": "img/anat/L40.jpg"
+    },
+    {
+     "q": "Атлант и осевой позвонок: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B03.jpg",
+     "aimg": "img/anat/L03.jpg"
+    },
+    {
+     "q": "Грудной позвонок сбоку: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B44.jpg",
+     "aimg": "img/anat/L44.jpg"
+    },
+    {
+     "q": "Крестец: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B41.jpg",
+     "aimg": "img/anat/L41.jpg"
+    },
+    {
+     "q": "Крестец сзади: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B42.jpg",
+     "aimg": "img/anat/L42.jpg"
+    },
+    {
+     "q": "Межпозвоночный диск: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B43.jpg",
+     "aimg": "img/anat/L43.jpg"
     }
    ],
    "exam": [
@@ -1817,6 +2593,38 @@
     {
      "wrong": "The spinal cord ends at L4.",
      "right": "The cord ends at L1–L2; lumbar puncture is done at L4–L5."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B40.jpg",
+     "l": "img/anat/L40.jpg",
+     "cap": "Типичный позвонок"
+    },
+    {
+     "b": "img/anat/B03.jpg",
+     "l": "img/anat/L03.jpg",
+     "cap": "Атлант и осевой позвонок"
+    },
+    {
+     "b": "img/anat/B44.jpg",
+     "l": "img/anat/L44.jpg",
+     "cap": "Грудной позвонок сбоку"
+    },
+    {
+     "b": "img/anat/B41.jpg",
+     "l": "img/anat/L41.jpg",
+     "cap": "Крестец"
+    },
+    {
+     "b": "img/anat/B42.jpg",
+     "l": "img/anat/L42.jpg",
+     "cap": "Крестец сзади"
+    },
+    {
+     "b": "img/anat/B43.jpg",
+     "l": "img/anat/L43.jpg",
+     "cap": "Межпозвоночный диск"
     }
    ]
   },
@@ -1944,6 +2752,48 @@
     {
      "q": "Which process of scapula points forward like a beak?",
      "a": "processus coracoideus"
+    },
+    {
+     "q": "Грудина: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B12.jpg",
+     "aimg": "img/anat/L12.jpg"
+    },
+    {
+     "q": "Рёбра, грудина и таз: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B39.jpg",
+     "aimg": "img/anat/L39.jpg"
+    },
+    {
+     "q": "Рёбра и грудной позвонок сверху: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B45.jpg",
+     "aimg": "img/anat/L45.jpg"
+    },
+    {
+     "q": "Ключица: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B32.jpg",
+     "aimg": "img/anat/L32.jpg"
+    },
+    {
+     "q": "Лопатка спереди: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B29.jpg",
+     "aimg": "img/anat/L29.jpg"
+    },
+    {
+     "q": "Лопатка сзади: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B30.jpg",
+     "aimg": "img/anat/L30.jpg"
+    },
+    {
+     "q": "Лопатка сбоку: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B31.jpg",
+     "aimg": "img/anat/L31.jpg"
     }
    ],
    "exam": [
@@ -1992,6 +2842,43 @@
     {
      "wrong": "The infraglenoid tubercle is for biceps.",
      "right": "Infraglenoid → triceps long head; supraglenoid → biceps long head."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B12.jpg",
+     "l": "img/anat/L12.jpg",
+     "cap": "Грудина"
+    },
+    {
+     "b": "img/anat/B39.jpg",
+     "l": "img/anat/L39.jpg",
+     "cap": "Рёбра, грудина и таз"
+    },
+    {
+     "b": "img/anat/B45.jpg",
+     "l": "img/anat/L45.jpg",
+     "cap": "Рёбра и грудной позвонок сверху"
+    },
+    {
+     "b": "img/anat/B32.jpg",
+     "l": "img/anat/L32.jpg",
+     "cap": "Ключица"
+    },
+    {
+     "b": "img/anat/B29.jpg",
+     "l": "img/anat/L29.jpg",
+     "cap": "Лопатка спереди"
+    },
+    {
+     "b": "img/anat/B30.jpg",
+     "l": "img/anat/L30.jpg",
+     "cap": "Лопатка сзади"
+    },
+    {
+     "b": "img/anat/B31.jpg",
+     "l": "img/anat/L31.jpg",
+     "cap": "Лопатка сбоку"
     }
    ]
   },
@@ -2103,6 +2990,36 @@
     {
      "q": "Bone with a hook (hamulus)?",
      "a": "hamate"
+    },
+    {
+     "q": "Плечевая кость и лопатка спереди: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B27.jpg",
+     "aimg": "img/anat/L27.jpg"
+    },
+    {
+     "q": "Плечевая кость и лопатка сзади: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B28.jpg",
+     "aimg": "img/anat/L28.jpg"
+    },
+    {
+     "q": "Локтевая и лучевая: верхний конец: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B33.jpg",
+     "aimg": "img/anat/L33.jpg"
+    },
+    {
+     "q": "Кости кисти: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B34.jpg",
+     "aimg": "img/anat/L34.jpg"
+    },
+    {
+     "q": "Кости запястья: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B35.jpg",
+     "aimg": "img/anat/L35.jpg"
     }
    ],
    "exam": [
@@ -2145,6 +3062,33 @@
     {
      "wrong": "The anatomical neck is the common fracture site.",
      "right": "The SURGICAL neck (below the tubercles) is the common fracture site."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B27.jpg",
+     "l": "img/anat/L27.jpg",
+     "cap": "Плечевая кость и лопатка спереди"
+    },
+    {
+     "b": "img/anat/B28.jpg",
+     "l": "img/anat/L28.jpg",
+     "cap": "Плечевая кость и лопатка сзади"
+    },
+    {
+     "b": "img/anat/B33.jpg",
+     "l": "img/anat/L33.jpg",
+     "cap": "Локтевая и лучевая: верхний конец"
+    },
+    {
+     "b": "img/anat/B34.jpg",
+     "l": "img/anat/L34.jpg",
+     "cap": "Кости кисти"
+    },
+    {
+     "b": "img/anat/B35.jpg",
+     "l": "img/anat/L35.jpg",
+     "cap": "Кости запястья"
     }
    ]
   },
@@ -2250,6 +3194,30 @@
     {
      "q": "7 tarsal bones?",
      "a": "talus, calcaneus, navicular, cuboid, 3 cuneiforms"
+    },
+    {
+     "q": "Тазовая кость: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B36.jpg",
+     "aimg": "img/anat/L36.jpg"
+    },
+    {
+     "q": "Бедренная кость: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B07.jpg",
+     "aimg": "img/anat/L07.jpg"
+    },
+    {
+     "q": "Стопа сбоку: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B37.jpg",
+     "aimg": "img/anat/L37.jpg"
+    },
+    {
+     "q": "Стопа сверху: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B38.jpg",
+     "aimg": "img/anat/L38.jpg"
     }
    ],
    "exam": [
@@ -2288,6 +3256,28 @@
     {
      "wrong": "The foot has 8 tarsal bones like the hand.",
      "right": "Foot: 7 tarsals; hand: 8 carpals."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B36.jpg",
+     "l": "img/anat/L36.jpg",
+     "cap": "Тазовая кость"
+    },
+    {
+     "b": "img/anat/B07.jpg",
+     "l": "img/anat/L07.jpg",
+     "cap": "Бедренная кость"
+    },
+    {
+     "b": "img/anat/B37.jpg",
+     "l": "img/anat/L37.jpg",
+     "cap": "Стопа сбоку"
+    },
+    {
+     "b": "img/anat/B38.jpg",
+     "l": "img/anat/L38.jpg",
+     "cap": "Стопа сверху"
     }
    ]
   },
@@ -2391,6 +3381,24 @@
     {
      "q": "Hypoglossal canal — which bone?",
      "a": "occipital (CN XII)"
+    },
+    {
+     "q": "Основание черепа: отверстия: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B01.jpg",
+     "aimg": "img/anat/L01.jpg"
+    },
+    {
+     "q": "Череп снизу: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B02.jpg",
+     "aimg": "img/anat/L02.jpg"
+    },
+    {
+     "q": "Теменная кость изнутри: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B16.jpg",
+     "aimg": "img/anat/L16.jpg"
     }
    ],
    "exam": [
@@ -2429,6 +3437,23 @@
     {
      "wrong": "The jugular foramen transmits CN XII.",
      "right": "Jugular foramen: IX, X, XI + IJV; CN XII → hypoglossal canal."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B01.jpg",
+     "l": "img/anat/L01.jpg",
+     "cap": "Основание черепа: отверстия"
+    },
+    {
+     "b": "img/anat/B02.jpg",
+     "l": "img/anat/L02.jpg",
+     "cap": "Череп снизу"
+    },
+    {
+     "b": "img/anat/B16.jpg",
+     "l": "img/anat/L16.jpg",
+     "cap": "Теменная кость изнутри"
     }
    ]
   },
@@ -2525,6 +3550,36 @@
     {
      "q": "Bone that articulates with the atlas?",
      "a": "occipital (condyles)"
+    },
+    {
+     "q": "Височная кость снаружи: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B09.jpg",
+     "aimg": "img/anat/L09.jpg"
+    },
+    {
+     "q": "Височная кость: части: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B19.jpg",
+     "aimg": "img/anat/L19.jpg"
+    },
+    {
+     "q": "Височная кость снизу: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B20.jpg",
+     "aimg": "img/anat/L20.jpg"
+    },
+    {
+     "q": "Затылочная кость изнутри: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B17.jpg",
+     "aimg": "img/anat/L17.jpg"
+    },
+    {
+     "q": "Затылочная кость снаружи: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B18.jpg",
+     "aimg": "img/anat/L18.jpg"
     }
    ],
    "exam": [
@@ -2559,6 +3614,33 @@
     {
      "wrong": "The internal acoustic meatus is on the lateral surface.",
      "right": "Porus acusticus INTERNUS is on the medial (posterior) surface of the petrous part; EXTERNUS — lateral."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B09.jpg",
+     "l": "img/anat/L09.jpg",
+     "cap": "Височная кость снаружи"
+    },
+    {
+     "b": "img/anat/B19.jpg",
+     "l": "img/anat/L19.jpg",
+     "cap": "Височная кость: части"
+    },
+    {
+     "b": "img/anat/B20.jpg",
+     "l": "img/anat/L20.jpg",
+     "cap": "Височная кость снизу"
+    },
+    {
+     "b": "img/anat/B17.jpg",
+     "l": "img/anat/L17.jpg",
+     "cap": "Затылочная кость изнутри"
+    },
+    {
+     "b": "img/anat/B18.jpg",
+     "l": "img/anat/L18.jpg",
+     "cap": "Затылочная кость снаружи"
     }
    ]
   },
@@ -2680,6 +3762,42 @@
     {
      "q": "Groove on the inner frontal bone for a venous sinus?",
      "a": "sulcus sinus sagittalis superioris"
+    },
+    {
+     "q": "Клиновидная кость: обзор: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B21.jpg",
+     "aimg": "img/anat/L21.jpg"
+    },
+    {
+     "q": "Клиновидная кость спереди: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B22.jpg",
+     "aimg": "img/anat/L22.jpg"
+    },
+    {
+     "q": "Клиновидная кость сзади: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B23.jpg",
+     "aimg": "img/anat/L23.jpg"
+    },
+    {
+     "q": "Лобная кость снаружи: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B08.jpg",
+     "aimg": "img/anat/L08.jpg"
+    },
+    {
+     "q": "Лобная кость изнутри: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B15.jpg",
+     "aimg": "img/anat/L15.jpg"
+    },
+    {
+     "q": "Лобная кость снизу: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B14.jpg",
+     "aimg": "img/anat/L14.jpg"
     }
    ],
    "exam": [
@@ -2718,6 +3836,38 @@
     {
      "wrong": "The sphenoid has 3 parts.",
      "right": "Sphenoid has 4 parts: body, greater wings, lesser wings, pterygoid processes."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B21.jpg",
+     "l": "img/anat/L21.jpg",
+     "cap": "Клиновидная кость: обзор"
+    },
+    {
+     "b": "img/anat/B22.jpg",
+     "l": "img/anat/L22.jpg",
+     "cap": "Клиновидная кость спереди"
+    },
+    {
+     "b": "img/anat/B23.jpg",
+     "l": "img/anat/L23.jpg",
+     "cap": "Клиновидная кость сзади"
+    },
+    {
+     "b": "img/anat/B08.jpg",
+     "l": "img/anat/L08.jpg",
+     "cap": "Лобная кость снаружи"
+    },
+    {
+     "b": "img/anat/B15.jpg",
+     "l": "img/anat/L15.jpg",
+     "cap": "Лобная кость изнутри"
+    },
+    {
+     "b": "img/anat/B14.jpg",
+     "l": "img/anat/L14.jpg",
+     "cap": "Лобная кость снизу"
     }
    ]
   },
@@ -2833,6 +3983,60 @@
     {
      "q": "Hardest tissue of the tooth?",
      "a": "enamel"
+    },
+    {
+     "q": "Верхняя челюсть сбоку: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B11.jpg",
+     "aimg": "img/anat/L11.jpg"
+    },
+    {
+     "q": "Верхняя челюсть спереди: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B24.jpg",
+     "aimg": "img/anat/L24.jpg"
+    },
+    {
+     "q": "Нижняя челюсть: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B04.jpg",
+     "aimg": "img/anat/L04.jpg"
+    },
+    {
+     "q": "Нижняя челюсть изнутри: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B10.jpg",
+     "aimg": "img/anat/L10.jpg"
+    },
+    {
+     "q": "Нижняя челюсть, косой вид: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B25.jpg",
+     "aimg": "img/anat/L25.jpg"
+    },
+    {
+     "q": "Нёбная кость: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B26.jpg",
+     "aimg": "img/anat/L26.jpg"
+    },
+    {
+     "q": "Нёбо и зубы: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B13.jpg",
+     "aimg": "img/anat/L13.jpg"
+    },
+    {
+     "q": "Латеральная стенка носовой полости: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B05.jpg",
+     "aimg": "img/anat/L05.jpg"
+    },
+    {
+     "q": "Зуб: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/anat/B06.jpg",
+     "aimg": "img/anat/L06.jpg"
     }
    ],
    "exam": [
@@ -2883,6 +4087,53 @@
     {
      "wrong": "The coronoid process carries the head of the mandible.",
      "right": "The CONDYLAR process carries the head (TMJ); the coronoid gives insertion to temporalis/masseter."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/anat/B11.jpg",
+     "l": "img/anat/L11.jpg",
+     "cap": "Верхняя челюсть сбоку"
+    },
+    {
+     "b": "img/anat/B24.jpg",
+     "l": "img/anat/L24.jpg",
+     "cap": "Верхняя челюсть спереди"
+    },
+    {
+     "b": "img/anat/B04.jpg",
+     "l": "img/anat/L04.jpg",
+     "cap": "Нижняя челюсть"
+    },
+    {
+     "b": "img/anat/B10.jpg",
+     "l": "img/anat/L10.jpg",
+     "cap": "Нижняя челюсть изнутри"
+    },
+    {
+     "b": "img/anat/B25.jpg",
+     "l": "img/anat/L25.jpg",
+     "cap": "Нижняя челюсть, косой вид"
+    },
+    {
+     "b": "img/anat/B26.jpg",
+     "l": "img/anat/L26.jpg",
+     "cap": "Нёбная кость"
+    },
+    {
+     "b": "img/anat/B13.jpg",
+     "l": "img/anat/L13.jpg",
+     "cap": "Нёбо и зубы"
+    },
+    {
+     "b": "img/anat/B05.jpg",
+     "l": "img/anat/L05.jpg",
+     "cap": "Латеральная стенка носовой полости"
+    },
+    {
+     "b": "img/anat/B06.jpg",
+     "l": "img/anat/L06.jpg",
+     "cap": "Зуб"
     }
    ]
   },
@@ -3146,6 +4397,12 @@
     {
      "q": "L5 transverse process → iliac crest?",
      "a": "iliolumbar ligament"
+    },
+    {
+     "q": "Связки таза: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/lig/B_pelvis.jpg",
+     "aimg": "img/fp/p29.jpg"
     }
    ],
    "exam": [
@@ -3187,6 +4444,13 @@
     {
      "wrong": "The sacrotuberous ligament attaches to the ischial spine.",
      "right": "Sacrotuberous → ischial TUBEROSITY; sacrospinous → ischial SPINE."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/lig/B_pelvis.jpg",
+     "l": "img/fp/p29.jpg",
+     "cap": "Связки таза"
     }
    ]
   },
@@ -3267,6 +4531,12 @@
     {
      "q": "Type of AC joint?",
      "a": "plane synovial"
+    },
+    {
+     "q": "Связки плеча: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/lig/B_shoulder.jpg",
+     "aimg": "img/lig/L_shoulder.jpg"
     }
    ],
    "exam": [
@@ -3311,6 +4581,13 @@
     {
      "wrong": "Shoulder dislocation is usually posterior.",
      "right": "Shoulder dislocation is usually ANTERIOR (subcoracoid)."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/lig/B_shoulder.jpg",
+     "l": "img/lig/L_shoulder.jpg",
+     "cap": "Связки плеча"
     }
    ]
   },
@@ -3402,6 +4679,24 @@
     {
      "q": "Medial ankle ligament?",
      "a": "deltoid"
+    },
+    {
+     "q": "Связки тазобедренного сустава: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/lig/B_hip.jpg",
+     "aimg": "img/lig/L_hip.jpg"
+    },
+    {
+     "q": "Связки колена: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/lig/B_knee.jpg",
+     "aimg": "img/lig/L_knee.jpg"
+    },
+    {
+     "q": "Связки голеностопа: назовите все отметки",
+     "a": "Сверьте каждую подпись. «Знал» — только если назвали все.",
+     "img": "img/lig/B_ankle.jpg",
+     "aimg": "img/lig/L_ankle.jpg"
     }
    ],
    "exam": [
@@ -3473,6 +4768,23 @@
     {
      "wrong": "The iliofemoral ligament prevents flexion of the hip.",
      "right": "Iliofemoral prevents HYPEREXTENSION of the hip."
+    }
+   ],
+   "figs": [
+    {
+     "b": "img/lig/B_hip.jpg",
+     "l": "img/lig/L_hip.jpg",
+     "cap": "Связки тазобедренного сустава"
+    },
+    {
+     "b": "img/lig/B_knee.jpg",
+     "l": "img/lig/L_knee.jpg",
+     "cap": "Связки колена"
+    },
+    {
+     "b": "img/lig/B_ankle.jpg",
+     "l": "img/lig/L_ankle.jpg",
+     "cap": "Связки голеностопа"
     }
    ]
   },

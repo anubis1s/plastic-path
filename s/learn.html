@@ -128,6 +128,18 @@ details.how{margin-top:10px}details.how summary{cursor:pointer;color:var(--muted
 :root:root:root:root[data-k=anat]:not([data-theme=light]){--accent:#ec7f96;--acc:#ec7f96;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#ec7f96 15%,transparent)}:root:root:root:root[data-k=anat][data-theme=light]{--accent:#c03a58;--acc:#c03a58;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#c03a58 14%,transparent)}
 :root:root:root:root[data-k=eng]:not([data-theme=light]){--accent:#46c6b4;--acc:#46c6b4;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#46c6b4 15%,transparent)}:root:root:root:root[data-k=eng][data-theme=light]{--accent:#128272;--acc:#128272;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#128272 14%,transparent)}
 :root:root:root:root[data-k=fit]:not([data-theme=light]){--accent:#f09a56;--acc:#f09a56;--accent-ink:#12141b;--acc-soft:color-mix(in srgb,#f09a56 15%,transparent)}:root:root:root:root[data-k=fit][data-theme=light]{--accent:#b85f1c;--acc:#b85f1c;--accent-ink:#fff;--acc-soft:color-mix(in srgb,#b85f1c 14%,transparent)}
+
+/* v132: figures */
+.bk .cpic:not(.big){max-height:min(24vh,220px)}.bk .cpic:not(.big)+.a{text-align:left;font-size:1.02em;width:100%}.bk{padding-bottom:48px!important}
+.mpic,.figs img,.cpic{background:#fff;border-radius:16px;display:block;object-fit:contain}
+.mpic{width:100%;max-height:300px;margin:12px 0 4px;cursor:zoom-in}
+.key{list-style:none;padding:0!important;display:grid;gap:8px}.key li{margin:0!important;padding:10px 12px;border-radius:14px;background:var(--acc-soft)}.key b{display:block;color:var(--accent);font-size:.82em;margin-bottom:2px}.key span{display:block;font-weight:700;line-height:1.45}
+.mn{margin:10px 2px 0;color:var(--muted);font-size:.92em}.full{margin-top:8px}.full summary{cursor:pointer;color:var(--muted);font-weight:800;font-size:13px;padding:8px 0}
+.li.hide .key span,.li.hide .mn,.li.hide .full{filter:blur(7px)}.li.hide .key{filter:none!important}
+.figs figure{margin:16px 0 0}.figs img{width:100%;max-height:70vh;cursor:zoom-in}.figs figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:8px}.fgt{flex:none;font-size:13px;min-height:40px;padding:0 14px}
+.cpic{max-width:100%;max-height:min(40vh,360px);pointer-events:none;-webkit-user-drag:none}.cpic.big{max-height:min(48vh,460px);pointer-events:auto;cursor:zoom-in}
+.zm{position:fixed;inset:0;z-index:99;background:rgb(10 12 18/.94);overflow:auto;display:grid;place-items:center;animation:upin .2s ease-out}.zm img{background:#fff;width:min(170vw,1500px);max-width:none}
+@media(min-width:900px){.zm img{width:auto;max-width:96vw;max-height:94vh}.li .mpic{max-height:340px}}
 </style></head><body>
 <div class="top"><div class="tw"><div class="trow"><button class="back" id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1;min-width:0"><h1 id="ttl">Учёба</h1><div class="sub" id="tsub"></div></div><button class="tool" id="fsz" aria-label="Размер текста">Aa</button></div><div id="tnav"></div></div></div>
 <main id="app"><div class="empty">Загружаю…</div></main>
@@ -212,12 +224,14 @@ function drawTopic(){const s=stat(T);$('ttl').textContent=T.title_ru||T.title;$(
   if(step==='learn')return drawLearn();if(step==='check')return drawCheck();return drawExam()}
 function drawLearn(){const p=tp(T.id);let hide=!!p.hideMode;
   const nk=T.learn.filter((_,i)=>p.l[i]).length;let h=`<div class="lhead"><span class="muted"><b style="color:var(--ink)">${nk} из ${T.learn.length}</b> запомнил</span><button class="sw" id="hm" role="switch" aria-checked="${hide}">Зубрёжка<i></i></button></div>`;
-  T.learn.forEach((it,i)=>{const got=p.l[i];h+=`<div class="li ${got?'got':''} ${hide&&!got?'hide':''}" data-li="${i}"><h3><span>${esc(it.h)}${it.ru?`<span class="ru">${esc(it.ru)}</span>`:''}</span><span class="lt"><button class="say" data-say="${i}" aria-label="Прослушать">${SPK}</button><button class="tick" data-tk="${i}" aria-label="Запомнил">${got?'✓':''}</button></span></h3><ul>${(it.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`});
+  if(T.figs)h+=`<div class="card figs"><b>Рисунки, которые нужно знать</b><div class="muted">Рассмотрите, скройте подписи и назовите всё сами</div>${T.figs.map((f,i)=>`<figure><figcaption>${esc(f.cap)}<button class="btn fgt" data-fg="${i}">Скрыть подписи</button></figcaption><img loading="lazy" src="${f.l}" alt="${esc(f.cap)}" data-zoom></figure>`).join('')}</div>`;
+  T.learn.forEach((it,i)=>{const got=p.l[i];h+=`<div class="li ${got?'got':''} ${hide&&!got?'hide':''}" data-li="${i}"><h3><span>${esc(it.h)}${it.ru?`<span class="ru">${esc(it.ru)}</span>`:''}</span><span class="lt"><button class="say" data-say="${i}" aria-label="Прослушать">${SPK}</button><button class="tick" data-tk="${i}" aria-label="Запомнил">${got?'✓':''}</button></span></h3>${it.img?`<img class="mpic" loading="lazy" src="${it.img}" alt="${esc(it.h)}" data-zoom>`:''}${it.key?`<ul class="key">${[['Origin','o'],['Insertion','i'],['Action','a']].map(([n,k])=>`<li><b>${n}</b>${it.key[k].map(x=>`<span>${esc(x)}</span>`).join('')}</li>`).join('')}</ul>${it.key.t?`<p class="mn">${esc(it.key.t)}</p>`:''}<details class="full"><summary>Полный ответ и нерв</summary><ul>${(it.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:`<ul>${(it.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}</div>`});
   h+=`<button class="lnk" id="allk">Отметить всё как выученное</button>`+(T.src&&T.src.length?`<details class="src"><summary>Источники темы</summary>${esc(T.src.join(', '))}</details>`:'');
   $('app').innerHTML=h;
   document.querySelectorAll('[data-say]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const it=T.learn[b.dataset.say];say(it.h+'. '+(it.b||[]).join('. '),b)});
+  document.querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{const f=T.figs[b.dataset.fg],im=b.closest('figure').querySelector('img'),on=im.getAttribute('src')===f.l;im.src=on?f.b:f.l;b.textContent=on?'Показать подписи':'Скрыть подписи'});
   $('hm').onclick=()=>{p.hideMode=!hide;save();drawLearn()};
-  document.querySelectorAll('.li.hide').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-tk],[data-say]'))return;e.classList.remove('hide')});
+  document.querySelectorAll('.li.hide').forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-tk],[data-say],[data-zoom],details'))return;e.classList.remove('hide')});
   document.querySelectorAll('[data-tk]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=b.dataset.tk;p.l[i]=p.l[i]?0:1;save();drawTopic()});
   const all=T.learn.every((_,i)=>p.l[i]);
   setSticky(all?`<button class="btn pri" id="nx">Дальше: проверить себя →</button>`:`<button class="btn pri" id="nx">Проверить себя →</button>`);
@@ -234,8 +248,8 @@ function drawCards(){const rev=view==='review';
   const t=rev?RV[fcI][0]:T,i=rev?RV[fcI][1]:fcQ[fcI],c=t.check[i],n=rev?RV.length:fcQ.length,p=tp(t.id);
   $('app').innerHTML=`<div class="cnt"><span>${fcI+1} из ${n}</span>${hist.length?'<button id="un">Вернуть</button>':''}<span class="no">✗ ${ses[0]}</span><span class="ok">✓ ${ses[1]}</span></div><div class="bar"><i style="width:${fcI/n*100}%"></i></div>
    <div class="deck" id="deck"><span class="stamp y">Знал</span><span class="stamp n">Не знал</span><div class="flip${showAns?' on':''}" id="fl">
-   <div class="face"><button class="say" data-v="q" aria-label="Прослушать вопрос">${SPK}</button><div class="q">${esc(c.q)}</div><div class="hint">Ответьте вслух, потом нажмите</div></div>
-   <div class="face bk"><button class="say" data-v="a" aria-label="Прослушать ответ">${SPK}</button><div class="q">${esc(c.q)}</div><div class="a">${esc(c.a)}</div><div class="hint">${rev?esc(t.title_ru||t.title):'Смахните: вправо знал, влево нет'}</div></div></div></div>
+   <div class="face"><button class="say" data-v="q" aria-label="Прослушать вопрос">${SPK}</button>${c.img?`<img class="cpic" src="${c.img}" alt="Рисунок без подписей">`:''}<div class="q">${esc(c.q)}</div><div class="hint">Ответьте вслух, потом нажмите</div></div>
+   <div class="face bk"><button class="say" data-v="a" aria-label="Прослушать ответ">${SPK}</button>${c.img?`<img class="cpic${c.aimg?' big':''}" src="${c.aimg||c.img}" alt="Ответ"${c.aimg?' data-zoom':''}>`:`<div class="q">${esc(c.q)}</div>`}<div class="a">${esc(c.a)}</div><div class="hint">${rev?esc(t.title_ru||t.title):'Смахните: вправо знал, влево нет'}</div></div></div></div>
    <div class="keys"><kbd>Пробел</kbd> перевернуть · <kbd>←</kbd> не знал · <kbd>→</kbd> знал · <kbd>Z</kbd> вернуть</div>`;
   const fl=$('fl'),deck=$('deck'),buttons=()=>{if(!showAns){setSticky('<button class="btn pri" id="sh">Показать ответ</button>');$('sh').onclick=flip}else{setSticky('<button class="btn bad" id="no">Не знал</button><button class="btn pri" id="yes">Знал</button>');$('no').onclick=()=>ans(0);$('yes').onclick=()=>ans(1)}};
   function flip(){hush();showAns=!showAns;fl.classList.toggle('on',showAns);buttons()}
@@ -253,8 +267,9 @@ function drawCards(){const rev=view==='review';
   deck.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8||Math.abs(e.clientY-y0)>8)moved=true;if(!showAns||Math.abs(dx)<8)return;try{deck.setPointerCapture(e.pointerId)}catch(_){}deck.style.transform=`translateX(${dx}px) rotate(${dx/24}deg)`;st[0].style.opacity=Math.max(0,Math.min(1,dx/90));st[1].style.opacity=Math.max(0,Math.min(1,-dx/90))};
   const end=cancel=>{if(x0===null)return;x0=null;if(!cancel&&showAns&&Math.abs(dx)>90)return ans(dx>0?1:0);deck.style.transition='transform .28s var(--out)';deck.style.transform='';st[0].style.opacity=st[1].style.opacity=0};
   deck.onpointerup=()=>end(false);deck.onpointercancel=()=>end(true);
-  fl.onclick=e=>{if(!moved&&!e.target.closest('.say'))flip()};buttons()}
-document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input')){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&$('sh'))$('sh').click();return}
+  fl.onclick=e=>{if(!moved&&!e.target.closest('.say')&&!(showAns&&e.target.closest('[data-zoom]')))flip()};buttons()}
+document.addEventListener('click',e=>{const z=e.target.closest('.zm');if(z){z.remove();return}const m=e.target.closest('img[data-zoom]');if(!m)return;const d=document.createElement('div');d.className='zm';d.innerHTML='<img src="'+m.getAttribute('src')+'" alt="">';document.body.appendChild(d);d.scrollLeft=(d.scrollWidth-d.clientWidth)/2});
+document.addEventListener('keydown',e=>{const zz=document.querySelector('.zm');if(zz){zz.remove();if(e.key==='Escape')return}if(e.target.matches('textarea,input')){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&$('sh'))$('sh').click();return}
   if(!document.getElementById('fl')||e.ctrlKey||e.metaKey||e.altKey)return;const k=drawCards.k;
   if(e.code==='Space'||e.key==='Enter'){e.preventDefault();k.flip()}else if(e.key==='ArrowRight'&&showAns)k.ans(1);else if(e.key==='ArrowLeft'&&showAns)k.ans(0);else if(e.code==='KeyZ')k.undo()});
 const TT={short:'Короткий ответ',calc:'Задача',case:'Кейс',mcq:'Тест',label:'Подписать',fix:'Исправить утверждение',unit:'Единица измерения'};
