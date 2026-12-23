@@ -1560,7 +1560,7 @@ function examLine(k){if(k==='anat'||k==='eng'||k==='fit')return CNOTE[k];const d
 function fitLog(){const a=APPS.fit;return(a&&a.log)||{}}
 function plur(n,a,b,c){const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)}
 function fitWeek(){const L=fitLog(),t=new Date(today+'T12:00'),dw=(t.getDay()+6)%7;return Object.keys(L).filter(k=>{if(!L[k].fin)return false;const n=diff(k.slice(0,10),today);return n>=0&&n<=dw}).length}
-function fitMeta(){const L=fitLog(),n=Object.keys(L).filter(k=>L[k].fin).length,w=fitWeek();return n?`эта неделя: ${w} из 3 · всего ${plur(n,'тренировка','тренировки','тренировок')}`:'первая тренировка — в среду, 23 декабря'}
+function fitMeta(){const L=fitLog(),n=Object.keys(L).filter(k=>L[k].fin).length,w=fitWeek();return n?`эта неделя: ${w} из 3 · всего ${plur(n,'тренировка','тренировки','тренировок')}`:'первая тренировка — в пятницу, 25 декабря'}
 function renderStudy(){const L=LP();
   $('courses').innerHTML=NK.map((k,i)=>{const cp=courseProg(k,L),R=26,C=2*Math.PI*R,pc=k==='fit'?Math.min(1,fitWeek()/3):cp.p,er=(L.err||[]).filter(e=>e.s===k&&!e.fixed).length;
     return`<button class="course" style="--c:var(--${k});--cov:url(covers/${k}.jpg);animation-delay:${i*.04}s" data-course="${k}"><span class="cring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${R}" class="b"/><circle cx="32" cy="32" r="${R}" class="f" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><span>${ic(NICON[k])}</span></span>
