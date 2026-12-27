@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Учёба — Plastic Path</title><link rel="stylesheet" href="../theme.css"><style>
+<title>Учёба — Plastic Path</title><link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="../fonts.css">
+<style>
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.55 Manrope,system-ui,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -140,6 +141,8 @@ details.how{margin-top:10px}details.how summary{cursor:pointer;color:var(--muted
 .cpic{max-width:100%;max-height:min(40vh,360px);pointer-events:none;-webkit-user-drag:none}.cpic.big{max-height:min(48vh,460px);pointer-events:auto;cursor:zoom-in}
 .zm{position:fixed;inset:0;z-index:99;background:rgb(10 12 18/.94);overflow:auto;display:grid;place-items:center;animation:upin .2s ease-out}.zm img{background:#fff;width:min(170vw,1500px);max-width:none}
 @media(min-width:900px){.zm img{width:auto;max-width:96vw;max-height:94vh}.li .mpic{max-height:340px}}
+
+.li.found{box-shadow:0 0 0 2px var(--accent)!important;transition:box-shadow .4s}
 </style></head><body>
 <div class="top"><div class="tw"><div class="trow"><button class="back" id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1;min-width:0"><h1 id="ttl">Учёба</h1><div class="sub" id="tsub"></div></div><button class="tool" id="fsz" aria-label="Размер текста">Aa</button></div><div id="tnav"></div></div></div>
 <main id="app"><div class="empty">Загружаю…</div></main>
@@ -217,7 +220,8 @@ function draw(){if(view==='topic')return drawTopic();if(view==='review'){$('ttl'
 /* ---------- topic ---------- */
 function openTopic(id,st){T=C.topics.find(t=>t.id===id);view='topic';const s=stat(T);step=st||(s.l<.999?'learn':s.c<.999?'check':'exam');resetStep();draw();enter();scrollTo(0,0);K.t[id]=tp(id);K.t[id].last=Date.now();save()}
 function resetStep(){hush();hist=[];ses=[0,0];fcI=0;exI=0;showAns=false;mcSel=null;fcQ=T.check.map((_,i)=>i).filter(i=>(K.t[T.id]&&K.t[T.id].c&&K.t[T.id].c[i])!==1);if(!fcQ.length)fcQ=T.check.map((_,i)=>i)}
-function drawTopic(){const s=stat(T);$('ttl').textContent=T.title_ru||T.title;$('tsub').textContent=T.title;
+let _jump=Q.get('li');function jumpLi(){if(_jump===null||step!=='learn')return;const e=document.querySelector('[data-li="'+_jump+'"]');if(!e)return;_jump=null;setTimeout(()=>{e.style.scrollMarginTop=((document.querySelector('header,.top,.hd')||{}).offsetHeight||140)+70+'px';e.scrollIntoView({block:'start'});e.classList.add('found');setTimeout(()=>e.classList.remove('found'),2200)},120)}
+function drawTopic(){queueMicrotask(jumpLi);const s=stat(T);$('ttl').textContent=T.title_ru||T.title;$('tsub').textContent=T.title;
   const S3=[['learn','1. Учить',T.learn.length+' пунктов',s.l],['check','2. Проверить',T.check.length+' карточек',s.c],['exam','3. Экзамен',T.exam.length+' вопросов',s.e]];
   $('tnav').innerHTML=`<div class="steps">${S3.map(([k,n,m,v])=>`<button data-s="${k}" class="${step===k?'on':''} ${v>=.999?'ok':''}">${v>=.999?'✓ ':''}${n}<em>${m}</em><u style="--v:${v}"></u></button>`).join('')}</div>`;
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{step=b.dataset.s;resetStep();drawTopic();enter();scrollTo(0,0)});

@@ -1,8 +1,10 @@
-const C='pp-v132';
-const SHELL=['./','index.html','theme.css','icon.png','icon2-192.png','icon2-512.png','fog.jpg','sea.jpg','bg/art-today.jpg','bg/art-plan.jpg','bg/art-study.jpg','bg/art-focus.jpg','apple-touch-icon.png','manifest.webmanifest','s/learn.html','s/workout.html','s/archive.html','s/learn/plan.json','s/anat.html','s/bio.html','s/chem.html','s/latin.html','s/phys.html','s/ai.html','m/index.html','m/motion.js','s/latnb.html','s/ainb.html','s/physnb.html','s/clin.html','s/fx.html','s/voice.html','s/bioq.html','s/chemhw.html','s/quiz.html','s/biocase.html'];
+const C='pp-v133',IMG='pp-img-1';
+const SHELL=["./", "index.html", "theme.css", "icon.png", "icon2-192.png", "icon2-512.png", "fog.jpg", "sea.jpg", "bg/art-today.jpg", "bg/art-plan.jpg", "bg/art-study.jpg", "bg/art-focus.jpg", "apple-touch-icon.png", "manifest.webmanifest", "s/learn.html", "s/workout.html", "s/archive.html", "s/learn/plan.json", "s/anat.html", "s/bio.html", "s/chem.html", "s/latin.html", "s/phys.html", "s/ai.html", "m/index.html", "m/motion.js", "s/latnb.html", "s/ainb.html", "s/physnb.html", "s/clin.html", "s/fx.html", "s/voice.html", "s/bioq.html", "s/chemhw.html", "s/quiz.html", "s/biocase.html", "fonts.css", "fonts/cormorant-cyrillic.woff2", "fonts/cormorant-i-cyrillic.woff2", "fonts/cormorant-i-latin.woff2", "fonts/cormorant-latin.woff2", "fonts/manrope-cyrillic.woff2", "fonts/manrope-latin.woff2", "covers/anat.jpg", "covers/bio.jpg", "covers/chem.jpg", "covers/eng.jpg", "covers/fit.jpg", "covers/phys.jpg", "s/learn/anat.json", "s/learn/bio.json", "s/learn/chem.json", "s/learn/eng.json", "s/learn/fit.json", "s/learn/phys.json"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-/* network-first for everything (incl. s/learn.html, s/archive.html, s/learn/*.json); cache only good responses; offline → cache */
-self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;
-  e.respondWith(fetch(q,{cache:'no-cache'}).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(q,cp))}return r})
-    .catch(()=>caches.match(q).then(r=>r||caches.match(q,{ignoreSearch:true})).then(r=>r||(q.mode==='navigate'?caches.match('index.html'):Response.error()))))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==IMG).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+/* the whole version sits in one cache, so pages open at once, online or not; a new version replaces it as a set.
+   Study pictures are kept separately and survive updates. Anything else: network, then cache. */
+const put=(n,q,r)=>{if(r&&r.ok&&r.status===200){const cp=r.clone();caches.open(n).then(c=>c.put(q,cp)).catch(()=>{})}return r};
+self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('/sw.js')||u.searchParams.has('u')||q.headers.has('range'))return;
+  const img=/\/s\/img\//.test(u.pathname);
+  e.respondWith(caches.open(img?IMG:C).then(c=>c.match(q,{ignoreSearch:true})).then(hit=>hit||fetch(q).then(r=>put(img?IMG:C,q,r)).catch(()=>q.mode==='navigate'?caches.match('index.html',{ignoreSearch:true}).then(r=>r||Response.error()):Response.error())))});
