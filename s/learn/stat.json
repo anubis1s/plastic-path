@@ -13,7 +13,7 @@
    "Какой формат будет на пересдаче, профессор ещё не сказал: курс готовит к обоим"
   ]
  },
- "how": "Каждый день один раздел: «Учить» → переписать эту страницу в тетрадь от руки → «Проверить» → «Экзамен». В конце два пробника: на 60 и на 90 минут.",
+ "how": "Каждый день: «Учить» → переписать часть ключа, указанную в плане → «Проверить» → «Экзамен», где подсматривать можно только в свою тетрадь. В конце два пробника: на 60 и на 90 минут.",
  "units": [
   {
    "id": "u3",
@@ -6425,6 +6425,16 @@
       "Last 5 min: no empty lines. An unfinished problem with formula and steps still gives points"
      ],
      "ru": "Сначала самое дорогое"
+    },
+    {
+     "h": "Only your handwritten notebook",
+     "b": [
+      "Task 1: unusual word in the question → KEY 1",
+      "Task 2: term → its letter in KEY 2 → capital word; no term → PAIRS",
+      "Task 3: sign → number 3.1–3.13 → same steps",
+      "Not found in 40 seconds → next question, and write this gap into the notebook after the mock"
+     ],
+     "ru": "Правила пробника: телефон закрыт, открыта только тетрадь"
     },
     {
      "h": "Which problems first",

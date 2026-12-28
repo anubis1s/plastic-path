@@ -1437,7 +1437,7 @@ function buildFlow(B,done,opt){const ds=Object.keys(B).sort(),last=ds[ds.length-
     const kp=d===today?opt.keep||[]:[];kp.forEach(add);fx.filter(t=>t.k!=='fit'&&!kp.includes(t)).forEach(add);
     const tail=[];const hold=t=>{tail.push(t);used+=+t.min||0};
     if(Q.anat&&Q.anat.length){const n=ds.filter(x=>x>=d&&B[x].kind!=='rest').length;hold(Q.anat.shift());if(!pre&&Q.anat.length>=n&&used+25<=cap)hold(Q.anat.shift())}
-    if(Q.stat&&Q.stat.length){const n=pre?ds.filter(x=>x>=d&&x<SIM&&B[x].kind==='study').length:1;hold(Q.stat.shift());let m=1;while(Q.stat.length>=n*m&&m<3&&used+20<=cap){hold(Q.stat.shift());m++}}
+    if(Q.stat&&Q.stat.length){const n=pre?ds.filter(x=>x>=d&&x<SIM&&B[x].kind==='study').length:1;hold(Q.stat.shift());let m=1;while(Q.stat.length>=n*m+(m>1)&&m<3&&used+20<=cap){hold(Q.stat.shift());m++}}
     if(Q.eng&&Q.eng.length&&(D.tasks||[]).some(t=>t.k==='eng'))hold(Q.eng.shift());
     if(kind==='study'){const cnt={};let prev='';
       if(!pre&&lateQ.length)while(lateQ.length&&used+(+lateQ[0].min||0)<=cap+10)add(lateQ.shift());
@@ -1651,7 +1651,7 @@ const SUBS={anat:{name:'Анатомия',sub:'Конспект, вопросы,
  fxm:{name:'Мышцы финала (файл профессора)',sub:'37 мышц + 3 рисунка на подпись: картинка, origin, insertion, action, режим теста',src:'s/fx.html',key:'fx',c:'var(--anat)',icon:'dumbbell',ex:'2026-12-14'},
  clinnb:{name:'Клиника к финалу анатомии',sub:'32 состояния без нервов (кости + мышцы) для письменных ответов + 50 тестовых вопросов',src:'s/clin.html',key:'cases2',c:'var(--anat)',icon:'heart',ex:'2026-12-14'},
  ai:{name:'AI и биостатистика',sub:'AI in Medicine + Biostat',src:'s/ai.html',key:'ai-final-v2',c:'var(--ai)',icon:'star',ex:'2026-12-16'},
- ainb:{name:'Тетрадь к пересдаче: AI и биостатистика',sub:'Все лекции по заданиям: слова, исправить утверждение, 13 задач с шагами',src:'s/ainb.html',key:'ainb',c:'var(--ai)',icon:'cards',ex:'2026-12-16'},
+ ainb:{name:'Тетрадь к пересдаче: AI и биостатистика',sub:'Ключ для экзамена: слово из вопроса → ответ, термин → правда, 13 задач с шагами',src:'s/ainb.html',key:'ainb',c:'var(--ai)',icon:'cards',ex:'2026-12-16'},
  latin:{name:'Латынь',sub:'Термины, грамматика, рецепты',src:'s/latin.html',key:'latin-final-v2',c:'var(--latin)',icon:'chat',ex:'2026-12-18'},
  latnb:{name:'Тетрадь по латыни',sub:'Можно на экзамене: суффиксы, корни, 200 готовых терминов, 19 рецептов, поиск',src:'s/latnb.html',key:'latnb',c:'var(--latin)',icon:'cards',ex:'2026-12-18'},
  phys:{name:'Биофизика',sub:'Medical Biophysics',src:'s/phys.html',key:'phys-final-v2',c:'var(--phys)',icon:'bolt',ex:'2026-12-21'},
