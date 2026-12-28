@@ -6,29 +6,29 @@
  "exam": {
   "when": "пересдача, дату спросили у профессора",
   "need": "минимум ≈65/100 (≈45 с посещаемостью), цель — максимум",
-  "allowed": "своя рукописная тетрадь и калькулятор (так было в 2025, на пересдаче уточняем)",
+  "allowed": "своя рукописная тетрадь с ID на обложке и простой калькулятор (гайд 2026)",
   "format": [
-   "Section 1: 15 слов из списка × 2 = 30",
-   "Section 2: 10 утверждений исправить × 3 = 30",
-   "Section 3: 4 задачи × 10 = 40, из них 80% за ход решения"
+   "Образец 2025, 60 минут: 15 слов × 2, исправить 10 утверждений × 3, 4 задачи × 10 (80% за ход решения)",
+   "Гайд 2026, 90 минут: 15 вопросов × 2, 16 вопросов × 3, минимум 5 задач из 8 × 5",
+   "Какой формат будет на пересдаче, профессор ещё не сказал: курс готовит к обоим"
   ]
  },
- "how": "Каждый день один раздел: «Учить» → переписать эту страницу в тетрадь от руки → «Проверить» → «Экзамен». Последним идёт пробник на 60 минут.",
+ "how": "Каждый день один раздел: «Учить» → переписать эту страницу в тетрадь от руки → «Проверить» → «Экзамен». В конце два пробника: на 60 и на 90 минут.",
  "units": [
   {
    "id": "u3",
    "title": "Section 3: problems",
-   "title_ru": "Задание 3: задачи (40 баллов)"
+   "title_ru": "Задание 3: задачи"
   },
   {
    "id": "u1",
    "title": "Section 1: keywords",
-   "title_ru": "Задание 1: ключевые слова (30 баллов)"
+   "title_ru": "Задание 1: ключевые слова"
   },
   {
    "id": "u2",
    "title": "Section 2: fix the statement",
-   "title_ru": "Задание 2: исправить утверждение (30 баллов)"
+   "title_ru": "Задание 2: исправить утверждение"
   },
   {
    "id": "u4",
@@ -579,6 +579,445 @@
      "q": "Choose the filter: 1) salt-and-pepper noise, 2) Gaussian noise, 3) periodic noise, 4) noise but edges must stay sharp.",
      "a": "1) median, 2) mean or Gaussian, 3) notch filter in the frequency domain, 4) anisotropic diffusion (or median).",
      "pts": 4
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-16",
+   "unit": "u3",
+   "title": "Sequence alignment: global and local",
+   "title_ru": "Выравнивание NW и SW",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Draw a table: one sequence on top, the other on the left, plus an empty first row and column.",
+      "Needleman–Wunsch (global): first row and column = 0, gap, 2·gap, 3·gap…",
+      "Each cell = max of: diagonal + match or mismatch · up + gap · left + gap. Draw an arrow to the source.",
+      "Trace back from the LAST cell to the first. Diagonal = pair, up or left = gap (–).",
+      "Smith–Waterman (local): first row and column = 0, negative → 0. Trace back from the BIGGEST cell until 0.",
+      "Identity % = same letters ÷ aligned length × 100. With BLOSUM / PAM take match and mismatch from the matrix."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Global: GATC and GTC, match +1, mismatch −1, gap −2",
+      "Cell example: row G, column G: max(0 + 1, −2 − 2, −2 − 2) = 1",
+      "Answer: GATC / G–TC, score = 1 (3 matches − 1 gap), identity 3/4 = 75%",
+      "Local: TACGG and GACGT, match +2, mismatch −1, gap −2",
+      "Answer: best cell = 6 → ACG / ACG"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Global or local: Needleman–Wunsch?",
+     "a": "Global"
+    },
+    {
+     "q": "Where does Smith–Waterman trace back start?",
+     "a": "From the biggest cell, until 0"
+    },
+    {
+     "q": "First row in Needleman–Wunsch, gap −2?",
+     "a": "0, −2, −4, −6…"
+    },
+    {
+     "q": "Three numbers compared in each cell?",
+     "a": "Diagonal + match / mismatch, up + gap, left + gap"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Align ACGTC and ATC globally (Needleman–Wunsch), match +1, mismatch −1, gap −2. Show the matrix and the path.",
+     "a": "Matrix rows: 0 −2 −4 −6 | −2 1 −1 −3 | −4 −1 0 0 | −6 −3 −2 −1 | −8 −5 −2 −3 | −10 −7 −4 −1. Score = −1. Alignment: ACGTC / A––TC (3 matches, 2 gaps: 3 − 4 = −1). Identity 3/5 = 60%.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Align AACC and GACT locally (Smith–Waterman), match +2, mismatch −1, gap −2.",
+     "a": "Matrix rows: 0 0 0 0 0 | 0 0 2 0 0 | 0 0 2 1 0 | 0 0 0 4 2 | 0 0 0 2 3. Biggest cell = 4. Alignment: AC / AC.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-17",
+   "unit": "u3",
+   "title": "Guide tree (UPGMA) and PSSM",
+   "title_ru": "Дерево UPGMA и PSSM",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "UPGMA: 1) find the SMALLEST distance. 2) Join the pair, branch height = distance ÷ 2. 3) New distance = average of the old ones. 4) Repeat until one tree.",
+      "PSSM: 1) count each letter in every column. 2) Frequency = count ÷ number of sequences. 3) Score = log₂(frequency ÷ background). Background: DNA 0.25, protein 0.05.",
+      "Score of a new sequence = SUM of its scores. 2^sum = how many times more likely than chance."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Distances: 1–2 0.29 · 1–3 0.61 · 1–4 0.65 · 1–5 0.70 · 2–3 0.65 · 2–4 0.65 · 2–5 0.70 · 3–4 0.13 · 3–5 0.74 · 4–5 0.74 (Lec 6)",
+      "Join 3, 4: 0.13 → d(1,34) = (0.61 + 0.65)/2 = 0.63 · d(2,34) = 0.65 · d(5,34) = 0.74",
+      "Join 1, 2: 0.29 → d(12,34) = 0.64 · d(12,5) = 0.70",
+      "Join 12, 34: 0.64 → d(1234,5) = 0.72",
+      "Tree: (((1,2),(3,4)),5)",
+      "PSSM: AGKTLM, AGRTLM, AGKTLL, AGRTLL, AGKTLM (Lec 7)",
+      "Scores: 5/5 → log₂(1/0.05) = 4.32 · 3/5 → log₂(0.6/0.05) = 3.58 · 2/5 → 3.00",
+      "AGKTLM: 4 × 4.32 + 3.58 + 3.58 = 24.5"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "First step of UPGMA?",
+     "a": "Join the pair with the smallest distance"
+    },
+    {
+     "q": "New distance to a joined pair?",
+     "a": "Average of the old distances"
+    },
+    {
+     "q": "PSSM score formula?",
+     "a": "log₂(observed frequency ÷ background)"
+    },
+    {
+     "q": "Background for DNA and protein?",
+     "a": "0.25 and 0.05"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Distances: A–B 2, A–C 6, B–C 6, A–D 10, B–D 10, C–D 10. Build the UPGMA tree.",
+     "a": "Join A, B (2, height 1) → d(AB,C) = 6, d(AB,D) = 10. Join AB, C (6, height 3) → d(ABC,D) = 10. Join D (height 5). Tree (((A,B),C),D).",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Column of a DNA alignment: A, A, A, A, G. Background 0.25. Find the log-odds scores of A and G.",
+     "a": "A: 4/5 = 0.8 → log₂(0.8/0.25) = 1.68. G: 0.2 → log₂(0.2/0.25) = −0.32. C and T: 0 → −∞.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-18",
+   "unit": "u3",
+   "title": "Kaplan–Meier, hazard, log-rank",
+   "title_ru": "Выживаемость",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Sort the times. Make a table: time, at risk n, events d, (n − d)/n, S.",
+      "S = S(before) × (n − d)/n. Only events change S; a censored patient (+) only leaves n.",
+      "Hazard h = d/n. Cumulative H = sum of h. S ≈ e^(−H).",
+      "Median survival = first time when S ≤ 0.5. Draw STEPS, mark censored with +.",
+      "Log-rank: at every event time expected E(A) = d(total) × n(A)/n(total). χ² = Σ(O − E)²/E; > 3.84 → curves differ."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Data: heart surgery, 6 patients, at risk 6, 4, 3, 1; one event at 3, 8, 10, 15 months (Lec 3)",
+      "t = 3: 5/6 → S = 0.833 · h = 0.167",
+      "t = 8: × 3/4 → 0.625 · h = 0.25",
+      "t = 10: × 2/3 → 0.417 · h = 0.333",
+      "t = 15: × 0/1 → 0 · h = 1",
+      "Median: 10 months (first S below 0.5)",
+      "Log-rank: A fails at 2, B at 3: E(A) = 1×3/6 + 1×2/5 = 0.9, O = 1; E(B) = 0.5 + 0.6 = 1.1, O = 1 → no difference"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Kaplan–Meier formula?",
+     "a": "S = S(before) × (n − d)/n"
+    },
+    {
+     "q": "What does censoring change?",
+     "a": "Only the number at risk"
+    },
+    {
+     "q": "Median survival?",
+     "a": "First time when S ≤ 0.5"
+    },
+    {
+     "q": "H₀ of log-rank?",
+     "a": "No difference between curves"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "6 patients after heart surgery. At risk 6, 4, 3, 1 with one event at 3, 8, 10, 15 months. Find S(t) at each time and the median. (Lec 3)",
+     "a": "S(3) = 5/6 = 0.833; S(8) = 0.833×3/4 = 0.625; S(10) = 0.625×2/3 = 0.417; S(15) = 0. Median = 10 months.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "5 patients: relapse at 3, 8, 12 months; censored at 5 and 15. S(12)? (Lec 3)",
+     "a": "4/5 = 0.80 → ×2/3 = 0.533 → ×1/2 = 0.267.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-19",
+   "unit": "u3",
+   "title": "2×2 table: RR, OR, PR, NNT, age adjustment",
+   "title_ru": "Таблица 2×2",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Rows: exposed a (ill), b (healthy); not exposed c (ill), d (healthy).",
+      "Cohort or trial: RR = [a/(a + b)] ÷ [c/(c + d)]. Case-control: OR = ad/bc. Cross-sectional: PR = the same as RR, with prevalence.",
+      "= 1 no link, > 1 risk factor, < 1 protective.",
+      "ARR = risk(control) − risk(treated), NNT = 1/ARR (round up).",
+      "Age adjustment: rate of each age group × standard population → add expected cases → ÷ total standard population."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "RR: 30/100 against 10/100 → 3: exposed have 3 times the risk",
+      "OR: (30 × 90)/(70 × 10) = 3.86",
+      "PR: TV and obesity: 62/97 = 0.64, 23/64 = 0.36 → 1.78",
+      "Protective: bupropion: 0.21/0.62 = 0.34 → risk is 66% lower",
+      "NNT: 0.20 − 0.15 = 0.05 → 1/0.05 = 20 patients",
+      "Adjusted: standard 13,000 young + 14,000 old. X: 8.6 and 10.5 per 1000 → 111.8 + 147 = 258.8 → 9.6 per 1000. Y: 9.6 and 20 → 404.8 → 15.0",
+      "Meaning: Y is really more dangerous, the difference is not only because of age"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "RR formula?",
+     "a": "[a/(a+b)] ÷ [c/(c+d)]"
+    },
+    {
+     "q": "OR formula?",
+     "a": "ad / bc"
+    },
+    {
+     "q": "Which study gives OR?",
+     "a": "Case-control"
+    },
+    {
+     "q": "NNT?",
+     "a": "1 / ARR"
+    },
+    {
+     "q": "RR = 0.34 means?",
+     "a": "Protective, risk 66% lower"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Case-control: brain cancer 15 used a phone, 5 did not; controls 10 used, 30 did not. Find OR and explain.",
+     "a": "OR = (15×30)/(10×5) = 450/50 = 9: the odds of exposure are 9 times higher in cases → strong association.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Vitamin D group: 18 of 83 ill. No vitamin D: 51 of 78 ill. Prevalence ratio?",
+     "a": "18/83 = 0.22; 51/78 = 0.65; PR = 0.22/0.65 = 0.34 → lower prevalence, protective association (no proof of cause).",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Standard population: 13,000 young, 14,000 old. Town X: 8.6 and 10.5 per 1000. Age-adjusted rate?",
+     "a": "13 × 8.6 = 111.8; 14 × 10.5 = 147; total 258.8 ÷ 27 = 9.6 per 1000.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-20",
+   "unit": "u3",
+   "title": "Mean, SD, tests, correlation, regression",
+   "title_ru": "Среднее, тесты, регрессия",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Mean x̄ = Σx/n. Variance s² = Σ(x − x̄)²/(n − 1). SD = √s². SE = s/√n. 95% CI = x̄ ± 1.96·SE.",
+      "Write H₀ and H₁ first. z = (x̄ − μ)/(σ/√n) if σ is known; t = (x̄ − μ)/(s/√n), df = n − 1, if not. |z| > 1.96 → reject H₀.",
+      "χ²: E = row × column ÷ total, then Σ(O − E)²/E. df = 1: > 3.84 → reject H₀.",
+      "r = Σ(x − x̄)(y − ȳ) ÷ √[Σ(x − x̄)²·Σ(y − ȳ)²]. b = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)², a = ȳ − b·x̄. R² = r².",
+      "Logistic: z = β₀ + β₁x₁ + …, p = 1/(1 + e^(−z)).",
+      "Last line: the conclusion in words."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Mean, SD: 120, 130, 110, 140, 115 → 123; s² = 580/4 = 145; SD 12.0; SE 5.4; CI 112–134",
+      "z-test: claim 15, σ 4, n 100, mean 14 → −1/0.4 = −2.5 → reject H₀",
+      "χ²: vaccine 10/90, placebo 30/70: E = 20, 80 → 5 + 1.25 + 5 + 1.25 = 12.5 → reject H₀, it works",
+      "Regression: (1,2) (2,3) (3,5): x̄ 2, ȳ 3.33, Σxy 3, Σxx 2, Σyy 4.67 → b = 1.5, a = 0.33, r = 0.98, R² = 0.96",
+      "Logistic: Lec 2: z = −4.357 + 0.102·age + 1.302·smoker. 40 years, smoker: z = 1.025 → p = 0.74"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "When t-test and not z-test?",
+     "a": "σ unknown, small n"
+    },
+    {
+     "q": "Critical z at 0.05?",
+     "a": "1.96"
+    },
+    {
+     "q": "Critical χ², df 1?",
+     "a": "3.84"
+    },
+    {
+     "q": "Slope b?",
+     "a": "Σ(x−x̄)(y−ȳ) ÷ Σ(x−x̄)²"
+    },
+    {
+     "q": "Logistic probability?",
+     "a": "1/(1 + e^(−z))"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "A drug should lower BP by 15 mmHg (σ = 4). In 100 patients the mean is 14. Test at α = 0.05.",
+     "a": "H₀: μ = 15. z = (14 − 15)/(4/10) = −2.5; |z| > 1.96 → reject H₀.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "x: 1, 2, 3; y: 2, 3, 5. Find the regression line, r and R².",
+     "a": "b = 3/2 = 1.5; a = 3.33 − 1.5×2 = 0.33; y = 0.33 + 1.5x; r = 3/√(2×4.67) = 0.98; R² = 0.96.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "ROC points (FPR, TPR): (0, 0) (0.1, 0.4) (0.2, 0.6) (0.4, 0.8) (0.6, 0.9) (0.8, 0.95) (1, 1). Find AUC with trapezoids and the best threshold by Youden. (Lec 4)",
+     "a": "Each strip = Δx × (y₁ + y₂)/2: 0.02 + 0.05 + 0.14 + 0.17 + 0.185 + 0.195 = 0.76. J = TPR − FPR: 0.3, 0.4, 0.4, 0.3… → max 0.4 at FPR 0.2 or 0.4.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-21",
+   "unit": "u3",
+   "title": "Ready answers: drugs, records, risks, precision medicine",
+   "title_ru": "Готовые ответы словами",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "Answers",
+     "b": [
+      "Drug discovery + AI: 1) target (CRISPR; AI: omics, AlphaFold) → 2) hit (HTS; AI: virtual screening) → 3) lead (hit to lead) → 4) optimization (ADMET; AI: generative design) → 5) preclinical (cells, animals; AI: toxicity) → 6) Phase I safety, II efficacy, III large (AI: finds patients) → 7) approval → 8) Phase IV monitoring.",
+      "Risks of AI → what to do: bias → diverse data; privacy → anonymize; security → encryption, access control; black box → XAI (SHAP, LIME); hallucination → check sources, RAG; not reproducible → external validation; responsibility → the doctor decides, regulation (FDA).",
+      "Precision medicine: genes + family history + lifestyle + environment → AI finds patterns → prediction → best drug and dose → monitoring. Limits: big unstructured data, time, price and access to genetic tests.",
+      "Medical record with AI: record the visit (consent) → speech to text → NLP → SOAP note: Subjective (complaints), Objective (exam, tests), Assessment (diagnosis), Plan (treatment) → doctor checks → EHR.",
+      "Clinical data mining: collect → clean → choose method (labels: supervised; no labels: clustering, PCA) → train → validate (AUC, F1, new data) → use in CDSS → monitor.",
+      "Protein structure with AI: sequence (FASTA) → BLAST → template? yes: homology modeling, no: AlphaFold → check: Ramachandran, PROCHECK → docking."
+     ],
+     "ru": "Готовые ответы: перепишите в тетрадь"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "How to write: 4–6 short steps with arrows, one example, one limitation at the end",
+      "Lec 11 example: SARS-CoV-2 Spike: sequence → structure (PDB / AlphaFold) → binding site with ACE2 → virtual screening → ADMET filter → molecular dynamics → lab test"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "8 steps of drug discovery?",
+     "a": "Target, hit, lead, optimization, preclinical, clinical, approval, Phase IV"
+    },
+    {
+     "q": "SOAP?",
+     "a": "Subjective, Objective, Assessment, Plan"
+    },
+    {
+     "q": "ADMET?",
+     "a": "Absorption, distribution, metabolism, excretion, toxicity"
+    },
+    {
+     "q": "Four risks of AI?",
+     "a": "Bias, privacy, black box, hallucination"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "Describe the drug discovery pipeline and one use of AI at each step.",
+     "a": "Target (AI: omics, AlphaFold) → hit (virtual screening) → lead → optimization (ADMET prediction, generative design) → preclinical (toxicity prediction) → Phase I, II, III (patient recruitment) → approval → Phase IV (signal detection).",
+     "pts": 10
+    },
+    {
+     "t": "short",
+     "q": "Name four risks of AI in medicine and a solution for each.",
+     "a": "Bias → diverse data; privacy → anonymization; black box → explainable AI (SHAP, LIME); hallucination → human check, RAG. The doctor stays responsible.",
+     "pts": 10
+    },
+    {
+     "t": "short",
+     "q": "How does AI help precision medicine? Name two limits.",
+     "a": "It joins genes, history, images and lifestyle, finds patterns, predicts disease and drug response, suggests drug and dose, monitors. Limits: huge unstructured data; access to and price of genetic tests.",
+     "pts": 10
     }
    ],
    "traps": []
@@ -1762,6 +2201,1411 @@
    "traps": []
   },
   {
+   "id": "stat-23",
+   "unit": "u1",
+   "title": "More keywords: Biostatistics & study design",
+   "title_ru": "Слова: статистика и дизайн исследований",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 1",
+    "Cross-sectional",
+    "Adjustment"
+   ],
+   "learn": [
+    {
+     "h": "Population / parameter",
+     "b": [
+      "whole group / one fixed number that describes it (μ, σ)"
+     ],
+     "ru": "вся группа"
+    },
+    {
+     "h": "Sample / statistic",
+     "b": [
+      "part of the population / number from it (x̄, s)"
+     ],
+     "ru": "часть группы"
+    },
+    {
+     "h": "Nominal data",
+     "b": [
+      "categories, no order: blood type, gender"
+     ],
+     "ru": "без порядка"
+    },
+    {
+     "h": "Ordinal data",
+     "b": [
+      "categories with order: pain mild–severe"
+     ],
+     "ru": "есть порядок"
+    },
+    {
+     "h": "Continuous data",
+     "b": [
+      "measured, any value: blood pressure"
+     ],
+     "ru": "измеряем"
+    },
+    {
+     "h": "Discrete data",
+     "b": [
+      "counted, whole numbers: number of infarctions"
+     ],
+     "ru": "считаем"
+    },
+    {
+     "h": "Independent variable",
+     "b": [
+      "cause, x-axis, chosen by the researcher (dose)"
+     ],
+     "ru": "причина, ось x"
+    },
+    {
+     "h": "Dependent variable",
+     "b": [
+      "outcome, y-axis, measured (pain relief)"
+     ],
+     "ru": "результат, ось y"
+    },
+    {
+     "h": "Case-control study",
+     "b": [
+      "starts from disease, looks BACK; gives OR"
+     ],
+     "ru": "назад, OR"
+    },
+    {
+     "h": "Cohort study",
+     "b": [
+      "starts from exposure, follows FORWARD; incidence, RR"
+     ],
+     "ru": "вперёд, RR"
+    },
+    {
+     "h": "Cross-sectional study",
+     "b": [
+      "one moment (snapshot); prevalence; no cause"
+     ],
+     "ru": "срез, распространённость"
+    },
+    {
+     "h": "Ecologic study",
+     "b": [
+      "compares groups (countries), not persons"
+     ],
+     "ru": "сравнивает группы"
+    },
+    {
+     "h": "Randomized controlled trial (RCT)",
+     "b": [
+      "random groups, drug vs placebo; best proof of cause"
+     ],
+     "ru": "случайные группы"
+    },
+    {
+     "h": "Crossover design",
+     "b": [
+      "each patient gets all treatments; washout gap between"
+     ],
+     "ru": "все лекарства по очереди"
+    },
+    {
+     "h": "Confounder",
+     "b": [
+      "third factor linked to exposure and outcome (age)"
+     ],
+     "ru": "мешающий фактор"
+    },
+    {
+     "h": "Age adjustment",
+     "b": [
+      "rates recalculated on one standard population"
+     ],
+     "ru": "поправка на возраст"
+    },
+    {
+     "h": "Null hypothesis (H₀)",
+     "b": [
+      "no difference, no effect"
+     ],
+     "ru": "разницы нет"
+    },
+    {
+     "h": "p-value",
+     "b": [
+      "chance of such data if H₀ is true; < 0.05 → reject"
+     ],
+     "ru": "вероятность случайности"
+    },
+    {
+     "h": "95% confidence interval",
+     "b": [
+      "range that covers the true value in 95% of samples"
+     ],
+     "ru": "интервал"
+    },
+    {
+     "h": "Z-score",
+     "b": [
+      "(x − μ)/σ: how many SD from the mean"
+     ],
+     "ru": "сколько SD от среднего"
+    },
+    {
+     "h": "Outlier",
+     "b": [
+      "very unusual value, |z| > 3"
+     ],
+     "ru": "выброс"
+    },
+    {
+     "h": "Boxplot / IQR",
+     "b": [
+      "median, Q1, Q3 / Q3 − Q1"
+     ],
+     "ru": "ящик с усами"
+    }
+   ],
+   "check": [
+    {
+     "q": "whole group / one fixed number that describes it (μ, σ) → which keyword?",
+     "a": "Population / parameter"
+    },
+    {
+     "q": "part of the population / number from it (x̄, s) → which keyword?",
+     "a": "Sample / statistic"
+    },
+    {
+     "q": "categories, no order: blood type, gender → which keyword?",
+     "a": "Nominal data"
+    },
+    {
+     "q": "categories with order: pain mild–severe → which keyword?",
+     "a": "Ordinal data"
+    },
+    {
+     "q": "measured, any value: blood pressure → which keyword?",
+     "a": "Continuous data"
+    },
+    {
+     "q": "counted, whole numbers: number of infarctions → which keyword?",
+     "a": "Discrete data"
+    },
+    {
+     "q": "cause, x-axis, chosen by the researcher (dose) → which keyword?",
+     "a": "Independent variable"
+    },
+    {
+     "q": "outcome, y-axis, measured (pain relief) → which keyword?",
+     "a": "Dependent variable"
+    },
+    {
+     "q": "starts from disease, looks BACK; gives OR → which keyword?",
+     "a": "Case-control study"
+    },
+    {
+     "q": "starts from exposure, follows FORWARD; incidence, RR → which keyword?",
+     "a": "Cohort study"
+    },
+    {
+     "q": "one moment (snapshot); prevalence; no cause → which keyword?",
+     "a": "Cross-sectional study"
+    },
+    {
+     "q": "compares groups (countries), not persons → which keyword?",
+     "a": "Ecologic study"
+    },
+    {
+     "q": "random groups, drug vs placebo; best proof of cause → which keyword?",
+     "a": "Randomized controlled trial (RCT)"
+    },
+    {
+     "q": "each patient gets all treatments; washout gap between → which keyword?",
+     "a": "Crossover design"
+    },
+    {
+     "q": "third factor linked to exposure and outcome (age) → which keyword?",
+     "a": "Confounder"
+    },
+    {
+     "q": "rates recalculated on one standard population → which keyword?",
+     "a": "Age adjustment"
+    },
+    {
+     "q": "no difference, no effect → which keyword?",
+     "a": "Null hypothesis (H₀)"
+    },
+    {
+     "q": "chance of such data if H₀ is true; < 0.05 → reject → which keyword?",
+     "a": "p-value"
+    },
+    {
+     "q": "range that covers the true value in 95% of samples → which keyword?",
+     "a": "95% confidence interval"
+    },
+    {
+     "q": "(x − μ)/σ: how many SD from the mean → which keyword?",
+     "a": "Z-score"
+    },
+    {
+     "q": "very unusual value, |z| > 3 → which keyword?",
+     "a": "Outlier"
+    },
+    {
+     "q": "median, Q1, Q3 / Q3 − Q1 → which keyword?",
+     "a": "Boxplot / IQR"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Researchers start from patients with lung cancer and healthy people and ask about past smoking.",
+     "a": "Case-control study",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Smokers and non-smokers are followed for 10 years.",
+     "a": "Cohort study",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "One survey on one day measures how common a disease is.",
+     "a": "Cross-sectional study",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Every patient takes drug A, then a pause, then drug B.",
+     "a": "Crossover design",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Data such as mild, moderate, severe pain.",
+     "a": "Ordinal data",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Age is linked both to coffee drinking and to heart disease and distorts the result.",
+     "a": "Confounder",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "A fixed number that describes the whole population.",
+     "a": "Population / parameter",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Statement that the new drug has no effect.",
+     "a": "Null hypothesis (H₀)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Shows how many standard deviations a value is from the mean.",
+     "a": "Z-score",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Graph with median, quartiles and outliers.",
+     "a": "Boxplot / IQR",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-24",
+   "unit": "u1",
+   "title": "More keywords: Regression & survival",
+   "title_ru": "Слова: регрессия, выживаемость, модели",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 2–4",
+    "Lec 10"
+   ],
+   "learn": [
+    {
+     "h": "Covariance",
+     "b": [
+      "x and y change together; only the sign is easy to read"
+     ],
+     "ru": "меняются вместе"
+    },
+    {
+     "h": "Correlation (r)",
+     "b": [
+      "strength and direction of a LINEAR link, −1 … +1"
+     ],
+     "ru": "сила связи"
+    },
+    {
+     "h": "R²",
+     "b": [
+      "share of the variance of y explained by the model"
+     ],
+     "ru": "объяснённая доля"
+    },
+    {
+     "h": "Linear regression",
+     "b": [
+      "y is continuous: y = a + bx"
+     ],
+     "ru": "y — число"
+    },
+    {
+     "h": "Logistic regression",
+     "b": [
+      "y is binary (yes / no); gives probability and OR = e^β"
+     ],
+     "ru": "y — да/нет"
+    },
+    {
+     "h": "Multiple regression",
+     "b": [
+      "one y, several x"
+     ],
+     "ru": "несколько x"
+    },
+    {
+     "h": "Wald test",
+     "b": [
+      "is one coefficient significant?"
+     ],
+     "ru": "проверка коэффициента"
+    },
+    {
+     "h": "Survival function S(t)",
+     "b": [
+      "P(T > t): chance to live longer than t; S(0) = 1"
+     ],
+     "ru": "шанс дожить"
+    },
+    {
+     "h": "Kaplan–Meier estimate",
+     "b": [
+      "survival curve in steps from censored data"
+     ],
+     "ru": "ступеньки"
+    },
+    {
+     "h": "Censoring",
+     "b": [
+      "event not seen: left the study or study ended"
+     ],
+     "ru": "событие не увидели"
+    },
+    {
+     "h": "Hazard h(t)",
+     "b": [
+      "risk of the event right now, if alive until t"
+     ],
+     "ru": "риск сейчас"
+    },
+    {
+     "h": "Cumulative hazard H(t)",
+     "b": [
+      "all risk from 0 to t; S = e^(−H)"
+     ],
+     "ru": "накопленный риск"
+    },
+    {
+     "h": "Log-rank test",
+     "b": [
+      "compares two survival curves; H₀: no difference"
+     ],
+     "ru": "сравнение кривых"
+    },
+    {
+     "h": "Cox regression",
+     "b": [
+      "effect of several factors on the hazard (HR)"
+     ],
+     "ru": "факторы и риск"
+    },
+    {
+     "h": "NPV",
+     "b": [
+      "TN / (TN + FN)"
+     ],
+     "ru": "верность «минусов»"
+    },
+    {
+     "h": "Overfitting",
+     "b": [
+      "good on training data, bad on new data"
+     ],
+     "ru": "зазубрил"
+    },
+    {
+     "h": "Hyperplane / support vectors",
+     "b": [
+      "decision border / the closest points to it"
+     ],
+     "ru": "граница / ближние точки"
+    },
+    {
+     "h": "Kernel trick",
+     "b": [
+      "maps data to a higher space to separate it (non-linear SVM)"
+     ],
+     "ru": "переход в другое пространство"
+    },
+    {
+     "h": "Stride",
+     "b": [
+      "step size of the kernel"
+     ],
+     "ru": "шаг ядра"
+    },
+    {
+     "h": "Channels",
+     "b": [
+      "number of filters (feature maps)"
+     ],
+     "ru": "число фильтров"
+    }
+   ],
+   "check": [
+    {
+     "q": "x and y change together; only the sign is easy to read → which keyword?",
+     "a": "Covariance"
+    },
+    {
+     "q": "strength and direction of a LINEAR link, −1 … +1 → which keyword?",
+     "a": "Correlation (r)"
+    },
+    {
+     "q": "share of the variance of y explained by the model → which keyword?",
+     "a": "R²"
+    },
+    {
+     "q": "y is continuous: y = a + bx → which keyword?",
+     "a": "Linear regression"
+    },
+    {
+     "q": "y is binary (yes / no); gives probability and OR = e^β → which keyword?",
+     "a": "Logistic regression"
+    },
+    {
+     "q": "one y, several x → which keyword?",
+     "a": "Multiple regression"
+    },
+    {
+     "q": "is one coefficient significant? → which keyword?",
+     "a": "Wald test"
+    },
+    {
+     "q": "P(T > t): chance to live longer than t; S(0) = 1 → which keyword?",
+     "a": "Survival function S(t)"
+    },
+    {
+     "q": "survival curve in steps from censored data → which keyword?",
+     "a": "Kaplan–Meier estimate"
+    },
+    {
+     "q": "event not seen: left the study or study ended → which keyword?",
+     "a": "Censoring"
+    },
+    {
+     "q": "risk of the event right now, if alive until t → which keyword?",
+     "a": "Hazard h(t)"
+    },
+    {
+     "q": "all risk from 0 to t; S = e^(−H) → which keyword?",
+     "a": "Cumulative hazard H(t)"
+    },
+    {
+     "q": "compares two survival curves; H₀: no difference → which keyword?",
+     "a": "Log-rank test"
+    },
+    {
+     "q": "effect of several factors on the hazard (HR) → which keyword?",
+     "a": "Cox regression"
+    },
+    {
+     "q": "TN / (TN + FN) → which keyword?",
+     "a": "NPV"
+    },
+    {
+     "q": "good on training data, bad on new data → which keyword?",
+     "a": "Overfitting"
+    },
+    {
+     "q": "decision border / the closest points to it → which keyword?",
+     "a": "Hyperplane / support vectors"
+    },
+    {
+     "q": "maps data to a higher space to separate it (non-linear SVM) → which keyword?",
+     "a": "Kernel trick"
+    },
+    {
+     "q": "step size of the kernel → which keyword?",
+     "a": "Stride"
+    },
+    {
+     "q": "number of filters (feature maps) → which keyword?",
+     "a": "Channels"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Predicts the probability of disease yes / no from age and smoking.",
+     "a": "Logistic regression",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Tells what part of the variance of y the model explains.",
+     "a": "R²",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "A patient moved to another city before relapse.",
+     "a": "Censoring",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Step curve of survival from incomplete data.",
+     "a": "Kaplan–Meier estimate",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Compares the survival curves of treatment A and B.",
+     "a": "Log-rank test",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Instant risk of death at time t for those still alive.",
+     "a": "Hazard h(t)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Model is excellent on training data and poor on new patients.",
+     "a": "Overfitting",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Transforms data so that a non-linear border becomes possible in SVM.",
+     "a": "Kernel trick",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Number of pixels the kernel moves at one time.",
+     "a": "Stride",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Probability that a person with a negative test is healthy.",
+     "a": "NPV",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-25",
+   "unit": "u1",
+   "title": "More keywords: Bioinformatics, structure, genes, proteins",
+   "title_ru": "Слова: базы, структура, гены, белки",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 5–10"
+   ],
+   "learn": [
+    {
+     "h": "Primary database",
+     "b": [
+      "raw data from researchers: GenBank, EMBL, PDB"
+     ],
+     "ru": "сырые данные"
+    },
+    {
+     "h": "Secondary database",
+     "b": [
+      "curated, analysed data: Pfam, InterPro, KEGG"
+     ],
+     "ru": "обработанные"
+    },
+    {
+     "h": "Entrez",
+     "b": [
+      "search engine of NCBI"
+     ],
+     "ru": "поиск NCBI"
+    },
+    {
+     "h": "BLAST",
+     "b": [
+      "fast heuristic LOCAL search in databases"
+     ],
+     "ru": "быстрый поиск"
+    },
+    {
+     "h": "E-value",
+     "b": [
+      "number of such hits by chance; lower is better"
+     ],
+     "ru": "случайные совпадения"
+    },
+    {
+     "h": "Gap penalty",
+     "b": [
+      "score taken away for a gap (open > extension)"
+     ],
+     "ru": "штраф за разрыв"
+    },
+    {
+     "h": "Twilight zone",
+     "b": [
+      "low identity: homology is doubtful; < 20% = midnight zone"
+     ],
+     "ru": "сомнительное сходство"
+    },
+    {
+     "h": "Motif",
+     "b": [
+      "short conserved pattern (< 20 residues)"
+     ],
+     "ru": "короткий узор"
+    },
+    {
+     "h": "Domain",
+     "b": [
+      "independent folding and functional unit of a protein"
+     ],
+     "ru": "самостоятельная часть"
+    },
+    {
+     "h": "Consensus sequence",
+     "b": [
+      "most common residue at every position"
+     ],
+     "ru": "самый частый вариант"
+    },
+    {
+     "h": "Hidden Markov Model (HMM)",
+     "b": [
+      "states + transition and emission probabilities"
+     ],
+     "ru": "вероятностная модель"
+    },
+    {
+     "h": "Homology modeling",
+     "b": [
+      "3D model from a similar protein (template)"
+     ],
+     "ru": "модель по шаблону"
+    },
+    {
+     "h": "Threading",
+     "b": [
+      "fits the sequence to known folds"
+     ],
+     "ru": "примерка к укладкам"
+    },
+    {
+     "h": "Ab initio",
+     "b": [
+      "structure from physics only, no template"
+     ],
+     "ru": "с нуля"
+    },
+    {
+     "h": "AlphaFold",
+     "b": [
+      "AI: 3D structure from amino acid sequence"
+     ],
+     "ru": "AI-структура"
+    },
+    {
+     "h": "Ramachandran plot",
+     "b": [
+      "allowed φ and ψ angles; quality check"
+     ],
+     "ru": "углы φ и ψ"
+    },
+    {
+     "h": "Molecular dynamics",
+     "b": [
+      "simulates movement of atoms in time"
+     ],
+     "ru": "движение атомов"
+    },
+    {
+     "h": "Docking",
+     "b": [
+      "predicts how a ligand binds a protein"
+     ],
+     "ru": "посадка лекарства"
+    },
+    {
+     "h": "X-ray crystallography",
+     "b": [
+      "diffraction by a crystal; high resolution, static"
+     ],
+     "ru": "дифракция кристалла"
+    },
+    {
+     "h": "NMR",
+     "b": [
+      "magnet + nuclear spin; small proteins in solution"
+     ],
+     "ru": "в растворе"
+    },
+    {
+     "h": "Cryo-EM",
+     "b": [
+      "electrons, frozen sample, large complexes, no crystal"
+     ],
+     "ru": "заморозка"
+    },
+    {
+     "h": "Sanger sequencing",
+     "b": [
+      "DNA; ddNTP stops the chain"
+     ],
+     "ru": "ДНК, ddNTP"
+    },
+    {
+     "h": "Shotgun sequencing",
+     "b": [
+      "random pieces → overlap → assembly"
+     ],
+     "ru": "куски → сборка"
+    },
+    {
+     "h": "Contig",
+     "b": [
+      "joined overlapping reads; contigs → scaffold"
+     ],
+     "ru": "склеенные куски"
+    },
+    {
+     "h": "Annotation",
+     "b": [
+      "finding genes and their functions"
+     ],
+     "ru": "разметка генов"
+    },
+    {
+     "h": "Gene Ontology (GO)",
+     "b": [
+      "process, molecular function, cellular component"
+     ],
+     "ru": "словарь функций"
+    },
+    {
+     "h": "Epigenomics",
+     "b": [
+      "DNA methylation, histone changes; sequence is the same"
+     ],
+     "ru": "без смены ДНК"
+    },
+    {
+     "h": "Orthologs / paralogs",
+     "b": [
+      "different species (speciation) / same species (duplication)"
+     ],
+     "ru": "разные виды / один вид"
+    },
+    {
+     "h": "Microarray",
+     "b": [
+      "expression of many genes; Cy5 red, Cy3 green"
+     ],
+     "ru": "экспрессия генов"
+    },
+    {
+     "h": "SDS-PAGE",
+     "b": [
+      "separates proteins only by molecular weight"
+     ],
+     "ru": "по массе"
+    },
+    {
+     "h": "Yeast two-hybrid",
+     "b": [
+      "finds protein–protein interactions"
+     ],
+     "ru": "взаимодействие белков"
+    }
+   ],
+   "check": [
+    {
+     "q": "raw data from researchers: GenBank, EMBL, PDB → which keyword?",
+     "a": "Primary database"
+    },
+    {
+     "q": "curated, analysed data: Pfam, InterPro, KEGG → which keyword?",
+     "a": "Secondary database"
+    },
+    {
+     "q": "search engine of NCBI → which keyword?",
+     "a": "Entrez"
+    },
+    {
+     "q": "fast heuristic LOCAL search in databases → which keyword?",
+     "a": "BLAST"
+    },
+    {
+     "q": "number of such hits by chance; lower is better → which keyword?",
+     "a": "E-value"
+    },
+    {
+     "q": "score taken away for a gap (open > extension) → which keyword?",
+     "a": "Gap penalty"
+    },
+    {
+     "q": "low identity: homology is doubtful; < 20% = midnight zone → which keyword?",
+     "a": "Twilight zone"
+    },
+    {
+     "q": "short conserved pattern (< 20 residues) → which keyword?",
+     "a": "Motif"
+    },
+    {
+     "q": "independent folding and functional unit of a protein → which keyword?",
+     "a": "Domain"
+    },
+    {
+     "q": "most common residue at every position → which keyword?",
+     "a": "Consensus sequence"
+    },
+    {
+     "q": "states + transition and emission probabilities → which keyword?",
+     "a": "Hidden Markov Model (HMM)"
+    },
+    {
+     "q": "3D model from a similar protein (template) → which keyword?",
+     "a": "Homology modeling"
+    },
+    {
+     "q": "fits the sequence to known folds → which keyword?",
+     "a": "Threading"
+    },
+    {
+     "q": "structure from physics only, no template → which keyword?",
+     "a": "Ab initio"
+    },
+    {
+     "q": "AI: 3D structure from amino acid sequence → which keyword?",
+     "a": "AlphaFold"
+    },
+    {
+     "q": "allowed φ and ψ angles; quality check → which keyword?",
+     "a": "Ramachandran plot"
+    },
+    {
+     "q": "simulates movement of atoms in time → which keyword?",
+     "a": "Molecular dynamics"
+    },
+    {
+     "q": "predicts how a ligand binds a protein → which keyword?",
+     "a": "Docking"
+    },
+    {
+     "q": "diffraction by a crystal; high resolution, static → which keyword?",
+     "a": "X-ray crystallography"
+    },
+    {
+     "q": "magnet + nuclear spin; small proteins in solution → which keyword?",
+     "a": "NMR"
+    },
+    {
+     "q": "electrons, frozen sample, large complexes, no crystal → which keyword?",
+     "a": "Cryo-EM"
+    },
+    {
+     "q": "DNA; ddNTP stops the chain → which keyword?",
+     "a": "Sanger sequencing"
+    },
+    {
+     "q": "random pieces → overlap → assembly → which keyword?",
+     "a": "Shotgun sequencing"
+    },
+    {
+     "q": "joined overlapping reads; contigs → scaffold → which keyword?",
+     "a": "Contig"
+    },
+    {
+     "q": "finding genes and their functions → which keyword?",
+     "a": "Annotation"
+    },
+    {
+     "q": "process, molecular function, cellular component → which keyword?",
+     "a": "Gene Ontology (GO)"
+    },
+    {
+     "q": "DNA methylation, histone changes; sequence is the same → which keyword?",
+     "a": "Epigenomics"
+    },
+    {
+     "q": "different species (speciation) / same species (duplication) → which keyword?",
+     "a": "Orthologs / paralogs"
+    },
+    {
+     "q": "expression of many genes; Cy5 red, Cy3 green → which keyword?",
+     "a": "Microarray"
+    },
+    {
+     "q": "separates proteins only by molecular weight → which keyword?",
+     "a": "SDS-PAGE"
+    },
+    {
+     "q": "finds protein–protein interactions → which keyword?",
+     "a": "Yeast two-hybrid"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Independent functional and folding unit of a protein.",
+     "a": "Domain",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Fast heuristic search of similar sequences in a database.",
+     "a": "BLAST",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Expected number of random hits; near zero is best.",
+     "a": "E-value",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Builds a 3D model using a known homologous structure.",
+     "a": "Homology modeling",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Plot of φ and ψ angles used to check a model.",
+     "a": "Ramachandran plot",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Uses ddNTP to stop DNA synthesis.",
+     "a": "Sanger sequencing",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Studies DNA methylation and histone changes.",
+     "a": "Epigenomics",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Shows large complexes in native state, frozen, without crystals.",
+     "a": "Cryo-EM",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Longer fragment made of overlapping reads.",
+     "a": "Contig",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Vocabulary: biological process, molecular function, cellular component.",
+     "a": "Gene Ontology (GO)",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-26",
+   "unit": "u1",
+   "title": "More keywords: Drugs, records, AI risks, images",
+   "title_ru": "Слова: лекарства, риски AI, снимки",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 0–1",
+    "Lec 11–15"
+   ],
+   "learn": [
+    {
+     "h": "Target identification",
+     "b": [
+      "finding the protein or gene that causes the disease"
+     ],
+     "ru": "поиск мишени"
+    },
+    {
+     "h": "CRISPR screen",
+     "b": [
+      "switches off thousands of genes in parallel → targets"
+     ],
+     "ru": "выключаем гены"
+    },
+    {
+     "h": "Virtual screening",
+     "b": [
+      "computer ranks a chemical library"
+     ],
+     "ru": "отбор компьютером"
+    },
+    {
+     "h": "Hit",
+     "b": [
+      "molecule active against the target"
+     ],
+     "ru": "попадание"
+    },
+    {
+     "h": "ADMET",
+     "b": [
+      "absorption, distribution, metabolism, excretion, toxicity"
+     ],
+     "ru": "путь лекарства"
+    },
+    {
+     "h": "PK / PD",
+     "b": [
+      "body → drug / drug → body"
+     ],
+     "ru": "тело→лекарство / наоборот"
+    },
+    {
+     "h": "In vitro / ex vivo / in vivo / in silico",
+     "b": [
+      "cells / tissue / animal / computer"
+     ],
+     "ru": "клетки, ткань, животное, ПК"
+    },
+    {
+     "h": "Pharmacovigilance",
+     "b": [
+      "safety monitoring after approval (Phase IV)"
+     ],
+     "ru": "надзор после выпуска"
+    },
+    {
+     "h": "Data mining: 3 types",
+     "b": [
+      "descriptive: what happened · predictive: what will happen · prescriptive: what to do"
+     ],
+     "ru": "что было, будет, делать"
+    },
+    {
+     "h": "Association rules",
+     "b": [
+      "things that occur together (co-morbid diseases)"
+     ],
+     "ru": "что идёт вместе"
+    },
+    {
+     "h": "Random forest",
+     "b": [
+      "many trees vote"
+     ],
+     "ru": "голос деревьев"
+    },
+    {
+     "h": "CDSS",
+     "b": [
+      "gives doctors real-time advice from patient data"
+     ],
+     "ru": "подсказки врачу"
+    },
+    {
+     "h": "OCR",
+     "b": [
+      "scan → text"
+     ],
+     "ru": "скан в текст"
+    },
+    {
+     "h": "Retrieval-Augmented Generation (RAG)",
+     "b": [
+      "AI first searches documents, then answers"
+     ],
+     "ru": "сначала поиск"
+    },
+    {
+     "h": "Hallucination",
+     "b": [
+      "AI gives false facts with confidence"
+     ],
+     "ru": "выдумка AI"
+    },
+    {
+     "h": "Bias",
+     "b": [
+      "unfair result: training data do not represent everyone"
+     ],
+     "ru": "перекос данных"
+    },
+    {
+     "h": "Explainability (XAI)",
+     "b": [
+      "why AI decided so: SHAP, LIME"
+     ],
+     "ru": "объяснимость"
+    },
+    {
+     "h": "ANI / AGI / ASI",
+     "b": [
+      "one task / like a human / above a human"
+     ],
+     "ru": "узкий / общий / сверх"
+    },
+    {
+     "h": "Pharmacogenomics",
+     "b": [
+      "genes → response to a drug"
+     ],
+     "ru": "гены и лекарство"
+    },
+    {
+     "h": "fMRI",
+     "b": [
+      "brain activity by blood flow"
+     ],
+     "ru": "активность мозга"
+    },
+    {
+     "h": "Digital subtraction angiography (DSA)",
+     "b": [
+      "contrast image − mask = only vessels"
+     ],
+     "ru": "только сосуды"
+    },
+    {
+     "h": "Doppler mode",
+     "b": [
+      "velocity of blood"
+     ],
+     "ru": "скорость крови"
+    },
+    {
+     "h": "Contrast-to-noise ratio (CNR)",
+     "b": [
+      "difference of two tissues ÷ noise"
+     ],
+     "ru": "контраст к шуму"
+    },
+    {
+     "h": "Histogram equalization",
+     "b": [
+      "spreads grey levels → better contrast"
+     ],
+     "ru": "улучшает контраст"
+    },
+    {
+     "h": "Sobel / Marr–Hildreth",
+     "b": [
+      "edge detection (LoG = Marr–Hildreth)"
+     ],
+     "ru": "поиск краёв"
+    },
+    {
+     "h": "Registration",
+     "b": [
+      "aligns two images of one patient"
+     ],
+     "ru": "совмещение снимков"
+    }
+   ],
+   "check": [
+    {
+     "q": "finding the protein or gene that causes the disease → which keyword?",
+     "a": "Target identification"
+    },
+    {
+     "q": "switches off thousands of genes in parallel → targets → which keyword?",
+     "a": "CRISPR screen"
+    },
+    {
+     "q": "computer ranks a chemical library → which keyword?",
+     "a": "Virtual screening"
+    },
+    {
+     "q": "molecule active against the target → which keyword?",
+     "a": "Hit"
+    },
+    {
+     "q": "absorption, distribution, metabolism, excretion, toxicity → which keyword?",
+     "a": "ADMET"
+    },
+    {
+     "q": "body → drug / drug → body → which keyword?",
+     "a": "PK / PD"
+    },
+    {
+     "q": "cells / tissue / animal / computer → which keyword?",
+     "a": "In vitro / ex vivo / in vivo / in silico"
+    },
+    {
+     "q": "safety monitoring after approval (Phase IV) → which keyword?",
+     "a": "Pharmacovigilance"
+    },
+    {
+     "q": "descriptive: what happened · predictive: what will happen · prescriptive: what to do → which keyword?",
+     "a": "Data mining: 3 types"
+    },
+    {
+     "q": "things that occur together (co-morbid diseases) → which keyword?",
+     "a": "Association rules"
+    },
+    {
+     "q": "many trees vote → which keyword?",
+     "a": "Random forest"
+    },
+    {
+     "q": "gives doctors real-time advice from patient data → which keyword?",
+     "a": "CDSS"
+    },
+    {
+     "q": "scan → text → which keyword?",
+     "a": "OCR"
+    },
+    {
+     "q": "AI first searches documents, then answers → which keyword?",
+     "a": "Retrieval-Augmented Generation (RAG)"
+    },
+    {
+     "q": "AI gives false facts with confidence → which keyword?",
+     "a": "Hallucination"
+    },
+    {
+     "q": "unfair result: training data do not represent everyone → which keyword?",
+     "a": "Bias"
+    },
+    {
+     "q": "why AI decided so: SHAP, LIME → which keyword?",
+     "a": "Explainability (XAI)"
+    },
+    {
+     "q": "one task / like a human / above a human → which keyword?",
+     "a": "ANI / AGI / ASI"
+    },
+    {
+     "q": "genes → response to a drug → which keyword?",
+     "a": "Pharmacogenomics"
+    },
+    {
+     "q": "brain activity by blood flow → which keyword?",
+     "a": "fMRI"
+    },
+    {
+     "q": "contrast image − mask = only vessels → which keyword?",
+     "a": "Digital subtraction angiography (DSA)"
+    },
+    {
+     "q": "velocity of blood → which keyword?",
+     "a": "Doppler mode"
+    },
+    {
+     "q": "difference of two tissues ÷ noise → which keyword?",
+     "a": "Contrast-to-noise ratio (CNR)"
+    },
+    {
+     "q": "spreads grey levels → better contrast → which keyword?",
+     "a": "Histogram equalization"
+    },
+    {
+     "q": "edge detection (LoG = Marr–Hildreth) → which keyword?",
+     "a": "Sobel / Marr–Hildreth"
+    },
+    {
+     "q": "aligns two images of one patient → which keyword?",
+     "a": "Registration"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Molecule that shows activity against the target in the first assay.",
+     "a": "Hit",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "What the body does with the drug, and what the drug does with the body.",
+     "a": "PK / PD",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Computer ranks chemicals that may bind the target.",
+     "a": "Virtual screening",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Chatbot invents a reference that does not exist.",
+     "a": "Hallucination",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Model works badly for a group that was missing in training data.",
+     "a": "Bias",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "AI searches documents first and then writes the answer.",
+     "a": "Retrieval-Augmented Generation (RAG)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "SHAP and LIME belong to this field.",
+     "a": "Explainability (XAI)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Safety monitoring of a drug already on the market.",
+     "a": "Pharmacovigilance",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Shows only blood vessels after subtracting the mask image.",
+     "a": "Digital subtraction angiography (DSA)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Gives a doctor real-time advice from patient data.",
+     "a": "CDSS",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
    "id": "stat-05",
    "unit": "u2",
    "title": "Fix the statement: ML, metrics, prompts",
@@ -2350,6 +4194,1987 @@
    ]
   },
   {
+   "id": "stat-27",
+   "unit": "u2",
+   "title": "Fix the statement: Study design and basic statistics",
+   "title_ru": "Исправь ошибку: дизайн исследований, основы",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 1, cross-sectional, RR, OR"
+   ],
+   "learn": [
+    {
+     "h": "✓ A PARAMETER describes a POPULATION; a STATISTIC describes a sample.",
+     "b": [
+      "✗ A parameter describes a sample."
+     ]
+    },
+    {
+     "h": "✓ Blood type is NOMINAL (no order); pain level is ordinal.",
+     "b": [
+      "✗ Blood type is ordinal data."
+     ]
+    },
+    {
+     "h": "✓ It is DISCRETE (counted). Blood pressure is continuous (measured).",
+     "b": [
+      "✗ The number of heart attacks is continuous data."
+     ]
+    },
+    {
+     "h": "✓ INDEPENDENT = cause, x-axis. Dependent = outcome, y-axis.",
+     "b": [
+      "✗ The dependent variable is the cause and stands on the x-axis."
+     ]
+    },
+    {
+     "h": "✓ Case-control is RETROSPECTIVE (disease → past exposure). Cohort is prospective.",
+     "b": [
+      "✗ A case-control study is prospective."
+     ]
+    },
+    {
+     "h": "✓ A cohort starts from EXPOSED and UNEXPOSED people.",
+     "b": [
+      "✗ A cohort study starts from sick and healthy people."
+     ]
+    },
+    {
+     "h": "✓ Case-control gives ODDS RATIO; cohort gives RR.",
+     "b": [
+      "✗ Relative risk is calculated in a case-control study."
+     ]
+    },
+    {
+     "h": "✓ It measures PREVALENCE at one time and CANNOT prove cause.",
+     "b": [
+      "✗ A cross-sectional study measures incidence and proves cause."
+     ]
+    },
+    {
+     "h": "✓ An RCT assigns patients RANDOMLY, which reduces bias.",
+     "b": [
+      "✗ An RCT assigns patients by the choice of the doctor."
+     ]
+    },
+    {
+     "h": "✓ Each patient receives ALL treatments, with a washout gap.",
+     "b": [
+      "✗ In a crossover design each patient receives only one treatment."
+     ]
+    },
+    {
+     "h": "✓ OR = 1 (RR = 1) means NO association. > 1 risk, < 1 protection.",
+     "b": [
+      "✗ OR = 1 means a strong association."
+     ]
+    },
+    {
+     "h": "✓ The MEDIAN is best for skewed data; mean for symmetric data.",
+     "b": [
+      "✗ For skewed data with outliers the mean is best."
+     ]
+    },
+    {
+     "h": "✓ In a normal distribution mean = median = mode.",
+     "b": [
+      "✗ In a normal distribution the mean is larger than the median."
+     ]
+    },
+    {
+     "h": "✓ LINE = time, PIE = proportions, BAR = categories, HISTOGRAM = numeric distribution, SCATTER = two variables.",
+     "b": [
+      "✗ A pie chart shows change over time."
+     ]
+    },
+    {
+     "h": "✓ INFERENTIAL statistics generalize. Descriptive only summarizes the data.",
+     "b": [
+      "✗ Descriptive statistics generalize to the population."
+     ]
+    },
+    {
+     "h": "✓ That is the ECOLOGICAL FALLACY: group data do not prove it for persons.",
+     "b": [
+      "✗ Conclusions about persons can be made from group data."
+     ]
+    },
+    {
+     "h": "✓ Use AGE-ADJUSTED rates: age is a confounder.",
+     "b": [
+      "✗ Crude rates are best to compare populations of different age."
+     ]
+    },
+    {
+     "h": "✓ Sample variance is divided by n − 1.",
+     "b": [
+      "✗ Sample variance is divided by n."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? A parameter describes a sample.",
+     "a": "False. A PARAMETER describes a POPULATION; a STATISTIC describes a sample."
+    },
+    {
+     "q": "True or false? Blood type is ordinal data.",
+     "a": "False. Blood type is NOMINAL (no order); pain level is ordinal."
+    },
+    {
+     "q": "True or false? The number of heart attacks is continuous data.",
+     "a": "False. It is DISCRETE (counted). Blood pressure is continuous (measured)."
+    },
+    {
+     "q": "True or false? The dependent variable is the cause and stands on the x-axis.",
+     "a": "False. INDEPENDENT = cause, x-axis. Dependent = outcome, y-axis."
+    },
+    {
+     "q": "True or false? A case-control study is prospective.",
+     "a": "False. Case-control is RETROSPECTIVE (disease → past exposure). Cohort is prospective."
+    },
+    {
+     "q": "True or false? A cohort study starts from sick and healthy people.",
+     "a": "False. A cohort starts from EXPOSED and UNEXPOSED people."
+    },
+    {
+     "q": "True or false? Relative risk is calculated in a case-control study.",
+     "a": "False. Case-control gives ODDS RATIO; cohort gives RR."
+    },
+    {
+     "q": "True or false? A cross-sectional study measures incidence and proves cause.",
+     "a": "False. It measures PREVALENCE at one time and CANNOT prove cause."
+    },
+    {
+     "q": "True or false? An RCT assigns patients by the choice of the doctor.",
+     "a": "False. An RCT assigns patients RANDOMLY, which reduces bias."
+    },
+    {
+     "q": "True or false? In a crossover design each patient receives only one treatment.",
+     "a": "False. Each patient receives ALL treatments, with a washout gap."
+    },
+    {
+     "q": "True or false? OR = 1 means a strong association.",
+     "a": "False. OR = 1 (RR = 1) means NO association. > 1 risk, < 1 protection."
+    },
+    {
+     "q": "True or false? For skewed data with outliers the mean is best.",
+     "a": "False. The MEDIAN is best for skewed data; mean for symmetric data."
+    },
+    {
+     "q": "True or false? In a normal distribution the mean is larger than the median.",
+     "a": "False. In a normal distribution mean = median = mode."
+    },
+    {
+     "q": "True or false? A pie chart shows change over time.",
+     "a": "False. LINE = time, PIE = proportions, BAR = categories, HISTOGRAM = numeric distribution, SCATTER = two variables."
+    },
+    {
+     "q": "True or false? Descriptive statistics generalize to the population.",
+     "a": "False. INFERENTIAL statistics generalize. Descriptive only summarizes the data."
+    },
+    {
+     "q": "True or false? Conclusions about persons can be made from group data.",
+     "a": "False. That is the ECOLOGICAL FALLACY: group data do not prove it for persons."
+    },
+    {
+     "q": "True or false? Crude rates are best to compare populations of different age.",
+     "a": "False. Use AGE-ADJUSTED rates: age is a confounder."
+    },
+    {
+     "q": "True or false? Sample variance is divided by n.",
+     "a": "False. Sample variance is divided by n − 1."
+    },
+    {
+     "q": "True or false? Randomization reduces confounding and bias.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "A parameter describes a sample.",
+     "a": "A PARAMETER describes a POPULATION; a STATISTIC describes a sample.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Blood type is ordinal data.",
+     "a": "Blood type is NOMINAL (no order); pain level is ordinal.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The number of heart attacks is continuous data.",
+     "a": "It is DISCRETE (counted). Blood pressure is continuous (measured).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The dependent variable is the cause and stands on the x-axis.",
+     "a": "INDEPENDENT = cause, x-axis. Dependent = outcome, y-axis.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A case-control study is prospective.",
+     "a": "Case-control is RETROSPECTIVE (disease → past exposure). Cohort is prospective.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A cohort study starts from sick and healthy people.",
+     "a": "A cohort starts from EXPOSED and UNEXPOSED people.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Relative risk is calculated in a case-control study.",
+     "a": "Case-control gives ODDS RATIO; cohort gives RR.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A cross-sectional study measures incidence and proves cause.",
+     "a": "It measures PREVALENCE at one time and CANNOT prove cause.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An RCT assigns patients by the choice of the doctor.",
+     "a": "An RCT assigns patients RANDOMLY, which reduces bias.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In a crossover design each patient receives only one treatment.",
+     "a": "Each patient receives ALL treatments, with a washout gap.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Randomization reduces confounding and bias.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A parameter describes a sample.",
+     "right": "A PARAMETER describes a POPULATION; a STATISTIC describes a sample."
+    },
+    {
+     "wrong": "Blood type is ordinal data.",
+     "right": "Blood type is NOMINAL (no order); pain level is ordinal."
+    },
+    {
+     "wrong": "The number of heart attacks is continuous data.",
+     "right": "It is DISCRETE (counted). Blood pressure is continuous (measured)."
+    },
+    {
+     "wrong": "The dependent variable is the cause and stands on the x-axis.",
+     "right": "INDEPENDENT = cause, x-axis. Dependent = outcome, y-axis."
+    },
+    {
+     "wrong": "A case-control study is prospective.",
+     "right": "Case-control is RETROSPECTIVE (disease → past exposure). Cohort is prospective."
+    },
+    {
+     "wrong": "A cohort study starts from sick and healthy people.",
+     "right": "A cohort starts from EXPOSED and UNEXPOSED people."
+    }
+   ]
+  },
+  {
+   "id": "stat-28",
+   "unit": "u2",
+   "title": "Fix the statement: Regression, survival, validation",
+   "title_ru": "Исправь ошибку: регрессия, выживаемость, проверка",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 2–4"
+   ],
+   "learn": [
+    {
+     "h": "✓ LOGISTIC regression is for binary outcomes; linear is for continuous y.",
+     "b": [
+      "✗ Linear regression is used for yes / no outcomes."
+     ]
+    },
+    {
+     "h": "✓ 17% of the VARIANCE of y is explained by the model.",
+     "b": [
+      "✗ R² = 0.17 means the model is 17% accurate."
+     ]
+    },
+    {
+     "h": "✓ r = 0: no LINEAR relationship. r = ±1 is perfect.",
+     "b": [
+      "✗ r = 0 means a perfect relationship."
+     ]
+    },
+    {
+     "h": "✓ Correlation does NOT prove causation.",
+     "b": [
+      "✗ Correlation proves causation."
+     ]
+    },
+    {
+     "h": "✓ e^β is the ODDS RATIO.",
+     "b": [
+      "✗ In logistic regression e^β is the relative risk."
+     ]
+    },
+    {
+     "h": "✓ S(t) = P(T > t): the probability to SURVIVE beyond t.",
+     "b": [
+      "✗ S(t) is the probability to die before t."
+     ]
+    },
+    {
+     "h": "✓ S(0) = 1 and the curve only falls or stays flat.",
+     "b": [
+      "✗ S(0) = 0 and the curve rises."
+     ]
+    },
+    {
+     "h": "✓ Censoring lowers only the number AT RISK; the curve drops only at an event.",
+     "b": [
+      "✗ A censored patient lowers the survival curve."
+     ]
+    },
+    {
+     "h": "✓ Hazard is the INSTANT risk at time t for those still alive.",
+     "b": [
+      "✗ Hazard is the cumulative probability of survival."
+     ]
+    },
+    {
+     "h": "✓ H₀: NO difference between the survival curves.",
+     "b": [
+      "✗ H₀ of the log-rank test: survival differs."
+     ]
+    },
+    {
+     "h": "✓ That is SENSITIVITY. Precision = TP / (TP + FP).",
+     "b": [
+      "✗ Precision = TP / (TP + FN)."
+     ]
+    },
+    {
+     "h": "✓ Accuracy misleads with rare disease; use sensitivity, precision, F1.",
+     "b": [
+      "✗ Accuracy is the best metric for a rare disease."
+     ]
+    },
+    {
+     "h": "✓ A lower threshold INCREASES sensitivity and decreases specificity.",
+     "b": [
+      "✗ A lower threshold decreases sensitivity."
+     ]
+    },
+    {
+     "h": "✓ AUC = 0.5 is random guessing.",
+     "b": [
+      "✗ AUC = 0.5 is a good model."
+     ]
+    },
+    {
+     "h": "✓ That is a false POSITIVE. False negative = ILL person called healthy.",
+     "b": [
+      "✗ A false negative is a healthy person called ill."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? Linear regression is used for yes / no outcomes.",
+     "a": "False. LOGISTIC regression is for binary outcomes; linear is for continuous y."
+    },
+    {
+     "q": "True or false? R² = 0.17 means the model is 17% accurate.",
+     "a": "False. 17% of the VARIANCE of y is explained by the model."
+    },
+    {
+     "q": "True or false? r = 0 means a perfect relationship.",
+     "a": "False. r = 0: no LINEAR relationship. r = ±1 is perfect."
+    },
+    {
+     "q": "True or false? Correlation proves causation.",
+     "a": "False. Correlation does NOT prove causation."
+    },
+    {
+     "q": "True or false? In logistic regression e^β is the relative risk.",
+     "a": "False. e^β is the ODDS RATIO."
+    },
+    {
+     "q": "True or false? S(t) is the probability to die before t.",
+     "a": "False. S(t) = P(T > t): the probability to SURVIVE beyond t."
+    },
+    {
+     "q": "True or false? S(0) = 0 and the curve rises.",
+     "a": "False. S(0) = 1 and the curve only falls or stays flat."
+    },
+    {
+     "q": "True or false? A censored patient lowers the survival curve.",
+     "a": "False. Censoring lowers only the number AT RISK; the curve drops only at an event."
+    },
+    {
+     "q": "True or false? Hazard is the cumulative probability of survival.",
+     "a": "False. Hazard is the INSTANT risk at time t for those still alive."
+    },
+    {
+     "q": "True or false? H₀ of the log-rank test: survival differs.",
+     "a": "False. H₀: NO difference between the survival curves."
+    },
+    {
+     "q": "True or false? Precision = TP / (TP + FN).",
+     "a": "False. That is SENSITIVITY. Precision = TP / (TP + FP)."
+    },
+    {
+     "q": "True or false? Accuracy is the best metric for a rare disease.",
+     "a": "False. Accuracy misleads with rare disease; use sensitivity, precision, F1."
+    },
+    {
+     "q": "True or false? A lower threshold decreases sensitivity.",
+     "a": "False. A lower threshold INCREASES sensitivity and decreases specificity."
+    },
+    {
+     "q": "True or false? AUC = 0.5 is a good model.",
+     "a": "False. AUC = 0.5 is random guessing."
+    },
+    {
+     "q": "True or false? A false negative is a healthy person called ill.",
+     "a": "False. That is a false POSITIVE. False negative = ILL person called healthy."
+    },
+    {
+     "q": "True or false? ROC plots TPR against FPR for all thresholds.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Linear regression is used for yes / no outcomes.",
+     "a": "LOGISTIC regression is for binary outcomes; linear is for continuous y.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "R² = 0.17 means the model is 17% accurate.",
+     "a": "17% of the VARIANCE of y is explained by the model.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "r = 0 means a perfect relationship.",
+     "a": "r = 0: no LINEAR relationship. r = ±1 is perfect.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Correlation proves causation.",
+     "a": "Correlation does NOT prove causation.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In logistic regression e^β is the relative risk.",
+     "a": "e^β is the ODDS RATIO.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "S(t) is the probability to die before t.",
+     "a": "S(t) = P(T > t): the probability to SURVIVE beyond t.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "S(0) = 0 and the curve rises.",
+     "a": "S(0) = 1 and the curve only falls or stays flat.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A censored patient lowers the survival curve.",
+     "a": "Censoring lowers only the number AT RISK; the curve drops only at an event.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Hazard is the cumulative probability of survival.",
+     "a": "Hazard is the INSTANT risk at time t for those still alive.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "H₀ of the log-rank test: survival differs.",
+     "a": "H₀: NO difference between the survival curves.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "ROC plots TPR against FPR for all thresholds.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Linear regression is used for yes / no outcomes.",
+     "right": "LOGISTIC regression is for binary outcomes; linear is for continuous y."
+    },
+    {
+     "wrong": "R² = 0.17 means the model is 17% accurate.",
+     "right": "17% of the VARIANCE of y is explained by the model."
+    },
+    {
+     "wrong": "r = 0 means a perfect relationship.",
+     "right": "r = 0: no LINEAR relationship. r = ±1 is perfect."
+    },
+    {
+     "wrong": "Correlation proves causation.",
+     "right": "Correlation does NOT prove causation."
+    },
+    {
+     "wrong": "In logistic regression e^β is the relative risk.",
+     "right": "e^β is the ODDS RATIO."
+    },
+    {
+     "wrong": "S(t) is the probability to die before t.",
+     "right": "S(t) = P(T > t): the probability to SURVIVE beyond t."
+    }
+   ]
+  },
+  {
+   "id": "stat-29",
+   "unit": "u2",
+   "title": "Fix the statement: Databases, alignment, motifs",
+   "title_ru": "Исправь ошибку: базы, выравнивание, мотивы",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 5–7"
+   ],
+   "learn": [
+    {
+     "h": "✓ They are PRIMARY (raw data). Pfam, InterPro, KEGG are secondary.",
+     "b": [
+      "✗ GenBank and PDB are secondary databases."
+     ]
+    },
+    {
+     "h": "✓ PDB stores 3D STRUCTURES; GenBank stores nucleotide sequences.",
+     "b": [
+      "✗ PDB stores DNA sequences."
+     ]
+    },
+    {
+     "h": "✓ It starts with “>” and the sequence name.",
+     "b": [
+      "✗ A FASTA file starts with “#”."
+     ]
+    },
+    {
+     "h": "✓ The method is in the EXPDTA line; coordinates are in ATOM.",
+     "b": [
+      "✗ In a PDB file the method is in the HEADER line."
+     ]
+    },
+    {
+     "h": "✓ BLOSUM: LOW number = distant. BLOSUM80 is for CLOSE ones.",
+     "b": [
+      "✗ BLOSUM80 is for distant sequences."
+     ]
+    },
+    {
+     "h": "✓ PAM1 = 1 accepted mutation per 100 amino acids (1%).",
+     "b": [
+      "✗ PAM1 means 1 mutation per 10 amino acids."
+     ]
+    },
+    {
+     "h": "✓ BLAST is faster (heuristic); Smith–Waterman is slower but more sensitive.",
+     "b": [
+      "✗ Dynamic programming is faster than BLAST."
+     ]
+    },
+    {
+     "h": "✓ BLASTX: translated DNA query against PROTEIN. TBLASTN: protein against translated DNA.",
+     "b": [
+      "✗ BLASTX: protein query against a DNA database."
+     ]
+    },
+    {
+     "h": "✓ Gap OPENING costs more (−12) than extension (−4).",
+     "b": [
+      "✗ Gap extension costs more than gap opening."
+     ]
+    },
+    {
+     "h": "✓ Good match = HIGH Z-score and LOW E-value.",
+     "b": [
+      "✗ A high Z-score and a high E-value mean a good match."
+     ]
+    },
+    {
+     "h": "✓ A DOMAIN folds independently. A motif is a short conserved pattern.",
+     "b": [
+      "✗ A motif folds independently."
+     ]
+    },
+    {
+     "h": "✓ x = ANY residue, [AB] = A or B, {A} = any EXCEPT A, (n) = repeat.",
+     "b": [
+      "✗ In PROSITE, x means a stop and {A} means only A."
+     ]
+    },
+    {
+     "h": "✓ The guide tree shows the ORDER of alignment by similarity.",
+     "b": [
+      "✗ The guide tree shows the function of proteins."
+     ]
+    },
+    {
+     "h": "✓ The GT–AG rule: intron starts with GT, ends with AG.",
+     "b": [
+      "✗ Splicing sites follow the AT–CG rule."
+     ]
+    },
+    {
+     "h": "✓ Stop codons: TAA, TAG, TGA. ATG is START.",
+     "b": [
+      "✗ Stop codons are ATG, GTG, TTG."
+     ]
+    },
+    {
+     "h": "✓ CpG islands are near the transcription START (promoter).",
+     "b": [
+      "✗ CpG islands are at the end of genes."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? GenBank and PDB are secondary databases.",
+     "a": "False. They are PRIMARY (raw data). Pfam, InterPro, KEGG are secondary."
+    },
+    {
+     "q": "True or false? PDB stores DNA sequences.",
+     "a": "False. PDB stores 3D STRUCTURES; GenBank stores nucleotide sequences."
+    },
+    {
+     "q": "True or false? A FASTA file starts with “#”.",
+     "a": "False. It starts with “>” and the sequence name."
+    },
+    {
+     "q": "True or false? In a PDB file the method is in the HEADER line.",
+     "a": "False. The method is in the EXPDTA line; coordinates are in ATOM."
+    },
+    {
+     "q": "True or false? BLOSUM80 is for distant sequences.",
+     "a": "False. BLOSUM: LOW number = distant. BLOSUM80 is for CLOSE ones."
+    },
+    {
+     "q": "True or false? PAM1 means 1 mutation per 10 amino acids.",
+     "a": "False. PAM1 = 1 accepted mutation per 100 amino acids (1%)."
+    },
+    {
+     "q": "True or false? Dynamic programming is faster than BLAST.",
+     "a": "False. BLAST is faster (heuristic); Smith–Waterman is slower but more sensitive."
+    },
+    {
+     "q": "True or false? BLASTX: protein query against a DNA database.",
+     "a": "False. BLASTX: translated DNA query against PROTEIN. TBLASTN: protein against translated DNA."
+    },
+    {
+     "q": "True or false? Gap extension costs more than gap opening.",
+     "a": "False. Gap OPENING costs more (−12) than extension (−4)."
+    },
+    {
+     "q": "True or false? A high Z-score and a high E-value mean a good match.",
+     "a": "False. Good match = HIGH Z-score and LOW E-value."
+    },
+    {
+     "q": "True or false? A motif folds independently.",
+     "a": "False. A DOMAIN folds independently. A motif is a short conserved pattern."
+    },
+    {
+     "q": "True or false? In PROSITE, x means a stop and {A} means only A.",
+     "a": "False. x = ANY residue, [AB] = A or B, {A} = any EXCEPT A, (n) = repeat."
+    },
+    {
+     "q": "True or false? The guide tree shows the function of proteins.",
+     "a": "False. The guide tree shows the ORDER of alignment by similarity."
+    },
+    {
+     "q": "True or false? Splicing sites follow the AT–CG rule.",
+     "a": "False. The GT–AG rule: intron starts with GT, ends with AG."
+    },
+    {
+     "q": "True or false? Stop codons are ATG, GTG, TTG.",
+     "a": "False. Stop codons: TAA, TAG, TGA. ATG is START."
+    },
+    {
+     "q": "True or false? CpG islands are at the end of genes.",
+     "a": "False. CpG islands are near the transcription START (promoter)."
+    },
+    {
+     "q": "True or false? Homologous sequences come from a common ancestor.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "GenBank and PDB are secondary databases.",
+     "a": "They are PRIMARY (raw data). Pfam, InterPro, KEGG are secondary.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "PDB stores DNA sequences.",
+     "a": "PDB stores 3D STRUCTURES; GenBank stores nucleotide sequences.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A FASTA file starts with “#”.",
+     "a": "It starts with “>” and the sequence name.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In a PDB file the method is in the HEADER line.",
+     "a": "The method is in the EXPDTA line; coordinates are in ATOM.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "BLOSUM80 is for distant sequences.",
+     "a": "BLOSUM: LOW number = distant. BLOSUM80 is for CLOSE ones.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "PAM1 means 1 mutation per 10 amino acids.",
+     "a": "PAM1 = 1 accepted mutation per 100 amino acids (1%).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Dynamic programming is faster than BLAST.",
+     "a": "BLAST is faster (heuristic); Smith–Waterman is slower but more sensitive.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "BLASTX: protein query against a DNA database.",
+     "a": "BLASTX: translated DNA query against PROTEIN. TBLASTN: protein against translated DNA.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Gap extension costs more than gap opening.",
+     "a": "Gap OPENING costs more (−12) than extension (−4).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A high Z-score and a high E-value mean a good match.",
+     "a": "Good match = HIGH Z-score and LOW E-value.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Homologous sequences come from a common ancestor.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "GenBank and PDB are secondary databases.",
+     "right": "They are PRIMARY (raw data). Pfam, InterPro, KEGG are secondary."
+    },
+    {
+     "wrong": "PDB stores DNA sequences.",
+     "right": "PDB stores 3D STRUCTURES; GenBank stores nucleotide sequences."
+    },
+    {
+     "wrong": "A FASTA file starts with “#”.",
+     "right": "It starts with “>” and the sequence name."
+    },
+    {
+     "wrong": "In a PDB file the method is in the HEADER line.",
+     "right": "The method is in the EXPDTA line; coordinates are in ATOM."
+    },
+    {
+     "wrong": "BLOSUM80 is for distant sequences.",
+     "right": "BLOSUM: LOW number = distant. BLOSUM80 is for CLOSE ones."
+    },
+    {
+     "wrong": "PAM1 means 1 mutation per 10 amino acids.",
+     "right": "PAM1 = 1 accepted mutation per 100 amino acids (1%)."
+    }
+   ]
+  },
+  {
+   "id": "stat-30",
+   "unit": "u2",
+   "title": "Fix the statement: Protein structure",
+   "title_ru": "Исправь ошибку: структура белка",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 8"
+   ],
+   "learn": [
+    {
+     "h": "✓ STRUCTURE is more conserved than sequence.",
+     "b": [
+      "✗ Sequence is more conserved than structure."
+     ]
+    },
+    {
+     "h": "✓ It NEEDS a template (known 3D structure). Ab initio needs none.",
+     "b": [
+      "✗ Homology modeling needs no template."
+     ]
+    },
+    {
+     "h": "✓ Template selection → alignment → model building → validation.",
+     "b": [
+      "✗ Steps: model building → template → alignment."
+     ]
+    },
+    {
+     "h": "✓ X-ray gives a STATIC structure from a CRYSTAL. NMR works in solution.",
+     "b": [
+      "✗ X-ray crystallography shows proteins moving in solution."
+     ]
+    },
+    {
+     "h": "✓ NMR is for SMALL proteins (< 40–50 kDa); cryo-EM for large complexes.",
+     "b": [
+      "✗ NMR is best for very large complexes."
+     ]
+    },
+    {
+     "h": "✓ Cryo-EM needs NO crystals: the sample is frozen in its native state.",
+     "b": [
+      "✗ Cryo-EM requires crystals."
+     ]
+    },
+    {
+     "h": "✓ NEUTRON diffraction shows hydrogen atoms best.",
+     "b": [
+      "✗ X-ray diffraction shows hydrogen atoms best."
+     ]
+    },
+    {
+     "h": "✓ Circular dichroism (and FTIR) gives the SECONDARY structure.",
+     "b": [
+      "✗ Circular dichroism gives the tertiary structure."
+     ]
+    },
+    {
+     "h": "✓ The α-helix is stabilized by HYDROGEN bonds.",
+     "b": [
+      "✗ The α-helix is stabilized by disulfide bonds."
+     ]
+    },
+    {
+     "h": "✓ They are HYDROPHOBIC, mostly α-helices (positive hydropathy peaks).",
+     "b": [
+      "✗ Transmembrane segments are hydrophilic."
+     ]
+    },
+    {
+     "h": "✓ Surface = HYDROPHILIC; core = hydrophobic.",
+     "b": [
+      "✗ Surface residues of a globular protein are hydrophobic."
+     ]
+    },
+    {
+     "h": "✓ Chou–Fasman predicts the SECONDARY structure.",
+     "b": [
+      "✗ Chou–Fasman predicts the quaternary structure."
+     ]
+    },
+    {
+     "h": "✓ It shows the dihedral angles φ and ψ.",
+     "b": [
+      "✗ The Ramachandran plot shows bond lengths."
+     ]
+    },
+    {
+     "h": "✓ PROCHECK VALIDATES the model.",
+     "b": [
+      "✗ PROCHECK builds the protein model."
+     ]
+    },
+    {
+     "h": "✓ AlphaFold predicts 3D STRUCTURE from the amino acid SEQUENCE.",
+     "b": [
+      "✗ AlphaFold predicts sequence from structure."
+     ]
+    },
+    {
+     "h": "✓ AlphaFold 3 also predicts COMPLEXES with DNA, RNA and ligands.",
+     "b": [
+      "✗ AlphaFold 3 predicts single proteins only."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? Sequence is more conserved than structure.",
+     "a": "False. STRUCTURE is more conserved than sequence."
+    },
+    {
+     "q": "True or false? Homology modeling needs no template.",
+     "a": "False. It NEEDS a template (known 3D structure). Ab initio needs none."
+    },
+    {
+     "q": "True or false? Steps: model building → template → alignment.",
+     "a": "False. Template selection → alignment → model building → validation."
+    },
+    {
+     "q": "True or false? X-ray crystallography shows proteins moving in solution.",
+     "a": "False. X-ray gives a STATIC structure from a CRYSTAL. NMR works in solution."
+    },
+    {
+     "q": "True or false? NMR is best for very large complexes.",
+     "a": "False. NMR is for SMALL proteins (< 40–50 kDa); cryo-EM for large complexes."
+    },
+    {
+     "q": "True or false? Cryo-EM requires crystals.",
+     "a": "False. Cryo-EM needs NO crystals: the sample is frozen in its native state."
+    },
+    {
+     "q": "True or false? X-ray diffraction shows hydrogen atoms best.",
+     "a": "False. NEUTRON diffraction shows hydrogen atoms best."
+    },
+    {
+     "q": "True or false? Circular dichroism gives the tertiary structure.",
+     "a": "False. Circular dichroism (and FTIR) gives the SECONDARY structure."
+    },
+    {
+     "q": "True or false? The α-helix is stabilized by disulfide bonds.",
+     "a": "False. The α-helix is stabilized by HYDROGEN bonds."
+    },
+    {
+     "q": "True or false? Transmembrane segments are hydrophilic.",
+     "a": "False. They are HYDROPHOBIC, mostly α-helices (positive hydropathy peaks)."
+    },
+    {
+     "q": "True or false? Surface residues of a globular protein are hydrophobic.",
+     "a": "False. Surface = HYDROPHILIC; core = hydrophobic."
+    },
+    {
+     "q": "True or false? Chou–Fasman predicts the quaternary structure.",
+     "a": "False. Chou–Fasman predicts the SECONDARY structure."
+    },
+    {
+     "q": "True or false? The Ramachandran plot shows bond lengths.",
+     "a": "False. It shows the dihedral angles φ and ψ."
+    },
+    {
+     "q": "True or false? PROCHECK builds the protein model.",
+     "a": "False. PROCHECK VALIDATES the model."
+    },
+    {
+     "q": "True or false? AlphaFold predicts sequence from structure.",
+     "a": "False. AlphaFold predicts 3D STRUCTURE from the amino acid SEQUENCE."
+    },
+    {
+     "q": "True or false? AlphaFold 3 predicts single proteins only.",
+     "a": "False. AlphaFold 3 also predicts COMPLEXES with DNA, RNA and ligands."
+    },
+    {
+     "q": "True or false? CASP tests methods of structure prediction every two years.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Sequence is more conserved than structure.",
+     "a": "STRUCTURE is more conserved than sequence.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Homology modeling needs no template.",
+     "a": "It NEEDS a template (known 3D structure). Ab initio needs none.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Steps: model building → template → alignment.",
+     "a": "Template selection → alignment → model building → validation.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "X-ray crystallography shows proteins moving in solution.",
+     "a": "X-ray gives a STATIC structure from a CRYSTAL. NMR works in solution.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "NMR is best for very large complexes.",
+     "a": "NMR is for SMALL proteins (< 40–50 kDa); cryo-EM for large complexes.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Cryo-EM requires crystals.",
+     "a": "Cryo-EM needs NO crystals: the sample is frozen in its native state.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "X-ray diffraction shows hydrogen atoms best.",
+     "a": "NEUTRON diffraction shows hydrogen atoms best.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Circular dichroism gives the tertiary structure.",
+     "a": "Circular dichroism (and FTIR) gives the SECONDARY structure.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The α-helix is stabilized by disulfide bonds.",
+     "a": "The α-helix is stabilized by HYDROGEN bonds.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Transmembrane segments are hydrophilic.",
+     "a": "They are HYDROPHOBIC, mostly α-helices (positive hydropathy peaks).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "CASP tests methods of structure prediction every two years.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Sequence is more conserved than structure.",
+     "right": "STRUCTURE is more conserved than sequence."
+    },
+    {
+     "wrong": "Homology modeling needs no template.",
+     "right": "It NEEDS a template (known 3D structure). Ab initio needs none."
+    },
+    {
+     "wrong": "Steps: model building → template → alignment.",
+     "right": "Template selection → alignment → model building → validation."
+    },
+    {
+     "wrong": "X-ray crystallography shows proteins moving in solution.",
+     "right": "X-ray gives a STATIC structure from a CRYSTAL. NMR works in solution."
+    },
+    {
+     "wrong": "NMR is best for very large complexes.",
+     "right": "NMR is for SMALL proteins (< 40–50 kDa); cryo-EM for large complexes."
+    },
+    {
+     "wrong": "Cryo-EM requires crystals.",
+     "right": "Cryo-EM needs NO crystals: the sample is frozen in its native state."
+    }
+   ]
+  },
+  {
+   "id": "stat-31",
+   "unit": "u2",
+   "title": "Fix the statement: Genomics and proteomics",
+   "title_ru": "Исправь ошибку: гены и белки",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 9–10"
+   ],
+   "learn": [
+    {
+     "h": "✓ ddNTP TERMINATES the DNA chain.",
+     "b": [
+      "✗ ddNTP continues DNA synthesis."
+     ]
+    },
+    {
+     "h": "✓ It is read from BOTTOM (shortest) to top, 5′ → 3′.",
+     "b": [
+      "✗ The Sanger gel is read from top to bottom."
+     ]
+    },
+    {
+     "h": "✓ Pyrosequencing detects LIGHT (luciferase) from released pyrophosphate.",
+     "b": [
+      "✗ Pyrosequencing uses ddNTP."
+     ]
+    },
+    {
+     "h": "✓ Each chromosome has ONE double-stranded DNA.",
+     "b": [
+      "✗ Each chromosome has two double-stranded DNA molecules."
+     ]
+    },
+    {
+     "h": "✓ Reads → CONTIGS → SCAFFOLDS → genome.",
+     "b": [
+      "✗ Scaffolds are joined into contigs."
+     ]
+    },
+    {
+     "h": "✓ They change EXPRESSION, not the sequence.",
+     "b": [
+      "✗ Epigenetic changes alter the DNA sequence."
+     ]
+    },
+    {
+     "h": "✓ DNA methylation usually SILENCES genes.",
+     "b": [
+      "✗ DNA methylation of cytosine activates genes."
+     ]
+    },
+    {
+     "h": "✓ PARALOGS: duplication, same species. ORTHOLOGS: speciation, different species.",
+     "b": [
+      "✗ Orthologs come from duplication."
+     ]
+    },
+    {
+     "h": "✓ FUNCTIONAL genomics studies functions; STRUCTURAL = mapping and sequencing.",
+     "b": [
+      "✗ Structural genomics studies gene functions."
+     ]
+    },
+    {
+     "h": "✓ RNA polymerase does transcription; DNA polymerase does replication.",
+     "b": [
+      "✗ DNA polymerase does transcription."
+     ]
+    },
+    {
+     "h": "✓ Northern = RNA; WESTERN = protein (Southern = DNA).",
+     "b": [
+      "✗ Northern blot detects protein."
+     ]
+    },
+    {
+     "h": "✓ SDS-PAGE separates by MOLECULAR WEIGHT. Isoelectric focusing: by pI.",
+     "b": [
+      "✗ SDS-PAGE separates by charge."
+     ]
+    },
+    {
+     "h": "✓ First: isoelectric focusing (pI); second: SDS-PAGE (mass).",
+     "b": [
+      "✗ In 2D gel SDS-PAGE is the first dimension."
+     ]
+    },
+    {
+     "h": "✓ Trypsin cuts after LYSINE and ARGININE (carboxyl side).",
+     "b": [
+      "✗ Trypsin cuts at the N-side of any amino acid."
+     ]
+    },
+    {
+     "h": "✓ It starts from the N-TERMINUS and suits SHORT peptides (< 50).",
+     "b": [
+      "✗ Edman degradation starts from the C-terminus and suits long proteins."
+     ]
+    },
+    {
+     "h": "✓ MALDI and ESI are IONIZATION methods of mass spectrometry.",
+     "b": [
+      "✗ MALDI and ESI are gel methods."
+     ]
+    },
+    {
+     "h": "✓ It binds POSITIVE proteins; anion-exchange binds negative ones.",
+     "b": [
+      "✗ Cation-exchange resin binds negative proteins."
+     ]
+    },
+    {
+     "h": "✓ It gives only the COMPOSITION; use yeast two-hybrid or FRET for interactions.",
+     "b": [
+      "✗ Mass spectrometry alone shows which proteins interact."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? ddNTP continues DNA synthesis.",
+     "a": "False. ddNTP TERMINATES the DNA chain."
+    },
+    {
+     "q": "True or false? The Sanger gel is read from top to bottom.",
+     "a": "False. It is read from BOTTOM (shortest) to top, 5′ → 3′."
+    },
+    {
+     "q": "True or false? Pyrosequencing uses ddNTP.",
+     "a": "False. Pyrosequencing detects LIGHT (luciferase) from released pyrophosphate."
+    },
+    {
+     "q": "True or false? Each chromosome has two double-stranded DNA molecules.",
+     "a": "False. Each chromosome has ONE double-stranded DNA."
+    },
+    {
+     "q": "True or false? Scaffolds are joined into contigs.",
+     "a": "False. Reads → CONTIGS → SCAFFOLDS → genome."
+    },
+    {
+     "q": "True or false? Epigenetic changes alter the DNA sequence.",
+     "a": "False. They change EXPRESSION, not the sequence."
+    },
+    {
+     "q": "True or false? DNA methylation of cytosine activates genes.",
+     "a": "False. DNA methylation usually SILENCES genes."
+    },
+    {
+     "q": "True or false? Orthologs come from duplication.",
+     "a": "False. PARALOGS: duplication, same species. ORTHOLOGS: speciation, different species."
+    },
+    {
+     "q": "True or false? Structural genomics studies gene functions.",
+     "a": "False. FUNCTIONAL genomics studies functions; STRUCTURAL = mapping and sequencing."
+    },
+    {
+     "q": "True or false? DNA polymerase does transcription.",
+     "a": "False. RNA polymerase does transcription; DNA polymerase does replication."
+    },
+    {
+     "q": "True or false? Northern blot detects protein.",
+     "a": "False. Northern = RNA; WESTERN = protein (Southern = DNA)."
+    },
+    {
+     "q": "True or false? SDS-PAGE separates by charge.",
+     "a": "False. SDS-PAGE separates by MOLECULAR WEIGHT. Isoelectric focusing: by pI."
+    },
+    {
+     "q": "True or false? In 2D gel SDS-PAGE is the first dimension.",
+     "a": "False. First: isoelectric focusing (pI); second: SDS-PAGE (mass)."
+    },
+    {
+     "q": "True or false? Trypsin cuts at the N-side of any amino acid.",
+     "a": "False. Trypsin cuts after LYSINE and ARGININE (carboxyl side)."
+    },
+    {
+     "q": "True or false? Edman degradation starts from the C-terminus and suits long proteins.",
+     "a": "False. It starts from the N-TERMINUS and suits SHORT peptides (< 50)."
+    },
+    {
+     "q": "True or false? MALDI and ESI are gel methods.",
+     "a": "False. MALDI and ESI are IONIZATION methods of mass spectrometry."
+    },
+    {
+     "q": "True or false? Cation-exchange resin binds negative proteins.",
+     "a": "False. It binds POSITIVE proteins; anion-exchange binds negative ones."
+    },
+    {
+     "q": "True or false? Mass spectrometry alone shows which proteins interact.",
+     "a": "False. It gives only the COMPOSITION; use yeast two-hybrid or FRET for interactions."
+    },
+    {
+     "q": "True or false? EST is a short sequence obtained from cDNA.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "ddNTP continues DNA synthesis.",
+     "a": "ddNTP TERMINATES the DNA chain.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The Sanger gel is read from top to bottom.",
+     "a": "It is read from BOTTOM (shortest) to top, 5′ → 3′.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Pyrosequencing uses ddNTP.",
+     "a": "Pyrosequencing detects LIGHT (luciferase) from released pyrophosphate.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Each chromosome has two double-stranded DNA molecules.",
+     "a": "Each chromosome has ONE double-stranded DNA.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Scaffolds are joined into contigs.",
+     "a": "Reads → CONTIGS → SCAFFOLDS → genome.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Epigenetic changes alter the DNA sequence.",
+     "a": "They change EXPRESSION, not the sequence.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "DNA methylation of cytosine activates genes.",
+     "a": "DNA methylation usually SILENCES genes.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Orthologs come from duplication.",
+     "a": "PARALOGS: duplication, same species. ORTHOLOGS: speciation, different species.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Structural genomics studies gene functions.",
+     "a": "FUNCTIONAL genomics studies functions; STRUCTURAL = mapping and sequencing.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "DNA polymerase does transcription.",
+     "a": "RNA polymerase does transcription; DNA polymerase does replication.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "EST is a short sequence obtained from cDNA.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "ddNTP continues DNA synthesis.",
+     "right": "ddNTP TERMINATES the DNA chain."
+    },
+    {
+     "wrong": "The Sanger gel is read from top to bottom.",
+     "right": "It is read from BOTTOM (shortest) to top, 5′ → 3′."
+    },
+    {
+     "wrong": "Pyrosequencing uses ddNTP.",
+     "right": "Pyrosequencing detects LIGHT (luciferase) from released pyrophosphate."
+    },
+    {
+     "wrong": "Each chromosome has two double-stranded DNA molecules.",
+     "right": "Each chromosome has ONE double-stranded DNA."
+    },
+    {
+     "wrong": "Scaffolds are joined into contigs.",
+     "right": "Reads → CONTIGS → SCAFFOLDS → genome."
+    },
+    {
+     "wrong": "Epigenetic changes alter the DNA sequence.",
+     "right": "They change EXPRESSION, not the sequence."
+    }
+   ]
+  },
+  {
+   "id": "stat-32",
+   "unit": "u2",
+   "title": "Fix the statement: Drugs, records, precision medicine, risks",
+   "title_ru": "Исправь ошибку: лекарства, записи, риски AI",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 0–1, 11, 12, 14, 15"
+   ],
+   "learn": [
+    {
+     "h": "✓ That is a HIT. A LEAD = promising hit that can be optimized.",
+     "b": [
+      "✗ A lead is any molecule active in the first screen."
+     ]
+    },
+    {
+     "h": "✓ PK = what the BODY does to the DRUG (ADME). PD = drug to body.",
+     "b": [
+      "✗ Pharmacokinetics is what the drug does to the body."
+     ]
+    },
+    {
+     "h": "✓ Virtual screening = COMPUTER ranking. Robots = HTS.",
+     "b": [
+      "✗ Virtual screening is done by robots in the lab."
+     ]
+    },
+    {
+     "h": "✓ Phase I = SAFETY and dose in 20–100 healthy people. Phase III = thousands.",
+     "b": [
+      "✗ Phase I tests efficacy in thousands of patients."
+     ]
+    },
+    {
+     "h": "✓ Phase IV is AFTER approval: long-term safety (pharmacovigilance).",
+     "b": [
+      "✗ Phase IV is before approval."
+     ]
+    },
+    {
+     "h": "✓ In vitro = cells in the lab; IN VIVO = living animals; in silico = computer.",
+     "b": [
+      "✗ In vivo tests are done in a test tube."
+     ]
+    },
+    {
+     "h": "✓ AI predictions need EXPERIMENTAL VALIDATION.",
+     "b": [
+      "✗ AI predictions need no experiments."
+     ]
+    },
+    {
+     "h": "✓ Target → hit → lead → optimization → preclinical → clinical → approval → Phase IV.",
+     "b": [
+      "✗ Lead optimization comes before hit discovery."
+     ]
+    },
+    {
+     "h": "✓ PREDICTIVE = what will happen. Descriptive = what happened. Prescriptive = what to do.",
+     "b": [
+      "✗ Descriptive analysis tells what will happen."
+     ]
+    },
+    {
+     "h": "✓ They are SUPERVISED. Clustering, PCA, association rules are unsupervised.",
+     "b": [
+      "✗ Regression and classification are unsupervised."
+     ]
+    },
+    {
+     "h": "✓ NLP understands language; OCR only turns a scan into TEXT.",
+     "b": [
+      "✗ OCR understands the meaning of notes."
+     ]
+    },
+    {
+     "h": "✓ EHR = many providers; EMR = ONE provider.",
+     "b": [
+      "✗ An EMR is shared between many hospitals."
+     ]
+    },
+    {
+     "h": "✓ AI REDUCES administrative work (scribes, coding, scheduling).",
+     "b": [
+      "✗ AI increases administrative work."
+     ]
+    },
+    {
+     "h": "✓ Treatment is fitted to GENES, lifestyle and environment of the patient.",
+     "b": [
+      "✗ Precision medicine gives every patient the same standard drug."
+     ]
+    },
+    {
+     "h": "✓ RAG first RETRIEVES documents, then generates the answer.",
+     "b": [
+      "✗ RAG answers only from memory."
+     ]
+    },
+    {
+     "h": "✓ ZERO-shot gives none; few-shot gives several examples.",
+     "b": [
+      "✗ Few-shot prompting gives no examples."
+     ]
+    },
+    {
+     "h": "✓ Today’s AI is NARROW (ANI): it does specific tasks.",
+     "b": [
+      "✗ Today’s AI is AGI."
+     ]
+    },
+    {
+     "h": "✓ AI can be BIASED if the training data are not representative.",
+     "b": [
+      "✗ AI is always objective."
+     ]
+    },
+    {
+     "h": "✓ AI SUPPORTS the doctor; a human checks and is responsible.",
+     "b": [
+      "✗ AI output replaces the doctor’s decision."
+     ]
+    },
+    {
+     "h": "✓ Remove personal data first (ANONYMIZE): privacy and security.",
+     "b": [
+      "✗ Patient names may be pasted into a public chatbot."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? A lead is any molecule active in the first screen.",
+     "a": "False. That is a HIT. A LEAD = promising hit that can be optimized."
+    },
+    {
+     "q": "True or false? Pharmacokinetics is what the drug does to the body.",
+     "a": "False. PK = what the BODY does to the DRUG (ADME). PD = drug to body."
+    },
+    {
+     "q": "True or false? Virtual screening is done by robots in the lab.",
+     "a": "False. Virtual screening = COMPUTER ranking. Robots = HTS."
+    },
+    {
+     "q": "True or false? Phase I tests efficacy in thousands of patients.",
+     "a": "False. Phase I = SAFETY and dose in 20–100 healthy people. Phase III = thousands."
+    },
+    {
+     "q": "True or false? Phase IV is before approval.",
+     "a": "False. Phase IV is AFTER approval: long-term safety (pharmacovigilance)."
+    },
+    {
+     "q": "True or false? In vivo tests are done in a test tube.",
+     "a": "False. In vitro = cells in the lab; IN VIVO = living animals; in silico = computer."
+    },
+    {
+     "q": "True or false? AI predictions need no experiments.",
+     "a": "False. AI predictions need EXPERIMENTAL VALIDATION."
+    },
+    {
+     "q": "True or false? Lead optimization comes before hit discovery.",
+     "a": "False. Target → hit → lead → optimization → preclinical → clinical → approval → Phase IV."
+    },
+    {
+     "q": "True or false? Descriptive analysis tells what will happen.",
+     "a": "False. PREDICTIVE = what will happen. Descriptive = what happened. Prescriptive = what to do."
+    },
+    {
+     "q": "True or false? Regression and classification are unsupervised.",
+     "a": "False. They are SUPERVISED. Clustering, PCA, association rules are unsupervised."
+    },
+    {
+     "q": "True or false? OCR understands the meaning of notes.",
+     "a": "False. NLP understands language; OCR only turns a scan into TEXT."
+    },
+    {
+     "q": "True or false? An EMR is shared between many hospitals.",
+     "a": "False. EHR = many providers; EMR = ONE provider."
+    },
+    {
+     "q": "True or false? AI increases administrative work.",
+     "a": "False. AI REDUCES administrative work (scribes, coding, scheduling)."
+    },
+    {
+     "q": "True or false? Precision medicine gives every patient the same standard drug.",
+     "a": "False. Treatment is fitted to GENES, lifestyle and environment of the patient."
+    },
+    {
+     "q": "True or false? RAG answers only from memory.",
+     "a": "False. RAG first RETRIEVES documents, then generates the answer."
+    },
+    {
+     "q": "True or false? Few-shot prompting gives no examples.",
+     "a": "False. ZERO-shot gives none; few-shot gives several examples."
+    },
+    {
+     "q": "True or false? Today’s AI is AGI.",
+     "a": "False. Today’s AI is NARROW (ANI): it does specific tasks."
+    },
+    {
+     "q": "True or false? AI is always objective.",
+     "a": "False. AI can be BIASED if the training data are not representative."
+    },
+    {
+     "q": "True or false? AI output replaces the doctor’s decision.",
+     "a": "False. AI SUPPORTS the doctor; a human checks and is responsible."
+    },
+    {
+     "q": "True or false? Patient names may be pasted into a public chatbot.",
+     "a": "False. Remove personal data first (ANONYMIZE): privacy and security."
+    },
+    {
+     "q": "True or false? A PHR is maintained by the patient.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "A lead is any molecule active in the first screen.",
+     "a": "That is a HIT. A LEAD = promising hit that can be optimized.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Pharmacokinetics is what the drug does to the body.",
+     "a": "PK = what the BODY does to the DRUG (ADME). PD = drug to body.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Virtual screening is done by robots in the lab.",
+     "a": "Virtual screening = COMPUTER ranking. Robots = HTS.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Phase I tests efficacy in thousands of patients.",
+     "a": "Phase I = SAFETY and dose in 20–100 healthy people. Phase III = thousands.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Phase IV is before approval.",
+     "a": "Phase IV is AFTER approval: long-term safety (pharmacovigilance).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In vivo tests are done in a test tube.",
+     "a": "In vitro = cells in the lab; IN VIVO = living animals; in silico = computer.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "AI predictions need no experiments.",
+     "a": "AI predictions need EXPERIMENTAL VALIDATION.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Lead optimization comes before hit discovery.",
+     "a": "Target → hit → lead → optimization → preclinical → clinical → approval → Phase IV.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Descriptive analysis tells what will happen.",
+     "a": "PREDICTIVE = what will happen. Descriptive = what happened. Prescriptive = what to do.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Regression and classification are unsupervised.",
+     "a": "They are SUPERVISED. Clustering, PCA, association rules are unsupervised.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A PHR is maintained by the patient.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "A lead is any molecule active in the first screen.",
+     "right": "That is a HIT. A LEAD = promising hit that can be optimized."
+    },
+    {
+     "wrong": "Pharmacokinetics is what the drug does to the body.",
+     "right": "PK = what the BODY does to the DRUG (ADME). PD = drug to body."
+    },
+    {
+     "wrong": "Virtual screening is done by robots in the lab.",
+     "right": "Virtual screening = COMPUTER ranking. Robots = HTS."
+    },
+    {
+     "wrong": "Phase I tests efficacy in thousands of patients.",
+     "right": "Phase I = SAFETY and dose in 20–100 healthy people. Phase III = thousands."
+    },
+    {
+     "wrong": "Phase IV is before approval.",
+     "right": "Phase IV is AFTER approval: long-term safety (pharmacovigilance)."
+    },
+    {
+     "wrong": "In vivo tests are done in a test tube.",
+     "right": "In vitro = cells in the lab; IN VIVO = living animals; in silico = computer."
+    }
+   ]
+  },
+  {
+   "id": "stat-33",
+   "unit": "u2",
+   "title": "Fix the statement: Medical images and CNN",
+   "title_ru": "Исправь ошибку: снимки и CNN",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "Lec 13"
+   ],
+   "learn": [
+    {
+     "h": "✓ Bone (high density) is WHITE; lungs (air) are black.",
+     "b": [
+      "✗ Bone is black in an X-ray image."
+     ]
+    },
+    {
+     "h": "✓ X-ray = 2D projection; CT = 3D (tomography).",
+     "b": [
+      "✗ An X-ray image is 3D."
+     ]
+    },
+    {
+     "h": "✓ MRI has NO ionizing radiation. CT ≈ 10 mSv, X-ray ≈ 0.15 mSv.",
+     "b": [
+      "✗ MRI gives a high radiation dose."
+     ]
+    },
+    {
+     "h": "✓ PET is better (4–5 mm); SPECT 10–20 mm, but cheaper.",
+     "b": [
+      "✗ SPECT has better resolution than PET."
+     ]
+    },
+    {
+     "h": "✓ A-mode = 1D amplitude; B-mode = 2D; M-mode = motion; Doppler = velocity.",
+     "b": [
+      "✗ A-mode shows a 2D picture."
+     ]
+    },
+    {
+     "h": "✓ fMRI shows BRAIN ACTIVITY through blood flow.",
+     "b": [
+      "✗ fMRI shows bones."
+     ]
+    },
+    {
+     "h": "✓ DSA shows only VESSELS (contrast image minus mask).",
+     "b": [
+      "✗ DSA shows soft tissue."
+     ]
+    },
+    {
+     "h": "✓ To double SNR you need 4 TIMES the dose (SNR ∝ √dose).",
+     "b": [
+      "✗ To double SNR double the dose."
+     ]
+    },
+    {
+     "h": "✓ Put the patient CLOSE to the detector and the source FAR away; small focal spot.",
+     "b": [
+      "✗ A longer patient–detector distance improves sharpness."
+     ]
+    },
+    {
+     "h": "✓ That is the MEAN filter. Gaussian: closer pixels weigh more.",
+     "b": [
+      "✗ Gaussian filter gives all neighbours equal weight."
+     ]
+    },
+    {
+     "h": "✓ CLASSIFICATION gives the label; SEGMENTATION marks the region.",
+     "b": [
+      "✗ Segmentation says which disease the image shows."
+     ]
+    },
+    {
+     "h": "✓ Padding KEEPS the size after convolution.",
+     "b": [
+      "✗ Padding makes the output smaller."
+     ]
+    },
+    {
+     "h": "✓ A larger stride gives a SMALLER output.",
+     "b": [
+      "✗ A larger stride gives a larger output."
+     ]
+    },
+    {
+     "h": "✓ MAX pooling takes the largest value; mean pooling the average.",
+     "b": [
+      "✗ Max pooling takes the average."
+     ]
+    },
+    {
+     "h": "✓ The ENCODER reduces it; the DECODER restores the size; copy-and-crop keeps details.",
+     "b": [
+      "✗ In U-Net the decoder reduces the image."
+     ]
+    },
+    {
+     "h": "✓ CNN LEARNS its kernels during training.",
+     "b": [
+      "✗ CNN kernels are written by hand."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? Bone is black in an X-ray image.",
+     "a": "False. Bone (high density) is WHITE; lungs (air) are black."
+    },
+    {
+     "q": "True or false? An X-ray image is 3D.",
+     "a": "False. X-ray = 2D projection; CT = 3D (tomography)."
+    },
+    {
+     "q": "True or false? MRI gives a high radiation dose.",
+     "a": "False. MRI has NO ionizing radiation. CT ≈ 10 mSv, X-ray ≈ 0.15 mSv."
+    },
+    {
+     "q": "True or false? SPECT has better resolution than PET.",
+     "a": "False. PET is better (4–5 mm); SPECT 10–20 mm, but cheaper."
+    },
+    {
+     "q": "True or false? A-mode shows a 2D picture.",
+     "a": "False. A-mode = 1D amplitude; B-mode = 2D; M-mode = motion; Doppler = velocity."
+    },
+    {
+     "q": "True or false? fMRI shows bones.",
+     "a": "False. fMRI shows BRAIN ACTIVITY through blood flow."
+    },
+    {
+     "q": "True or false? DSA shows soft tissue.",
+     "a": "False. DSA shows only VESSELS (contrast image minus mask)."
+    },
+    {
+     "q": "True or false? To double SNR double the dose.",
+     "a": "False. To double SNR you need 4 TIMES the dose (SNR ∝ √dose)."
+    },
+    {
+     "q": "True or false? A longer patient–detector distance improves sharpness.",
+     "a": "False. Put the patient CLOSE to the detector and the source FAR away; small focal spot."
+    },
+    {
+     "q": "True or false? Gaussian filter gives all neighbours equal weight.",
+     "a": "False. That is the MEAN filter. Gaussian: closer pixels weigh more."
+    },
+    {
+     "q": "True or false? Segmentation says which disease the image shows.",
+     "a": "False. CLASSIFICATION gives the label; SEGMENTATION marks the region."
+    },
+    {
+     "q": "True or false? Padding makes the output smaller.",
+     "a": "False. Padding KEEPS the size after convolution."
+    },
+    {
+     "q": "True or false? A larger stride gives a larger output.",
+     "a": "False. A larger stride gives a SMALLER output."
+    },
+    {
+     "q": "True or false? Max pooling takes the average.",
+     "a": "False. MAX pooling takes the largest value; mean pooling the average."
+    },
+    {
+     "q": "True or false? In U-Net the decoder reduces the image.",
+     "a": "False. The ENCODER reduces it; the DECODER restores the size; copy-and-crop keeps details."
+    },
+    {
+     "q": "True or false? CNN kernels are written by hand.",
+     "a": "False. CNN LEARNS its kernels during training."
+    },
+    {
+     "q": "True or false? PET detects two 511 keV gamma rays at 180°.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Bone is black in an X-ray image.",
+     "a": "Bone (high density) is WHITE; lungs (air) are black.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "An X-ray image is 3D.",
+     "a": "X-ray = 2D projection; CT = 3D (tomography).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "MRI gives a high radiation dose.",
+     "a": "MRI has NO ionizing radiation. CT ≈ 10 mSv, X-ray ≈ 0.15 mSv.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "SPECT has better resolution than PET.",
+     "a": "PET is better (4–5 mm); SPECT 10–20 mm, but cheaper.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A-mode shows a 2D picture.",
+     "a": "A-mode = 1D amplitude; B-mode = 2D; M-mode = motion; Doppler = velocity.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "fMRI shows bones.",
+     "a": "fMRI shows BRAIN ACTIVITY through blood flow.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "DSA shows soft tissue.",
+     "a": "DSA shows only VESSELS (contrast image minus mask).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "To double SNR double the dose.",
+     "a": "To double SNR you need 4 TIMES the dose (SNR ∝ √dose).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A longer patient–detector distance improves sharpness.",
+     "a": "Put the patient CLOSE to the detector and the source FAR away; small focal spot.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Gaussian filter gives all neighbours equal weight.",
+     "a": "That is the MEAN filter. Gaussian: closer pixels weigh more.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "PET detects two 511 keV gamma rays at 180°.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Bone is black in an X-ray image.",
+     "right": "Bone (high density) is WHITE; lungs (air) are black."
+    },
+    {
+     "wrong": "An X-ray image is 3D.",
+     "right": "X-ray = 2D projection; CT = 3D (tomography)."
+    },
+    {
+     "wrong": "MRI gives a high radiation dose.",
+     "right": "MRI has NO ionizing radiation. CT ≈ 10 mSv, X-ray ≈ 0.15 mSv."
+    },
+    {
+     "wrong": "SPECT has better resolution than PET.",
+     "right": "PET is better (4–5 mm); SPECT 10–20 mm, but cheaper."
+    },
+    {
+     "wrong": "A-mode shows a 2D picture.",
+     "right": "A-mode = 1D amplitude; B-mode = 2D; M-mode = motion; Doppler = velocity."
+    },
+    {
+     "wrong": "fMRI shows bones.",
+     "right": "fMRI shows BRAIN ACTIVITY through blood flow."
+    }
+   ]
+  },
+  {
    "id": "stat-14",
    "unit": "u4",
    "title": "Reserve formulas",
@@ -2856,6 +6681,273 @@
      "q": "U-Net: input 512×512, conv 5×5 (no padding), max pool 2×2. A = size after two convolutions on level 2, B = size after two convolutions on level 4. (retake 2025)",
      "a": "512 → 508 → 504 → 252 → 248 → 244 (A) → 122 → 118 → 114 → 57 → 53 → 49 (B). A = 244×244, B = 49×49.",
      "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-22",
+   "unit": "u4",
+   "title": "Big mock: 2026 guideline, 90 min",
+   "title_ru": "Большой пробник: формат гайда 2026",
+   "prio": 1,
+   "min": 90,
+   "src": [
+    "Final Exam Guideline 2026",
+    "Lec 1–15"
+   ],
+   "learn": [
+    {
+     "h": "90 minutes (guideline 2026)",
+     "b": [
+      "Section 2 first: 16 questions × 3 = 48 points, 30 min",
+      "Section 1: 15 questions × 2 = 30 points, 15 min",
+      "Section 3: 5 problems × 5 points, 40 min",
+      "Last 5 min: no empty lines"
+     ],
+     "ru": "В этом формате задание 2 самое дорогое"
+    }
+   ],
+   "check": [
+    {
+     "q": "Which section gives most points in the 2026 format?",
+     "a": "Section 2: 16 × 3 = 48"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Researchers start from patients with lung cancer and healthy people and ask about past smoking.",
+     "a": "Case-control study",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Every patient takes drug A, then a pause, then drug B.",
+     "a": "Crossover design",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Age is linked both to coffee drinking and to heart disease and distorts the result.",
+     "a": "Confounder",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Predicts the probability of disease yes / no from age and smoking.",
+     "a": "Logistic regression",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "A patient moved to another city before relapse.",
+     "a": "Censoring",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Instant risk of death at time t for those still alive.",
+     "a": "Hazard h(t)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Independent functional and folding unit of a protein.",
+     "a": "Domain",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Expected number of random hits; near zero is best.",
+     "a": "E-value",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Uses ddNTP to stop DNA synthesis.",
+     "a": "Sanger sequencing",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Shows large complexes in native state, frozen, without crystals.",
+     "a": "Cryo-EM",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Molecule that shows activity against the target in the first assay.",
+     "a": "Hit",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Chatbot invents a reference that does not exist.",
+     "a": "Hallucination",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "SHAP and LIME belong to this field.",
+     "a": "Explainability (XAI)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Detects two gamma rays flying in opposite directions after FDG decay.",
+     "a": "PET",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Reduction of entropy after splitting a node.",
+     "a": "Information gain",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "Relative risk is calculated in a case-control study.",
+     "a": "Case-control gives ODDS RATIO; cohort gives RR.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A cross-sectional study measures incidence and proves cause.",
+     "a": "It measures PREVALENCE at one time and CANNOT prove cause.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A pie chart shows change over time.",
+     "a": "LINE = time, PIE = proportions, BAR = categories, HISTOGRAM = numeric distribution, SCATTER = two variables.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "R² = 0.17 means the model is 17% accurate.",
+     "a": "17% of the VARIANCE of y is explained by the model.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "S(t) is the probability to die before t.",
+     "a": "S(t) = P(T > t): the probability to SURVIVE beyond t.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A censored patient lowers the survival curve.",
+     "a": "Censoring lowers only the number AT RISK; the curve drops only at an event.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "BLOSUM80 is for distant sequences.",
+     "a": "BLOSUM: LOW number = distant. BLOSUM80 is for CLOSE ones.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A motif folds independently.",
+     "a": "A DOMAIN folds independently. A motif is a short conserved pattern.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Homology modeling needs no template.",
+     "a": "It NEEDS a template (known 3D structure). Ab initio needs none.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Cryo-EM requires crystals.",
+     "a": "Cryo-EM needs NO crystals: the sample is frozen in its native state.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Epigenetic changes alter the DNA sequence.",
+     "a": "They change EXPRESSION, not the sequence.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Orthologs come from duplication.",
+     "a": "PARALOGS: duplication, same species. ORTHOLOGS: speciation, different species.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Phase IV is before approval.",
+     "a": "Phase IV is AFTER approval: long-term safety (pharmacovigilance).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Descriptive analysis tells what will happen.",
+     "a": "PREDICTIVE = what will happen. Descriptive = what happened. Prescriptive = what to do.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "To double SNR double the dose.",
+     "a": "To double SNR you need 4 TIMES the dose (SNR ∝ √dose).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Randomization reduces confounding and bias.",
+     "a": "N/A (true)",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "True [1,0,1,1,0,0,1,0], P = [0.9, 0.4, 0.65, 0.3, 0.6, 0.2, 0.8, 0.1], threshold 0.5. Find the confusion matrix, sensitivity, specificity, accuracy, AUC and Youden J.",
+     "a": "TP = 3, FN = 1, FP = 1, TN = 3. Sens = 3/4 = 0.75, Spec = 3/4 = 0.75. Accuracy = 6/8 = 0.75. AUC = 14/16 = 0.88. Youden J = 0.50.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "K-means, k = 2, values {2, 4, 10, 12, 3, 20, 30, 11, 25}, start centres 2 and 30.",
+     "a": "{2, 3, 4, 10, 11, 12} mean 7; {20, 25, 30} mean 25 → the same groups → stop",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "6 patients after heart surgery. At risk 6, 4, 3, 1 with one event at 3, 8, 10, 15 months. Find S(t) at each time and the median. (Lec 3)",
+     "a": "S(3) = 5/6 = 0.833; S(8) = 0.833×3/4 = 0.625; S(10) = 0.625×2/3 = 0.417; S(15) = 0. Median = 10 months.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Case-control: brain cancer 15 used a phone, 5 did not; controls 10 used, 30 did not. Find OR and explain.",
+     "a": "OR = (15×30)/(10×5) = 450/50 = 9: the odds of exposure are 9 times higher in cases → strong association.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "A drug should lower BP by 15 mmHg (σ = 4). In 100 patients the mean is 14. Test at α = 0.05.",
+     "a": "H₀: μ = 15. z = (14 − 15)/(4/10) = −2.5; |z| > 1.96 → reject H₀.",
+     "pts": 5
+    },
+    {
+     "t": "calc",
+     "q": "Align ACGTC and ATC globally (Needleman–Wunsch), match +1, mismatch −1, gap −2. Show the matrix and the path.",
+     "a": "Matrix rows: 0 −2 −4 −6 | −2 1 −1 −3 | −4 −1 0 0 | −6 −3 −2 −1 | −8 −5 −2 −3 | −10 −7 −4 −1. Score = −1. Alignment: ACGTC / A––TC (3 matches, 2 gaps: 3 − 4 = −1). Identity 3/5 = 60%.",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Describe the drug discovery pipeline and one use of AI at each step.",
+     "a": "Target (AI: omics, AlphaFold) → hit (virtual screening) → lead → optimization (ADMET prediction, generative design) → preclinical (toxicity prediction) → Phase I, II, III (patient recruitment) → approval → Phase IV (signal detection).",
+     "pts": 5
+    },
+    {
+     "t": "short",
+     "q": "Name four risks of AI in medicine and a solution for each.",
+     "a": "Bias → diverse data; privacy → anonymization; black box → explainable AI (SHAP, LIME); hallucination → human check, RAG. The doctor stays responsible.",
+     "pts": 5
     }
    ],
    "traps": []
