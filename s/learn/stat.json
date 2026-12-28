@@ -1,0 +1,2864 @@
+{
+ "subject": "stat",
+ "name": "AI in Medicine & Biostatistics",
+ "name_ru": "AI и биостатистика",
+ "nb": "ainb.html",
+ "exam": {
+  "when": "пересдача, дату спросили у профессора",
+  "need": "минимум ≈65/100 (≈45 с посещаемостью), цель — максимум",
+  "allowed": "своя рукописная тетрадь и калькулятор (так было в 2025, на пересдаче уточняем)",
+  "format": [
+   "Section 1: 15 слов из списка × 2 = 30",
+   "Section 2: 10 утверждений исправить × 3 = 30",
+   "Section 3: 4 задачи × 10 = 40, из них 80% за ход решения"
+  ]
+ },
+ "how": "Каждый день один раздел: «Учить» → переписать эту страницу в тетрадь от руки → «Проверить» → «Экзамен». Последним идёт пробник на 60 минут.",
+ "units": [
+  {
+   "id": "u3",
+   "title": "Section 3: problems",
+   "title_ru": "Задание 3: задачи (40 баллов)"
+  },
+  {
+   "id": "u1",
+   "title": "Section 1: keywords",
+   "title_ru": "Задание 1: ключевые слова (30 баллов)"
+  },
+  {
+   "id": "u2",
+   "title": "Section 2: fix the statement",
+   "title_ru": "Задание 2: исправить утверждение (30 баллов)"
+  },
+  {
+   "id": "u4",
+   "title": "Reserve and mock",
+   "title_ru": "Запас и пробник"
+  }
+ ],
+ "topics": [
+  {
+   "id": "stat-07",
+   "unit": "u3",
+   "title": "Confusion matrix, ROC, AUC",
+   "title_ru": "Матрица ошибок, ROC, AUC",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Compare: probability ≥ threshold → predicted 1, else 0.",
+      "TP: true 1, pred 1 · FN: true 1, pred 0 · FP: true 0, pred 1 · TN: true 0, pred 0.",
+      "Sensitivity = TP/(TP+FN) · Specificity = TN/(TN+FP) · Accuracy = (TP+TN)/all · Precision = TP/(TP+FP).",
+      "ROC: for every threshold plot x = 1 − specificity = FP/(all 0), y = sensitivity. Join points from (0,0) to (1,1), draw the diagonal.",
+      "AUC = pairs (one 1, one 0) where the 1 has the higher score ÷ all pairs (tie = 0.5)."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Data: True 0,0,1,0,0,1,1,0,1,0 · P 0.8, 0.5, 0.6, 0.2, 0.7, 0.9, 0.4, 0.1, 0.75, 0.55 · threshold 0.5",
+      "a: ≥ 0.5 → TP = 3, FN = 1, FP = 4, TN = 2 (if only > 0.5: FP = 3, TN = 3 — write which rule you use)",
+      "b: Sens = 3/4 = 0.75 · Spec = 2/6 = 0.33",
+      "c: ROC points (x, y): (0, 0.25) (0.17, 0.5) (0.33, 0.75) (0.67, 0.75) (0.67, 1) (1, 1)",
+      "d: Scores of 1: 0.9 beats 6 zeros, 0.75 → 5, 0.6 → 4, 0.4 → 2. AUC = 17/(4×6) = 0.71 → acceptable model"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Sensitivity = ?",
+     "a": "TP / (TP + FN)"
+    },
+    {
+     "q": "Specificity = ?",
+     "a": "TN / (TN + FP)"
+    },
+    {
+     "q": "Precision = ?",
+     "a": "TP / (TP + FP)"
+    },
+    {
+     "q": "Axes of ROC?",
+     "a": "x = 1 − specificity, y = sensitivity"
+    },
+    {
+     "q": "How to count AUC by hand?",
+     "a": "Pairs where the ill score is higher than the healthy score ÷ all pairs"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "True labels [0,0,1,0,0,1,1,0,1,0], predicted probabilities [0.8, 0.5, 0.6, 0.2, 0.7, 0.9, 0.4, 0.1, 0.75, 0.55]. a) Confusion matrix, threshold 0.5. b) Sensitivity and specificity. c) ROC plot. d) AUC. (retake 2025)",
+     "a": "a) ≥ 0.5 → TP = 3, FN = 1, FP = 4, TN = 2 (if only > 0.5: FP = 3, TN = 3 — write which rule you use)\nb) Sens = 3/4 = 0.75 · Spec = 2/6 = 0.33\nc) ROC points (x, y): (0, 0.25) (0.17, 0.5) (0.33, 0.75) (0.67, 0.75) (0.67, 1) (1, 1)\nd) Scores of 1: 0.9 beats 6 zeros, 0.75 → 5, 0.6 → 4, 0.4 → 2. AUC = 17/(4×6) = 0.71 → acceptable model",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "True [1,0,1,1,0,0,1,0], P = [0.9, 0.4, 0.65, 0.3, 0.6, 0.2, 0.8, 0.1], threshold 0.5. Find the confusion matrix, sensitivity, specificity, accuracy, AUC and Youden J.",
+     "a": "TP = 3, FN = 1, FP = 1, TN = 3. Sens = 3/4 = 0.75, Spec = 3/4 = 0.75. Accuracy = 6/8 = 0.75. AUC = 14/16 = 0.88. Youden J = 0.50.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "TP = 40, FP = 10, FN = 20, TN = 130. Find sensitivity, specificity, precision, accuracy and F1.",
+     "a": "Sens 40/60 = 0.67; Spec 130/140 = 0.93; Precision 40/50 = 0.80; Accuracy 170/200 = 0.85; F1 = 2×0.80×0.67/(0.80+0.67) = 0.73.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-08",
+   "unit": "u3",
+   "title": "Decision tree: entropy, Gini, information gain",
+   "title_ru": "Дерево решений",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Parent: count yes / no. S = −Σp·log₂p (log₂p = ln p / ln 2). Gini = 1 − Σp².",
+      "For every feature: split, count yes / no in each child, find S of each child.",
+      "Weighted S = Σ(nᵢ/N)·Sᵢ. IG = S(parent) − weighted S.",
+      "Root = feature with the BIGGEST IG (= smallest Gini).",
+      "Number feature (age): sort it, try a cut between neighbours where the answer changes.",
+      "Repeat in every child until it is pure (S = 0). Draw the tree."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Entropy, ready: 1:1 → 1.00 · 1:2 → 0.92 · 1:3 → 0.81 · 1:4 → 0.72 · 1:5 → 0.65 · 1:6 → 0.59 · 2:3 → 0.97 · 2:5 → 0.86 · 3:4 → 0.99 · 3:5 → 0.95 · 1:7 → 0.54 · 3:7 → 0.88",
+      "Data: 10 patients, Heart disease 5 yes / 5 no → S = 1, Gini = 0.5 (retake 2025)",
+      "BP: High 4 yes 1 no (S 0.72) · Normal 1 yes 4 no (0.72) → weighted 0.72 → IG = 0.28",
+      "Chol, Diabetes: 3:3 and 2:2 → S = 1 → IG = 0 (useless)",
+      "Age, cut 37: ≤ 37: 0 yes 3 no (S 0) · > 37: 5 yes 2 no (0.86) → 0.7 × 0.86 = 0.60 → IG = 0.40 → ROOT",
+      "Tree: Age ≤ 37 → NO. Age > 37 → BP High → YES; BP Normal → 1 yes 2 no → mostly NO",
+      "Careful!: In the lecture table patient 3 has NORMAL BP: High 4:0, Normal 1:5 (S 0.65) → IG = 1 − 0.39 = 0.61 → root = BP"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Entropy formula?",
+     "a": "S = −Σ p·log₂p"
+    },
+    {
+     "q": "Gini formula?",
+     "a": "1 − Σp²"
+    },
+    {
+     "q": "Information gain?",
+     "a": "S(parent) − Σ(nᵢ/N)·Sᵢ"
+    },
+    {
+     "q": "Which feature is the root?",
+     "a": "Biggest IG = smallest weighted Gini"
+    },
+    {
+     "q": "Entropy of 5:5 and of 4:0?",
+     "a": "1 and 0"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Build the best decision tree (show Gini, entropy or information gain). ID: age, BP, cholesterol, diabetes → heart disease. 1: 45 High Normal Yes → Yes; 2: 50 Normal High No → Yes; 3: 30 High Normal Yes → No; 4: 35 Normal Normal No → No; 5: 60 High High Yes → Yes; 6: 40 Normal High No → No; 7: 62 High High No → Yes; 8: 27 Normal High Yes → No; 9: 39 High Normal Yes → Yes; 10: 55 Normal High Yes → No. (retake 2025)",
+     "a": "Data: 10 patients, Heart disease 5 yes / 5 no → S = 1, Gini = 0.5 (retake 2025)\nBP: High 4 yes 1 no (S 0.72) · Normal 1 yes 4 no (0.72) → weighted 0.72 → IG = 0.28\nChol, Diabetes: 3:3 and 2:2 → S = 1 → IG = 0 (useless)\nAge, cut 37: ≤ 37: 0 yes 3 no (S 0) · > 37: 5 yes 2 no (0.86) → 0.7 × 0.86 = 0.60 → IG = 0.40 → ROOT\nTree: Age ≤ 37 → NO. Age > 37 → BP High → YES; BP Normal → 1 yes 2 no → mostly NO",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "The same table as in Lecture 10, but patient 3 has NORMAL blood pressure. Which feature is the root?",
+     "a": "BP High 4 yes 0 no (S = 0); Normal 1 yes 5 no (S = 0.65). Weighted = 0.6 × 0.65 = 0.39. IG = 1 − 0.39 = 0.61, bigger than age (0.40), cholesterol (0), diabetes (0). Root = blood pressure.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "8 patients, 4 ill and 4 healthy. Smoking: yes 3 ill 1 healthy, no 1 ill 3 healthy. Chest pain: yes 4 ill 1 healthy, no 0 ill 3 healthy. Choose the root by information gain.",
+     "a": "Parent 4/4 → S = 1. Smoking: 3:1 and 1:3 → S 0.81 each → weighted 0.81 → IG = 0.19. Chest pain: yes 4:1 (S 0.72), no 0:3 (S 0) → 5/8 × 0.72 = 0.45 → IG = 0.55. Root = chest pain. “No” branch is pure (healthy); split the “yes” branch by smoking.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-09",
+   "unit": "u3",
+   "title": "Convolution → ReLU → pooling → deconvolution",
+   "title_ru": "Свёртка по шагам",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Convolution: put the 3×3 kernel on the top-left corner, multiply cell by cell, add up, move 1 step. Output size = (n + 2p − f)/s + 1 → 6×6 with 3×3 = 4×4.",
+      "ReLU: negative → 0.",
+      "Mean pooling 2×2, stride 2: average of 4 cells (max pooling: the biggest). 4×4 → 2×2.",
+      "Deconvolution (transpose, stride 1): each number × whole kernel, put it at its place, add overlaps. Size = n + f − 1 → 2×2 with 3×3 = 4×4."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Kernel: 0 −1 0 | −1 3 −1 | 0 −1 0 → quick rule: 3 × centre − up − down − left − right",
+      "First cell: 3×9 − 5 − (−3) − 1 − 4 = 20",
+      "Convolution: 20 1 −58 32 | −27 −2 18 −21 | −8 4 −3 −1 | 10 −26 5 −9",
+      "ReLU: 20 1 0 32 | 0 0 18 0 | 0 4 0 0 | 10 0 5 0",
+      "Mean pool: (20+1+0+0)/4 = 5.25 · (0+32+18+0)/4 = 12.5 · (0+4+10+0)/4 = 3.5 · 5/4 = 1.25",
+      "Deconvolution: 0 −5.25 −12.5 0 | −5.25 −0.25 31 −12.5 | −3.5 4 −12.25 −1.25 | 0 −3.5 −1.25 0"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Output size of convolution?",
+     "a": "(n + 2p − f)/s + 1"
+    },
+    {
+     "q": "ReLU(−7), ReLU(4)?",
+     "a": "0 and 4"
+    },
+    {
+     "q": "Mean pool of 20, 1, 0, 0?",
+     "a": "5.25"
+    },
+    {
+     "q": "Size of 2×2 after deconvolution with 3×3, stride 1?",
+     "a": "4×4 (n + f − 1)"
+    },
+    {
+     "q": "Fast rule for the kernel 0 −1 0 / −1 3 −1 / 0 −1 0?",
+     "a": "3 × centre − 4 neighbours"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Image rows: 6 5 6 8 2 2 / 1 9 4 −9 10 1 / 0 −3 5 9 4 7 / 9 4 7 9 7 3 / 3 7 −1 7 6 8 / 0 5 2 2 5 1. Kernel: 0 −1 0 / −1 3 −1 / 0 −1 0. a) Convolution. b) ReLU. c) 2×2 mean pooling. d) Deconvolution with the same kernel. (retake 2025)",
+     "a": "a) 20 1 −58 32 | −27 −2 18 −21 | −8 4 −3 −1 | 10 −26 5 −9\nb) 20 1 0 32 | 0 0 18 0 | 0 4 0 0 | 10 0 5 0\nc) 5.25 12.5 | 3.5 1.25\nd) 0 −5.25 −12.5 0 | −5.25 −0.25 31 −12.5 | −3.5 4 −12.25 −1.25 | 0 −3.5 −1.25 0",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Image rows: 5 2 1 0 / 4 6 0 1 / 7 3 2 2 / 1 0 9 8. Kernel rows: 1 0 −1 (three times). Do the convolution, ReLU and 2×2 mean pooling.",
+     "a": "First cell: (5+4+7) − (1+0+2) = 13. Convolution: 13 8 | 1 −2. ReLU: 13 8 | 1 0. Mean pool: 5.5. Output size (4 − 3)/1 + 1 = 2 → 2×2.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Output size for input 32×32, kernel 5×5, padding 2, stride 1? And with stride 3, padding 0?",
+     "a": "(32 + 4 − 5)/1 + 1 = 32 → 32×32. (32 − 5)/3 + 1 = 10 → 10×10.",
+     "pts": 5
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-10",
+   "unit": "u3",
+   "title": "Softmax and batch normalization",
+   "title_ru": "Softmax и BN",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Softmax: 1) e^z for each score. 2) Sum them. 3) Divide each by the sum. 4) Check: total = 1. The biggest score = predicted class.",
+      "BN: 1) mean μ. 2) variance σ² = Σ(x − μ)²/m (divide by m, not m − 1). 3) x̂ = (x − μ)/√(σ² + ε). 4) y = γ·x̂ + β (γ = 1, β = 0 if not given)."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Data: z = {1, −2, 6, 9, −1}",
+      "e^z: 2.718 · 0.135 · 403.43 · 8103.08 · 0.368 → sum = 8509.73",
+      "p: 0.0003 · 0.00002 · 0.047 · 0.952 · 0.00004 → class 4 (95%)",
+      "BN: x = {2, 4, 6, 8}: μ = 5, σ² = (9+1+1+9)/4 = 5, √5 = 2.236 → −1.34, −0.45, 0.45, 1.34"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Softmax steps?",
+     "a": "e^z → sum → divide"
+    },
+    {
+     "q": "Sum of softmax probabilities?",
+     "a": "1"
+    },
+    {
+     "q": "BN formula?",
+     "a": "(x − μ)/√(σ² + ε), then γx̂ + β"
+    },
+    {
+     "q": "In BN variance is divided by…?",
+     "a": "m (all values), not m − 1"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Feature scores after CNN: y = {1, −2, 6, 9, −1}. Convert them into probabilities with Softmax. (retake 2025)",
+     "a": "e^y: 2.718, 0.135, 403.43, 8103.08, 0.368; sum 8509.73.\np: 0.0003, 0.00002, 0.047, 0.952, 0.00004. Class 4.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Softmax for z = {2, 0, 3}.",
+     "a": "e^z: 7.389, 1, 20.086; sum = 28.475. p = 0.259, 0.035, 0.705 (sum 1). Class 3.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Batch normalization for {1, 3, 5, 7} (γ = 1, β = 0).",
+     "a": "μ = 4, σ² = (9+1+1+9)/4 = 5, √5 = 2.236 → −1.34, −0.45, 0.45, 1.34",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-11",
+   "unit": "u3",
+   "title": "K-means and hierarchical clustering",
+   "title_ru": "Кластеры",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "K-means: 1) take k start centres (e.g. min and max). 2) Each point → nearest centre. 3) New centre = mean of the group. 4) Repeat until groups do not change.",
+      "Hierarchical: 1) distance d = √[(x₁−x₂)² + (y₁−y₂)² + (z₁−z₂)²] for the pairs. 2) Join the closest pair. 3) New distance = average (UPGMA) or nearest (single link). 4) Repeat, draw the dendrogram, cut it into groups."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "K-means: {0,3,1,5,1,8,9,5,0,7}, k = 2, start 0 and 9",
+      "Groups: {0,0,1,1,3} mean 1 · {5,5,7,8,9} mean 34/5 = 6.8 → repeat: the same → stop",
+      "Hierarchical: g1 (10, 8, 10) … g10, 3 hours. Look for similar rows, count only close pairs",
+      "Closest pairs: g3–g5 0.71 · g2–g4 0.87 · +g10 1.04 · +g9 1.14 · g8 to g3 1.65 · g1–g6 2.29 · +g7 5.12",
+      "Answer: 3 groups: {g1, g6, g7} · {g2, g4, g9, g10} · {g3, g5, g8}",
+      "Dendrogram: ((g1,g6),g7)   (((g2,g4),g10),g9)   ((g3,g5),g8)"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "K-means steps?",
+     "a": "centres → nearest → new mean → repeat until no change"
+    },
+    {
+     "q": "When does k-means stop?",
+     "a": "Groups do not change"
+    },
+    {
+     "q": "Euclidean distance in 3D?",
+     "a": "√(Δx² + Δy² + Δz²)"
+    },
+    {
+     "q": "First step of hierarchical clustering?",
+     "a": "Join the closest pair"
+    },
+    {
+     "q": "What is the picture called?",
+     "a": "Dendrogram"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "Clinical test values {0, 3, 1, 5, 1, 8, 9, 5, 0, 7}. Make 2 groups by k-means. (retake 2025)",
+     "a": "Start 0 and 9: {0, 0, 1, 1, 3} mean 1; {5, 5, 7, 8, 9} mean 6.8 → the same groups → stop",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Heart sound intensity at 1, 2, 3 hr. g1 10 8 10; g2 10 0 9; g3 4 8.5 3; g4 9.5 0.5 8.5; g5 4.5 8.5 2.5; g6 10.5 9 12; g7 5 8.5 11; g8 2.7 8.7 2; g9 9.7 2 9; g10 10.2 1 9.2. Make hierarchical clusters. (retake 2025)",
+     "a": "d(g3,g5) = √(0.5² + 0 + 0.5²) = 0.71 → join. d(g2,g4) = √(0.25+0.25+0.25) = 0.87 → join.\n+g10 (1.04), +g9 (1.14), g8 to {g3,g5} (1.65), g1–g6 (2.29), +g7 (5.12).\nGroups: {g1,g6,g7}, {g2,g4,g9,g10}, {g3,g5,g8}.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "K-means, k = 2, values {2, 4, 10, 12, 3, 20, 30, 11, 25}, start centres 2 and 30.",
+     "a": "{2, 3, 4, 10, 11, 12} mean 7; {20, 25, 30} mean 25 → the same groups → stop",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-12",
+   "unit": "u3",
+   "title": "U-Net: image size A and B",
+   "title_ru": "Размеры в U-Net",
+   "prio": 1,
+   "min": 20,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "Each convolution f×f without padding: size − (f − 1). So 3×3 → −2, 5×5 → −4.",
+      "Max pool 2×2: size ÷ 2.  Up-conv 2×2: size × 2.",
+      "The numbers above the bars (64, 128…) are channels, not the size.",
+      "Go down level by level: conv, conv, pool."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Data: 512×512, conv 5×5, pool 2×2 (retake 2025)",
+      "Level 1: 512 → 508 → 504 → pool 252",
+      "Level 2: 252 → 248 → 244 = A → pool 122",
+      "Level 3: 122 → 118 → 114 → pool 57",
+      "Level 4: 57 → 53 → 49 = B",
+      "Answer: A = 244 × 244, B = 49 × 49",
+      "Lecture: 572, conv 3×3: 572 → 570 → 568 → 284 → 282 → 280 → 140 → 138 → 136 → 68"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "5×5 conv without padding changes size by?",
+     "a": "−4"
+    },
+    {
+     "q": "3×3 conv?",
+     "a": "−2"
+    },
+    {
+     "q": "Max pool 2×2?",
+     "a": "÷ 2"
+    },
+    {
+     "q": "What do 64, 128, 256 above the bars mean?",
+     "a": "Number of channels (filters)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "U-Net: input 512×512, conv 5×5 (no padding), max pool 2×2. A = size after two convolutions on level 2, B = size after two convolutions on level 4. (retake 2025)",
+     "a": "512 → 508 → 504 → 252 → 248 → 244 (A) → 122 → 118 → 114 → 57 → 53 → 49 (B). A = 244×244, B = 49×49.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "U-Net from the lecture: input 572×572, conv 3×3, pool 2×2. Sizes at the end of levels 1, 2, 3, 4?",
+     "a": "568, 280, 136, 64. (572→570→568 | 284→282→280 | 140→138→136 | 68→66→64)",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "The decoder gets a 28×28 map. Up-conv 2×2, then two 3×3 convolutions. Final size?",
+     "a": "28 × 2 = 56 → 54 → 52. Answer 52×52.",
+     "pts": 5
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-13",
+   "unit": "u3",
+   "title": "Denoising an X-ray image",
+   "title_ru": "Удаление шума",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Steps",
+     "b": [
+      "a) How: 1) look at the noise (random? salt-and-pepper? periodic?). 2) Spatial filter: mean / Gaussian for random noise, median for salt-and-pepper. 3) Frequency filter: Fourier transform → low-pass or notch → inverse Fourier. 4) Or wavelet, anisotropic diffusion, CNN trained on noisy / clean pairs. 5) Check: SNR is higher, edges and lesions are kept.",
+      "b) Periodic dots: NOTCH filter in the frequency domain. Why: a periodic pattern gives separate bright spots in the Fourier spectrum; we set only these spots to zero, so the rest of the image is not blurred (low-pass would blur everything).",
+      "c) Prompt = Role + Task + Context + Constraints."
+     ],
+     "ru": "Порядок действий: пишите его на экзамене, это 80% балла"
+    },
+    {
+     "h": "Worked example",
+     "b": [
+      "Prompt: “You are an expert in medical image processing. Task: denoise the attached chest X-ray. Context: it has periodic dot patterns and low contrast. Steps: 1) Fourier transform, 2) remove the periodic peaks with a notch filter, 3) inverse transform, 4) light median filter, 5) improve contrast. Constraints: keep edges, ribs and lung details, do not add or remove any structure, show before / after and SNR. If uncertain, say so.”"
+     ],
+     "ru": "Решённый образец"
+    }
+   ],
+   "check": [
+    {
+     "q": "Best filter for periodic dots?",
+     "a": "Notch filter in the Fourier domain"
+    },
+    {
+     "q": "Why not low-pass?",
+     "a": "It blurs the whole image"
+    },
+    {
+     "q": "Best for salt-and-pepper?",
+     "a": "Median"
+    },
+    {
+     "q": "4 parts of a good prompt?",
+     "a": "Role, Task, Context, Constraints"
+    }
+   ],
+   "exam": [
+    {
+     "t": "short",
+     "q": "a) Describe how to denoise the given chest X-ray image. (retake 2025)",
+     "a": "How: 1) look at the noise (random? salt-and-pepper? periodic?). 2) Spatial filter: mean / Gaussian for random noise, median for salt-and-pepper. 3) Frequency filter: Fourier transform → low-pass or notch → inverse Fourier. 4) Or wavelet, anisotropic diffusion, CNN trained on noisy / clean pairs. 5) Check: SNR is higher, edges and lesions are kept.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "b) What is the most effective method to remove periodic dot patterns from an X-ray image, and why? (retake 2025)",
+     "a": "Periodic dots: NOTCH filter in the frequency domain. Why: a periodic pattern gives separate bright spots in the Fourier spectrum; we set only these spots to zero, so the rest of the image is not blurred (low-pass would blur everything).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "c) Write a prompt asking AI to denoise the X-ray image. (retake 2025)",
+     "a": "“You are an expert in medical image processing. Task: denoise the attached chest X-ray. Context: it has periodic dot patterns and low contrast. Steps: 1) Fourier transform, 2) remove the periodic peaks with a notch filter, 3) inverse transform, 4) light median filter, 5) improve contrast. Constraints: keep edges, ribs and lung details, do not add or remove any structure, show before / after and SNR. If uncertain, say so.”",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "Choose the filter: 1) salt-and-pepper noise, 2) Gaussian noise, 3) periodic noise, 4) noise but edges must stay sharp.",
+     "a": "1) median, 2) mean or Gaussian, 3) notch filter in the frequency domain, 4) anisotropic diffusion (or median).",
+     "pts": 4
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-01",
+   "unit": "u1",
+   "title": "Keywords: Images & filters",
+   "title_ru": "Слова: снимки и фильтры",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "X-ray",
+     "b": [
+      "2D projection; bone white, lungs black; cheap, fast"
+     ],
+     "ru": "рентген, плоский снимок"
+    },
+    {
+     "h": "CT",
+     "b": [
+      "3D image = stack of 2D X-ray slices; best for bone; radiation ~10 mSv"
+     ],
+     "ru": "3D из срезов рентгена"
+    },
+    {
+     "h": "MRI",
+     "b": [
+      "magnetic field + radio pulse (protons); best for soft tissue; no radiation"
+     ],
+     "ru": "магнит, мягкие ткани"
+    },
+    {
+     "h": "T1 MRI image",
+     "b": [
+      "longitudinal recovery: fat BRIGHT, water dark"
+     ],
+     "ru": "жир светлый"
+    },
+    {
+     "h": "T2 MRI image",
+     "b": [
+      "transverse decay: water BRIGHT, fat dark"
+     ],
+     "ru": "вода светлая"
+    },
+    {
+     "h": "PET",
+     "b": [
+      "positron tracer (FDG) → 2 gamma rays 180° apart; glucose use, tumours"
+     ],
+     "ru": "позитрон, глюкоза, опухоли"
+    },
+    {
+     "h": "SPECT",
+     "b": [
+      "single gamma-ray tracer (Tc-99m); blood flow; cheaper, lower resolution"
+     ],
+     "ru": "один гамма-луч, кровоток"
+    },
+    {
+     "h": "A-mode",
+     "b": [
+      "ultrasound amplitude vs depth, 1D"
+     ],
+     "ru": "УЗИ: амплитуда"
+    },
+    {
+     "h": "B-mode",
+     "b": [
+      "ultrasound brightness, 2D picture"
+     ],
+     "ru": "УЗИ: картинка 2D"
+    },
+    {
+     "h": "M-mode",
+     "b": [
+      "ultrasound motion over time (heart walls)"
+     ],
+     "ru": "УЗИ: движение сердца"
+    },
+    {
+     "h": "Signal Noise Ratio (SNR)",
+     "b": [
+      "signal ÷ noise; ×2 SNR needs ×4 dose"
+     ],
+     "ru": "сигнал к шуму"
+    },
+    {
+     "h": "Field of View (FOV)",
+     "b": [
+      "size of the area seen in the image"
+     ],
+     "ru": "поле обзора"
+    },
+    {
+     "h": "Image segmentation",
+     "b": [
+      "divides an image into meaningful regions (organ, tumour)"
+     ],
+     "ru": "деление на области"
+    },
+    {
+     "h": "Otsu's threshold method",
+     "b": [
+      "automatic threshold from the histogram: maximum between-class variance"
+     ],
+     "ru": "автопорог"
+    },
+    {
+     "h": "Mean filtering",
+     "b": [
+      "pixel → average of neighbours; Gaussian noise; blurs edges"
+     ],
+     "ru": "среднее, размывает края"
+    },
+    {
+     "h": "Median filtering",
+     "b": [
+      "pixel → median; salt-and-pepper noise; keeps edges"
+     ],
+     "ru": "медиана, «соль и перец»"
+    },
+    {
+     "h": "Gaussian filtering",
+     "b": [
+      "weighted average, closer pixels weigh more; smooth blur"
+     ],
+     "ru": "ближние важнее"
+    },
+    {
+     "h": "Frequency filtering",
+     "b": [
+      "Fourier transform → remove frequencies → inverse transform"
+     ],
+     "ru": "фильтр через Фурье"
+    },
+    {
+     "h": "Low-pass filtering",
+     "b": [
+      "passes LOW frequency (= long wavelength), removes noise, blurs"
+     ],
+     "ru": "низкие проходят: размытие"
+    },
+    {
+     "h": "High-pass filtering",
+     "b": [
+      "passes HIGH frequency: edges, sharpening"
+     ],
+     "ru": "высокие проходят: резкость"
+    },
+    {
+     "h": "Wavelet transformation",
+     "b": [
+      "splits image into frequency bands, denoises each band, rebuilds"
+     ],
+     "ru": "по полосам частот"
+    },
+    {
+     "h": "Anisotropic diffusion",
+     "b": [
+      "removes noise but preserves edges (Perona–Malik)"
+     ],
+     "ru": "сглаживает, края целы"
+    }
+   ],
+   "check": [
+    {
+     "q": "2D projection; bone white, lungs black; cheap, fast → which keyword?",
+     "a": "X-ray"
+    },
+    {
+     "q": "3D image = stack of 2D X-ray slices; best for bone; radiation ~10 mSv → which keyword?",
+     "a": "CT"
+    },
+    {
+     "q": "magnetic field + radio pulse (protons); best for soft tissue; no radiation → which keyword?",
+     "a": "MRI"
+    },
+    {
+     "q": "longitudinal recovery: fat BRIGHT, water dark → which keyword?",
+     "a": "T1 MRI image"
+    },
+    {
+     "q": "transverse decay: water BRIGHT, fat dark → which keyword?",
+     "a": "T2 MRI image"
+    },
+    {
+     "q": "positron tracer (FDG) → 2 gamma rays 180° apart; glucose use, tumours → which keyword?",
+     "a": "PET"
+    },
+    {
+     "q": "single gamma-ray tracer (Tc-99m); blood flow; cheaper, lower resolution → which keyword?",
+     "a": "SPECT"
+    },
+    {
+     "q": "ultrasound amplitude vs depth, 1D → which keyword?",
+     "a": "A-mode"
+    },
+    {
+     "q": "ultrasound brightness, 2D picture → which keyword?",
+     "a": "B-mode"
+    },
+    {
+     "q": "ultrasound motion over time (heart walls) → which keyword?",
+     "a": "M-mode"
+    },
+    {
+     "q": "signal ÷ noise; ×2 SNR needs ×4 dose → which keyword?",
+     "a": "Signal Noise Ratio (SNR)"
+    },
+    {
+     "q": "size of the area seen in the image → which keyword?",
+     "a": "Field of View (FOV)"
+    },
+    {
+     "q": "divides an image into meaningful regions (organ, tumour) → which keyword?",
+     "a": "Image segmentation"
+    },
+    {
+     "q": "automatic threshold from the histogram: maximum between-class variance → which keyword?",
+     "a": "Otsu's threshold method"
+    },
+    {
+     "q": "pixel → average of neighbours; Gaussian noise; blurs edges → which keyword?",
+     "a": "Mean filtering"
+    },
+    {
+     "q": "pixel → median; salt-and-pepper noise; keeps edges → which keyword?",
+     "a": "Median filtering"
+    },
+    {
+     "q": "weighted average, closer pixels weigh more; smooth blur → which keyword?",
+     "a": "Gaussian filtering"
+    },
+    {
+     "q": "Fourier transform → remove frequencies → inverse transform → which keyword?",
+     "a": "Frequency filtering"
+    },
+    {
+     "q": "passes LOW frequency (= long wavelength), removes noise, blurs → which keyword?",
+     "a": "Low-pass filtering"
+    },
+    {
+     "q": "passes HIGH frequency: edges, sharpening → which keyword?",
+     "a": "High-pass filtering"
+    },
+    {
+     "q": "splits image into frequency bands, denoises each band, rebuilds → which keyword?",
+     "a": "Wavelet transformation"
+    },
+    {
+     "q": "removes noise but preserves edges (Perona–Malik) → which keyword?",
+     "a": "Anisotropic diffusion"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Allows long-wavelength (low-frequency) components to pass and removes short-wavelength noise. (retake 2025)",
+     "a": "Low-pass filtering",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Gives a 3D picture by stacking 2D X-ray slices. (retake 2025)",
+     "a": "CT",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "MRI image in which fat looks bright and water dark.",
+     "a": "T1 MRI image",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Ultrasound mode that shows heart wall motion over time.",
+     "a": "M-mode",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Detects two gamma rays flying in opposite directions after FDG decay.",
+     "a": "PET",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Best filter for salt-and-pepper noise that keeps edges.",
+     "a": "Median filtering",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Finds the threshold with maximum between-class variance.",
+     "a": "Otsu's threshold method",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Partitions an image into meaningful regions such as an organ or tumour.",
+     "a": "Image segmentation",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Splits the image into frequency bands and reduces noise in each band.",
+     "a": "Wavelet transformation",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Ratio of signal to statistical noise; doubling it needs 4 times the dose.",
+     "a": "Signal Noise Ratio (SNR)",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-02",
+   "unit": "u1",
+   "title": "Keywords: Machine learning & CNN",
+   "title_ru": "Слова: машинное обучение и CNN",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Decision tree",
+     "b": [
+      "supervised; root → branches → leaves (yes/no questions)"
+     ],
+     "ru": "дерево вопросов"
+    },
+    {
+     "h": "Gini",
+     "b": [
+      "impurity 1 − Σp²; smallest is best (0 = pure, 0.5 = max)"
+     ],
+     "ru": "нечистота, берём меньшую"
+    },
+    {
+     "h": "Entropy",
+     "b": [
+      "uncertainty −Σp·log₂p (0 = pure, 1 = max for 2 classes)"
+     ],
+     "ru": "беспорядок"
+    },
+    {
+     "h": "Information gain",
+     "b": [
+      "reduction of entropy after a split; biggest is best"
+     ],
+     "ru": "насколько упала энтропия"
+    },
+    {
+     "h": "Support Vector Machine (SVM)",
+     "b": [
+      "optimal hyperplane, maximum margin between classes"
+     ],
+     "ru": "гиперплоскость, отступ"
+    },
+    {
+     "h": "K-nearest neighbor",
+     "b": [
+      "majority vote of the k closest points; lazy learning"
+     ],
+     "ru": "голос k соседей"
+    },
+    {
+     "h": "K-mean clustering",
+     "b": [
+      "unsupervised; k groups around centroids (means)"
+     ],
+     "ru": "k групп вокруг средних"
+    },
+    {
+     "h": "Hierarchical clustering",
+     "b": [
+      "unsupervised; joins closest pairs step by step → dendrogram"
+     ],
+     "ru": "дерево из ближайших пар"
+    },
+    {
+     "h": "Principal Component Analysis (PCA)",
+     "b": [
+      "reduces dimensionality and noise; new axes = max variance"
+     ],
+     "ru": "уменьшает размерность"
+    },
+    {
+     "h": "Bootstrapping",
+     "b": [
+      "resampling WITH replacement, same sample size"
+     ],
+     "ru": "выборка с возвратом"
+    },
+    {
+     "h": "Medical data mining",
+     "b": [
+      "finds patterns and knowledge in huge health data"
+     ],
+     "ru": "поиск закономерностей"
+    },
+    {
+     "h": "Convolution Neural Network (CNN)",
+     "b": [
+      "deep learning for images; kernels detect edges, textures"
+     ],
+     "ru": "сеть для картинок"
+    },
+    {
+     "h": "Padding",
+     "b": [
+      "extra pixels (zeros) around the border before convolution"
+     ],
+     "ru": "рамка из нулей"
+    },
+    {
+     "h": "Rectified Linear Unit (ReLU)",
+     "b": [
+      "max(0, x): negative → 0"
+     ],
+     "ru": "минус → 0"
+    },
+    {
+     "h": "Pooling",
+     "b": [
+      "shrinks the feature map: max or mean of 2×2"
+     ],
+     "ru": "сжатие 2×2"
+    },
+    {
+     "h": "Batch normalization (BN)",
+     "b": [
+      "layer output → mean 0, variance 1; faster, more stable"
+     ],
+     "ru": "среднее 0, дисперсия 1"
+    },
+    {
+     "h": "Softmax activation function",
+     "b": [
+      "scores → probabilities, sum = 1"
+     ],
+     "ru": "баллы → вероятности"
+    },
+    {
+     "h": "Deconvolution",
+     "b": [
+      "transpose convolution: makes the map bigger (upsampling)"
+     ],
+     "ru": "увеличивает карту"
+    },
+    {
+     "h": "U-net",
+     "b": [
+      "encoder + decoder CNN with copy-and-crop links; medical image SEGMENTATION"
+     ],
+     "ru": "сеть для сегментации"
+    }
+   ],
+   "check": [
+    {
+     "q": "supervised; root → branches → leaves (yes/no questions) → which keyword?",
+     "a": "Decision tree"
+    },
+    {
+     "q": "impurity 1 − Σp²; smallest is best (0 = pure, 0.5 = max) → which keyword?",
+     "a": "Gini"
+    },
+    {
+     "q": "uncertainty −Σp·log₂p (0 = pure, 1 = max for 2 classes) → which keyword?",
+     "a": "Entropy"
+    },
+    {
+     "q": "reduction of entropy after a split; biggest is best → which keyword?",
+     "a": "Information gain"
+    },
+    {
+     "q": "optimal hyperplane, maximum margin between classes → which keyword?",
+     "a": "Support Vector Machine (SVM)"
+    },
+    {
+     "q": "majority vote of the k closest points; lazy learning → which keyword?",
+     "a": "K-nearest neighbor"
+    },
+    {
+     "q": "unsupervised; k groups around centroids (means) → which keyword?",
+     "a": "K-mean clustering"
+    },
+    {
+     "q": "unsupervised; joins closest pairs step by step → dendrogram → which keyword?",
+     "a": "Hierarchical clustering"
+    },
+    {
+     "q": "reduces dimensionality and noise; new axes = max variance → which keyword?",
+     "a": "Principal Component Analysis (PCA)"
+    },
+    {
+     "q": "resampling WITH replacement, same sample size → which keyword?",
+     "a": "Bootstrapping"
+    },
+    {
+     "q": "finds patterns and knowledge in huge health data → which keyword?",
+     "a": "Medical data mining"
+    },
+    {
+     "q": "deep learning for images; kernels detect edges, textures → which keyword?",
+     "a": "Convolution Neural Network (CNN)"
+    },
+    {
+     "q": "extra pixels (zeros) around the border before convolution → which keyword?",
+     "a": "Padding"
+    },
+    {
+     "q": "max(0, x): negative → 0 → which keyword?",
+     "a": "Rectified Linear Unit (ReLU)"
+    },
+    {
+     "q": "shrinks the feature map: max or mean of 2×2 → which keyword?",
+     "a": "Pooling"
+    },
+    {
+     "q": "layer output → mean 0, variance 1; faster, more stable → which keyword?",
+     "a": "Batch normalization (BN)"
+    },
+    {
+     "q": "scores → probabilities, sum = 1 → which keyword?",
+     "a": "Softmax activation function"
+    },
+    {
+     "q": "transpose convolution: makes the map bigger (upsampling) → which keyword?",
+     "a": "Deconvolution"
+    },
+    {
+     "q": "encoder + decoder CNN with copy-and-crop links; medical image SEGMENTATION → which keyword?",
+     "a": "U-net"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Finds the optimal hyperplane that maximizes the margin between classes. (retake 2025)",
+     "a": "Support Vector Machine (SVM)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Statistical technique for dimensionality reduction in exploratory data analysis. (retake 2025)",
+     "a": "Principal Component Analysis (PCA)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Used for image data to detect features such as edges and textures. (retake 2025)",
+     "a": "Convolution Neural Network (CNN)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Improves machine learning models by reducing dimensionality and noise. (retake 2025)",
+     "a": "Principal Component Analysis (PCA)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Resampling with replacement to estimate a distribution.",
+     "a": "Bootstrapping",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Turns raw scores of the network into probabilities that sum to 1.",
+     "a": "Softmax activation function",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Changes every negative value of the feature map to zero.",
+     "a": "Rectified Linear Unit (ReLU)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Adds zeros around the border before convolution.",
+     "a": "Padding",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Encoder–decoder network for medical image segmentation.",
+     "a": "U-net",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Reduction of entropy after splitting a node.",
+     "a": "Information gain",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-03",
+   "unit": "u1",
+   "title": "Keywords: AI, records, metrics",
+   "title_ru": "Слова: AI, записи, метрики",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "Generative AI",
+     "b": [
+      "creates NEW data (text, images, chatbots)"
+     ],
+     "ru": "создаёт новое"
+    },
+    {
+     "h": "Descriptive AI",
+     "b": [
+      "describes / classifies EXISTING data, finds decision boundaries"
+     ],
+     "ru": "разбирает готовое"
+    },
+    {
+     "h": "Zero-shot",
+     "b": [
+      "question with no examples"
+     ],
+     "ru": "без примеров"
+    },
+    {
+     "h": "One-shot",
+     "b": [
+      "question with one example"
+     ],
+     "ru": "один пример"
+    },
+    {
+     "h": "Chain-of-Thought (CoT)",
+     "b": [
+      "AI explains reasoning step by step"
+     ],
+     "ru": "рассуждает по шагам"
+    },
+    {
+     "h": "Self-consistency",
+     "b": [
+      "many different reasoning paths → most common answer"
+     ],
+     "ru": "много путей, частый ответ"
+    },
+    {
+     "h": "Natural Language Processing (NLP)",
+     "b": [
+      "computer reads human language, unstructured notes"
+     ],
+     "ru": "понимает текст"
+    },
+    {
+     "h": "Personal Health Record (PHR)",
+     "b": [
+      "kept by the PATIENT"
+     ],
+     "ru": "ведёт пациент"
+    },
+    {
+     "h": "Electronic Medical Record (EMR)",
+     "b": [
+      "digital record of ONE provider"
+     ],
+     "ru": "одна клиника"
+    },
+    {
+     "h": "Electronic Health Record (EHR)",
+     "b": [
+      "records from MANY providers, shared"
+     ],
+     "ru": "много клиник"
+    },
+    {
+     "h": "Precision medicine",
+     "b": [
+      "treatment fitted to the genes, life of one patient"
+     ],
+     "ru": "лечение под человека"
+    },
+    {
+     "h": "Accuracy",
+     "b": [
+      "(TP + TN) / all = correct ÷ total"
+     ],
+     "ru": "доля верных"
+    },
+    {
+     "h": "Precision",
+     "b": [
+      "PPV = TP / (TP + FP)"
+     ],
+     "ru": "верность «плюсов»"
+    },
+    {
+     "h": "Recall (sensitivity)",
+     "b": [
+      "TPR = TP / (TP + FN)"
+     ],
+     "ru": "нашли больных"
+    },
+    {
+     "h": "Specificity",
+     "b": [
+      "TNR = TN / (TN + FP)"
+     ],
+     "ru": "узнали здоровых"
+    },
+    {
+     "h": "F1 score",
+     "b": [
+      "2PR / (P + R): balance of precision and recall"
+     ],
+     "ru": "баланс P и R"
+    },
+    {
+     "h": "ROC",
+     "b": [
+      "plot of sensitivity vs 1 − specificity for all thresholds"
+     ],
+     "ru": "кривая порогов"
+    },
+    {
+     "h": "AUC value",
+     "b": [
+      "area under ROC: 1 perfect, 0.5 random"
+     ],
+     "ru": "площадь под ROC"
+    },
+    {
+     "h": "Youden's index (J)",
+     "b": [
+      "sens + spec − 1; max J = best threshold"
+     ],
+     "ru": "лучший порог"
+    }
+   ],
+   "check": [
+    {
+     "q": "creates NEW data (text, images, chatbots) → which keyword?",
+     "a": "Generative AI"
+    },
+    {
+     "q": "describes / classifies EXISTING data, finds decision boundaries → which keyword?",
+     "a": "Descriptive AI"
+    },
+    {
+     "q": "question with no examples → which keyword?",
+     "a": "Zero-shot"
+    },
+    {
+     "q": "question with one example → which keyword?",
+     "a": "One-shot"
+    },
+    {
+     "q": "AI explains reasoning step by step → which keyword?",
+     "a": "Chain-of-Thought (CoT)"
+    },
+    {
+     "q": "many different reasoning paths → most common answer → which keyword?",
+     "a": "Self-consistency"
+    },
+    {
+     "q": "computer reads human language, unstructured notes → which keyword?",
+     "a": "Natural Language Processing (NLP)"
+    },
+    {
+     "q": "kept by the PATIENT → which keyword?",
+     "a": "Personal Health Record (PHR)"
+    },
+    {
+     "q": "digital record of ONE provider → which keyword?",
+     "a": "Electronic Medical Record (EMR)"
+    },
+    {
+     "q": "records from MANY providers, shared → which keyword?",
+     "a": "Electronic Health Record (EHR)"
+    },
+    {
+     "q": "treatment fitted to the genes, life of one patient → which keyword?",
+     "a": "Precision medicine"
+    },
+    {
+     "q": "(TP + TN) / all = correct ÷ total → which keyword?",
+     "a": "Accuracy"
+    },
+    {
+     "q": "PPV = TP / (TP + FP) → which keyword?",
+     "a": "Precision"
+    },
+    {
+     "q": "TPR = TP / (TP + FN) → which keyword?",
+     "a": "Recall (sensitivity)"
+    },
+    {
+     "q": "TNR = TN / (TN + FP) → which keyword?",
+     "a": "Specificity"
+    },
+    {
+     "q": "2PR / (P + R): balance of precision and recall → which keyword?",
+     "a": "F1 score"
+    },
+    {
+     "q": "plot of sensitivity vs 1 − specificity for all thresholds → which keyword?",
+     "a": "ROC"
+    },
+    {
+     "q": "area under ROC: 1 perfect, 0.5 random → which keyword?",
+     "a": "AUC value"
+    },
+    {
+     "q": "sens + spec − 1; max J = best threshold → which keyword?",
+     "a": "Youden's index (J)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Creates new data by modelling the data distribution: images, text, chatbots. (retake 2025)",
+     "a": "Generative AI",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Classifies existing data by finding decision boundaries between classes. (final 2025)",
+     "a": "Descriptive AI (pair of generative AI in the list). If the text says “hyperplane” or “margin” → SVM.",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Digital records compiled from multiple providers for easy sharing. (retake 2025)",
+     "a": "Electronic Health Record (EHR)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Asking AI without any examples. (retake 2025)",
+     "a": "Zero-shot",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Prompting that makes AI show its reasoning process. (retake 2025)",
+     "a": "Chain-of-Thought (CoT)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Correct predictions ÷ total predictions. (retake 2025)",
+     "a": "Accuracy",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "PPV, positive predictive value. (retake 2025)",
+     "a": "Precision",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Plot of sensitivity vs specificity at different thresholds. (retake 2025)",
+     "a": "Receiver Operating Characteristic (ROC)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Health information kept and managed by the patient.",
+     "a": "Personal Health Record (PHR)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Sensitivity + specificity − 1.",
+     "a": "Youden's index (J)",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-04",
+   "unit": "u1",
+   "title": "Keywords: Bioinformatics & drugs",
+   "title_ru": "Слова: биоинформатика и лекарства",
+   "prio": 1,
+   "min": 30,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "NCBI",
+     "b": [
+      "US centre: GenBank, BLAST, PubMed"
+     ],
+     "ru": "главный сайт баз"
+    },
+    {
+     "h": "PDB",
+     "b": [
+      "database of 3D protein structures"
+     ],
+     "ru": "3D-структуры"
+    },
+    {
+     "h": "FASTA",
+     "b": [
+      "simple sequence format, starts with “>”; also a search tool"
+     ],
+     "ru": "формат, знак >"
+    },
+    {
+     "h": "PAM",
+     "b": [
+      "mutation matrix; higher number = more distant"
+     ],
+     "ru": "больше → дальше"
+    },
+    {
+     "h": "BLOSUM",
+     "b": [
+      "block matrix; LOWER number = more distant; 62 is standard"
+     ],
+     "ru": "меньше → дальше"
+    },
+    {
+     "h": "Needleman–Wunsch",
+     "b": [
+      "GLOBAL alignment, whole length"
+     ],
+     "ru": "глобальное"
+    },
+    {
+     "h": "Smith–Waterman",
+     "b": [
+      "LOCAL alignment, best region, negatives → 0"
+     ],
+     "ru": "локальное"
+    },
+    {
+     "h": "Position-Specific Scoring Matrix (PSSM)",
+     "b": [
+      "score of each residue at each position of an MSA (log-odds)"
+     ],
+     "ru": "счёт по позициям"
+    },
+    {
+     "h": "Guide tree (phylogenetic tree)",
+     "b": [
+      "order in which sequences are joined in MSA"
+     ],
+     "ru": "порядок объединения"
+    },
+    {
+     "h": "Edman degradation",
+     "b": [
+      "protein sequence: removes N-terminal amino acids one by one"
+     ],
+     "ru": "белок с N-конца"
+    },
+    {
+     "h": "Mass spectroscopy",
+     "b": [
+      "mass-to-charge ratio (m/z) of ionized peptides"
+     ],
+     "ru": "масса к заряду"
+    },
+    {
+     "h": "2D electrophoresis",
+     "b": [
+      "separates proteins by pI, then by mass"
+     ],
+     "ru": "по pI и массе"
+    },
+    {
+     "h": "High-Throughput Screening (HTS)",
+     "b": [
+      "robots test thousands of compounds fast → hits"
+     ],
+     "ru": "быстрый перебор"
+    },
+    {
+     "h": "Lead discovery",
+     "b": [
+      "finding the first promising compound"
+     ],
+     "ru": "поиск кандидата"
+    },
+    {
+     "h": "Hit to Lead (H2L)",
+     "b": [
+      "weak hits improved into lead compounds"
+     ],
+     "ru": "из хита в лид"
+    },
+    {
+     "h": "Lead optimization",
+     "b": [
+      "better potency, safety, ADME of the lead"
+     ],
+     "ru": "доводка лида"
+    },
+    {
+     "h": "Pre-clinical test",
+     "b": [
+      "in vitro and in animals, before humans"
+     ],
+     "ru": "до людей"
+    },
+    {
+     "h": "Clinical test",
+     "b": [
+      "in humans: Phase I safety, II efficacy, III large, IV market"
+     ],
+     "ru": "на людях, I–IV"
+    }
+   ],
+   "check": [
+    {
+     "q": "US centre: GenBank, BLAST, PubMed → which keyword?",
+     "a": "NCBI"
+    },
+    {
+     "q": "database of 3D protein structures → which keyword?",
+     "a": "PDB"
+    },
+    {
+     "q": "simple sequence format, starts with “>”; also a search tool → which keyword?",
+     "a": "FASTA"
+    },
+    {
+     "q": "mutation matrix; higher number = more distant → which keyword?",
+     "a": "PAM"
+    },
+    {
+     "q": "block matrix; LOWER number = more distant; 62 is standard → which keyword?",
+     "a": "BLOSUM"
+    },
+    {
+     "q": "GLOBAL alignment, whole length → which keyword?",
+     "a": "Needleman–Wunsch"
+    },
+    {
+     "q": "LOCAL alignment, best region, negatives → 0 → which keyword?",
+     "a": "Smith–Waterman"
+    },
+    {
+     "q": "score of each residue at each position of an MSA (log-odds) → which keyword?",
+     "a": "Position-Specific Scoring Matrix (PSSM)"
+    },
+    {
+     "q": "order in which sequences are joined in MSA → which keyword?",
+     "a": "Guide tree (phylogenetic tree)"
+    },
+    {
+     "q": "protein sequence: removes N-terminal amino acids one by one → which keyword?",
+     "a": "Edman degradation"
+    },
+    {
+     "q": "mass-to-charge ratio (m/z) of ionized peptides → which keyword?",
+     "a": "Mass spectroscopy"
+    },
+    {
+     "q": "separates proteins by pI, then by mass → which keyword?",
+     "a": "2D electrophoresis"
+    },
+    {
+     "q": "robots test thousands of compounds fast → hits → which keyword?",
+     "a": "High-Throughput Screening (HTS)"
+    },
+    {
+     "q": "finding the first promising compound → which keyword?",
+     "a": "Lead discovery"
+    },
+    {
+     "q": "weak hits improved into lead compounds → which keyword?",
+     "a": "Hit to Lead (H2L)"
+    },
+    {
+     "q": "better potency, safety, ADME of the lead → which keyword?",
+     "a": "Lead optimization"
+    },
+    {
+     "q": "in vitro and in animals, before humans → which keyword?",
+     "a": "Pre-clinical test"
+    },
+    {
+     "q": "in humans: Phase I safety, II efficacy, III large, IV market → which keyword?",
+     "a": "Clinical test"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Global alignment algorithm for the whole length of two sequences.",
+     "a": "Needleman–Wunsch",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Local alignment algorithm: negative scores become zero.",
+     "a": "Smith–Waterman",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Database of 3D protein structures.",
+     "a": "PDB",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Removes amino acids one by one from the N-terminus.",
+     "a": "Edman degradation",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Identifies proteins by mass-to-charge ratio.",
+     "a": "Mass spectroscopy",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Separates proteins by pI and then by molecular mass.",
+     "a": "2D electrophoresis",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Tree that shows the order of joining sequences in an MSA.",
+     "a": "Guide tree (phylogenetic tree)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Robots quickly test thousands of compounds.",
+     "a": "High-Throughput Screening (HTS)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Improves potency and safety of the chosen compound before pre-clinical tests.",
+     "a": "Lead optimization",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Sequence format that starts with “>”.",
+     "a": "FASTA",
+     "pts": 2
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-05",
+   "unit": "u2",
+   "title": "Fix the statement: ML, metrics, prompts",
+   "title_ru": "Исправь ошибку: AI и метрики",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "✓ GENERATIVE AI creates new data; DESCRIPTIVE AI classifies existing data.",
+     "b": [
+      "✗ Descriptive AI creates new data; generative AI classifies existing data."
+     ]
+    },
+    {
+     "h": "✓ CoT makes AI reason STEP BY STEP to get MORE accurate (not absolutely accurate) answers.",
+     "b": [
+      "✗ Chain-of-thought prompting is to explore the paths for absolute accurate answers."
+     ]
+    },
+    {
+     "h": "✓ That is SELF-CONSISTENCY. CoT = one step-by-step reasoning.",
+     "b": [
+      "✗ Chain of thought prompting explores diverse reasoning paths."
+     ]
+    },
+    {
+     "h": "✓ Swap: that is MACHINE LEARNING; DEEP LEARNING uses multilayer neural networks with no human intervention.",
+     "b": [
+      "✗ Learning from data without explicit programming is deep learning; machine learning uses multilayer neural networks."
+     ]
+    },
+    {
+     "h": "✓ AUC = 1 is perfect; 0.5 = random; < 0.5 = worse than random.",
+     "b": [
+      "✗ AUC = 0 shows a perfect model."
+     ]
+    },
+    {
+     "h": "✓ J = 1 is perfect (no FP, no FN); J = 0 = random guessing.",
+     "b": [
+      "✗ Youden's index J = 0 is a perfect test."
+     ]
+    },
+    {
+     "h": "✓ F1 = 2 × precision × sensitivity / (precision + sensitivity).",
+     "b": [
+      "✗ F1 = 2 / (precision + sensitivity)."
+     ]
+    },
+    {
+     "h": "✓ TNR = specificity = TN among ACTUAL negatives = TN / (TN + FP).",
+     "b": [
+      "✗ TNR is true negatives among PREDICTED negatives."
+     ]
+    },
+    {
+     "h": "✓ ROC plots sensitivity vs 1 − SPECIFICITY at different thresholds.",
+     "b": [
+      "✗ ROC plots sensitivity vs precision."
+     ]
+    },
+    {
+     "h": "✓ Bootstrap = same size, WITH replacement.",
+     "b": [
+      "✗ Bootstrap samples are taken without replacement."
+     ]
+    },
+    {
+     "h": "✓ The SMALLEST Gini (or the biggest information gain) is chosen.",
+     "b": [
+      "✗ The split with the largest Gini is chosen."
+     ]
+    },
+    {
+     "h": "✓ Pruning REMOVES weak branches to avoid overfitting.",
+     "b": [
+      "✗ Pruning makes the tree bigger to avoid overfitting."
+     ]
+    },
+    {
+     "h": "✓ SVM MAXIMIZES the margin.",
+     "b": [
+      "✗ SVM minimizes the margin between classes."
+     ]
+    },
+    {
+     "h": "✓ K-means, hierarchical clustering, PCA = UNSUPERVISED. Supervised = regression, decision tree, SVM, KNN.",
+     "b": [
+      "✗ K-means clustering is supervised learning with labels."
+     ]
+    },
+    {
+     "h": "✓ Negative correlation: one increases, the other DECREASES. Together = positive.",
+     "b": [
+      "✗ x and y decrease together when cor(x, y) = −0.7."
+     ]
+    },
+    {
+     "h": "✓ The original dimension is HIGHER; PCA reduces it.",
+     "b": [
+      "✗ In PCA the original dimension is lower than the transformed one."
+     ]
+    },
+    {
+     "h": "✓ PHR is managed by the PATIENT. EMR = one provider, EHR = many providers.",
+     "b": [
+      "✗ A personal health record is managed by the healthcare provider."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? Descriptive AI creates new data; generative AI classifies existing data.",
+     "a": "False. GENERATIVE AI creates new data; DESCRIPTIVE AI classifies existing data."
+    },
+    {
+     "q": "True or false? Chain-of-thought prompting is to explore the paths for absolute accurate answers.",
+     "a": "False. CoT makes AI reason STEP BY STEP to get MORE accurate (not absolutely accurate) answers."
+    },
+    {
+     "q": "True or false? Chain of thought prompting explores diverse reasoning paths.",
+     "a": "False. That is SELF-CONSISTENCY. CoT = one step-by-step reasoning."
+    },
+    {
+     "q": "True or false? Learning from data without explicit programming is deep learning; machine learning uses multilayer neural networks.",
+     "a": "False. Swap: that is MACHINE LEARNING; DEEP LEARNING uses multilayer neural networks with no human intervention."
+    },
+    {
+     "q": "True or false? AUC = 0 shows a perfect model.",
+     "a": "False. AUC = 1 is perfect; 0.5 = random; < 0.5 = worse than random."
+    },
+    {
+     "q": "True or false? Youden's index J = 0 is a perfect test.",
+     "a": "False. J = 1 is perfect (no FP, no FN); J = 0 = random guessing."
+    },
+    {
+     "q": "True or false? F1 = 2 / (precision + sensitivity).",
+     "a": "False. F1 = 2 × precision × sensitivity / (precision + sensitivity)."
+    },
+    {
+     "q": "True or false? TNR is true negatives among PREDICTED negatives.",
+     "a": "False. TNR = specificity = TN among ACTUAL negatives = TN / (TN + FP)."
+    },
+    {
+     "q": "True or false? ROC plots sensitivity vs precision.",
+     "a": "False. ROC plots sensitivity vs 1 − SPECIFICITY at different thresholds."
+    },
+    {
+     "q": "True or false? Bootstrap samples are taken without replacement.",
+     "a": "False. Bootstrap = same size, WITH replacement."
+    },
+    {
+     "q": "True or false? The split with the largest Gini is chosen.",
+     "a": "False. The SMALLEST Gini (or the biggest information gain) is chosen."
+    },
+    {
+     "q": "True or false? Pruning makes the tree bigger to avoid overfitting.",
+     "a": "False. Pruning REMOVES weak branches to avoid overfitting."
+    },
+    {
+     "q": "True or false? SVM minimizes the margin between classes.",
+     "a": "False. SVM MAXIMIZES the margin."
+    },
+    {
+     "q": "True or false? K-means clustering is supervised learning with labels.",
+     "a": "False. K-means, hierarchical clustering, PCA = UNSUPERVISED. Supervised = regression, decision tree, SVM, KNN."
+    },
+    {
+     "q": "True or false? x and y decrease together when cor(x, y) = −0.7.",
+     "a": "False. Negative correlation: one increases, the other DECREASES. Together = positive."
+    },
+    {
+     "q": "True or false? In PCA the original dimension is lower than the transformed one.",
+     "a": "False. The original dimension is HIGHER; PCA reduces it."
+    },
+    {
+     "q": "True or false? A personal health record is managed by the healthcare provider.",
+     "a": "False. PHR is managed by the PATIENT. EMR = one provider, EHR = many providers."
+    },
+    {
+     "q": "True or false? Supervised learning uses labels (regression, decision trees); PCA and clustering are unsupervised.",
+     "a": "True → write N/A"
+    },
+    {
+     "q": "True or false? Bootstrap samples have the same size as the original sample, with replacement.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Descriptive AI creates new data; generative AI classifies existing data.",
+     "a": "GENERATIVE AI creates new data; DESCRIPTIVE AI classifies existing data.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Chain-of-thought prompting is to explore the paths for absolute accurate answers.",
+     "a": "CoT makes AI reason STEP BY STEP to get MORE accurate (not absolutely accurate) answers.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Chain of thought prompting explores diverse reasoning paths.",
+     "a": "That is SELF-CONSISTENCY. CoT = one step-by-step reasoning.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Learning from data without explicit programming is deep learning; machine learning uses multilayer neural networks.",
+     "a": "Swap: that is MACHINE LEARNING; DEEP LEARNING uses multilayer neural networks with no human intervention.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "AUC = 0 shows a perfect model.",
+     "a": "AUC = 1 is perfect; 0.5 = random; < 0.5 = worse than random.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Youden's index J = 0 is a perfect test.",
+     "a": "J = 1 is perfect (no FP, no FN); J = 0 = random guessing.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "F1 = 2 / (precision + sensitivity).",
+     "a": "F1 = 2 × precision × sensitivity / (precision + sensitivity).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "TNR is true negatives among PREDICTED negatives.",
+     "a": "TNR = specificity = TN among ACTUAL negatives = TN / (TN + FP).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "ROC plots sensitivity vs precision.",
+     "a": "ROC plots sensitivity vs 1 − SPECIFICITY at different thresholds.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Bootstrap samples are taken without replacement.",
+     "a": "Bootstrap = same size, WITH replacement.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Supervised learning uses labels (regression, decision trees); PCA and clustering are unsupervised.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Descriptive AI creates new data; generative AI classifies existing data.",
+     "right": "GENERATIVE AI creates new data; DESCRIPTIVE AI classifies existing data."
+    },
+    {
+     "wrong": "Chain-of-thought prompting is to explore the paths for absolute accurate answers.",
+     "right": "CoT makes AI reason STEP BY STEP to get MORE accurate (not absolutely accurate) answers."
+    },
+    {
+     "wrong": "Chain of thought prompting explores diverse reasoning paths.",
+     "right": "That is SELF-CONSISTENCY. CoT = one step-by-step reasoning."
+    },
+    {
+     "wrong": "Learning from data without explicit programming is deep learning; machine learning uses multilayer neural networks.",
+     "right": "Swap: that is MACHINE LEARNING; DEEP LEARNING uses multilayer neural networks with no human intervention."
+    },
+    {
+     "wrong": "AUC = 0 shows a perfect model.",
+     "right": "AUC = 1 is perfect; 0.5 = random; < 0.5 = worse than random."
+    },
+    {
+     "wrong": "Youden's index J = 0 is a perfect test.",
+     "right": "J = 1 is perfect (no FP, no FN); J = 0 = random guessing."
+    }
+   ]
+  },
+  {
+   "id": "stat-06",
+   "unit": "u2",
+   "title": "Fix the statement: biology, images, statistics",
+   "title_ru": "Исправь ошибку: снимки, белки, статистика",
+   "prio": 1,
+   "min": 25,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "✓ Sanger's method determines DNA sequence with ddNTP chain termination.",
+     "b": [
+      "✗ Sanger's method determines protein sequence with mass spectroscopy."
+     ]
+    },
+    {
+     "h": "✓ MASS SPECTROMETRY does it. NMR uses a magnetic field and nuclear spin → structure in solution.",
+     "b": [
+      "✗ NMR identifies proteins by the mass-to-charge ratio."
+     ]
+    },
+    {
+     "h": "✓ Its main function is to REGULATE PROTEIN ACTIVITY (switch on / off).",
+     "b": [
+      "✗ The main function of phosphorylation is to alter protein localization."
+     ]
+    },
+    {
+     "h": "✓ Folding is NOT a PTM. PTM = phosphorylation, glycosylation, ubiquitination, hydroxylation, trimming.",
+     "b": [
+      "✗ Protein folding is a post-translational modification."
+     ]
+    },
+    {
+     "h": "✓ U-Net is designed for image SEGMENTATION.",
+     "b": [
+      "✗ U-Net is designed for denoising."
+     ]
+    },
+    {
+     "h": "✓ LOW-pass blurs and removes noise; HIGH-pass sharpens edges.",
+     "b": [
+      "✗ Low-pass filtering sharpens edges."
+     ]
+    },
+    {
+     "h": "✓ MEDIAN filtering is the best for it and keeps edges.",
+     "b": [
+      "✗ Mean filtering is the best for salt-and-pepper noise."
+     ]
+    },
+    {
+     "h": "✓ A NOTCH filter in the frequency (Fourier) domain is the best.",
+     "b": [
+      "✗ A low-pass filter is the best for periodic dots."
+     ]
+    },
+    {
+     "h": "✓ MRI uses a magnetic field and radio waves, best for SOFT TISSUE. CT / X-ray for bone.",
+     "b": [
+      "✗ MRI uses X-rays and is the best for bone."
+     ]
+    },
+    {
+     "h": "✓ Water is bright in T2; FAT is bright in T1.",
+     "b": [
+      "✗ Water is bright in T1 images."
+     ]
+    },
+    {
+     "h": "✓ PET detects TWO gamma rays (180°); SPECT detects a single one.",
+     "b": [
+      "✗ PET detects a single gamma ray."
+     ]
+    },
+    {
+     "h": "✓ Pooling REDUCES the size; deconvolution increases it.",
+     "b": [
+      "✗ Pooling increases the image size."
+     ]
+    },
+    {
+     "h": "✓ ReLU changes NEGATIVE values to zero.",
+     "b": [
+      "✗ ReLU changes positive values to zero."
+     ]
+    },
+    {
+     "h": "✓ The sum is always exactly 1.",
+     "b": [
+      "✗ Softmax probabilities can sum to more than 1."
+     ]
+    },
+    {
+     "h": "✓ It is GLOBAL; Smith–Waterman is local.",
+     "b": [
+      "✗ Needleman–Wunsch is a local alignment."
+     ]
+    },
+    {
+     "h": "✓ A LOWER E-value is more significant.",
+     "b": [
+      "✗ A higher BLAST E-value means a more significant match."
+     ]
+    },
+    {
+     "h": "✓ Homology = common ancestor, yes or no. IDENTITY and similarity are in percent.",
+     "b": [
+      "✗ Homology is measured in percent."
+     ]
+    },
+    {
+     "h": "✓ p < 0.05 → reject H₀ (significant).",
+     "b": [
+      "✗ p > 0.05 means we reject H₀."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "True or false? Sanger's method determines protein sequence with mass spectroscopy.",
+     "a": "False. Sanger's method determines DNA sequence with ddNTP chain termination."
+    },
+    {
+     "q": "True or false? NMR identifies proteins by the mass-to-charge ratio.",
+     "a": "False. MASS SPECTROMETRY does it. NMR uses a magnetic field and nuclear spin → structure in solution."
+    },
+    {
+     "q": "True or false? The main function of phosphorylation is to alter protein localization.",
+     "a": "False. Its main function is to REGULATE PROTEIN ACTIVITY (switch on / off)."
+    },
+    {
+     "q": "True or false? Protein folding is a post-translational modification.",
+     "a": "False. Folding is NOT a PTM. PTM = phosphorylation, glycosylation, ubiquitination, hydroxylation, trimming."
+    },
+    {
+     "q": "True or false? U-Net is designed for denoising.",
+     "a": "False. U-Net is designed for image SEGMENTATION."
+    },
+    {
+     "q": "True or false? Low-pass filtering sharpens edges.",
+     "a": "False. LOW-pass blurs and removes noise; HIGH-pass sharpens edges."
+    },
+    {
+     "q": "True or false? Mean filtering is the best for salt-and-pepper noise.",
+     "a": "False. MEDIAN filtering is the best for it and keeps edges."
+    },
+    {
+     "q": "True or false? A low-pass filter is the best for periodic dots.",
+     "a": "False. A NOTCH filter in the frequency (Fourier) domain is the best."
+    },
+    {
+     "q": "True or false? MRI uses X-rays and is the best for bone.",
+     "a": "False. MRI uses a magnetic field and radio waves, best for SOFT TISSUE. CT / X-ray for bone."
+    },
+    {
+     "q": "True or false? Water is bright in T1 images.",
+     "a": "False. Water is bright in T2; FAT is bright in T1."
+    },
+    {
+     "q": "True or false? PET detects a single gamma ray.",
+     "a": "False. PET detects TWO gamma rays (180°); SPECT detects a single one."
+    },
+    {
+     "q": "True or false? Pooling increases the image size.",
+     "a": "False. Pooling REDUCES the size; deconvolution increases it."
+    },
+    {
+     "q": "True or false? ReLU changes positive values to zero.",
+     "a": "False. ReLU changes NEGATIVE values to zero."
+    },
+    {
+     "q": "True or false? Softmax probabilities can sum to more than 1.",
+     "a": "False. The sum is always exactly 1."
+    },
+    {
+     "q": "True or false? Needleman–Wunsch is a local alignment.",
+     "a": "False. It is GLOBAL; Smith–Waterman is local."
+    },
+    {
+     "q": "True or false? A higher BLAST E-value means a more significant match.",
+     "a": "False. A LOWER E-value is more significant."
+    },
+    {
+     "q": "True or false? Homology is measured in percent.",
+     "a": "False. Homology = common ancestor, yes or no. IDENTITY and similarity are in percent."
+    },
+    {
+     "q": "True or false? p > 0.05 means we reject H₀.",
+     "a": "False. p < 0.05 → reject H₀ (significant)."
+    },
+    {
+     "q": "True or false? Batch normalization gives mean 0 and variance 1.",
+     "a": "True → write N/A"
+    },
+    {
+     "q": "True or false? Orthologs are genes in different species; paralogs are inside one species.",
+     "a": "True → write N/A"
+    }
+   ],
+   "exam": [
+    {
+     "t": "fix",
+     "q": "Sanger's method determines protein sequence with mass spectroscopy.",
+     "a": "Sanger's method determines DNA sequence with ddNTP chain termination.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "NMR identifies proteins by the mass-to-charge ratio.",
+     "a": "MASS SPECTROMETRY does it. NMR uses a magnetic field and nuclear spin → structure in solution.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The main function of phosphorylation is to alter protein localization.",
+     "a": "Its main function is to REGULATE PROTEIN ACTIVITY (switch on / off).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Protein folding is a post-translational modification.",
+     "a": "Folding is NOT a PTM. PTM = phosphorylation, glycosylation, ubiquitination, hydroxylation, trimming.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "U-Net is designed for denoising.",
+     "a": "U-Net is designed for image SEGMENTATION.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Low-pass filtering sharpens edges.",
+     "a": "LOW-pass blurs and removes noise; HIGH-pass sharpens edges.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Mean filtering is the best for salt-and-pepper noise.",
+     "a": "MEDIAN filtering is the best for it and keeps edges.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A low-pass filter is the best for periodic dots.",
+     "a": "A NOTCH filter in the frequency (Fourier) domain is the best.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "MRI uses X-rays and is the best for bone.",
+     "a": "MRI uses a magnetic field and radio waves, best for SOFT TISSUE. CT / X-ray for bone.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Water is bright in T1 images.",
+     "a": "Water is bright in T2; FAT is bright in T1.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Batch normalization gives mean 0 and variance 1.",
+     "a": "N/A (the statement is true)",
+     "pts": 3
+    }
+   ],
+   "traps": [
+    {
+     "wrong": "Sanger's method determines protein sequence with mass spectroscopy.",
+     "right": "Sanger's method determines DNA sequence with ddNTP chain termination."
+    },
+    {
+     "wrong": "NMR identifies proteins by the mass-to-charge ratio.",
+     "right": "MASS SPECTROMETRY does it. NMR uses a magnetic field and nuclear spin → structure in solution."
+    },
+    {
+     "wrong": "The main function of phosphorylation is to alter protein localization.",
+     "right": "Its main function is to REGULATE PROTEIN ACTIVITY (switch on / off)."
+    },
+    {
+     "wrong": "Protein folding is a post-translational modification.",
+     "right": "Folding is NOT a PTM. PTM = phosphorylation, glycosylation, ubiquitination, hydroxylation, trimming."
+    },
+    {
+     "wrong": "U-Net is designed for denoising.",
+     "right": "U-Net is designed for image SEGMENTATION."
+    },
+    {
+     "wrong": "Low-pass filtering sharpens edges.",
+     "right": "LOW-pass blurs and removes noise; HIGH-pass sharpens edges."
+    }
+   ]
+  },
+  {
+   "id": "stat-14",
+   "unit": "u4",
+   "title": "Reserve formulas",
+   "title_ru": "Запас: формулы биостатистики",
+   "prio": 2,
+   "min": 30,
+   "src": [
+    "Lec 1–4, 6, 10, 13"
+   ],
+   "learn": [
+    {
+     "h": "Mean, variance",
+     "b": [
+      "x̄ = Σx/n; s² = Σ(x − x̄)²/(n − 1); SD = √s²",
+      "Example: 120,130,110,140,115 → 123; 580/4 = 145; SD 12"
+     ]
+    },
+    {
+     "h": "Median, IQR",
+     "b": [
+      "middle value; IQR = Q3 − Q1",
+      "Example: 10,12,15,15,18,18,18,22,27,30 → 18; IQR 7"
+     ]
+    },
+    {
+     "h": "z-test",
+     "b": [
+      "z = (x̄ − μ)/(σ/√n); |z| > 1.96 → reject H₀",
+      "Example: (14 − 15)/(4/√100) = −2.5 → reject"
+     ]
+    },
+    {
+     "h": "t-test",
+     "b": [
+      "t = (x̄ − μ)/(s/√n), df = n − 1; σ unknown, n < 30",
+      "Example: fever, 9 children: x̄ 4.22, s 0.75 → t = −3.1"
+     ]
+    },
+    {
+     "h": "χ²",
+     "b": [
+      "Σ(O − E)²/E; E = row × column / total; df 1: > 3.84 → reject",
+      "Example: vaccine 10/90, placebo 30/70 → 12.5 → reject"
+     ]
+    },
+    {
+     "h": "RR, OR",
+     "b": [
+      "RR = [a/(a+b)]/[c/(c+d)]; OR = ad/bc",
+      "Example: 30,70,10,90 → RR 3, OR 3.86"
+     ]
+    },
+    {
+     "h": "ARR, NNT",
+     "b": [
+      "ARR = risk control − risk treated; NNT = 1/ARR",
+      "Example: 0.20 − 0.15 = 0.05 → 20"
+     ]
+    },
+    {
+     "h": "Correlation",
+     "b": [
+      "r = Σ(x−x̄)(y−ȳ)/√[Σ(x−x̄)²·Σ(y−ȳ)²]; R² = r²",
+      "Example: (1,2)(2,3)(3,5) → r 0.98"
+     ]
+    },
+    {
+     "h": "Regression",
+     "b": [
+      "b = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²; a = ȳ − b·x̄",
+      "Example: same data: y = 0.33 + 1.5x"
+     ]
+    },
+    {
+     "h": "Logistic",
+     "b": [
+      "z = β₀ + β₁x₁ + …; p = 1/(1 + e^−z)",
+      "Example: z = 1 → p = 0.73"
+     ]
+    },
+    {
+     "h": "Kaplan–Meier",
+     "b": [
+      "S = S(before) × (n − d)/n; censored only leave n",
+      "Example: 5 at risk: 0.80 → 0.53 → 0.27"
+     ]
+    },
+    {
+     "h": "KNN",
+     "b": [
+      "distance to all points → k nearest → majority",
+      "Example: 3 nearest: A, A, B → class A"
+     ]
+    },
+    {
+     "h": "Identity",
+     "b": [
+      "I% = 2·Li/(La + Lb) × 100",
+      "Example: 8 same, 10 and 10 long → 80%"
+     ]
+    },
+    {
+     "h": "Needleman–Wunsch",
+     "b": [
+      "max(diag + match/mismatch, up + gap, left + gap); first row = gaps",
+      "Example: answer in the last cell"
+     ]
+    },
+    {
+     "h": "Smith–Waterman",
+     "b": [
+      "the same, but never below 0; first row = 0",
+      "Example: answer = biggest cell"
+     ]
+    },
+    {
+     "h": "SNR",
+     "b": [
+      "S/σ = √S; dB = 10·log₁₀(SNR)",
+      "Example: ×2 SNR → ×4 dose"
+     ]
+    },
+    {
+     "h": "X-ray attenuation",
+     "b": [
+      "I = I₀·e^(−μx)",
+      "Example: μx = 1 → 37% left"
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Mean, variance → formula?",
+     "a": "x̄ = Σx/n; s² = Σ(x − x̄)²/(n − 1); SD = √s²"
+    },
+    {
+     "q": "Median, IQR → formula?",
+     "a": "middle value; IQR = Q3 − Q1"
+    },
+    {
+     "q": "z-test → formula?",
+     "a": "z = (x̄ − μ)/(σ/√n); |z| > 1.96 → reject H₀"
+    },
+    {
+     "q": "t-test → formula?",
+     "a": "t = (x̄ − μ)/(s/√n), df = n − 1; σ unknown, n < 30"
+    },
+    {
+     "q": "χ² → formula?",
+     "a": "Σ(O − E)²/E; E = row × column / total; df 1: > 3.84 → reject"
+    },
+    {
+     "q": "RR, OR → formula?",
+     "a": "RR = [a/(a+b)]/[c/(c+d)]; OR = ad/bc"
+    },
+    {
+     "q": "ARR, NNT → formula?",
+     "a": "ARR = risk control − risk treated; NNT = 1/ARR"
+    },
+    {
+     "q": "Correlation → formula?",
+     "a": "r = Σ(x−x̄)(y−ȳ)/√[Σ(x−x̄)²·Σ(y−ȳ)²]; R² = r²"
+    },
+    {
+     "q": "Regression → formula?",
+     "a": "b = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²; a = ȳ − b·x̄"
+    },
+    {
+     "q": "Logistic → formula?",
+     "a": "z = β₀ + β₁x₁ + …; p = 1/(1 + e^−z)"
+    },
+    {
+     "q": "Kaplan–Meier → formula?",
+     "a": "S = S(before) × (n − d)/n; censored only leave n"
+    },
+    {
+     "q": "KNN → formula?",
+     "a": "distance to all points → k nearest → majority"
+    },
+    {
+     "q": "Identity → formula?",
+     "a": "I% = 2·Li/(La + Lb) × 100"
+    },
+    {
+     "q": "Needleman–Wunsch → formula?",
+     "a": "max(diag + match/mismatch, up + gap, left + gap); first row = gaps"
+    },
+    {
+     "q": "Smith–Waterman → formula?",
+     "a": "the same, but never below 0; first row = 0"
+    },
+    {
+     "q": "SNR → formula?",
+     "a": "S/σ = √S; dB = 10·log₁₀(SNR)"
+    },
+    {
+     "q": "X-ray attenuation → formula?",
+     "a": "I = I₀·e^(−μx)"
+    }
+   ],
+   "exam": [
+    {
+     "t": "calc",
+     "q": "A drug claims to lower BP by 15 mmHg (σ = 4). In 100 patients the mean is 14. Test at α = 0.05. (Lec 1)",
+     "a": "z = (14 − 15)/(4/10) = −2.5. |−2.5| > 1.96 → reject H₀: the drug is weaker than claimed.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Vaccine: 10 infected, 90 not. Placebo: 30 infected, 70 not. χ² test. (Lec 1)",
+     "a": "E = 20, 80, 20, 80. χ² = 100/20 + 100/80 + 100/20 + 100/80 = 12.5 > 3.84 → reject H₀: the vaccine works.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "5 patients: relapse at 3, 8, 12 months, censored at 5 and 15. Find S(12). (Lec 3)",
+     "a": "3: 4/5 = 0.80. 8: 0.80 × 2/3 = 0.533. 12: 0.533 × 1/2 = 0.267.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Exposed: 30 ill, 70 healthy. Not exposed: 10 ill, 90 healthy. RR and OR?",
+     "a": "RR = 0.30/0.10 = 3. OR = (30×90)/(70×10) = 3.86.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  },
+  {
+   "id": "stat-15",
+   "unit": "u4",
+   "title": "Full mock: retake 2025, 60 min",
+   "title_ru": "Пробник целиком: пересдача 2025",
+   "prio": 1,
+   "min": 60,
+   "src": [
+    "2025 final sample",
+    "2025 retake mock",
+    "Lec 10, 12, 13"
+   ],
+   "learn": [
+    {
+     "h": "60 minutes",
+     "b": [
+      "Section 3 first, 28 min: 4 problems × 7 min (40 points, 80% for the steps)",
+      "Section 1: 13 min, 15 words (30 points)",
+      "Section 2: 14 min, 10 statements (30 points)",
+      "Last 5 min: no empty lines. An unfinished problem with formula and steps still gives points"
+     ],
+     "ru": "Сначала самое дорогое"
+    },
+    {
+     "h": "Which problems first",
+     "b": [
+      "Fastest: softmax, U-Net, k-means",
+      "Then confusion matrix",
+      "Then denoising (text ready in the notebook)",
+      "Decision tree and convolution take longer"
+     ],
+     "ru": "Порядок задач"
+    }
+   ],
+   "check": [
+    {
+     "q": "Points: Section 1, 2, 3?",
+     "a": "30, 30, 40"
+    },
+    {
+     "q": "What gives 80% of points in Section 3?",
+     "a": "The solving process"
+    }
+   ],
+   "exam": [
+    {
+     "t": "kw",
+     "q": "Allows long-wavelength (low-frequency) components to pass and removes short-wavelength noise.",
+     "a": "Low-pass filtering",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Finds the optimal hyperplane that maximizes the margin between classes.",
+     "a": "Support Vector Machine (SVM)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Statistical technique for dimensionality reduction in exploratory data analysis.",
+     "a": "Principal Component Analysis (PCA)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Digital records compiled from multiple providers for easy sharing.",
+     "a": "Electronic Health Record (EHR)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Creates new data by modelling the data distribution: images, text, chatbots.",
+     "a": "Generative AI",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Asking AI without any examples.",
+     "a": "Zero-shot",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Prompting that makes AI show its reasoning process.",
+     "a": "Chain-of-Thought (CoT)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Correct predictions ÷ total predictions.",
+     "a": "Accuracy",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "PPV, positive predictive value.",
+     "a": "Precision",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Plot of sensitivity vs specificity at different thresholds.",
+     "a": "Receiver Operating Characteristic (ROC)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Used for image data to detect features such as edges and textures.",
+     "a": "Convolution Neural Network (CNN)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Improves machine learning models by reducing dimensionality and noise.",
+     "a": "Principal Component Analysis (PCA)",
+     "pts": 2
+    },
+    {
+     "t": "kw",
+     "q": "Gives a 3D picture by stacking 2D X-ray slices.",
+     "a": "CT",
+     "pts": 2
+    },
+    {
+     "t": "fix",
+     "q": "AUC = 0 shows a perfect model.",
+     "a": "AUC = 1 is perfect; 0.5 = random; < 0.5 = worse than random.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Youden's index J = 0 is a perfect test.",
+     "a": "J = 1 is perfect (no FP, no FN); J = 0 = random guessing.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "F1 = 2 / (precision + sensitivity).",
+     "a": "F1 = 2 × precision × sensitivity / (precision + sensitivity).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "TNR is true negatives among PREDICTED negatives.",
+     "a": "TNR = specificity = TN among ACTUAL negatives = TN / (TN + FP).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Chain of thought prompting explores diverse reasoning paths.",
+     "a": "That is SELF-CONSISTENCY. CoT = one step-by-step reasoning.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Learning from data without explicit programming is deep learning; machine learning uses multilayer neural networks.",
+     "a": "Swap: that is MACHINE LEARNING; DEEP LEARNING uses multilayer neural networks with no human intervention.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "x and y decrease together when cor(x, y) = −0.7.",
+     "a": "Negative correlation: one increases, the other DECREASES. Together = positive.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "In PCA the original dimension is lower than the transformed one.",
+     "a": "The original dimension is HIGHER; PCA reduces it.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "A personal health record is managed by the healthcare provider.",
+     "a": "PHR is managed by the PATIENT. EMR = one provider, EHR = many providers.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Sanger's method determines protein sequence with mass spectroscopy.",
+     "a": "Sanger's method determines DNA sequence with ddNTP chain termination.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "NMR identifies proteins by the mass-to-charge ratio.",
+     "a": "MASS SPECTROMETRY does it. NMR uses a magnetic field and nuclear spin → structure in solution.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "The main function of phosphorylation is to alter protein localization.",
+     "a": "Its main function is to REGULATE PROTEIN ACTIVITY (switch on / off).",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Protein folding is a post-translational modification.",
+     "a": "Folding is NOT a PTM. PTM = phosphorylation, glycosylation, ubiquitination, hydroxylation, trimming.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "U-Net is designed for denoising.",
+     "a": "U-Net is designed for image SEGMENTATION.",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Supervised learning uses labels (regression, decision trees); PCA and clustering are unsupervised.",
+     "a": "N/A (true)",
+     "pts": 3
+    },
+    {
+     "t": "fix",
+     "q": "Bootstrap samples have the same size as the original sample, with replacement.",
+     "a": "N/A (true)",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "True labels [0,0,1,0,0,1,1,0,1,0], predicted probabilities [0.8, 0.5, 0.6, 0.2, 0.7, 0.9, 0.4, 0.1, 0.75, 0.55]. a) Confusion matrix, threshold 0.5. b) Sensitivity and specificity. c) ROC plot. d) AUC. (retake 2025)",
+     "a": "a) ≥ 0.5 → TP = 3, FN = 1, FP = 4, TN = 2 (if only > 0.5: FP = 3, TN = 3 — write which rule you use)\nb) Sens = 3/4 = 0.75 · Spec = 2/6 = 0.33\nc) ROC points (x, y): (0, 0.25) (0.17, 0.5) (0.33, 0.75) (0.67, 0.75) (0.67, 1) (1, 1)\nd) Scores of 1: 0.9 beats 6 zeros, 0.75 → 5, 0.6 → 4, 0.4 → 2. AUC = 17/(4×6) = 0.71 → acceptable model",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Build the best decision tree (show Gini, entropy or information gain). ID: age, BP, cholesterol, diabetes → heart disease. 1: 45 High Normal Yes → Yes; 2: 50 Normal High No → Yes; 3: 30 High Normal Yes → No; 4: 35 Normal Normal No → No; 5: 60 High High Yes → Yes; 6: 40 Normal High No → No; 7: 62 High High No → Yes; 8: 27 Normal High Yes → No; 9: 39 High Normal Yes → Yes; 10: 55 Normal High Yes → No. (retake 2025)",
+     "a": "Data: 10 patients, Heart disease 5 yes / 5 no → S = 1, Gini = 0.5 (retake 2025)\nBP: High 4 yes 1 no (S 0.72) · Normal 1 yes 4 no (0.72) → weighted 0.72 → IG = 0.28\nChol, Diabetes: 3:3 and 2:2 → S = 1 → IG = 0 (useless)\nAge, cut 37: ≤ 37: 0 yes 3 no (S 0) · > 37: 5 yes 2 no (0.86) → 0.7 × 0.86 = 0.60 → IG = 0.40 → ROOT\nTree: Age ≤ 37 → NO. Age > 37 → BP High → YES; BP Normal → 1 yes 2 no → mostly NO",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Heart sound intensity at 1, 2, 3 hr. g1 10 8 10; g2 10 0 9; g3 4 8.5 3; g4 9.5 0.5 8.5; g5 4.5 8.5 2.5; g6 10.5 9 12; g7 5 8.5 11; g8 2.7 8.7 2; g9 9.7 2 9; g10 10.2 1 9.2. Make hierarchical clusters. (retake 2025)",
+     "a": "d(g3,g5) = √(0.5² + 0 + 0.5²) = 0.71 → join. d(g2,g4) = √(0.25+0.25+0.25) = 0.87 → join.\n+g10 (1.04), +g9 (1.14), g8 to {g3,g5} (1.65), g1–g6 (2.29), +g7 (5.12).\nGroups: {g1,g6,g7}, {g2,g4,g9,g10}, {g3,g5,g8}.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Image rows: 6 5 6 8 2 2 / 1 9 4 −9 10 1 / 0 −3 5 9 4 7 / 9 4 7 9 7 3 / 3 7 −1 7 6 8 / 0 5 2 2 5 1. Kernel: 0 −1 0 / −1 3 −1 / 0 −1 0. a) Convolution. b) ReLU. c) 2×2 mean pooling. d) Deconvolution with the same kernel. (retake 2025)",
+     "a": "a) 20 1 −58 32 | −27 −2 18 −21 | −8 4 −3 −1 | 10 −26 5 −9\nb) 20 1 0 32 | 0 0 18 0 | 0 4 0 0 | 10 0 5 0\nc) 5.25 12.5 | 3.5 1.25\nd) 0 −5.25 −12.5 0 | −5.25 −0.25 31 −12.5 | −3.5 4 −12.25 −1.25 | 0 −3.5 −1.25 0",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Feature scores after CNN: y = {1, −2, 6, 9, −1}. Convert them into probabilities with Softmax. (retake 2025)",
+     "a": "e^y: 2.718, 0.135, 403.43, 8103.08, 0.368; sum 8509.73.\np: 0.0003, 0.00002, 0.047, 0.952, 0.00004. Class 4.",
+     "pts": 10
+    },
+    {
+     "t": "calc",
+     "q": "Clinical test values {0, 3, 1, 5, 1, 8, 9, 5, 0, 7}. Make 2 groups by k-means. (retake 2025)",
+     "a": "Start 0 and 9: {0, 0, 1, 1, 3} mean 1; {5, 5, 7, 8, 9} mean 6.8 → the same groups → stop",
+     "pts": 10
+    },
+    {
+     "t": "short",
+     "q": "a) Describe how to denoise the given chest X-ray image. (retake 2025)",
+     "a": "How: 1) look at the noise (random? salt-and-pepper? periodic?). 2) Spatial filter: mean / Gaussian for random noise, median for salt-and-pepper. 3) Frequency filter: Fourier transform → low-pass or notch → inverse Fourier. 4) Or wavelet, anisotropic diffusion, CNN trained on noisy / clean pairs. 5) Check: SNR is higher, edges and lesions are kept.",
+     "pts": 4
+    },
+    {
+     "t": "short",
+     "q": "b) What is the most effective method to remove periodic dot patterns from an X-ray image, and why? (retake 2025)",
+     "a": "Periodic dots: NOTCH filter in the frequency domain. Why: a periodic pattern gives separate bright spots in the Fourier spectrum; we set only these spots to zero, so the rest of the image is not blurred (low-pass would blur everything).",
+     "pts": 3
+    },
+    {
+     "t": "short",
+     "q": "c) Write a prompt asking AI to denoise the X-ray image. (retake 2025)",
+     "a": "“You are an expert in medical image processing. Task: denoise the attached chest X-ray. Context: it has periodic dot patterns and low contrast. Steps: 1) Fourier transform, 2) remove the periodic peaks with a notch filter, 3) inverse transform, 4) light median filter, 5) improve contrast. Constraints: keep edges, ribs and lung details, do not add or remove any structure, show before / after and SNR. If uncertain, say so.”",
+     "pts": 3
+    },
+    {
+     "t": "calc",
+     "q": "U-Net: input 512×512, conv 5×5 (no padding), max pool 2×2. A = size after two convolutions on level 2, B = size after two convolutions on level 4. (retake 2025)",
+     "a": "512 → 508 → 504 → 252 → 248 → 244 (A) → 122 → 118 → 114 → 57 → 53 → 49 (B). A = 244×244, B = 49×49.",
+     "pts": 10
+    }
+   ],
+   "traps": []
+  }
+ ]
+}
