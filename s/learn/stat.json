@@ -71,6 +71,25 @@
       "d: Scores of 1: 0.9 beats 6 zeros, 0.75 → 5, 0.6 → 4, 0.4 → 2. AUC = 17/(4×6) = 0.71 → acceptable model"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Threshold is different → recount TP, FN, FP, TN; ROC and AUC stay the SAME (порог новый: матрица новая, AUC та же)",
+      "Only totals: 100 people, 30 ill, 35 positive, 25 found → TP = 25, FN = 30 − 25 = 5, FP = 35 − 25 = 10, TN = 60 → Acc 0.85, Prec 0.71, Sens 0.83, F1 0.77 (недостающее находим вычитанием)",
+      "ROC points are given → AUC = Σ Δx·(y₁ + y₂)/2 (trapezoids) (площадь полосками)",
+      "Find the best threshold → J for each threshold, take the biggest (порог с наибольшим J)",
+      "3 classes → Acc = diagonal ÷ all; Prec and Sens for each class separately (диагональ — верные)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Модель сказала «болен» или «здоров», а мы знаем правду. Считаем, сколько раз она угадала и как ошиблась. ROC показывает то же для всех порогов сразу. AUC: шанс, что больной получит балл выше здорового.",
+      "Formula: Sens = TP/(TP+FN) · Spec = TN/(TN+FP) · Prec = TP/(TP+FP) · Acc = (TP+TN)/all · F1 = 2PR/(P+R) · J = Sens + Spec − 1"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -93,6 +112,26 @@
     {
      "q": "How to count AUC by hand?",
      "a": "Pairs where the ill score is higher than the healthy score ÷ all pairs"
+    },
+    {
+     "q": "The task is changed: Threshold is different. What do you do?",
+     "a": "recount TP, FN, FP, TN; ROC and AUC stay the SAME (порог новый: матрица новая, AUC та же)"
+    },
+    {
+     "q": "The task is changed: Only totals: 100 people, 30 ill, 35 positive, 25 found. What do you do?",
+     "a": "TP = 25, FN = 30 − 25 = 5, FP = 35 − 25 = 10, TN = 60 → Acc 0.85, Prec 0.71, Sens 0.83, F1 0.77 (недостающее находим вычитанием)"
+    },
+    {
+     "q": "The task is changed: ROC points are given. What do you do?",
+     "a": "AUC = Σ Δx·(y₁ + y₂)/2 (trapezoids) (площадь полосками)"
+    },
+    {
+     "q": "The task is changed: Find the best threshold. What do you do?",
+     "a": "J for each threshold, take the biggest (порог с наибольшим J)"
+    },
+    {
+     "q": "The task is changed: 3 classes. What do you do?",
+     "a": "Acc = diagonal ÷ all; Prec and Sens for each class separately (диагональ — верные)"
     }
    ],
    "exam": [
@@ -154,6 +193,25 @@
       "Careful!: In the lecture table patient 3 has NORMAL BP: High 4:0, Normal 1:5 (S 0.65) → IG = 1 − 0.39 = 0.61 → root = BP"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Use Gini instead of entropy → same steps, Gini = 1 − Σp²; 4:1 → 1 − 0.64 − 0.04 = 0.32; smallest weighted = root (шаги те же, берём меньшую)",
+      "Feature with 3 values (low, normal, high) → 3 branches, weighted sum of 3 entropies (три ветки, а не две)",
+      "Only the root is asked → count IG for all features, choose, stop (дальше дерево не строим)",
+      "Classify a new patient → go down the drawn tree to a leaf (спускаемся по веткам)",
+      "Numbers (age, sugar) → sort, cut in the middle between neighbours with different answers (сортируем и ищем разрез)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Ищем вопрос, который лучше всего делит больных и здоровых. Энтропия 0: в группе все одинаковые. Энтропия 1: поровну, вопрос ничего не дал. Вопрос с самым большим выигрышем ставим наверх.",
+      "Formula: S = −Σp·log₂p · Gini = 1 − Σp² · IG = S(parent) − Σ(nᵢ/N)·Sᵢ · log₂p = ln p / ln 2"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -176,6 +234,26 @@
     {
      "q": "Entropy of 5:5 and of 4:0?",
      "a": "1 and 0"
+    },
+    {
+     "q": "The task is changed: Use Gini instead of entropy. What do you do?",
+     "a": "same steps, Gini = 1 − Σp²; 4:1 → 1 − 0.64 − 0.04 = 0.32; smallest weighted = root (шаги те же, берём меньшую)"
+    },
+    {
+     "q": "The task is changed: Feature with 3 values (low, normal, high). What do you do?",
+     "a": "3 branches, weighted sum of 3 entropies (три ветки, а не две)"
+    },
+    {
+     "q": "The task is changed: Only the root is asked. What do you do?",
+     "a": "count IG for all features, choose, stop (дальше дерево не строим)"
+    },
+    {
+     "q": "The task is changed: Classify a new patient. What do you do?",
+     "a": "go down the drawn tree to a leaf (спускаемся по веткам)"
+    },
+    {
+     "q": "The task is changed: Numbers (age, sugar). What do you do?",
+     "a": "sort, cut in the middle between neighbours with different answers (сортируем и ищем разрез)"
     }
    ],
    "exam": [
@@ -234,6 +312,26 @@
       "Deconvolution: 0 −5.25 −12.5 0 | −5.25 −0.25 31 −12.5 | −3.5 4 −12.25 −1.25 | 0 −3.5 −1.25 0"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Kernel 1/16 · (1 2 1 / 2 4 2 / 1 2 1) → multiply, add, then ÷ 16 (Gaussian blur) (в конце делим на 16)",
+      "Max pooling → take the BIGGEST of 4: 20, 32, 10, 5 (берём наибольшее)",
+      "Padding 1 → add a frame of zeros; 6×6 stays 6×6 (рамка нулей, размер тот же)",
+      "Stride 2 → move 2 cells; (6 − 3)/2 + 1 = 2.5 → 2×2 (шаг через клетку, округляем вниз)",
+      "Deconvolution, stride 2 → size (2 − 1)·2 + 3 = 5×5; shift the kernel by 2 (копии ядра ставим через 2)",
+      "Kernel 2×2 → 6×6 → 5×5 (размер меньше на 1)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Маленькая табличка (ядро) едет по картинке: перемножаем, складываем, пишем одно число. ReLU убирает минусы. Пулинг сжимает. Деконволюция делает картинку снова больше.",
+      "Formula: size = (n + 2p − f)/s + 1 · ReLU = max(0, x) · deconvolution size = (n − 1)·s + f"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -256,6 +354,30 @@
     {
      "q": "Fast rule for the kernel 0 −1 0 / −1 3 −1 / 0 −1 0?",
      "a": "3 × centre − 4 neighbours"
+    },
+    {
+     "q": "The task is changed: Kernel 1/16 · (1 2 1 / 2 4 2 / 1 2 1). What do you do?",
+     "a": "multiply, add, then ÷ 16 (Gaussian blur) (в конце делим на 16)"
+    },
+    {
+     "q": "The task is changed: Max pooling. What do you do?",
+     "a": "take the BIGGEST of 4: 20, 32, 10, 5 (берём наибольшее)"
+    },
+    {
+     "q": "The task is changed: Padding 1. What do you do?",
+     "a": "add a frame of zeros; 6×6 stays 6×6 (рамка нулей, размер тот же)"
+    },
+    {
+     "q": "The task is changed: Stride 2. What do you do?",
+     "a": "move 2 cells; (6 − 3)/2 + 1 = 2.5 → 2×2 (шаг через клетку, округляем вниз)"
+    },
+    {
+     "q": "The task is changed: Deconvolution, stride 2. What do you do?",
+     "a": "size (2 − 1)·2 + 3 = 5×5; shift the kernel by 2 (копии ядра ставим через 2)"
+    },
+    {
+     "q": "The task is changed: Kernel 2×2. What do you do?",
+     "a": "6×6 → 5×5 (размер меньше на 1)"
     }
    ],
    "exam": [
@@ -310,6 +432,24 @@
       "BN: x = {2, 4, 6, 8}: μ = 5, σ² = (9+1+1+9)/4 = 5, √5 = 2.236 → −1.34, −0.45, 0.45, 1.34"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Big scores {12, 11, 8} → subtract the maximum: {0, −1, −4} → 1, 0.368, 0.018 → 0.72, 0.27, 0.01 (ответ тот же, числа удобные)",
+      "γ and β are given (2 and 1) → y = 2x̂ + 1: −1.34 → −1.68 (в конце умножить и прибавить)",
+      "Table for BN → every COLUMN separately (каждый столбик отдельно)",
+      "Only one score, yes / no → sigmoid p = 1/(1 + e^(−z)) (для двух классов)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Softmax превращает баллы в проценты: самый большой балл забирает почти всё. BN сдвигает числа так, чтобы среднее было 0, а разброс 1.",
+      "Formula: pᵢ = e^zᵢ / Σe^z · x̂ = (x − μ)/√(σ² + ε) · y = γx̂ + β"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -328,6 +468,22 @@
     {
      "q": "In BN variance is divided by…?",
      "a": "m (all values), not m − 1"
+    },
+    {
+     "q": "The task is changed: Big scores {12, 11, 8}. What do you do?",
+     "a": "subtract the maximum: {0, −1, −4} → 1, 0.368, 0.018 → 0.72, 0.27, 0.01 (ответ тот же, числа удобные)"
+    },
+    {
+     "q": "The task is changed: γ and β are given (2 and 1). What do you do?",
+     "a": "y = 2x̂ + 1: −1.34 → −1.68 (в конце умножить и прибавить)"
+    },
+    {
+     "q": "The task is changed: Table for BN. What do you do?",
+     "a": "every COLUMN separately (каждый столбик отдельно)"
+    },
+    {
+     "q": "The task is changed: Only one score, yes / no. What do you do?",
+     "a": "sigmoid p = 1/(1 + e^(−z)) (для двух классов)"
     }
    ],
    "exam": [
@@ -384,6 +540,26 @@
       "Dendrogram: ((g1,g6),g7)   (((g2,g4),g10),g9)   ((g3,g5),g8)"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "k = 3 → 3 start centres: min, middle, max (три центра)",
+      "Start centres are given → use them, not your own (берём из условия)",
+      "Points (x, y) → Euclid distance; centre = (mean x, mean y) (среднее по каждой координате)",
+      "Linkage: single, complete, average → distance of groups = min, max, mean (ближайший, дальний, средний)",
+      "“Make 2 groups” from a dendrogram → cut the tree where 2 branches remain (режем верхнюю ветку)",
+      "New patient, k = 3 (KNN) → distance to all → 3 nearest → majority (голосование соседей)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Собираем похожих вместе, готовых ответов нет. K-means: ставим центры и двигаем их, пока группы не перестанут меняться. Иерархическая: каждый раз склеиваем двух самых близких.",
+      "Formula: d = √[(x₁−x₂)² + (y₁−y₂)² + …] · new centre = mean of the group"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -406,6 +582,30 @@
     {
      "q": "What is the picture called?",
      "a": "Dendrogram"
+    },
+    {
+     "q": "The task is changed: k = 3. What do you do?",
+     "a": "3 start centres: min, middle, max (три центра)"
+    },
+    {
+     "q": "The task is changed: Start centres are given. What do you do?",
+     "a": "use them, not your own (берём из условия)"
+    },
+    {
+     "q": "The task is changed: Points (x, y). What do you do?",
+     "a": "Euclid distance; centre = (mean x, mean y) (среднее по каждой координате)"
+    },
+    {
+     "q": "The task is changed: Linkage: single, complete, average. What do you do?",
+     "a": "distance of groups = min, max, mean (ближайший, дальний, средний)"
+    },
+    {
+     "q": "The task is changed: “Make 2 groups” from a dendrogram. What do you do?",
+     "a": "cut the tree where 2 branches remain (режем верхнюю ветку)"
+    },
+    {
+     "q": "The task is changed: New patient, k = 3 (KNN). What do you do?",
+     "a": "distance to all → 3 nearest → majority (голосование соседей)"
     }
    ],
    "exam": [
@@ -465,6 +665,25 @@
       "Lecture: 572, conv 3×3: 572 → 570 → 568 → 284 → 282 → 280 → 140 → 138 → 136 → 68"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Conv 3×3 → −2 each time (5×5 → −4, 7×7 → −6) (минус (ядро − 1))",
+      "“Same” padding → conv does not change the size, only pool ÷ 2 (свёртка размер не меняет)",
+      "Right side of U → ×2, then conv: 28 → 56 → 54 → 52 (вверх умножаем на 2)",
+      "Crop → (64 − 56)/2 = 4 pixels from every side (сколько отрезать с края)",
+      "Size before the conv (go back) → add instead: 244 + 4 = 248 (в обратную сторону прибавляем)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Следим только за размером картинки. Свёртка съедает края, пулинг делит пополам, up-conv удваивает. Числа над столбиками — количество каналов, их не трогаем.",
+      "Formula: conv: n − (f − 1) · pool: n ÷ 2 · up-conv: n × 2"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -483,6 +702,26 @@
     {
      "q": "What do 64, 128, 256 above the bars mean?",
      "a": "Number of channels (filters)"
+    },
+    {
+     "q": "The task is changed: Conv 3×3. What do you do?",
+     "a": "−2 each time (5×5 → −4, 7×7 → −6) (минус (ядро − 1))"
+    },
+    {
+     "q": "The task is changed: “Same” padding. What do you do?",
+     "a": "conv does not change the size, only pool ÷ 2 (свёртка размер не меняет)"
+    },
+    {
+     "q": "The task is changed: Right side of U. What do you do?",
+     "a": "×2, then conv: 28 → 56 → 54 → 52 (вверх умножаем на 2)"
+    },
+    {
+     "q": "The task is changed: Crop. What do you do?",
+     "a": "(64 − 56)/2 = 4 pixels from every side (сколько отрезать с края)"
+    },
+    {
+     "q": "The task is changed: Size before the conv (go back). What do you do?",
+     "a": "add instead: 244 + 4 = 248 (в обратную сторону прибавляем)"
     }
    ],
    "exam": [
@@ -535,6 +774,26 @@
       "Prompt: “You are an expert in medical image processing. Task: denoise the attached chest X-ray. Context: it has periodic dot patterns and low contrast. Steps: 1) Fourier transform, 2) remove the periodic peaks with a notch filter, 3) inverse transform, 4) light median filter, 5) improve contrast. Constraints: keep edges, ribs and lung details, do not add or remove any structure, show before / after and SNR. If uncertain, say so.”"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Salt-and-pepper → MEDIAN filter; keeps edges (белые и чёрные точки)",
+      "Random (Gaussian) noise → Gaussian or mean filter; wavelet keeps more detail (мелкая рябь)",
+      "Image is blurred → HIGH-pass (sharpening) (нужна резкость)",
+      "Low contrast → histogram equalization (серый снимок)",
+      "CT, MRI, ultrasound → same plan, change the name; ultrasound speckle → median, anisotropic diffusion (в промпте меняем вид снимка)",
+      "Prompt for segmentation or diagnosis → Task: “outline the lungs” / “list findings with probability”; the rest is the same (меняется только строка Task)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Сначала понять, какой шум, потом выбрать фильтр под него. Точки через равные промежутки в Фурье видны как отдельные пятна, их можно вырезать и не размыть снимок.",
+      "Formula: image → filter → check SNR · periodic noise: Fourier → notch → inverse Fourier"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -553,6 +812,30 @@
     {
      "q": "4 parts of a good prompt?",
      "a": "Role, Task, Context, Constraints"
+    },
+    {
+     "q": "The task is changed: Salt-and-pepper. What do you do?",
+     "a": "MEDIAN filter; keeps edges (белые и чёрные точки)"
+    },
+    {
+     "q": "The task is changed: Random (Gaussian) noise. What do you do?",
+     "a": "Gaussian or mean filter; wavelet keeps more detail (мелкая рябь)"
+    },
+    {
+     "q": "The task is changed: Image is blurred. What do you do?",
+     "a": "HIGH-pass (sharpening) (нужна резкость)"
+    },
+    {
+     "q": "The task is changed: Low contrast. What do you do?",
+     "a": "histogram equalization (серый снимок)"
+    },
+    {
+     "q": "The task is changed: CT, MRI, ultrasound. What do you do?",
+     "a": "same plan, change the name; ultrasound speckle → median, anisotropic diffusion (в промпте меняем вид снимка)"
+    },
+    {
+     "q": "The task is changed: Prompt for segmentation or diagnosis. What do you do?",
+     "a": "Task: “outline the lungs” / “list findings with probability”; the rest is the same (меняется только строка Task)"
     }
    ],
    "exam": [
@@ -616,6 +899,25 @@
       "Answer: best cell = 6 → ACG / ACG"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "BLOSUM or PAM table is given → take the number from the table instead of match / mismatch (число из таблицы)",
+      "Gap opening and extension → first gap −12, every next −4 (первый пропуск дороже)",
+      "Ask only the score → global: last cell; local: biggest cell (ответ — одна клетка)",
+      "Two equal ways → both alignments are right, show one (два пути — оба верны)",
+      "Ready alignment, find the score → add match, mismatch, gap column by column (просто складываем)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Ставим две последовательности друг под другом с наибольшим счётом. Каждая клетка: лучший из трёх путей. Глобальное выравнивает всё, локальное ищет лучший кусок.",
+      "Formula: cell = max(diagonal + match/mismatch, up + gap, left + gap) · local: also 0"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -634,6 +936,26 @@
     {
      "q": "Three numbers compared in each cell?",
      "a": "Diagonal + match / mismatch, up + gap, left + gap"
+    },
+    {
+     "q": "The task is changed: BLOSUM or PAM table is given. What do you do?",
+     "a": "take the number from the table instead of match / mismatch (число из таблицы)"
+    },
+    {
+     "q": "The task is changed: Gap opening and extension. What do you do?",
+     "a": "first gap −12, every next −4 (первый пропуск дороже)"
+    },
+    {
+     "q": "The task is changed: Ask only the score. What do you do?",
+     "a": "global: last cell; local: biggest cell (ответ — одна клетка)"
+    },
+    {
+     "q": "The task is changed: Two equal ways. What do you do?",
+     "a": "both alignments are right, show one (два пути — оба верны)"
+    },
+    {
+     "q": "The task is changed: Ready alignment, find the score. What do you do?",
+     "a": "add match, mismatch, gap column by column (просто складываем)"
     }
    ],
    "exam": [
@@ -685,6 +1007,25 @@
       "AGKTLM: 4 × 4.32 + 3.58 + 3.58 = 24.5"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Similarity in % is given → first D = 1 − score/100 (сначала переводим в расстояние)",
+      "Protein, not DNA → background 1/20 = 0.05, not 0.25 (фон другой)",
+      "Frequency 0 → score = −∞ (this letter is not allowed) (такой буквы там нет)",
+      "HMM from an alignment → emission = letter ÷ letters in the column; transition = sequences that go this way ÷ all (доли по столбику)",
+      "Consensus sequence → the most frequent letter of each column (самая частая буква)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Дерево: каждый раз соединяем двух самых близких и считаем среднее расстояние до остальных. PSSM: насколько буква на этом месте встречается чаще случайного.",
+      "Formula: d(AB,C) = [d(A,C) + d(B,C)]/2 · score = log₂(frequency/background)"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -703,6 +1044,26 @@
     {
      "q": "Background for DNA and protein?",
      "a": "0.25 and 0.05"
+    },
+    {
+     "q": "The task is changed: Similarity in % is given. What do you do?",
+     "a": "first D = 1 − score/100 (сначала переводим в расстояние)"
+    },
+    {
+     "q": "The task is changed: Protein, not DNA. What do you do?",
+     "a": "background 1/20 = 0.05, not 0.25 (фон другой)"
+    },
+    {
+     "q": "The task is changed: Frequency 0. What do you do?",
+     "a": "score = −∞ (this letter is not allowed) (такой буквы там нет)"
+    },
+    {
+     "q": "The task is changed: HMM from an alignment. What do you do?",
+     "a": "emission = letter ÷ letters in the column; transition = sequences that go this way ÷ all (доли по столбику)"
+    },
+    {
+     "q": "The task is changed: Consensus sequence. What do you do?",
+     "a": "the most frequent letter of each column (самая частая буква)"
     }
    ],
    "exam": [
@@ -755,6 +1116,25 @@
       "Log-rank: A fails at 2, B at 3: E(A) = 1×3/6 + 1×2/5 = 0.9, O = 1; E(B) = 0.5 + 0.6 = 1.1, O = 1 → no difference"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "S between events (t = 9) → the same as after the last event: S(9) = S(8) (кривая плоская до события)",
+      "Death and censoring at one time → count the death first, then remove the censored (сначала событие)",
+      "Two deaths at once → d = 2: (n − 2)/n (вычитаем двоих)",
+      "Two groups → two tables, two curves, then log-rank (две таблицы)",
+      "S never reaches 0.5 → median survival is not reached (так и пишем)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Идём по времени. Умер или заболел кто-то: умножаем на долю оставшихся. Просто ушёл: шанс не меняем, только людей меньше.",
+      "Formula: S = S(before)·(n − d)/n · h = d/n · E(A) = d·n(A)/n · χ² = Σ(O − E)²/E"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -773,6 +1153,26 @@
     {
      "q": "H₀ of log-rank?",
      "a": "No difference between curves"
+    },
+    {
+     "q": "The task is changed: S between events (t = 9). What do you do?",
+     "a": "the same as after the last event: S(9) = S(8) (кривая плоская до события)"
+    },
+    {
+     "q": "The task is changed: Death and censoring at one time. What do you do?",
+     "a": "count the death first, then remove the censored (сначала событие)"
+    },
+    {
+     "q": "The task is changed: Two deaths at once. What do you do?",
+     "a": "d = 2: (n − 2)/n (вычитаем двоих)"
+    },
+    {
+     "q": "The task is changed: Two groups. What do you do?",
+     "a": "two tables, two curves, then log-rank (две таблицы)"
+    },
+    {
+     "q": "The task is changed: S never reaches 0.5. What do you do?",
+     "a": "median survival is not reached (так и пишем)"
     }
    ],
    "exam": [
@@ -825,6 +1225,25 @@
       "Meaning: Y is really more dangerous, the difference is not only because of age"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Table is turned → find who is EXPOSED and who is ILL, rewrite as a b c d (сначала подписать таблицу)",
+      "Vaccine efficacy → (1 − RR) × 100%: 0.10/0.30 → 67% (защита в процентах)",
+      "RR or OR? → cohort, trial → RR; case-control → OR; survey → PR (по типу исследования)",
+      "CI is given → includes 1 → not significant (внутри есть 1 — связи не доказали)",
+      "3 age groups → the same: rate × population for each, add, divide (добавляется строка)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Во сколько раз чаще болеют те, у кого есть фактор. RR сравнивает доли, OR сравнивает отношения. Поправка на возраст: пересчитываем оба города на одинаковое население.",
+      "Formula: RR = [a/(a+b)]/[c/(c+d)] · OR = ad/bc · ARR = risk₀ − risk₁ · NNT = 1/ARR"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -847,6 +1266,26 @@
     {
      "q": "RR = 0.34 means?",
      "a": "Protective, risk 66% lower"
+    },
+    {
+     "q": "The task is changed: Table is turned. What do you do?",
+     "a": "find who is EXPOSED and who is ILL, rewrite as a b c d (сначала подписать таблицу)"
+    },
+    {
+     "q": "The task is changed: Vaccine efficacy. What do you do?",
+     "a": "(1 − RR) × 100%: 0.10/0.30 → 67% (защита в процентах)"
+    },
+    {
+     "q": "The task is changed: RR or OR?. What do you do?",
+     "a": "cohort, trial → RR; case-control → OR; survey → PR (по типу исследования)"
+    },
+    {
+     "q": "The task is changed: CI is given. What do you do?",
+     "a": "includes 1 → not significant (внутри есть 1 — связи не доказали)"
+    },
+    {
+     "q": "The task is changed: 3 age groups. What do you do?",
+     "a": "the same: rate × population for each, add, divide (добавляется строка)"
     }
    ],
    "exam": [
@@ -904,6 +1343,26 @@
       "Logistic: Lec 2: z = −4.357 + 0.102·age + 1.302·smoker. 40 years, smoker: z = 1.025 → p = 0.74"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "σ is not given → t-test; border: df 4 → 2.78, 8 → 2.31, 9 → 2.26 (σ нет — берём t)",
+      "“Lower than”, one side → border 1.645, not 1.96 (одна сторона)",
+      "Before / after in the same people → differences first, then t-test of them (считаем разности)",
+      "Predict y → put x into y = a + bx (подставляем x)",
+      "Covariance → Σ(x − x̄)(y − ȳ)/(n − 1); r = cov/(sₓ·s_y) (делим на n − 1)",
+      "OR from logistic → e^β: 1.302 → 3.68 (возводим e)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Проверяем, разница настоящая или случайная. Сначала пишем H₀ «разницы нет», считаем z, t или χ². Больше границы: H₀ отвергаем.",
+      "Formula: s² = Σ(x − x̄)²/(n − 1) · z = (x̄ − μ)/(σ/√n) · t = (x̄ − μ)/(s/√n) · b = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)² · p = 1/(1+e^(−z))"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -926,6 +1385,30 @@
     {
      "q": "Logistic probability?",
      "a": "1/(1 + e^(−z))"
+    },
+    {
+     "q": "The task is changed: σ is not given. What do you do?",
+     "a": "t-test; border: df 4 → 2.78, 8 → 2.31, 9 → 2.26 (σ нет — берём t)"
+    },
+    {
+     "q": "The task is changed: “Lower than”, one side. What do you do?",
+     "a": "border 1.645, not 1.96 (одна сторона)"
+    },
+    {
+     "q": "The task is changed: Before / after in the same people. What do you do?",
+     "a": "differences first, then t-test of them (считаем разности)"
+    },
+    {
+     "q": "The task is changed: Predict y. What do you do?",
+     "a": "put x into y = a + bx (подставляем x)"
+    },
+    {
+     "q": "The task is changed: Covariance. What do you do?",
+     "a": "Σ(x − x̄)(y − ȳ)/(n − 1); r = cov/(sₓ·s_y) (делим на n − 1)"
+    },
+    {
+     "q": "The task is changed: OR from logistic. What do you do?",
+     "a": "e^β: 1.302 → 3.68 (возводим e)"
     }
    ],
    "exam": [
@@ -980,6 +1463,24 @@
       "Lec 11 example: SARS-CoV-2 Spike: sequence → structure (PDB / AlphaFold) → binding site with ACE2 → virtual screening → ADMET filter → molecular dynamics → lab test"
      ],
      "ru": "Решённый образец"
+    },
+    {
+     "h": "If the task is changed",
+     "b": [
+      "Another disease or drug → same chain, put your disease into the target step (меняем только пример)",
+      "Advantages and disadvantages → + faster, finds patterns, less paperwork; − bias, privacy, black box, errors (три плюса, три минуса)",
+      "Design an AI project → problem → data → clean → model → AUC, F1 → test on new data → doctor checks (схема проекта)",
+      "Compare two methods → table: principle, pros, cons, use (таблица из 4 строк)"
+     ],
+     "ru": "Что профессор может поменять"
+    },
+    {
+     "h": "По-русски",
+     "b": [
+      "Чисел нет, нужен рассказ по схеме. Берите готовую цепочку шагов, добавьте пример из условия и одно ограничение.",
+      "Formula: step → step → step · example · limitation"
+     ],
+     "ru": "Смысл задачи простыми словами"
     }
    ],
    "check": [
@@ -998,6 +1499,22 @@
     {
      "q": "Four risks of AI?",
      "a": "Bias, privacy, black box, hallucination"
+    },
+    {
+     "q": "The task is changed: Another disease or drug. What do you do?",
+     "a": "same chain, put your disease into the target step (меняем только пример)"
+    },
+    {
+     "q": "The task is changed: Advantages and disadvantages. What do you do?",
+     "a": "+ faster, finds patterns, less paperwork; − bias, privacy, black box, errors (три плюса, три минуса)"
+    },
+    {
+     "q": "The task is changed: Design an AI project. What do you do?",
+     "a": "problem → data → clean → model → AUC, F1 → test on new data → doctor checks (схема проекта)"
+    },
+    {
+     "q": "The task is changed: Compare two methods. What do you do?",
+     "a": "table: principle, pros, cons, use (таблица из 4 строк)"
     }
    ],
    "exam": [
