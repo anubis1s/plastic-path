@@ -1421,7 +1421,7 @@ function doneSet(T,L){const o=new Set(),m=S.plan2Done||{};T.forEach(t=>{if(m[t.i
 function warmth(B,L,hist){const A=new Set(Object.keys(hist||{}).filter(d=>hist[d].length));for(const id in(L.t||{})){const x=L.t[id].last;if(x)A.add(iso(new Date(x)))}
   let n=0,miss=0;for(let d=addD(today,-1),g=0;g<8;g++,d=addD(d,-1)){const D=B[d];if(!D||D.kind==='rest'||D.kind==='light'&&!A.has(d))continue;if(A.has(d)){n++;miss=0}else if(++miss>1)break;if(n>2)break}return n}
 function buildFlow(B,done,opt){const ds=Object.keys(B).sort(),last=ds[ds.length-1],out={},Q={},tot={},late=new Set(opt.late||[]);
-  const topic=t=>t.topic&&t.k!=='fit'&&['learn','check','exam','all'].includes(t.step);
+  const topic=t=>t.step==='note'||t.topic&&t.k!=='fit'&&['learn','check','exam','all'].includes(t.step);
   const fixed=(t,d)=>!topic(t)||(CORE.includes(t.k)&&d>=SIM);
   const pin=opt.pin||[],pinS=new Set(pin.map(t=>t.id));
   ds.forEach(d=>(B[d].tasks||[]).forEach(t=>{if(fixed(t,d))return;tot[t.k]=(tot[t.k]||0)+(+t.min||0);if(done.has(t.id)||pinS.has(t.id))return;(Q[t.k]=Q[t.k]||[]).push(t)}));
@@ -1431,18 +1431,18 @@ function buildFlow(B,done,opt){const ds=Object.keys(B).sort(),last=ds[ds.length-
   for(const d of ds){if(d<today)continue;const D=B[d],kind=D.kind,L=[],fx=(D.tasks||[]).filter(t=>fixed(t,d)&&!(d===today&&!done.has(t.id)&&t.step==='errors'&&!opt.err));
     if(d===today&&pin.length){out[d]=Object.assign({},D,{tasks:pin.slice()});if(kind==='study')warm++;continue}
     if(kind==='rest'){out[d]=Object.assign({},D,{tasks:fx});continue}
-    if(kind==='light'){L.push(...(d===today?opt.keep||[]:[]).filter(t=>!fx.includes(t)),...fx);if(!L.length&&Q.anat&&Q.anat.length)L.push(Q.anat.shift());out[d]=Object.assign({},D,{tasks:L,note:L.length&&fx.length?D.note:'Лёгкий день: одна небольшая тема, и отдыхать.'});continue}
-    const pre=d<SIM,f=pre&&warm<3?RAMP[warm]:1;let cap=(pre?full:Math.min(full,180))*f,used=0;
+    if(kind==='light'){L.push(...(d===today?opt.keep||[]:[]).filter(t=>!fx.includes(t)),...fx);const nt=D.nt||0;for(let i=L.filter(t=>t.step==='note').length;i<nt&&(Q.stat||[]).length&&Q.stat[0].step==='note';i++)L.push(Q.stat.shift());if(!L.length&&Q.anat&&Q.anat.length)L.push(Q.anat.shift());out[d]=Object.assign({},D,{tasks:L,note:nt||L.length&&fx.length?D.note:'Лёгкий день: одна небольшая тема, и отдыхать.'});continue}
+    const pre=d<SIM,f=pre&&warm<3?RAMP[warm]:1;let cap=(pre?full:full)*f,used=0;
     const add=t=>{L.push(t);if(t.k!=='fit')used+=+t.min||0};
     const kp=d===today?opt.keep||[]:[];kp.forEach(add);fx.filter(t=>t.k!=='fit'&&!kp.includes(t)).forEach(add);
     const tail=[];const hold=t=>{tail.push(t);used+=+t.min||0};
     if(Q.anat&&Q.anat.length){const n=ds.filter(x=>x>=d&&B[x].kind!=='rest').length;hold(Q.anat.shift());if(!pre&&Q.anat.length>=n&&used+25<=cap)hold(Q.anat.shift())}
-    if(Q.stat&&Q.stat.length){const n=pre?ds.filter(x=>x>=d&&x<SIM&&B[x].kind==='study').length:1;hold(Q.stat.shift());let m=1;while(Q.stat.length>=n*m+(m>1)&&m<3&&used+20<=cap){hold(Q.stat.shift());m++}}
+    if(Q.stat&&Q.stat.length){const n=ds.filter(x=>x>=d&&!['rest','light'].includes(B[x].kind)).length;let m=1;hold(Q.stat.shift());while(Q.stat.length&&m<2&&(Q.stat[0].step==='note'||Q.stat.length>=n)&&(used+20<=cap||Q.stat[0].step==='note')){hold(Q.stat.shift());m++}}
     if(Q.eng&&Q.eng.length&&(D.tasks||[]).some(t=>t.k==='eng'))hold(Q.eng.shift());
     if(kind==='study'){const cnt={};let prev='';
       if(!pre&&lateQ.length)while(lateQ.length&&used+(+lateQ[0].min||0)<=cap+10)add(lateQ.shift());
-      for(let g=0;g<12;g++){const c=CORE.filter(k=>(Q[k]||[]).length&&(cnt[k]||0)<3).map(k=>({k,s:left(k)/(tot[k]||1)-(k===prev?.18:0)-(cnt[k]||0)*.04})).sort((a,b)=>b.s-a.s).map(x=>x.k).find(k=>used+(+Q[k][0].min||0)<=cap+10||!L.some(t=>CORE.includes(t.k)&&t.step!=='errors')&&pre);
-        if(!c)break;add(Q[c].shift());cnt[c]=(cnt[c]||0)+1;prev=c}}
+      for(let g=0;g<12;g++){const c=CORE.filter(k=>(Q[k]||[]).length&&(cnt[k]||0)<3&&(cnt[k]||Object.keys(cnt).length<2)).map(k=>({k,s:left(k)/(tot[k]||1)-(k===prev?.18:0)-(cnt[k]||0)*.04})).sort((a,b)=>b.s-a.s).map(x=>x.k).find(k=>used+(+Q[k][0].min||0)<=cap+10||!L.some(t=>CORE.includes(t.k)&&t.step!=='errors')&&pre);
+        if(!c){if(lateQ.length&&used+(+lateQ[0].min||0)<=cap+10){add(lateQ.shift());continue}break}add(Q[c].shift());cnt[c]=(cnt[c]||0)+1;prev=c}}
     L.push(...tail,...fx.filter(t=>t.k==='fit'&&!kp.includes(t)));
     if(kind==='study')warm++;
     out[d]=Object.assign({},D,{tasks:L,note:f<1?'Мягкий вход: сегодня меньше обычного, нагрузка вырастет сама.':D.note})}
@@ -1490,7 +1490,7 @@ function p2Day(d){const L=p2Tasks(d);let k=0,min=0,left=0;L.forEach(t=>{const m=
 function p2Dates(){const ks=Object.keys(p2Days()).sort();if(!ks.length)return[];let a=P2&&P2.from&&P2.from<ks[0]?P2.from:ks[0];const b=ks[ks.length-1],out=[];for(let d=a,g=0;d<=b&&g<200;d=addD(d,1),g++)out.push(d);return out}
 function p2Default(){const ds=p2Dates();if(!ds.length)return today;return ds.includes(today)?today:today<ds[0]?ds[0]:ds[ds.length-1]}
 let p2Sel=null;
-function learnUrl(t){if(t.k==='fit')return's/workout.html'+(t.topic?'?t='+encodeURIComponent(t.topic):'');const b='s/learn.html?s='+encodeURIComponent(t.k);
+function learnUrl(t){if(t.step==='note')return's/ainb.html'+(t.anchor?'#'+t.anchor:'');if(t.k==='fit')return's/workout.html'+(t.topic?'?t='+encodeURIComponent(t.topic):'');const b='s/learn.html?s='+encodeURIComponent(t.k);
   if(t.step==='traps'||t.step==='errors')return b+'&tab='+t.step;if(t.topic&&['learn','check','exam'].includes(t.step))return b+'&t='+encodeURIComponent(t.topic)+'&step='+t.step;
   if(t.topic)return b+'&t='+encodeURIComponent(t.topic);return b}
 function taskRow(t,d){const au=taskAuto(t),dn=au===true||!!(S.plan2Done||{})[t.id];
